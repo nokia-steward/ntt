@@ -447,11 +447,13 @@ func portInState(exec *runtime.TestcaseExec, port, state string) bool {
 		}
 		return portStateName(s) == state
 	case "Connected":
-		return known && exec.IsConnected(ep)
+		// A connection to a component that ended, killed or not alive,
+		// is released with its resources (21.3.3, 21.3.4).
+		return known && len(exec.LivePeers(ep, false)) > 0
 	case "Mapped":
 		return known && exec.IsMapped(ep)
 	case "Linked":
-		return known && (exec.IsConnected(ep) || exec.IsMapped(ep))
+		return known && (len(exec.LivePeers(ep, false)) > 0 || exec.IsMapped(ep))
 	}
 	return false
 }

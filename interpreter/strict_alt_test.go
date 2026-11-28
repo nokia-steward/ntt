@@ -1146,12 +1146,14 @@ func TestBothClocks_AggregateTimeoutLetsEarlierEventsHappen(t *testing.T) {
 // is activated by, and belongs to, one component. The defaults were one
 // list per testcase, so a component's alt could invoke another component's
 // default. Once timer-only defaults were no longer skipped, the MTC's
-// safety-net timer ended a PTC's alt and consumed the MTC's timer.
+// safety-net timer ended a PTC's alt and consumed the MTC's timer. The
+// MTC's own `c.done` is an alt its default applies to (21.3.7): the
+// default repeats it.
 func TestBothClocks_DefaultsBelongToTheirComponent(t *testing.T) {
 	assertSameVerdictBothClocks(t, `module M {
 		type port P message { inout charstring }
 		type component C { port P m; timer tg := 0.1 }
-		altstep mtcSafety() runs on C { [] tg.timeout { log("MTC safety net"); } }
+		altstep mtcSafety() runs on C { [] tg.timeout { log("MTC safety net"); repeat; } }
 		function ptc() runs on C {
 			timer t := 0.5; t.start;
 			alt {

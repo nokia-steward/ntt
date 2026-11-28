@@ -1287,7 +1287,7 @@ func eval(n syntax.Node, env runtime.Scope) runtime.Object {
 		// defaults apply. So is a timeout (23.6); with no default to
 		// apply, it waits for its timer as the alt would.
 		if !altCtx.active() && (canWait(env) || runtime.FindTestcaseExec(env) == nil) {
-			if alt, ok := standaloneAlt(n); ok && (!isTimeoutOp(n.Expr) || n.NoDefault == nil && len(activatedDefaultCalls(env)) > 0) {
+			if alt, ok := standaloneAlt(n); ok && (!isTimeoutOp(n.Expr) && !isComponentWait(n.Expr) || n.NoDefault == nil && len(activatedDefaultCalls(env)) > 0) {
 				res := eval(alt, env)
 				// A wait ended by stopping the component ends its
 				// behaviour, not just this statement.
@@ -1298,6 +1298,12 @@ func eval(n syntax.Node, env runtime.Scope) runtime.Object {
 				}
 				return res
 			}
+		}
+		// `@nodefault a();`: the alt of the altstep called considers no
+		// active default (20.5.2).
+		if _, ok := n.Expr.(*syntax.CallExpr); ok && n.NoDefault != nil {
+			noDefaultCall.Store(goroutineID(), n.NoDefault)
+			defer noDefaultCall.Delete(goroutineID())
 		}
 		// Bare `stop;` keyword - TTCN-3 21.3.3 / 23.3 terminates
 		// the surrounding behaviour. The lookup binds `stop` to
@@ -10812,6 +10818,10 @@ func declaredBody(body *syntax.BlockStmt) *syntax.BlockStmt {
 // list of CommClause branches; we execute the leading declarations in
 // order and then defer to the alt scheduler so the right branch wins
 // instead of all of them running back-to-back.
+// noDefaultCall holds, per goroutine, the @nodefault of the call
+// statement whose altstep is about to build its alt.
+var noDefaultCall sync.Map // map[uint64]syntax.Token
+
 func evalAltstepBody(body *syntax.BlockStmt, env runtime.Scope) runtime.Object {
 	if body == nil {
 		return nil
@@ -10830,6 +10840,9 @@ func evalAltstepBody(body *syntax.BlockStmt, env runtime.Scope) runtime.Object {
 		return nil
 	}
 	alt := &syntax.AltStmt{Body: &syntax.BlockStmt{Stmts: clauseStmts}}
+	if tok, ok := noDefaultCall.LoadAndDelete(goroutineID()); ok {
+		alt.NoDefault = tok.(syntax.Token)
+	}
 	// A DIRECT altstep call blocks like `alt { [] a() }` (ETSI
 	// 20.5.2); an activated default's invocation (defaultCtx active) is a
 	// single NON-blocking pass — evalAltStmtStrict returns instead of parking
@@ -16291,12 +16304,23 @@ func procReceiveMatch(op string, call *syntax.CallExpr, head runtime.PortMessage
 			return true, nil, nil
 		}
 		if b, isBin := arg.(*syntax.BinaryExpr); isBin && b.Op != nil && b.Op.Kind() == syntax.COLON {
+			// An exception of another type than Type: is not caught,
+			// whatever the template (22.3.6).
+			exc := head.RetValue
+			if rv, ok := exc.(*runtime.RaisedValue); ok {
+				exc = rv.Value
+			}
+			if exc != nil && !valueOfType(exc, b.X, env) {
+				return false, nil, nil
+			}
 			arg = b.Y
 		}
 		val = eval(arg, env)
 		return matchProcObj(val, head.RetValue), nil, val
 	case "getreply":
 		params, ret := procSignatureArg(call.Args.List[0], env)
+		// The in parameters of a reply are not matched (22.3.4).
+		params = procParamsIgnoring(params, head.Signature, syntax.IN, env)
 		if !matchProcObj(params, head.Payload) {
 			return false, params, ret
 		}
@@ -16306,9 +16330,51 @@ func procReceiveMatch(op string, call *syntax.CallExpr, head runtime.PortMessage
 		return true, params, ret
 	case "getcall":
 		params, _ := procSignatureArg(call.Args.List[0], env)
+		// The out parameters of a call are not matched (15.2, 22.3.2).
+		params = procParamsIgnoring(params, head.Signature, syntax.OUT, env)
 		return matchProcObj(params, head.Payload), params, nil
 	}
 	return true, nil, nil
+}
+
+// procParamsIgnoring is the signature template params with the
+// parameters of direction dir of the signature sig matching any value; a
+// parameter declared without a direction is an in parameter.
+func procParamsIgnoring(params runtime.Object, sig string, dir syntax.Kind, env runtime.Scope) runtime.Object {
+	rec, ok := params.(*runtime.Record)
+	if !ok || sig == "" {
+		return params
+	}
+	v, ok := env.Get(sig)
+	td, isTD := v.(*runtime.TypeDesc)
+	if !ok || !isTD || td.Signature == nil || td.Signature.Params == nil {
+		return params
+	}
+	ignored := map[string]bool{}
+	for _, fp := range td.Signature.Params.List {
+		if fp == nil || fp.Name == nil {
+			continue
+		}
+		d := syntax.IN
+		if fp.Direction != nil {
+			d = fp.Direction.Kind()
+		}
+		if d == dir {
+			ignored[fp.Name.String()] = true
+		}
+	}
+	if len(ignored) == 0 {
+		return params
+	}
+	out := runtime.NewRecord()
+	for _, name := range rec.Names() {
+		val, _ := rec.Get(name)
+		if ignored[name] {
+			val = runtime.Any
+		}
+		out.Set(name, val)
+	}
+	return out
 }
 
 // matchProcObj matches an already-evaluated template object against a
@@ -18738,7 +18804,7 @@ func standaloneAlt(s *syntax.ExprStmt) (*syntax.AltStmt, bool) {
 		return alt, alt != nil
 	}
 	var alt *syntax.AltStmt
-	if isReceivingOp(s.Expr) || isComponentArrayWait(s.Expr) || isTimeoutOp(s.Expr) {
+	if isReceivingOp(s.Expr) || isComponentArrayWait(s.Expr) || isTimeoutOp(s.Expr) || isComponentWait(s.Expr) {
 		alt = &syntax.AltStmt{NoDefault: s.NoDefault, Body: &syntax.BlockStmt{Stmts: []syntax.Stmt{&syntax.CommClause{Comm: s}}}}
 	}
 	standaloneAlts.Store(s, alt)
@@ -18757,6 +18823,24 @@ func isTimeoutOp(e syntax.Expr) bool {
 	}
 	sel, ok := e.(*syntax.SelectorExpr)
 	return ok && syntax.Name(sel.Sel) == "timeout"
+}
+
+// isComponentWait reports whether e is `c.done` or `c.killed`, with a
+// redirect or not: as a statement, with defaults active, it is the alt
+// with that one alternative, whose defaults apply (21.3.7, 21.3.8).
+func isComponentWait(e syntax.Expr) bool {
+	if r, ok := e.(*syntax.RedirectExpr); ok {
+		e = r.X
+	}
+	sel, ok := e.(*syntax.SelectorExpr)
+	if !ok {
+		return false
+	}
+	switch syntax.Name(sel.Sel) {
+	case "done", "killed":
+		return true
+	}
+	return false
 }
 
 // isComponentArrayWait reports whether e is `any from cs.done` or `all
