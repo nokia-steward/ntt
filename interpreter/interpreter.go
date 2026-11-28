@@ -11691,11 +11691,27 @@ func endScopeTimers(env runtime.Scope) {
 	}
 	held := defaultsTimers(listedDefaults(env))
 	exec := runtime.FindTestcaseExec(env)
+	// One a variable of the component refers to is kept as long as the
+	// variable does (12).
+	referenced := map[*runtime.TimerHandle]bool{}
+	if exec != nil {
+		if cur := exec.CurrentComponent(); cur != nil {
+			if vars, ok := cur.Vars.(*runtime.Env); ok && vars != e {
+				vars.Each(func(_ string, v runtime.Object) {
+					for _, th := range runtime.TimersIn(v) {
+						referenced[th] = true
+					}
+				})
+			}
+		}
+	}
 	var kept, ended []*runtime.TimerHandle
 	for _, th := range st.timers {
-		if held[th] {
+		switch {
+		case held[th]:
 			kept = append(kept, th)
-		} else {
+		case referenced[th]:
+		default:
 			ended = append(ended, th)
 		}
 	}
@@ -12553,6 +12569,9 @@ func stopComponent(ref *runtime.ComponentRef, op string, n syntax.Node, env runt
 	if ref != nil {
 		tlStopKill(env, n, op, ref)
 		if exec != nil {
+			if cur := exec.CurrentComponent(); cur == nil || !cur.Equal(ref) {
+				ref.StoppedByOther.Store(true)
+			}
 			exec.StopComponent(ref, op == "kill")
 		} else {
 			ref.Terminate(op == "kill")
@@ -12967,6 +12986,8 @@ func evalComponentMethod(ref *runtime.ComponentRef, op string, n *syntax.CallExp
 			if _, ok := callCatchesStop.Load(n); ok {
 				return callStopped, true
 			}
+			// Otherwise the call ends with a testcase error (21.3.10).
+			return runtime.Errorf("the behaviour called on %s was stopped and the call has no catch (stop) clause (ETSI 21.3.10)", ref.Inspect()), true
 		}
 		return runtime.Undefined, true
 	case "running":

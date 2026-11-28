@@ -81,3 +81,34 @@ func TestOrderNamesAndRnd(t *testing.T) {
 		t.Errorf("named actuals: %s (%s) %v", v, reason, err)
 	}
 }
+
+// TestComponentLifetimes: a call whose behaviour is stopped ends with an
+// error without a catch (stop) clause (21.3.10); `all component.running`
+// does not ask a PTC another component stopped (21.3.6); a timer a
+// component variable refers to outlives the function declaring it (12).
+func TestComponentLifetimes(t *testing.T) {
+	for name, tc := range map[string]struct {
+		body string
+		want runtime.Verdict
+	}{
+		"call stopped": {`var C c := C.create; setverdict(pass); c.call(f_stop()); setverdict(fail)`, runtime.ErrorVerdict},
+		"running without a stopped PTC": {`var C a := C.create, b := C.create;
+			a.start(f_wait()); b.start(f_wait()); b.stop;
+			if (all component.running) { setverdict(pass) } else { setverdict(fail) }`, runtime.PassVerdict},
+		"timer kept by a component variable": {`f_timer();
+			if (vc_t.running) { setverdict(pass) } else { setverdict(fail) }`, runtime.PassVerdict},
+	} {
+		src := `module M {
+			type component C { var timer vc_t := null }
+			function f_stop() runs on C { self.stop }
+			function f_wait() runs on C { timer T := 5.0; T.start; T.timeout }
+			function f_timer() runs on C { timer T := 1.0; T.start; vc_t := T }
+			testcase tc() runs on C { ` + tc.body + ` }
+		}`
+		v, reason, err := interpreter.RunTestcaseWith([]*ttcn3.Tree{parse(t, src)}, "M.tc",
+			interpreter.TestcaseOptions{DeterministicClock: true, DeterministicScheduler: true})
+		if err != nil || v != tc.want {
+			t.Errorf("%s: %s (%s) %v, want %s", name, v, reason, err, tc.want)
+		}
+	}
+}

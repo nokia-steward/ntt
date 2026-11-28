@@ -444,6 +444,11 @@ type ComponentRef struct {
 	// incomplete-execution case (ETSI 21.3.10).
 	LastCallStopped bool
 
+	// StoppedByOther records that another component stopped the
+	// component's behaviour explicitly, which `all component.running`
+	// does not wait for (21.3.6).
+	StoppedByOther atomic.Bool
+
 	// Vars is the scope holding the component's own variables, constants,
 	// timers and ports — its type's members (ETSI ES 201 873-1 6.2.10.4).
 	// A function that runs on the component, however it is reached,

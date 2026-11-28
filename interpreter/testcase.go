@@ -1136,6 +1136,11 @@ func evalComponentQuery(kind string, sel syntax.Expr, env runtime.Scope) (runtim
 		if !r.IsStarted() && (op == "running" || op == "done" && kind == "all component") {
 			continue
 		}
+		// `all component.running` asks the PTCs not stopped explicitly
+		// by another component (21.3.6).
+		if op == "running" && kind == "all component" && r.StoppedByOther.Load() {
+			continue
+		}
 		ptcs = append(ptcs, r)
 	}
 	predicate := componentStatePredicate(op)
