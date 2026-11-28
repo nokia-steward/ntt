@@ -138,6 +138,14 @@ func eval(n syntax.Node, env runtime.Scope) runtime.Object {
 		if n.Base != nil && n.Value != nil && n.Params == nil {
 			base := expandAnyValueBase(eval(n.Base, env), n.Type, env)
 			if !runtime.IsError(base) && base != nil && !isUnionTyped(n.Base, env) {
+				// `{}` of a record or set changes no field of it (15.5).
+				if cl, ok := n.Value.(*syntax.CompositeLiteral); ok && len(cl.List) == 0 {
+					if _, isRec := base.(*runtime.Record); isRec {
+						env.Set(name, base)
+						recordDeclaredType(env, name, n.Type)
+						return nil
+					}
+				}
 				mod := eval(n.Value, env)
 				if !runtime.IsError(mod) {
 					if merged, ok := mergeModified(base, mod, n.Value, typeDescOfSpec(n.Type, env), env); ok {
@@ -185,8 +193,12 @@ func eval(n syntax.Node, env runtime.Scope) runtime.Object {
 					},
 				},
 			}
+			params := n.Params
+			if n.Base != nil {
+				params = inheritedDefaults(params, n.Base, env)
+			}
 			env.Set(name, &runtime.Function{
-				Params:     n.Params,
+				Params:     params,
 				Body:       body,
 				Env:        env,
 				IsTemplate: true,
@@ -514,7 +526,17 @@ func eval(n syntax.Node, env runtime.Scope) runtime.Object {
 			// array whose first element lives at the lower index
 			// bound (ETSI 6.2.7); record the offset so `v[2]` reads
 			// the first element. Plain `v[N]` arrays have offset 0.
-			if lo := arrayLowerBound(n, env); lo != 0 {
+			lo := arrayLowerBound(n, env)
+			// So does a variable of an array type with such a bound,
+			// `type integer T[2..5]` (6.2.7); one of a record of type
+			// starts at 0, whatever array it is given.
+			known := len(n.ArrayDef) > 0
+			if lo == 0 && len(n.ArrayDef) == 0 {
+				if td := lookupTypeDesc(declaredTypeName(env, syntax.Name(n.Name)), env); td != nil && listTypeDesc(td, env) != nil {
+					lo, known = td.IndexOffset, true
+				}
+			}
+			if lo != 0 || known {
 				if l, ok := val.(*runtime.List); ok && l != nil && l.IndexOffset != lo {
 					l = runtime.Unshare(l).(*runtime.List)
 					l.IndexOffset = lo
@@ -4773,6 +4795,13 @@ func evalModifiedTemplate(n *syntax.ModifiesExpr, env runtime.Scope) runtime.Obj
 			}
 		}
 	}
+	// `modifies base := {}` of a record or set changes no field of it
+	// (15.5).
+	if cl, ok := n.Y.(*syntax.CompositeLiteral); ok && len(cl.List) == 0 {
+		if _, isRec := base.(*runtime.Record); isRec {
+			return base
+		}
+	}
 	mod := eval(n.Y, env)
 	if runtime.IsError(mod) {
 		return mod
@@ -6030,7 +6059,7 @@ func evalAssign(lhs syntax.Expr, rhs syntax.Expr, env runtime.Scope) (res runtim
 		// lower index bound, so `v[lo]` reads the first element. Copy the
 		// list before relabelling so the source array keeps its own
 		// offset.
-		if l, ok := val.(*runtime.List); ok && dstTd != nil && dstTd.IndexOffset != 0 && l.IndexOffset != dstTd.IndexOffset {
+		if l, ok := val.(*runtime.List); ok && dstTd != nil && listTypeDesc(dstTd, env) != nil && l.IndexOffset != dstTd.IndexOffset {
 			cp := runtime.Unshare(runtime.Share(l)).(*runtime.List)
 			cp.IndexOffset = dstTd.IndexOffset
 			val = cp
@@ -8054,6 +8083,13 @@ func evalValueDeclBody(vd *syntax.ValueDecl, env runtime.Scope) runtime.Object {
 							}
 							if err := unboundRHSError(decl.Value, v, env); err != nil {
 								return err
+							}
+							// A value of another compatible record or set
+							// type is its fields by position (6.3.2.2).
+							if len(decl.ArrayDef) == 0 && !isUnion {
+								if out, ok := remapStructByPosition(v, structDeclOf(lvalueTypeDesc(decl.Value, env)), n.Struct); ok {
+									v = out
+								}
 							}
 							if l := mapToList(v); l != nil {
 								v = l
@@ -10378,6 +10414,49 @@ func applyFunctionWithCallSite(fn *runtime.Function, args []runtime.Object, call
 // isDashExpr reports whether an actual-argument expression is a bare
 // `-` (the "use default value" placeholder), unwrapping a `name := -`
 // named-argument binding.
+// inheritedDefaults is the formal parameters params of a modified
+// template, the default `-` of each replaced by the default of the
+// parameter of the same name of the template base it modifies (15.5,
+// 5.4.1.2).
+func inheritedDefaults(params *syntax.FormalPars, base syntax.Expr, env runtime.Scope) *syntax.FormalPars {
+	if params == nil {
+		return nil
+	}
+	inherit := false
+	for _, p := range params.List {
+		if p != nil && p.Value != nil && isDashExpr(p.Value) {
+			inherit = true
+		}
+	}
+	if !inherit {
+		return params
+	}
+	name := syntax.Name(base)
+	if c, ok := base.(*syntax.CallExpr); ok {
+		name = syntax.Name(c.Fun)
+	}
+	v, ok := env.Get(name)
+	parent, isFn := forceThunk(v).(*runtime.Function)
+	if !ok || !isFn || parent.Params == nil {
+		return params
+	}
+	out := &syntax.FormalPars{LParen: params.LParen, RParen: params.RParen}
+	for _, p := range params.List {
+		if p != nil && p.Value != nil && isDashExpr(p.Value) {
+			for _, pp := range parent.Params.List {
+				if pp != nil && syntax.Name(pp.Name) == syntax.Name(p.Name) && pp.Value != nil {
+					cp := *p
+					cp.Value = pp.Value
+					p = &cp
+					break
+				}
+			}
+		}
+		out.List = append(out.List, p)
+	}
+	return out
+}
+
 func isDashExpr(e syntax.Expr) bool {
 	if b, ok := e.(*syntax.BinaryExpr); ok && b.Op != nil && b.Op.Kind() == syntax.ASSIGN {
 		e = b.Y

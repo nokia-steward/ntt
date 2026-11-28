@@ -65,3 +65,38 @@ func TestStringElementsAndLocalFuzzy(t *testing.T) {
 		}
 	}
 }
+
+// TestArrayBoundsDefaultsAndPositions: a variable of an array type with a
+// lower bound has it, one of a record of type starts at 0 (6.2.7); a
+// default `-` of a modified template is its base's, and an empty
+// modification changes no field (15.5); a value of
+// another compatible set type is its fields by position (6.3.2.2).
+func TestArrayBoundsDefaultsAndPositions(t *testing.T) {
+	src := `module M {
+		type component C {}
+		type integer A[2 .. 5];
+		type record length (4) of integer RoI;
+		type set F { integer a, integer b }
+		type set H { integer b, integer a }
+		type record R { integer f1, integer f2 }
+		template R m_r1(integer p := 5) := { f1 := p, f2 := 0 };
+		template R m_r2(integer p := -) modifies m_r1 := { f2 := 1 };
+		template R m_r3 modifies m_r1 := { };
+		template R m_r4(integer p := 7) modifies m_r1 := { };
+		testcase tc() runs on C {
+			var A a := { 10, 20, 30, 40 };
+			var RoI r := a;
+			var H h := { a := 2, b := 1 };
+			var F f := h;
+			if (a[2] == 10 and a[5] == 40 and r[0] == 10 and valueof(m_r2()).f1 == 5 and valueof(m_r3).f1 == 5 and valueof(m_r4()).f1 == 7 and f.a == 1 and f.b == 2) {
+				setverdict(pass);
+			} else {
+				setverdict(fail, a, r, f);
+			}
+		}
+	}`
+	v, reason, err := interpreter.RunTestcaseWith([]*ttcn3.Tree{parse(t, src)}, "M.tc", interpreter.TestcaseOptions{})
+	if err != nil || v != runtime.PassVerdict {
+		t.Errorf("%s (%s) %v", v, reason, err)
+	}
+}
