@@ -517,7 +517,7 @@ func readJSONValue(dec *json.Decoder) (interface{}, error) {
 // io.ErrUnexpectedEOF.
 func truncated(err error) error {
 	var se *json.SyntaxError
-	if err == io.EOF || errors.As(err, &se) && se.Error() == "unexpected end of JSON input" {
+	if errors.Is(err, io.EOF) || errors.As(err, &se) && se.Error() == "unexpected end of JSON input" {
 		return io.ErrUnexpectedEOF
 	}
 	return err

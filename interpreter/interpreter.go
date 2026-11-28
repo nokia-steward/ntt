@@ -10002,6 +10002,9 @@ func evalAnyAllFromProc(n *syntax.FromExpr, sel *syntax.SelectorExpr, call *synt
 			if exec.TestLogger() != nil {
 				tlProcReceive(exec, call, pn, head, pars, val, nil, "receive", "", false)
 			}
+			if err := senderRedirectError(redirect, head, env); err != nil {
+				return err, true
+			}
 			applyRedirectProc(redirect, head, env)
 			bindProcIndex(redirect, pn, name, env)
 			return runtime.NewBool(true), true
@@ -10170,6 +10173,9 @@ func evalAnyAllFromMsg(n *syntax.FromExpr, sel *syntax.SelectorExpr, call *synta
 				tlReceive(exec, env, call, pn, head, tmpl, nil, "receive", false, false)
 			}
 			if redirect != nil {
+				if err := senderRedirectError(redirect, head, env); err != nil {
+					return err, true
+				}
 				applyRedirect(redirect, head, env)
 				bindProcIndex(redirect, pn, name, env)
 			}
@@ -17814,6 +17820,9 @@ func evalPortReceiveInfo(port string, info commOpInfo, env runtime.Scope, consum
 		return runtime.Undefined
 	}
 	if info.redirect != nil {
+		if err := senderRedirectError(info.redirect, head, env); err != nil {
+			return err
+		}
 		if isProc {
 			applyRedirectProc(info.redirect, head, env)
 		} else {

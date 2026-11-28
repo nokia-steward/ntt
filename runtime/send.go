@@ -184,13 +184,19 @@ func (t *TestcaseExec) SendError(op, port string) Object {
 // ReceiverError is the error of the sending operation op on port of the
 // running component, without a to clause unless hasTo: a port connected
 // to several others is sent on with one (ETSI ES 201 873-1 22.2.1 d,
-// 22.3.1 e, 22.3.3 d, 22.3.5 c). A port neither connected nor mapped is
-// let be: the MTC's ports are the test system interface of a testcase
-// without a system clause (16.3), whose loopback stands in for the SUT.
+// 22.3.1 e, 22.3.3 d, 22.3.5 c). A port neither connected nor mapped has
+// no receiver (22.2.1 f): but for a port of the MTC of a testcase without
+// a system clause, whose ports are the test system interface (16.3) and
+// whose loopback stands in for the SUT.
 func (t *TestcaseExec) ReceiverError(op, port string, hasTo bool) Object {
 	ep := PortEndpoint{Comp: t.CurrentComponentID(), Port: port}
-	if peers := t.LivePeers(ep, false); !hasTo && len(peers) > 1 {
+	peers := t.LivePeers(ep, false)
+	if !hasTo && len(peers) > 1 {
 		return Errorf("%s on port %s, connected to %d ports, without a to clause (ETSI 22.2.1 d)", op, port, len(peers))
+	}
+	if len(t.ConnectedPeers(ep)) == 0 && !t.IsMapped(ep) && t.PortDriver(t.PortKey(port)) == nil &&
+		(t.systemClause() || ep.Comp != t.MTCID()) {
+		return Errorf("%s on port %s, which is neither connected nor mapped (ETSI 22.2.1 f)", op, port)
 	}
 	return nil
 }

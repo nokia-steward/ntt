@@ -329,6 +329,7 @@ func TestStrictSched_RepeatingDefaultStillLoops(t *testing.T) {
 			[] p.receive(integer:?) { vc := vc + 1; repeat; }
 		}
 		testcase tc() runs on C system C {
+			map(self:p, system:p);
 			activate(a());
 			p.send(integer:5);
 			p.send(integer:1);
@@ -548,6 +549,7 @@ func TestStrictInterleave_TakesEachBranchOnce(t *testing.T) {
 		type port P message { inout integer }
 		type component C { port P p }
 		testcase tc() runs on C system C {
+			map(self:p, system:p);
 			var integer c := 0;
 			p.send(integer:1);
 			p.send(integer:2);
@@ -617,6 +619,7 @@ func TestStrictInterleave_ActiveDefaultsStillTakeEachBranch(t *testing.T) {
 			[] p.receive(integer:99) { setverdict(fail, "default consumed a branch message"); }
 		}
 		testcase tc() runs on C system C {
+			map(self:p, system:p);
 			var integer c := 0;
 			activate(a());
 			p.send(integer:1);
@@ -653,6 +656,7 @@ func TestStrictInterleave_FiredDefaultLeavesInterleave(t *testing.T) {
 			[] p.receive(integer:7) { vc := vc + 1; }
 		}
 		testcase tc() runs on C system C {
+			map(self:p, system:p);
 			activate(a());
 			p.send(integer:1);
 			p.send(integer:7);
@@ -693,6 +697,7 @@ func TestStrictAlt_NoDefaultSuppressesDefaults(t *testing.T) {
 			[] p.receive(integer:?) { setverdict(fail, "default invoked despite @nodefault"); }
 		}
 		testcase tc() runs on C system C {
+			map(self:p, system:p);
 			timer t := 3.0;
 			activate(a());
 			t.start;
@@ -728,6 +733,7 @@ func TestStrictInterleave_NoDefaultSuppressesDefaults(t *testing.T) {
 			[] p.receive(integer:?) { setverdict(fail, "default invoked despite @nodefault"); }
 		}
 		testcase tc() runs on C system C {
+			map(self:p, system:p);
 			timer t := 3.0;
 			activate(a());
 			t.start;

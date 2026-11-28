@@ -75,6 +75,10 @@ type TestcaseExec struct {
 	// byte-identical.
 	mtcID int64
 
+	// hasSystem records that the testcase has a system clause: its test
+	// system interface is a component of its own, not the MTC's ports.
+	hasSystem bool
+
 	// deterministicClock, when set, makes strict execution advance the
 	// per-testcase virtual clock to a timer's deadline (firing it
 	// instantly) instead of sleeping real wall-clock time. Timer expiry
@@ -2376,6 +2380,20 @@ func (t *TestcaseExec) SetMTCID(id int64) {
 	t.mu.Lock()
 	t.mtcID = id
 	t.mu.Unlock()
+}
+
+// SetSystemClause records that the testcase has a system clause.
+func (t *TestcaseExec) SetSystemClause(has bool) {
+	t.mu.Lock()
+	t.hasSystem = has
+	t.mu.Unlock()
+}
+
+// systemClause reports whether the testcase has a system clause.
+func (t *TestcaseExec) systemClause() bool {
+	t.mu.Lock()
+	defer t.mu.Unlock()
+	return t.hasSystem
 }
 
 // SetDeterministicClock enables/disables the deterministic (virtual)

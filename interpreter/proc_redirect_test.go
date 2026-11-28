@@ -15,6 +15,7 @@ func TestProcedureGetreplyRedirectBindsReturnAndParams(t *testing.T) {
 		type component C { port P p; }
 
 		testcase tc_GetreplyRedirect() runs on C system C {
+			map(self:p, system:p);
 			var integer v_ret := 0;
 			var integer v_param := 0;
 			p.reply(S:{ p_out := 4 } value 7);
