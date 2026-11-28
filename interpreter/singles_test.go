@@ -112,3 +112,33 @@ func TestComponentLifetimes(t *testing.T) {
 		}
 	}
 }
+
+// TestPredefinedEdges: decoding nothing, or with a format decvalue_unichar
+// does not take, is an error (7.3); any2unistr's canonical form of an
+// unbound value is "-" (C.1.33); sizeof of a template list of records is
+// the number its members give (C.2.2); a template list has no substring
+// (C.4.2).
+func TestPredefinedEdges(t *testing.T) {
+	for name, tc := range map[string]struct {
+		body string
+		want runtime.Verdict
+	}{
+		"decoding nothing": {`var bitstring b := ''B; var R r := b => R; setverdict(pass)`, runtime.ErrorVerdict},
+		"decoding format":  {`var universal charstring u := "x"; var charstring f := "UTF-9"; var R r := u => (R, f); setverdict(pass)`, runtime.ErrorVerdict},
+		"canonical unbound": {`var template integer t;
+			if (any2unistr(t, "canonical") == "-") { setverdict(pass) } else { setverdict(fail) }`, runtime.PassVerdict},
+		"sizeof of a template list": {`template R t := ({ f1 := 1, f2 := omit }, { f1 := 2, f2 := omit });
+			if (sizeof(t) == 1) { setverdict(pass) } else { setverdict(fail, sizeof(t)) }`, runtime.PassVerdict},
+		"substr of a template list": {`template charstring t := ("ab", "cd"); log(substr(t, 0, 1)); setverdict(pass)`, runtime.ErrorVerdict},
+	} {
+		src := `module M {
+			type record R { integer f1, integer f2 optional }
+			type component C {}
+			testcase tc() runs on C { ` + tc.body + ` }
+		}`
+		v, reason, err := interpreter.RunTestcaseWith([]*ttcn3.Tree{parse(t, src)}, "M.tc", interpreter.TestcaseOptions{})
+		if err != nil || v != tc.want {
+			t.Errorf("%s: %s (%s) %v, want %s", name, v, reason, err, tc.want)
+		}
+	}
+}

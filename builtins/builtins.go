@@ -617,6 +617,24 @@ func SizeOf(args ...runtime.Object) runtime.Object {
 		}
 		return runtime.NewInt(n)
 	}
+	// A template list of record or set templates: the number each of
+	// them gives, when they all give the same (C.2.2).
+	if l, ok := args[0].(*runtime.List); ok && l.ListType == runtime.VALUE_LIST && len(l.Elements) > 0 {
+		if _, isRec := l.Elements[0].(*runtime.Record); isRec {
+			var n runtime.Object
+			for _, e := range l.Elements {
+				m := SizeOf(e)
+				if runtime.IsError(m) {
+					return m
+				}
+				if n != nil && !n.Equal(m) {
+					return runtime.Errorf("sizeof: the templates of the list have different numbers of elements (ETSI C.2.2)")
+				}
+				n = m
+			}
+			return n
+		}
+	}
 	return Lengthof(args...)
 }
 
@@ -636,6 +654,18 @@ func Substr(args ...runtime.Object) runtime.Object {
 		return runtime.Errorf("substr: count is not an integer")
 	}
 	i, n := int(idx.Int64()), int(count.Int64())
+	// A template list, or a record of template with one as an element,
+	// has no substring (15.6.1, C.4.2).
+	if l, ok := args[0].(*runtime.List); ok {
+		if l.ListType == runtime.VALUE_LIST || l.ListType == runtime.COMPLEMENT {
+			return runtime.Errorf("substr of a template list (ETSI 15.6.1, C.4.2)")
+		}
+		for _, e := range l.Elements {
+			if el, ok := e.(*runtime.List); ok && (el.ListType == runtime.VALUE_LIST || el.ListType == runtime.COMPLEMENT) {
+				return runtime.Errorf("substr of a template with a template list as an element (ETSI C.4.2)")
+			}
+		}
+	}
 	switch v := args[0].(type) {
 	case *runtime.String:
 		// A pattern counts its indexable items (15.6.1, table B.1): a
@@ -1290,6 +1320,12 @@ func Any2Unistr(args ...runtime.Object) runtime.Object {
 	// An uninitialized value renders as "UNINITIALIZED" (ETSI Annex C):
 	// the textual form is the same one used when logging the value.
 	if len(args) == 0 || args[0] == nil || args[0] == runtime.Undefined {
+		// In the "canonical" format, an unbound value is "-" (C.1.33).
+		if len(args) > 1 {
+			if f, ok := args[1].(*runtime.String); ok && f.String() == "canonical" {
+				return runtime.NewUniversalString("-")
+			}
+		}
 		return runtime.NewUniversalString("UNINITIALIZED")
 	}
 	return runtime.NewUniversalString(args[0].Inspect())

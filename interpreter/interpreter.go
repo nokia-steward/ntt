@@ -2935,6 +2935,18 @@ func evalBinary(n *syntax.BinaryExpr, env runtime.Scope) runtime.Object {
 		if x == runtime.Null && namesClassType(n.Y, env) {
 			return runtime.Errorf("cast: cannot cast a null object reference to %s", syntax.Name(n.Y))
 		}
+		// `x => (T, format)`: the format is one of the strings
+		// decvalue_unichar takes (7.3).
+		if p, ok := n.Y.(*syntax.ParenExpr); ok && len(p.List) == 2 {
+			if err := decodedFormatError(&syntax.ParenExpr{List: p.List[1:]}, env); err != nil {
+				return runtime.Errorf("=>: %s", strings.TrimPrefix(err.Inspect(), "@decoded: "))
+			}
+		}
+		// Nothing decodes into a value: a decoding that fails is an
+		// error (7.3).
+		if isEmptyEncoding(x) {
+			return runtime.Errorf("=>: decoding an empty %s fails (ETSI 7.3)", x.Type())
+		}
 		dec := decodeCachedFor(env, x)
 		if dec == nil {
 			return runtime.Undefined
@@ -18208,6 +18220,18 @@ func applyRedirect(r *syntax.RedirectExpr, msg runtime.PortMessage, env runtime.
 	if r.Sender != nil && msg.Sender != nil {
 		assignToLHS(r.Sender, msg.Sender, env)
 	}
+}
+
+// isEmptyEncoding reports whether x, the value a decoding notation
+// decodes, is an empty string.
+func isEmptyEncoding(x runtime.Object) bool {
+	switch v := x.(type) {
+	case *runtime.Binarystring:
+		return v.Length == 0
+	case *runtime.String:
+		return v.Len() == 0
+	}
+	return false
 }
 
 // decodedFormatError is the error of the encoding format params of a
