@@ -722,6 +722,10 @@ func (f Float) Equal(obj Object) bool {
 	if math.IsNaN(float64(f)) && math.IsNaN(float64(other)) {
 		return true
 	}
+	// Minus zero and zero are distinct values (7.1.3.3.2).
+	if f == 0 && other == 0 {
+		return math.Signbit(float64(f)) == math.Signbit(float64(other))
+	}
 	return f == other
 }
 

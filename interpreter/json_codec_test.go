@@ -134,8 +134,10 @@ func TestJSONTypeOfAnExpression(t *testing.T) {
 	}
 }
 
-// TestJSONStrictness: text with more than one value, a member named twice,
-// or an odd number of octet digits is no encoding; the special floats are
+// TestJSONStrictness: the value text starts with is decoded and the text
+// after it left (C.5.4), text that ends within a value is too short
+// (return value 2), and a member named twice or an odd number of octet
+// digits is no encoding; the special floats are
 // their names; an unbound mandatory field cannot be encoded; a verdict,
 // a bitstring and a standalone enumerated type are coded; <, > and & are
 // written as they are.
@@ -147,7 +149,9 @@ func TestJSONStrictness(t *testing.T) {
 		type enumerated E { red, green } with { encode "JSON" }
 		testcase tc() runs on C {
 			var R r;
-			if (decvalue_unichar("{""o"":""00"",""f"":1.0} {}", r) == 0) { setverdict(fail, "trailing value"); stop }
+			var universal charstring two := "{""o"":""00"",""f"":1.0} {}";
+			if (decvalue_unichar(two, r) != 0 or two != " {}") { setverdict(fail, "trailing value ", two); stop }
+			if (decvalue_unichar("{""o"":""00"",", r) != 2) { setverdict(fail, "truncated"); stop }
 			if (decvalue_unichar("{""o"":""00"",""o"":""01"",""f"":1.0}", r) == 0) { setverdict(fail, "member twice"); stop }
 			if (decvalue_unichar("{""o"":""ABC"",""f"":1.0}", r) == 0) { setverdict(fail, "odd octets"); stop }
 			if (decvalue_unichar("{""o"":""A?"",""f"":1.0}", r) == 0) { setverdict(fail, "a wildcard digit"); stop }

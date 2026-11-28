@@ -65,6 +65,8 @@ type jsonSyntaxError struct{ err error }
 
 func (e jsonSyntaxError) Error() string { return "JSON: " + e.err.Error() }
 
+func (e jsonSyntaxError) Unwrap() error { return e.err }
+
 // resolveTypeName looks the type name up as scope sees it; a qualified
 // name (`M.T`) in module M's scope. It returns the binding and the scope
 // it was found in.
@@ -431,15 +433,24 @@ func octetstringBytes(x *runtime.Binarystring) []byte {
 // decodeJSON builds the value of type t that JSON text src encodes. The
 // text must be one JSON value, with no member named twice in an object.
 func decodeJSON(src string, t jsonType, env runtime.Scope) (runtime.Object, error) {
+	v, used, err := decodeJSONPrefix(src, t, env)
+	if err == nil && strings.TrimSpace(src[used:]) != "" {
+		return nil, jsonSyntaxError{errors.New("more than one value")}
+	}
+	return v, err
+}
+
+// decodeJSONPrefix decodes the JSON value src starts with, and returns
+// the number of bytes of src it takes. Text that ends before the value
+// does is an error wrapping io.ErrUnexpectedEOF.
+func decodeJSONPrefix(src string, t jsonType, env runtime.Scope) (runtime.Object, int, error) {
 	dec := json.NewDecoder(strings.NewReader(src))
 	dec.UseNumber()
 	x, err := readJSONValue(dec)
 	if err != nil {
-		return nil, jsonSyntaxError{err}
+		return nil, 0, jsonSyntaxError{err}
 	}
-	if _, err := dec.Token(); err != io.EOF {
-		return nil, jsonSyntaxError{errors.New("more than one value")}
-	}
+	used := int(dec.InputOffset())
 	// A value wrapped in an object naming its type, `{"M.T": value}`.
 	if m, ok := x.(map[string]interface{}); ok && len(m) == 1 {
 		if name := qualifiedTypeName(t, env); name != "" {
@@ -448,7 +459,8 @@ func decodeJSON(src string, t jsonType, env runtime.Scope) (runtime.Object, erro
 			}
 		}
 	}
-	return fromJSONValue(x, t, env)
+	v, err := fromJSONValue(x, t, env)
+	return v, used, err
 }
 
 // readJSONValue reads one JSON value token by token — as Unmarshal would
@@ -456,10 +468,7 @@ func decodeJSON(src string, t jsonType, env runtime.Scope) (runtime.Object, erro
 func readJSONValue(dec *json.Decoder) (interface{}, error) {
 	tok, err := dec.Token()
 	if err != nil {
-		if err == io.EOF {
-			return nil, io.ErrUnexpectedEOF
-		}
-		return nil, err
+		return nil, truncated(err)
 	}
 	switch d := tok.(type) {
 	case json.Delim:
@@ -469,7 +478,7 @@ func readJSONValue(dec *json.Decoder) (interface{}, error) {
 			for dec.More() {
 				k, err := dec.Token()
 				if err != nil {
-					return nil, err
+					return nil, truncated(err)
 				}
 				key, _ := k.(string)
 				if _, dup := m[key]; dup {
@@ -482,7 +491,7 @@ func readJSONValue(dec *json.Decoder) (interface{}, error) {
 				m[key] = v
 			}
 			if _, err := dec.Token(); err != nil {
-				return nil, err
+				return nil, truncated(err)
 			}
 			return m, nil
 		case '[':
@@ -495,13 +504,23 @@ func readJSONValue(dec *json.Decoder) (interface{}, error) {
 				arr = append(arr, v)
 			}
 			if _, err := dec.Token(); err != nil {
-				return nil, err
+				return nil, truncated(err)
 			}
 			return arr, nil
 		}
 		return nil, fmt.Errorf("unexpected %v", d)
 	}
 	return tok, nil
+}
+
+// truncated is err, but for the end of the text within a value, which is
+// io.ErrUnexpectedEOF.
+func truncated(err error) error {
+	var se *json.SyntaxError
+	if err == io.EOF || errors.As(err, &se) && se.Error() == "unexpected end of JSON input" {
+		return io.ErrUnexpectedEOF
+	}
+	return err
 }
 
 func fromJSONValue(x interface{}, t jsonType, env runtime.Scope) (runtime.Object, error) {

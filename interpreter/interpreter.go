@@ -6,6 +6,7 @@ import (
 	"encoding/xml"
 	"errors"
 	"fmt"
+	"io"
 	"math"
 	"math/big"
 	"os"
@@ -5695,30 +5696,36 @@ func mapToList(o runtime.Object) *runtime.List {
 	return &runtime.List{ListType: runtime.RECORD_OF, Elements: elems}
 }
 
+// canonicalZero is f, but for a zero result of an arithmetic operation,
+// which is zero: minus zero is a value of its own (7.1.3.3.2) only when
+// it is written, `2.0 / -infinity == 0.0` (ETSI
+// Sem_070101_ArithmeticOperators_040).
+func canonicalZero(f runtime.Float) runtime.Float {
+	if f == 0 {
+		return 0
+	}
+	return f
+}
+
 func evalFloatBinary(x runtime.Float, y runtime.Float, op syntax.Kind, env runtime.Scope) runtime.Object {
 	xf, yf := float64(x), float64(y)
 	switch op {
 	case syntax.ADD:
-		return runtime.Float(x + y)
+		return canonicalZero(x + y)
 	case syntax.SUB:
-		return runtime.Float(x - y)
+		return canonicalZero(x - y)
 	case syntax.MUL:
-		return runtime.Float(x * y)
+		return canonicalZero(x * y)
 	case syntax.DIV:
-		return runtime.Float(x / y)
+		return canonicalZero(x / y)
 	case syntax.EQ:
 		// TTCN-3 treats `not_a_number` as a regular sentinel value:
 		// `not_a_number == not_a_number` is **true**, not false as
-		// in IEEE 754. Mirror the standard here.
-		if math.IsNaN(xf) && math.IsNaN(yf) {
-			return runtime.NewBool(true)
-		}
-		return runtime.NewBool(xf == yf)
+		// in IEEE 754, and minus zero and zero are distinct values
+		// (7.1.3.3.2): runtime.Float.Equal.
+		return runtime.NewBool(x.Equal(y))
 	case syntax.NE:
-		if math.IsNaN(xf) && math.IsNaN(yf) {
-			return runtime.NewBool(false)
-		}
-		return runtime.NewBool(xf != yf)
+		return runtime.NewBool(!x.Equal(y))
 	case syntax.LT:
 		// TTCN-3 7.1.4: `not_a_number` is treated as the largest
 		// finite float for ordering, so `x < not_a_number` is
@@ -13222,6 +13229,9 @@ func decvalueUnichar(n *syntax.CallExpr, enc runtime.Object, env runtime.Scope) 
 	// What encvalue_unichar gave for a value the engine has no encoding
 	// of: its placeholder, which the round-trip cache reads back.
 	if orig, ok := recallEncodedString(env, s); ok {
+		if orig, ok = decodedAs(args[1], orig, env); !ok {
+			return runtime.NewInt(1)
+		}
 		assignToLHS(args[0], runtime.NewUniversalString(""), env)
 		assignToLHS(args[1], orig, env)
 		return runtime.NewInt(0)
@@ -13243,11 +13253,17 @@ func decodeValue(fn string, n *syntax.CallExpr, enc runtime.Object, env runtime.
 	if t, ok := jsonEncodedTypeOf(fn, n.Args.List[1], n, env); ok {
 		if _, known := jsonTypeOf(t, env); known {
 			if text, ok := encodedText(enc); ok {
-				val, err := decodeJSON(text, t, env)
+				// The value the text starts with; the text after it is
+				// left in encoded_value (C.5.2, C.5.6), and text that
+				// ends within the value is too short (return value 2).
+				val, used, err := decodeJSONPrefix(text, t, env)
 				if err == nil {
-					drainEncoded(n.Args.List[0], enc, env)
+					assignToLHS(n.Args.List[0], encodedRest(enc, text[used:]), env)
 					assignToLHS(n.Args.List[1], val, env)
 					return runtime.NewInt(0)
+				}
+				if errors.Is(err, io.ErrUnexpectedEOF) {
+					return runtime.NewInt(2)
 				}
 				// JSON that does not fit the type is no value of it,
 				// whatever value encoded to the same text. Text that is
@@ -13296,6 +13312,10 @@ func decodeValue(fn string, n *syntax.CallExpr, enc runtime.Object, env runtime.
 		if res, ok := decodeRawInteger(n, enc, env); ok {
 			return res
 		}
+		return runtime.NewInt(1)
+	}
+	orig, ok := decodedAs(n.Args.List[1], orig, env)
+	if !ok {
 		return runtime.NewInt(1)
 	}
 	assignToLHS(n.Args.List[0], rest, env)
@@ -13348,6 +13368,17 @@ func jsonEncodedTypeOf(fn string, e syntax.Expr, call *syntax.CallExpr, env runt
 		return jsonType{}, false
 	}
 	return t, inherited
+}
+
+// dynamicEncodingName is the dynamic_encoding argument of the codec call
+// fn, or "" when it has none.
+func dynamicEncodingName(fn string, call *syntax.CallExpr, env runtime.Scope) string {
+	if i := dynamicEncodingArg(fn); call != nil && call.Args != nil && i < len(call.Args.List) {
+		if s, ok := eval(call.Args.List[i], env).(*runtime.String); ok {
+			return strings.TrimSpace(string(s.Value))
+		}
+	}
+	return ""
 }
 
 // dynamicEncodingArg is the index of the dynamic_encoding parameter of a
@@ -13614,7 +13645,7 @@ func decodeRawInteger(n *syntax.CallExpr, enc runtime.Object, env runtime.Scope)
 	// cannot be completed, which is return code 2 (ETSI Annex C.5.6,
 	// Sem_160102_predefined_functions_107). Both slots stay untouched so
 	// the output remains unbound.
-	if w := intDecodeWidthBits(n.Args.List[1], env); w > 0 && len(text)*8 < w {
+	if w := intDecodeWidthBits(n.Args.List[1], env, dynamicEncodingName("decvalue", n, env)); w > 0 && len(text)*8 < w {
 		return runtime.NewInt(2), true
 	}
 	val := big.NewInt(0)
@@ -13636,7 +13667,7 @@ func decodeRawInteger(n *syntax.CallExpr, enc runtime.Object, env runtime.Scope)
 // "not enough bits" code 2 and leaves both slots untouched, so the
 // output stays unbound.
 func decodeRawIntegerBits(n *syntax.CallExpr, bs *runtime.Binarystring, env runtime.Scope) (runtime.Object, bool) {
-	width := intDecodeWidthBits(n.Args.List[1], env)
+	width := intDecodeWidthBits(n.Args.List[1], env, dynamicEncodingName("decvalue", n, env))
 	if width <= 0 {
 		return nil, false
 	}
@@ -13663,8 +13694,12 @@ func decodeRawIntegerBits(n *syntax.CallExpr, bs *runtime.Binarystring, env runt
 
 // intDecodeWidthBits returns the field bit width declared by an
 // integer-typed slot's `variant "N bit"` attribute, or 0 when none is
-// declared (so the caller can decline rather than guess a width).
-func intDecodeWidthBits(arg syntax.Expr, env runtime.Scope) int {
+// declared (so the caller can decline rather than guess a width). A
+// variant qualified with an encoding, `variant "Codec2"."16 bit"`,
+// applies to that encoding only: the one encoding names, the dynamic
+// encoding of the call, or else the type's first encode attribute
+// (ETSI 27.9).
+func intDecodeWidthBits(arg syntax.Expr, env runtime.Scope, encoding string) int {
 	id, ok := arg.(*syntax.Ident)
 	if !ok || id == nil {
 		return 0
@@ -13673,7 +13708,7 @@ func intDecodeWidthBits(arg syntax.Expr, env runtime.Scope) int {
 	// integer v with { variant "32 bit" }` is the shape
 	// Sem_160102_predefined_functions_107 uses, and plain `integer`
 	// could not carry that width for it.
-	if w := variantWidthBits(declaredVariants(env, id.String())); w > 0 {
+	if w := variantWidthBits(declaredVariants(env, id.String()), encoding); w > 0 {
 		return w
 	}
 	td := lookupTypeDesc(declaredTypeName(env, id.String()), env)
@@ -13691,13 +13726,26 @@ func intDecodeWidthBits(arg syntax.Expr, env runtime.Scope) int {
 		return 0
 	}
 	variants, _ := td.Lookup("variant")
-	return variantWidthBits(variants)
+	if encoding == "" {
+		if encs, _ := td.Lookup("encode"); len(encs) > 0 {
+			encoding = encs[0]
+		}
+	}
+	return variantWidthBits(variants, encoding)
 }
 
 // variantWidthBits returns the field width a `variant "N bit"` attribute
-// declares, or 0 when none of the given attributes declares one.
-func variantWidthBits(variants []string) int {
+// declares, or 0 when none of the given attributes declares one. A
+// variant of another encoding than encoding, kept as "Codec.N bit", is
+// not looked at.
+func variantWidthBits(variants []string, encoding string) int {
 	for _, v := range variants {
+		if i := strings.LastIndexByte(v, '.'); i >= 0 {
+			if encoding != "" && v[:i] != encoding {
+				continue
+			}
+			v = v[i+1:]
+		}
 		f := strings.Fields(strings.TrimSpace(v))
 		if len(f) == 2 && strings.EqualFold(f[1], "bit") {
 			if w, err := strconv.Atoi(f[0]); err == nil && w > 0 {
@@ -13817,6 +13865,44 @@ func declaredTypeBinding(arg syntax.Expr, env runtime.Scope) runtime.Object {
 
 // drainEncoded empties the caller's inout encoded slot after a
 // successful decode, mirroring how decvalue consumes its input.
+// decodedAs is the value orig, recalled from what an encvalue encoded,
+// decoded into target: an integer decoded into an enumerated variable is
+// the value of that integer, and an integer no value has is not
+// decodable (C.5.2), which ok false reports.
+func decodedAs(target syntax.Expr, orig runtime.Object, env runtime.Scope) (runtime.Object, bool) {
+	i, ok := orig.(runtime.Int)
+	if !ok {
+		return orig, true
+	}
+	et := lvalueEnumType(target, env)
+	if et == nil {
+		return orig, true
+	}
+	if !i.IsInt64() {
+		return nil, false
+	}
+	ev, err := et.ValueOf(int(i.Int64()))
+	if err != nil {
+		return nil, false
+	}
+	return ev, true
+}
+
+// encodedRest is the part rest of the text of the encoded value enc that
+// a decoding leaves, of the same kind as enc.
+func encodedRest(enc runtime.Object, rest string) runtime.Object {
+	switch v := enc.(type) {
+	case *runtime.Binarystring:
+		if v.Unit == runtime.Octet {
+			return &runtime.Binarystring{Unit: runtime.Octet, Value: new(big.Int).SetBytes([]byte(rest)), Length: len(rest)}
+		}
+		return &runtime.Binarystring{Unit: runtime.Bit, Value: new(big.Int).SetBytes([]byte(rest)), Length: 8 * len(rest)}
+	case *runtime.String:
+		return runtime.NewUniversalString(rest)
+	}
+	return enc
+}
+
 func drainEncoded(arg syntax.Expr, enc runtime.Object, env runtime.Scope) {
 	switch v := enc.(type) {
 	case *runtime.Binarystring:
@@ -13924,6 +14010,15 @@ func evalEncValue(fn string, n *syntax.CallExpr, env runtime.Scope) (res runtime
 		return encvalueUnichar(n, v, env)
 	}
 	res, _ = encodeValue(fn, n, v, env)
+	// encvalue_o gives the number of bits of the encoding in its out
+	// parameter bit_length (C.5.5).
+	if fn == "encvalue_o" && len(n.Args.List) > 3 && !runtime.IsError(res) {
+		if bits, _ := encodeValue("encvalue", n, v, env); !runtime.IsError(bits) {
+			if bs, ok := bits.(*runtime.Binarystring); ok {
+				assignToLHS(n.Args.List[3], runtime.NewInt(bs.Length), env)
+			}
+		}
+	}
 	return res
 }
 
@@ -13950,7 +14045,7 @@ func encodeValue(fn string, n *syntax.CallExpr, v runtime.Object, env runtime.Sc
 	// value is cached so a follow-up `decvalue` / `@decoded` round-trip
 	// can recover the int.
 	if iv, ok := v.(runtime.Int); ok {
-		return encodeInteger(env, fn, iv, intDecodeWidthBits(n.Args.List[0], env)), true
+		return encodeInteger(env, fn, iv, intDecodeWidthBits(n.Args.List[0], env, dynamicEncodingName(fn, n, env))), true
 	}
 	// Strings / records / unions / enums all flow through the
 	// generic cache so a follow-up `decvalue` (or `@decoded`
@@ -16495,7 +16590,28 @@ func evalPresencePred(name string, n *syntax.CallExpr, env runtime.Scope) runtim
 	if has, ok := mapAnyElementsQuery(n.Args.List[0], env); ok && (name == "isbound" || name == "ispresent" || name == "isvalue") {
 		return runtime.NewBool(has && name != "isvalue")
 	}
-	val := eval(n.Args.List[0], env)
+	// The operators do not apply to what the operand computes: an error
+	// in an index of the reference, or in an operand that is no
+	// reference, is one of the call; the reference is resolved left to
+	// right and what follows a part that is not there is not evaluated
+	// (7.1.8.0).
+	var val runtime.Object
+	if isReference(n.Args.List[0]) && hasIndex(n.Args.List[0]) {
+		v, absent, err := presenceEval(n.Args.List[0], env)
+		if err != nil {
+			return err
+		}
+		if absent {
+			return runtime.NewBool(false)
+		}
+		val = v
+	} else if !isReference(n.Args.List[0]) {
+		if val = eval(n.Args.List[0], env); runtime.IsError(val) {
+			return val
+		}
+	} else {
+		val = eval(n.Args.List[0], env)
+	}
 	if runtime.IsError(val) {
 		// Most conformance tests treat a lookup error as
 		// "not present" rather than propagating the error, so
@@ -16541,6 +16657,135 @@ func evalPresencePred(name string, n *syntax.CallExpr, env runtime.Scope) runtim
 	return runtime.NewBool(present)
 }
 
+// presenceBase and presenceIndex stand for the part of a reference
+// presenceEval has resolved and the index it applies next.
+var (
+	presenceBase  = &syntax.Ident{Tok: nameTok(presenceBaseKey)}
+	presenceIndex = &syntax.Ident{Tok: nameTok(presenceIndexKey)}
+)
+
+const (
+	presenceBaseKey  = "\x00ttcn3:presence-base"
+	presenceIndexKey = "\x00ttcn3:presence-index"
+)
+
+// isReference reports whether e is a reference: an identifier, a call,
+// and fields, elements and decoded fields of one.
+func isReference(e syntax.Expr) bool {
+	switch x := e.(type) {
+	case *syntax.Ident, *syntax.CallExpr:
+		return true
+	case *syntax.ParenExpr:
+		return len(x.List) == 1 && isReference(x.List[0])
+	case *syntax.SelectorExpr:
+		return isReference(x.X)
+	case *syntax.IndexExpr:
+		return isReference(x.X)
+	case *syntax.BinaryExpr:
+		return x.Op != nil && x.Op.Kind() == syntax.DECODE && isReference(x.X)
+	}
+	return false
+}
+
+// hasIndex reports whether the reference e has an index part.
+func hasIndex(e syntax.Expr) bool {
+	switch x := e.(type) {
+	case *syntax.ParenExpr:
+		return len(x.List) == 1 && hasIndex(x.List[0])
+	case *syntax.SelectorExpr:
+		return hasIndex(x.X)
+	case *syntax.IndexExpr:
+		return true
+	case *syntax.BinaryExpr:
+		return hasIndex(x.X)
+	}
+	return false
+}
+
+// presenceEval resolves the reference e left to right for a presence
+// operator. absent reports a part that is not there, after which nothing
+// more is evaluated; err is an error of an index expression, which is
+// one of the operator's call (7.1.8.0).
+func presenceEval(e syntax.Expr, env runtime.Scope) (val runtime.Object, absent bool, err runtime.Object) {
+	step := func(base runtime.Object, x syntax.Expr) (runtime.Object, bool) {
+		scope := runtime.NewEnv(env)
+		scope.Set(presenceBaseKey, base)
+		v := eval(x, scope)
+		return v, runtime.IsError(v) || v == nil || v == runtime.Undefined
+	}
+	there := func(v runtime.Object) bool {
+		return v != nil && v != runtime.Undefined && v != runtime.Omit && !runtime.IsError(v)
+	}
+	switch x := e.(type) {
+	case *syntax.ParenExpr:
+		if len(x.List) == 1 {
+			return presenceEval(x.List[0], env)
+		}
+	case *syntax.SelectorExpr:
+		base, absent, err := presenceEval(x.X, env)
+		if absent || err != nil {
+			return nil, absent, err
+		}
+		if !there(base) {
+			return nil, true, nil
+		}
+		v, absent := step(base, &syntax.SelectorExpr{X: presenceBase, Dot: x.Dot, Sel: x.Sel})
+		return v, absent, nil
+	case *syntax.IndexExpr:
+		base, absent, err := presenceEval(x.X, env)
+		if absent || err != nil {
+			return nil, absent, err
+		}
+		if !there(base) {
+			return nil, true, nil
+		}
+		if x.Index == nil || isAnyElementIndex(x.Index) {
+			scope := runtime.NewEnv(env)
+			scope.Set(presenceBaseKey, base)
+			v := eval(&syntax.IndexExpr{X: presenceBase, LBrack: x.LBrack, Index: x.Index, RBrack: x.RBrack}, scope)
+			return v, runtime.IsError(v) || v == runtime.Undefined, nil
+		}
+		idx := eval(x.Index, env)
+		switch {
+		case runtime.IsError(idx):
+			return nil, false, idx
+		case idx == runtime.Omit || idx == runtime.Undefined:
+			return nil, false, runtime.Errorf("an index of the operand is omitted or unbound (ETSI 7.1.8.0)")
+		}
+		scope := runtime.NewEnv(env)
+		scope.Set(presenceBaseKey, base)
+		scope.Set(presenceIndexKey, idx)
+		v := eval(&syntax.IndexExpr{X: presenceBase, LBrack: x.LBrack, Index: presenceIndex, RBrack: x.RBrack}, scope)
+		return v, runtime.IsError(v) || v == runtime.Undefined, nil
+	case *syntax.BinaryExpr:
+		if x.Op != nil && x.Op.Kind() == syntax.DECODE {
+			base, absent, err := presenceEval(x.X, env)
+			if absent || err != nil {
+				return nil, absent, err
+			}
+			if !there(base) {
+				return nil, true, nil
+			}
+			v, absent := step(base, &syntax.BinaryExpr{X: presenceBase, Op: x.Op, Y: x.Y})
+			return v, absent, nil
+		}
+	}
+	v := eval(e, env)
+	return v, runtime.IsError(v), nil
+}
+
+// isAnyElementIndex reports whether index is the `-` or `*` of an any
+// element reference, which evaluates to nothing.
+func isAnyElementIndex(index syntax.Expr) bool {
+	if lit, ok := index.(*syntax.ValueLiteral); ok && lit.Tok != nil {
+		switch lit.Tok.Kind() {
+		case syntax.MUL, syntax.SUB, syntax.ANY:
+			return true
+		}
+	}
+	return false
+}
+
 // unionAlternativeChosen reports whether the alternative named by the
 // selector is the one its union receiver carries. The second result is
 // false when the receiver is not a shape we can answer from, leaving
@@ -16560,11 +16805,29 @@ func unionAlternativeChosen(sel *syntax.SelectorExpr, env runtime.Scope) (bool, 
 	if recv == runtime.Any || recv == runtime.AnyOrNone {
 		return false, true
 	}
-	switch recv := recv.(type) {
+	return alternativeChosen(recv, name)
+}
+
+// alternativeChosen reports whether the union value or template recv
+// selects the alternative name; a template list does when each of its
+// templates does (7.1.8.2). ok is false when recv is neither.
+func alternativeChosen(recv runtime.Object, name string) (chosen, ok bool) {
+	switch recv := forceThunk(recv).(type) {
 	case *runtime.Record:
 		v, ok := recv.Get(name)
 		return ok && v != runtime.Undefined, true
 	case *runtime.List:
+		if recv.ListType == runtime.VALUE_LIST {
+			if len(recv.Elements) == 0 {
+				return false, true
+			}
+			for _, e := range recv.Elements {
+				if c, ok := alternativeChosen(e, name); !ok || !c {
+					return false, ok
+				}
+			}
+			return true, true
+		}
 		for i, fn := range recv.FieldNames {
 			if fn != name {
 				continue

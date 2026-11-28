@@ -142,3 +142,42 @@ func TestEncvalue_UninitialisedValueIsAnError(t *testing.T) {
 		}
 	}`)
 }
+
+// TestCodecVariantsAndOutParameters: a variant qualified with an encoding
+// applies to that encoding, chosen by dynamic_encoding (27.9); encvalue_o
+// gives the bit length in its out parameter (C.5.5); an integer that is
+// the ordinal of no enumerated value does not decode into one (C.5.2).
+func TestCodecVariantsAndOutParameters(t *testing.T) {
+	src := `module M {
+		type component C {}
+		type integer I with {
+			encode "Codec1"; variant "Codec1"."32 bit";
+			encode "Codec2"; variant "Codec2"."16 bit"
+		};
+		type integer I32 with { variant "32 bit" };
+		type enumerated E { e_one(1), e_two(2) } with { variant "32 bit" };
+		testcase tc() runs on C {
+			const I c := 65;
+			if (lengthof(encvalue(c, "", "Codec2")) != 16) { setverdict(fail, "Codec2"); stop }
+			if (lengthof(encvalue(c, "", "Codec1")) != 32) { setverdict(fail, "Codec1"); stop }
+			if (lengthof(encvalue(c)) != 32) { setverdict(fail, "first encoding"); stop }
+			var integer bits := -1;
+			var octetstring o := encvalue_o(c, "", "Codec2", bits);
+			if (bits != 16 or lengthof(o) != 2) { setverdict(fail, "bit_length ", bits); stop }
+			var I32 zero := 0;
+			var bitstring b := encvalue(zero);
+			var E e;
+			if (decvalue(b, e) != 1) { setverdict(fail, "enumerated 0"); stop }
+			var I32 two := 2;
+			b := encvalue(two);
+			if (decvalue(b, e) != 0 or e != e_two) { setverdict(fail, "enumerated 2"); stop }
+			setverdict(pass);
+		}
+	}`
+	for _, k := range clocks {
+		v, reason, err := interpreter.RunTestcaseWith([]*ttcn3.Tree{parse(t, src)}, "M.tc", k.opts)
+		if err != nil || v != runtime.PassVerdict {
+			t.Errorf("%s clock: %s (%s) %v", k.name, v, reason, err)
+		}
+	}
+}
