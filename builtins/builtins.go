@@ -289,7 +289,7 @@ func Str2Float(args ...runtime.Object) runtime.Object {
 func Int2Unichar(args ...runtime.Object) runtime.Object {
 	n := args[0].(runtime.Int)
 	if i := n.Uint64(); n.IsUint64() && i <= 2147483647 {
-		return runtime.NewUniversalString(string(rune(i)))
+		return runtime.NewUniversalChar(rune(i))
 	}
 	return runtime.Errorf("Argument is out of range. Range is from 0 to 2147483647. Int = %s", n.String())
 }
@@ -991,7 +991,7 @@ func Char(args ...runtime.Object) runtime.Object {
 	}
 	g, p, r, c := toInt(args[0]), toInt(args[1]), toInt(args[2]), toInt(args[3])
 	cp := g<<24 | p<<16 | r<<8 | c
-	return runtime.NewUniversalString(string(rune(cp)))
+	return runtime.NewUniversalChar(rune(cp))
 }
 
 // Unichar2Oct turns a universal charstring into an octetstring by

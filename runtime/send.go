@@ -243,10 +243,14 @@ func (t *TestcaseExec) SendMessage(port string, payload, to Object, hasTo bool) 
 	if targets := t.PeerKeys(port); targets != nil {
 		from := t.CurrentComponent()
 		if hasTo {
-			if ids := TargetComponentIDs(sender); ids != nil {
-				if keys := t.AddressedPeerKeys(port, ids); len(keys) > 0 {
-					targets = keys
+			if ids := TargetComponentIDs(to); len(ids) > 0 {
+				keys := t.AddressedPeerKeys(port, ids)
+				if len(keys) == 0 {
+					// Only components connected to the port are
+					// addressed (22.1.3).
+					return Errorf("send on port %s to a component it is not connected to (ETSI 22.1.3)", port)
 				}
+				targets = keys
 			}
 		}
 		for _, k := range targets {

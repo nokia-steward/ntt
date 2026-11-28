@@ -1282,7 +1282,11 @@ func eval(n syntax.Node, env runtime.Scope) runtime.Object {
 		// can be template `x := (1,2,3)`, but also arithmetic expression: `1*(2+3)`.
 		// For now, we assume it's an arithmetic expression, when there's only one child.
 		if len(n.List) == 1 {
-			return eval(n.List[0], env)
+			// `(all from t)` is a template list of t's elements, not
+			// a parenthesised expression (B.1.2.1).
+			if _, ok := n.List[0].(*syntax.FromExpr); !ok {
+				return eval(n.List[0], env)
+			}
 		}
 		// `(a, b, c)` is a value-list template - a match succeeds
 		// when the value is equal to one of the listed alternatives.
@@ -4244,6 +4248,17 @@ func predefinedArgError(n *syntax.CallExpr, args []runtime.Object) runtime.Objec
 		return nil
 	}
 	name := id.String()
+	// istemplatekind of a variable, not of a template or attribute the
+	// interpreter may not model (C.3.5). lengthof is not looked at: the
+	// result of a codec the engine does not model is no value either.
+	if name == "istemplatekind" {
+		if len(n.Args.List) > 0 && len(args) > 0 && args[0] == runtime.Undefined {
+			if _, ok := n.Args.List[0].(*syntax.Ident); ok {
+				return runtime.Errorf("%s of %s, which is uninitialised (ETSI 16.1.2 a)", name, syntax.Name(n.Args.List[0]))
+			}
+		}
+		return nil
+	}
 	if name != "sizeof" && !isConversionFunction(name) {
 		return nil
 	}

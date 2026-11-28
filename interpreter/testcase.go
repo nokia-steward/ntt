@@ -2910,6 +2910,10 @@ func evalSelectUnionStmt(n *syntax.SelectStmt, env runtime.Scope) runtime.Object
 		if runtime.IsError(tag) {
 			return tag
 		}
+		// The union selected on is initialised (19.3.2).
+		if forceThunk(tag) == runtime.Undefined {
+			return runtime.Errorf("select union on %s, which is uninitialised (ETSI 19.3.2)", syntax.Name(n.Tag))
+		}
 	}
 	chosen := chosenUnionAlt(tag)
 	var elseCase *syntax.CaseClause

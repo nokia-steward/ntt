@@ -1082,6 +1082,16 @@ func NewUniversalString(s string) *String {
 	return &String{Value: []rune(s)}
 }
 
+// NewUniversalChar is the universal charstring of the one character of
+// code point r, also one beyond Unicode's range, which a TTCN-3 character
+// may have (6.1.1, up to 2^31-1).
+func NewUniversalChar(r rune) *String {
+	if s := AsciiSingleRuneString(r); s != nil {
+		return s
+	}
+	return &String{Value: []rune{r}}
+}
+
 // AsciiSingleRuneString returns the interned cache entry for r when r
 // is ASCII (0..127); returns nil otherwise. Lets hot-path callers
 // (e.g. the interpreter's `body[i]` evaluator) get to the pool
