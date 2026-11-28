@@ -512,6 +512,9 @@ func eval(n syntax.Node, env runtime.Scope) runtime.Object {
 					return err
 				}
 			}
+			if dst := declaredTypeName(env, syntax.Name(n.Name)); dst != "" && len(n.ArrayDef) == 0 {
+				val = unionDefaultValue(val, n.Value, dst, lookupTypeDesc(dst, env), env)
+			}
 			// An indexed initialiser `{[0] := a, [1] := b}` parses
 			// into a Map. For typed record-of / set-of variables we
 			// want a List so later positional comparisons and
@@ -6049,6 +6052,11 @@ func evalAssign(lhs syntax.Expr, rhs syntax.Expr, env runtime.Scope) (res runtim
 	if err := unboundRHSError(rhs, val, env); err != nil {
 		return err
 	}
+	if id, ok := lhs.(*syntax.Ident); ok {
+		if dst := declaredTypeName(env, id.String()); dst != "" && !declaredAsArray(env, id.String()) {
+			val = unionDefaultValue(val, rhs, dst, lookupTypeDesc(dst, env), env)
+		}
+	}
 	if err := mapOmitError(lhs, val, env); err != nil {
 		return err
 	}
@@ -8136,7 +8144,7 @@ func evalValueDeclBody(vd *syntax.ValueDecl, env runtime.Scope) runtime.Object {
 								// An array of records: its elements are.
 								val = coerceToType(v, declTypeDesc(vd.Type, decl, env), env)
 							} else if isUnion {
-								val = coerceToType(coerceToUnionDefault(v, n, env), n, env)
+								val = coerceToType(unionDefaultValue(v, decl.Value, typeExprName(vd.Type), n, env), n, env)
 							} else {
 								// A value of a compatible type takes the
 								// type's field names (6.3.2.2), as an
@@ -9197,6 +9205,17 @@ func coerceToUnionDefault(val runtime.Object, td *runtime.TypeDesc, env runtime.
 		// @default alternative is integer) is a type error: we leave
 		// the raw value so downstream access fails, matching the
 		// NegSem expectation.
+		// A default alternative that is a union with a default
+		// alternative takes the value along it (6.3.2.4).
+		if ftd := fieldTypeDesc(f, env); unionDefaultField(ftd) != nil {
+			inner := coerceToUnionDefault(val, ftd, env)
+			if _, ok := inner.(*runtime.Record); !ok {
+				return val
+			}
+			rec := runtime.NewRecord()
+			rec.Fields[fieldName(f)] = inner
+			return rec
+		}
 		if !unionDefaultTypeOK(val, fieldTypeName(f)) {
 			return val
 		}

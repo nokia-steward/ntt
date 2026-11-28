@@ -100,3 +100,34 @@ func TestArrayBoundsDefaultsAndPositions(t *testing.T) {
 		t.Errorf("%s (%s) %v", v, reason, err)
 	}
 }
+
+// TestUnionDefaults: a union value with its @default alternative chosen
+// is a value of that alternative's type, along nested defaults, and a
+// value of that type one of the union (6.3.2.4).
+func TestUnionDefaults(t *testing.T) {
+	src := `module M {
+		type component C {}
+		type union UInner { @default integer i, boolean b }
+		type union UOuter { @default UInner u, charstring s }
+		type union UC { integer i }
+		type union UA { integer i, charstring d }
+		type union US { @default UC d, boolean b }
+		testcase tc() runs on C {
+			var UOuter o := 5;
+			var integer n := o;
+			var UInner w := { b := true };
+			w := 7;
+			var US s := { d := { i := 1 } };
+			var UA a := s;
+			if (ischosen(o.u.i) and o.u.i == 5 and n == 5 and ischosen(w.i) and w.i == 7 and ischosen(a.i) and a.i == 1) {
+				setverdict(pass);
+			} else {
+				setverdict(fail, o, n, w, a);
+			}
+		}
+	}`
+	v, reason, err := interpreter.RunTestcaseWith([]*ttcn3.Tree{parse(t, src)}, "M.tc", interpreter.TestcaseOptions{})
+	if err != nil || v != runtime.PassVerdict {
+		t.Errorf("%s (%s) %v", v, reason, err)
+	}
+}
