@@ -259,7 +259,17 @@ func match(a, b runtime.Object) (bool, error) {
 	// and its integer lies in one of the template's ranges. Two
 	// concrete enum values fall through to the Equal comparison.
 	if tmpl, val, ok := enumTemplatePair(a, b); ok {
-		return tmpl.MatchesEnum(val), nil
+		if tmpl.MatchesEnum(val) {
+			return true, nil
+		}
+		if tmpl.Key() == val.Key() {
+			for _, t := range tmpl.MatchTemplates() {
+				if ok, err := match(runtime.NewInt(val.IntValue()), t); err == nil && ok {
+					return true, nil
+				}
+			}
+		}
+		return false, nil
 	}
 	// A record held positionally with its field names is the record of
 	// those fields: it matches a record template by them. A value of a

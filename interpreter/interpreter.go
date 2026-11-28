@@ -1889,6 +1889,9 @@ func eval(n syntax.Node, env runtime.Scope) runtime.Object {
 				if err := matchValueInitError(args[0], n.Args.List[0], env); err != nil {
 					return err
 				}
+				if err := matchTemplateInitError(args[1], n.Args.List[1]); err != nil {
+					return err
+				}
 				res := apply(f, args)
 				if lexec := tlExec(env); lexec != nil {
 					tlMatch(lexec, n, args[0], args[1], res)
@@ -4369,6 +4372,23 @@ func matchValueInitError(v runtime.Object, e syntax.Expr, env runtime.Scope) run
 			return nil
 		}
 		return runtime.Errorf("the value %s matched is uninitialised (ETSI 15.9 b)", syntax.Name(e))
+	}
+	return nil
+}
+
+// matchTemplateInitError is the error of t, the template of e matched by
+// match: a reference to an uninitialised template, or a template list
+// with an uninitialised member (15.9, 15.7.1).
+func matchTemplateInitError(t runtime.Object, e syntax.Expr) runtime.Object {
+	if t == runtime.Undefined && isReference(e) {
+		return runtime.Errorf("the template %s matched against is uninitialised (ETSI 15.9)", syntax.Name(e))
+	}
+	if l, ok := t.(*runtime.List); ok && l.ListType == runtime.VALUE_LIST {
+		for _, el := range l.Elements {
+			if el == runtime.Undefined {
+				return runtime.Errorf("a member of the template list matched against is uninitialised (ETSI 15.7.1)")
+			}
+		}
 	}
 	return nil
 }
@@ -7462,15 +7482,18 @@ func enumIntExpr(e syntax.Expr, env runtime.Scope) (int, error) {
 }
 
 // enumTemplateFromArgs builds the `Label(v1, lo..hi, ...)`
-// parameterised-enum matching template (ETSI 6.2.4) from already
-// evaluated call arguments. Each argument must be an integer (a point
-// value) or an integer range; anything else makes this not an enum
-// template so the caller can report a plain "not a function" error.
+// parameterised-enum matching template (ETSI 6.2.4, B.1.2.10) from
+// already evaluated call arguments. Each argument is an integer
+// template: an integer (a point value), an integer range, or another
+// matching mechanism of integers - a complement, a template list, a
+// template referenced; anything else makes this not an enum template
+// so the caller can report a plain "not a function" error.
 func enumTemplateFromArgs(ev *runtime.EnumValue, args []runtime.Object) (*runtime.EnumValue, bool) {
 	if ev == nil || len(args) == 0 {
 		return nil, false
 	}
 	var ranges []runtime.EnumRange
+	var templates []runtime.Object
 	for _, a := range args {
 		if a == runtime.Any {
 			// `Label(?)`: any of the label's own integers.
@@ -7490,11 +7513,20 @@ func enumTemplateFromArgs(ev *runtime.EnumValue, args []runtime.Object) (*runtim
 				return nil, false
 			}
 			ranges = append(ranges, runtime.EnumRange{First: lo, Last: hi})
+		case *runtime.List:
+			if v.ListType != runtime.COMPLEMENT && v.ListType != runtime.VALUE_LIST {
+				return nil, false
+			}
+			templates = append(templates, v)
 		default:
 			return nil, false
 		}
 	}
-	return ev.WithMatchRanges(ranges), true
+	tmpl := ev.WithMatchRanges(ranges)
+	if len(templates) > 0 {
+		tmpl = tmpl.WithMatchTemplates(templates)
+	}
+	return tmpl, true
 }
 
 // enumRangeBounds extracts an inclusive [lo, hi] integer window from a
@@ -17427,6 +17459,12 @@ func evalPortSendTo(port string, n *syntax.CallExpr, env runtime.Scope, dest syn
 	payload := eval(n.Args.List[0], env)
 	if runtime.IsError(payload) {
 		return payload
+	}
+	// What is sent is a value, completely initialised (22.2.1, 6.2.3). A
+	// value not known at all - of a type of an XSD or ASN.1 module this
+	// engine does not model - is let be.
+	if payload != runtime.Undefined && !completelyInitialised(payload, lvalueTypeDesc(n.Args.List[0], env), env) {
+		return runtime.Errorf("the value sent is not completely initialised (ETSI 22.2.1)")
 	}
 	var to runtime.Object
 	if dest != nil {

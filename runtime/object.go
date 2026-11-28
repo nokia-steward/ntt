@@ -856,14 +856,20 @@ type EnumValue struct {
 	// form of ETSI 6.2.4. A concrete enum value matches the template
 	// when it shares the key and its integer falls in any range.
 	matchRanges []EnumRange
+	// matchTemplates are integer templates of the same form, other than
+	// values and ranges: Label(complement(0..20), t_ref, (1, 2)).
+	matchTemplates []Object
 }
 
 func (ev *EnumValue) Type() ObjectType { return ENUM_VALUE }
 func (ev *EnumValue) Inspect() string {
-	if len(ev.matchRanges) > 0 {
+	if ev.IsTemplate() {
 		var rs []string
 		for _, r := range ev.matchRanges {
 			rs = append(rs, r.ToString())
+		}
+		for _, t := range ev.matchTemplates {
+			rs = append(rs, t.Inspect())
 		}
 		return fmt.Sprintf("%s.%s(%s)", ev.typeRef.Name, ev.key, strings.Join(rs, ", "))
 	}
@@ -872,13 +878,27 @@ func (ev *EnumValue) Inspect() string {
 
 // IsTemplate reports whether the enum value carries match ranges and
 // thus acts as a matching template rather than a concrete value.
-func (ev *EnumValue) IsTemplate() bool { return ev != nil && len(ev.matchRanges) > 0 }
+func (ev *EnumValue) IsTemplate() bool {
+	return ev != nil && (len(ev.matchRanges) > 0 || len(ev.matchTemplates) > 0)
+}
 
 // WithMatchRanges returns a copy of the enum value turned into a
 // parameterised-enum matching template constrained to ranges.
 func (ev *EnumValue) WithMatchRanges(ranges []EnumRange) *EnumValue {
 	return &EnumValue{typeRef: ev.typeRef, key: ev.key, value: ev.value, matchRanges: ranges}
 }
+
+// WithMatchTemplates returns a copy of the enum template ev also matched
+// by the integer templates ts.
+func (ev *EnumValue) WithMatchTemplates(ts []Object) *EnumValue {
+	c := *ev
+	c.matchTemplates = append(append([]Object(nil), ev.matchTemplates...), ts...)
+	return &c
+}
+
+// MatchTemplates are the integer templates of the enum template ev other
+// than its ranges.
+func (ev *EnumValue) MatchTemplates() []Object { return ev.matchTemplates }
 
 // MatchesEnum reports whether the concrete enum value other is matched
 // by this enum template: same key and an integer inside one of the
