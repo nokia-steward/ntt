@@ -247,12 +247,17 @@ func RndWithScope(env runtime.Scope, args ...runtime.Object) runtime.Object {
 	if exec == nil {
 		return Rnd(args...)
 	}
+	var seed *float64
 	if len(args) > 0 {
-		if seed, ok := args[0].(runtime.Float); ok {
-			exec.SeedRnd(int64(math.Float64bits(float64(seed))))
+		if f, ok := args[0].(runtime.Float); ok {
+			x := float64(f)
+			if math.IsInf(x, 0) || math.IsNaN(x) {
+				return runtime.Errorf("rnd: the seed %s is no number (ETSI C.6.1)", f.Inspect())
+			}
+			seed = &x
 		}
 	}
-	return runtime.Float(exec.Rnd())
+	return runtime.Float(exec.RndOf(exec.CurrentComponentID(), seed))
 }
 
 func Int2Str(args ...runtime.Object) runtime.Object {

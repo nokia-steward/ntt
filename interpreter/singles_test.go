@@ -40,3 +40,44 @@ func TestSmallRuntimeRules(t *testing.T) {
 		}
 	}
 }
+
+// TestOrderNamesAndRnd: the left hand side of an assignment is evaluated
+// before its right (19.1.1); execute() passes actuals in assignment
+// notation to the formals they name (5.4.2); rnd() is the number of the
+// last one generated as seed, and a seed that is no number is an error
+// (C.6.1).
+func TestOrderNamesAndRnd(t *testing.T) {
+	for name, tc := range map[string]struct {
+		body string
+		want runtime.Verdict
+	}{
+		"assignment order": {`var RoI l := { 0 }; l[fl()] := fr();
+			if (vs == "LR" and l == { 1 }) { setverdict(pass) } else { setverdict(fail, vs) }`, runtime.PassVerdict},
+		"rnd of the last": {`var float a := rnd(0.5); var float b := rnd(); var float c := rnd(a);
+			if (b == c and rnd(0.5) == a) { setverdict(pass) } else { setverdict(fail) }`, runtime.PassVerdict},
+		"rnd of infinity": {`log(rnd(infinity)); setverdict(pass)`, runtime.ErrorVerdict},
+	} {
+		src := `module M {
+			type record of integer RoI;
+			type component C { var charstring vs := "" }
+			function fl() runs on C return integer { vs := vs & "L"; return 0 }
+			function fr() runs on C return integer { vs := vs & "R"; return 1 }
+			testcase tc() runs on C { ` + tc.body + ` }
+		}`
+		v, reason, err := interpreter.RunTestcaseWith([]*ttcn3.Tree{parse(t, src)}, "M.tc", interpreter.TestcaseOptions{})
+		if err != nil || v != tc.want {
+			t.Errorf("%s: %s (%s) %v, want %s", name, v, reason, err, tc.want)
+		}
+	}
+	src := `module M {
+		type component C {}
+		testcase tc(integer p_a, integer p_b := 7) runs on C {
+			if (p_a == 5 and p_b == 7) { setverdict(pass) } else { setverdict(fail, p_a, p_b) }
+		}
+		control { execute(tc(p_a := 5)) }
+	}`
+	v, reason, err := interpreter.RunControlWith([]*ttcn3.Tree{parse(t, src)}, "M", interpreter.TestcaseOptions{})
+	if err != nil || v != runtime.PassVerdict {
+		t.Errorf("named actuals: %s (%s) %v", v, reason, err)
+	}
+}

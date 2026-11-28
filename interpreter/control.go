@@ -813,6 +813,11 @@ func evalExecute(n *syntax.CallExpr, env runtime.Scope) runtime.Object {
 	}
 
 	var args []runtime.Object
+	// Actuals in assignment notation, `tc(p_a := 5)`, go to the formals
+	// they name (5.4.2).
+	if named := namedTestcaseArgs(tcName, call, env); named != nil {
+		return handlerRun(n, env, handler, tcName, named)
+	}
 	if call.Args != nil {
 		for _, a := range call.Args.List {
 			// `-` selects the formal's default; carry it as a nil slot
@@ -830,6 +835,12 @@ func evalExecute(n *syntax.CallExpr, env runtime.Scope) runtime.Object {
 		}
 	}
 
+	return handlerRun(n, env, handler, tcName, args)
+}
+
+// handlerRun runs the testcase tcName of execute n with args, after its
+// timeout and host operands.
+func handlerRun(n *syntax.CallExpr, env runtime.Scope, handler executeHandler, tcName string, args []runtime.Object) runtime.Object {
 	timeout, hasTimeout := 0.0, false
 	host, hasHost := "", false
 	for i, extra := range n.Args.List[1:] {
@@ -849,6 +860,51 @@ func evalExecute(n *syntax.CallExpr, env runtime.Scope) runtime.Object {
 		}
 	}
 	return handler.run(tcName, args, timeout, hasTimeout, host, hasHost)
+}
+
+// namedTestcaseArgs is the actuals of call, the testcase tcName with its
+// actual parameters in assignment notation, by the position of the formal
+// each names, or nil when they are in list notation or the formals are
+// not known. A formal not named is nil, which takes its default.
+func namedTestcaseArgs(tcName string, call *syntax.CallExpr, env runtime.Scope) []runtime.Object {
+	if call.Args == nil || len(call.Args.List) == 0 {
+		return nil
+	}
+	if be, ok := call.Args.List[0].(*syntax.BinaryExpr); !ok || be.Op == nil || be.Op.Kind() != syntax.ASSIGN {
+		return nil
+	}
+	name := tcName[strings.LastIndexByte(tcName, '.')+1:]
+	v, ok := env.Get(name)
+	if !ok {
+		return nil
+	}
+	var params *syntax.FormalPars
+	switch x := forceThunk(v).(type) {
+	case *runtime.Function:
+		params = x.Params
+	}
+	if params == nil {
+		return nil
+	}
+	args := make([]runtime.Object, len(params.List))
+	for _, a := range call.Args.List {
+		be, ok := a.(*syntax.BinaryExpr)
+		if !ok || be.Op == nil || be.Op.Kind() != syntax.ASSIGN {
+			return nil
+		}
+		for i, fp := range params.List {
+			if fp != nil && syntax.Name(fp.Name) == syntax.Name(be.X) {
+				if !isDashExpr(be.Y) {
+					val := eval(be.Y, env)
+					if runtime.IsError(val) {
+						val = runtime.Undefined
+					}
+					args[i] = val
+				}
+			}
+		}
+	}
+	return args
 }
 
 // numericSeconds coerces an execute() timeout operand to seconds.

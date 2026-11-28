@@ -6007,6 +6007,17 @@ func evalExprList(exprs []syntax.Expr, env runtime.Scope) []runtime.Object {
 
 func evalAssign(lhs syntax.Expr, rhs syntax.Expr, env runtime.Scope) (res runtime.Object) {
 	lhs = promoted(lhs, env)
+	// The left hand side is evaluated before the right (19.1.1): an
+	// index of it that calls a function is evaluated first, once.
+	if lhsCallsInIndex(lhs) {
+		scope := runtime.NewEnv(env)
+		n := 0
+		bound, err := bindLHSIndexes(lhs, scope, env, &n)
+		if err != nil {
+			return err
+		}
+		return evalAssign(bound, rhs, scope)
+	}
 	if assignLazy(lhs, rhs, env) {
 		return nil
 	}
@@ -10946,6 +10957,63 @@ func declaredBody(body *syntax.BlockStmt) *syntax.BlockStmt {
 // list of CommClause branches; we execute the leading declarations in
 // order and then defer to the alt scheduler so the right branch wins
 // instead of all of them running back-to-back.
+// lhsCallsInIndex reports whether the reference e has an index that
+// calls a function.
+func lhsCallsInIndex(e syntax.Expr) bool {
+	for {
+		switch x := e.(type) {
+		case *syntax.SelectorExpr:
+			e = x.X
+		case *syntax.IndexExpr:
+			calls := false
+			syntax.Inspect(x.Index, func(n syntax.Node) bool {
+				if _, ok := n.(*syntax.CallExpr); ok {
+					calls = true
+				}
+				return !calls
+			})
+			if calls {
+				return true
+			}
+			e = x.X
+		default:
+			return false
+		}
+	}
+}
+
+// bindLHSIndexes is the reference e with each index that calls a
+// function evaluated, left to right, and bound in scope to a name of its
+// own.
+func bindLHSIndexes(e syntax.Expr, scope, env runtime.Scope, n *int) (syntax.Expr, runtime.Object) {
+	switch x := e.(type) {
+	case *syntax.SelectorExpr:
+		inner, err := bindLHSIndexes(x.X, scope, env, n)
+		if err != nil {
+			return nil, err
+		}
+		return &syntax.SelectorExpr{X: inner, Dot: x.Dot, Sel: x.Sel}, nil
+	case *syntax.IndexExpr:
+		inner, err := bindLHSIndexes(x.X, scope, env, n)
+		if err != nil {
+			return nil, err
+		}
+		index := x.Index
+		if lhsCallsInIndex(&syntax.IndexExpr{X: &syntax.Ident{}, Index: x.Index}) {
+			v := eval(x.Index, env)
+			if runtime.IsError(v) {
+				return nil, v
+			}
+			key := fmt.Sprintf("\x00ttcn3:lhs-index-%d", *n)
+			*n++
+			scope.Set(key, v)
+			index = &syntax.Ident{Tok: nameTok(key)}
+		}
+		return &syntax.IndexExpr{X: inner, LBrack: x.LBrack, Index: index, RBrack: x.RBrack}, nil
+	}
+	return e, nil
+}
+
 // noDefaultCall holds, per goroutine, the @nodefault of the call
 // statement whose altstep is about to build its alt.
 var noDefaultCall sync.Map // map[uint64]syntax.Token

@@ -2,6 +2,7 @@ package runtime
 
 import (
 	"fmt"
+	"math"
 	"math/rand"
 	"sort"
 	"strconv"
@@ -233,6 +234,9 @@ type TestcaseExec struct {
 	// math/rand between the two seeded calls.
 	rndMu sync.Mutex
 	rnd   *rand.Rand
+	// rndLast is the number rnd last generated on each component, the
+	// seed of its next one (C.6.1).
+	rndLast map[int64]float64
 
 	// nextCompID hands out monotonically increasing component
 	// reference IDs so MyComp.create returns a ComponentRef the
@@ -826,6 +830,33 @@ func (t *TestcaseExec) Rnd() float64 {
 		t.rnd = rand.New(rand.NewSource(1))
 	}
 	return t.rnd.Float64()
+}
+
+// RndOf is the number rnd generates on the component comp: the one of
+// seed, or, with none, of the number it last generated there (ETSI ES 201
+// 873-1 C.6.1). The same seed gives the same number. A component's first
+// number without a seed is of a seed of its own (C.6.1, note).
+func (t *TestcaseExec) RndOf(comp int64, seed *float64) float64 {
+	t.rndMu.Lock()
+	defer t.rndMu.Unlock()
+	if t.rndLast == nil {
+		t.rndLast = map[int64]float64{}
+	}
+	var s float64
+	switch last, ok := t.rndLast[comp]; {
+	case seed != nil:
+		s = *seed
+	case ok:
+		s = last
+	default:
+		if t.rnd == nil {
+			t.rnd = rand.New(rand.NewSource(1))
+		}
+		s = t.rnd.Float64() + float64(comp)
+	}
+	v := rand.New(rand.NewSource(int64(math.Float64bits(s)))).Float64()
+	t.rndLast[comp] = v
+	return v
 }
 
 // SeedRnd reseeds the per-testcase random stream. Subsequent Rnd()
