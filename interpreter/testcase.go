@@ -1521,6 +1521,7 @@ func bindDeclNameScoped(env runtime.Scope, n syntax.Node, scopes []*syntax.WithS
 			switch d.KindTok.Kind() {
 			case syntax.RECORD, syntax.SET, syntax.UNION:
 				td.Struct = d
+				noteEmbedding(d)
 			}
 			td.Home = env
 			env.Set(syntax.Name(d.Name), td)

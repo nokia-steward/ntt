@@ -89,6 +89,11 @@ func eval(n syntax.Node, env runtime.Scope) runtime.Object {
 		return eval(n.Body, env)
 
 	case *syntax.DeclStmt:
+		// A local @fuzzy template is evaluated each time it is
+		// referenced, as a module-level one (15.0).
+		if t, ok := n.Decl.(*syntax.TemplateDecl); ok && isDynamicTemplate(t, env) {
+			return bindDynamicTemplate(t, env)
+		}
 		return eval(n.Decl, env)
 
 	case *syntax.ValueDecl:
@@ -626,6 +631,9 @@ func eval(n syntax.Node, env runtime.Scope) runtime.Object {
 		return evalBinary(n, env)
 
 	case *syntax.SelectorExpr:
+		if p, ok := promoted(n, env).(*syntax.SelectorExpr); ok && p != n {
+			return eval(p, env)
+		}
 		if isTestcaseStop(n) {
 			return evalTestcaseStop(n, nil, env)
 		}
@@ -5954,6 +5962,7 @@ func evalExprList(exprs []syntax.Expr, env runtime.Scope) []runtime.Object {
 }
 
 func evalAssign(lhs syntax.Expr, rhs syntax.Expr, env runtime.Scope) (res runtime.Object) {
+	lhs = promoted(lhs, env)
 	if assignLazy(lhs, rhs, env) {
 		return nil
 	}
@@ -6218,6 +6227,16 @@ func evalAssign(lhs syntax.Expr, rhs syntax.Expr, env runtime.Scope) (res runtim
 		// later reads see Undefined again. Same shape applies to
 		// `v_rec.field1[2] := X` where `field1` is currently
 		// `omit` / undefined (TTCN-3 6.2.7).
+		// An uninitialised string has no element but the first, the
+		// one an assignment of it gives it (6.1.1.1).
+		if container == runtime.Undefined || container == nil {
+			if id, ok := l.X.(*syntax.Ident); ok && !declaredAsArray(env, id.String()) && isStringTypeName(declaredTypeName(env, id.String()), env) {
+				if i, ok := idx.(runtime.Int); !ok || i.Int64() != 0 {
+					return runtime.Errorf("element %s of the uninitialised string %s is not its first (ETSI 6.1.1.1)", idx.Inspect(), id.String())
+				}
+				return storeReceiver(l.X, val, env)
+			}
+		}
 		if container == runtime.Undefined || container == runtime.Omit || container == nil {
 			list := &runtime.List{ListType: listKindOf(lvalueTypeDesc(l.X, env), env)}
 			container = list
@@ -6303,6 +6322,11 @@ func evalAssign(lhs syntax.Expr, rhs syntax.Expr, env runtime.Scope) (res runtim
 		// even when the binarystring was a fresh shadowed copy.
 		if bs, ok := container.(*runtime.Binarystring); ok && idx.Type() == runtime.INTEGER {
 			i := idx.(runtime.Int).Int64()
+			// An element past the one after the last is no element of
+			// the string (6.1.1.1, 15.6.1).
+			if n, ok := binaryElementCount(bs); ok && i > int64(n) {
+				return runtime.Errorf("index %d is past the end of a string of %d elements (ETSI 6.1.1.1)", i, n)
+			}
 			if i >= 0 {
 				if newBs, ok := assignBinaryDigit(bs, int(i), val); ok {
 					return storeReceiver(l.X, newBs, env)
@@ -7989,7 +8013,7 @@ func evalValueDeclBody(vd *syntax.ValueDecl, env runtime.Scope) runtime.Object {
 			}
 			return nil
 		}
-		if valueType, ok := env.Get(typeExprName(vd.Type)); ok {
+		if valueType, ok := typeBinding(typeExprName(vd.Type), env); ok {
 			switch n := forceThunk(valueType).(type) {
 			case *runtime.TypeDesc:
 				// Type-directed coercion of a positional record/set
@@ -9583,15 +9607,25 @@ func lookupStructTypeName(name string, env runtime.Scope) *runtime.TypeDesc {
 	if name == "" || env == nil {
 		return nil
 	}
-	v, ok := env.Get(name)
-	if !ok {
-		return nil
-	}
-	td, ok := forceThunk(v).(*runtime.TypeDesc)
-	if !ok || td.Struct == nil {
+	td := lookupTypeDesc(name, env)
+	if td == nil || td.Struct == nil {
 		return nil
 	}
 	return td
+}
+
+// typeBinding is what the type name, or module-qualified name M.T, is
+// bound to as env sees it.
+func typeBinding(name string, env runtime.Scope) (runtime.Object, bool) {
+	if v, ok := env.Get(name); ok {
+		return v, true
+	}
+	if strings.Contains(name, ".") {
+		if v, _, ok := resolveTypeName(name, env); ok {
+			return v, true
+		}
+	}
+	return nil, false
 }
 
 // applyFunction binds args to formals, evaluates the body, and
@@ -11331,6 +11365,43 @@ func assignBinaryDigit(bs *runtime.Binarystring, i int, val runtime.Object) (*ru
 		return nil, false
 	}
 	return newBs, true
+}
+
+// declaredAsArray reports whether the variable name was declared with
+// array dimensions of its own, `var charstring a[2]`.
+func declaredAsArray(env runtime.Scope, name string) bool {
+	_, ok := env.Get(declaredArrayKey(name))
+	return ok
+}
+
+// isStringTypeName reports whether the type name, a predefined one or a
+// subtype of one, is a string type.
+func isStringTypeName(name string, env runtime.Scope) bool {
+	for depth := 0; depth < 8 && name != ""; depth++ {
+		switch name {
+		case "charstring", "universal charstring", "bitstring", "hexstring", "octetstring":
+			return true
+		}
+		td := lookupTypeDesc(name, env)
+		if td == nil || listTypeDesc(td, env) != nil {
+			return false
+		}
+		name = td.Underlying
+	}
+	return false
+}
+
+// binaryElementCount is the number of elements, bits, hex digits or
+// octets, of bs.
+func binaryElementCount(bs *runtime.Binarystring) (int, bool) {
+	if bs == nil {
+		return 0, false
+	}
+	n := len(digitString(bs))
+	if bs.Unit == runtime.Octet {
+		n /= 2
+	}
+	return n, true
 }
 
 func digitString(bs *runtime.Binarystring) string {
