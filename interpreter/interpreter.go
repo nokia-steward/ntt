@@ -17890,10 +17890,30 @@ func evalPortSendTo(port string, n *syntax.CallExpr, env runtime.Scope, dest syn
 		}
 		tlSend(exec, n, port, destVal, payload, lvalueTypeDesc(n.Args.List[0], env), env)
 	}
-	if err := exec.SendMessage(port, payload, to, dest != nil); err != nil {
+	if err := exec.SendTypedMessage(port, payload, sentTypeName(n.Args.List[0], env), to, dest != nil); err != nil {
 		return err
 	}
 	return runtime.Undefined
+}
+
+// sentTypeName is the type the value sent, the operand e of a send, is
+// declared of: `T:v`'s T, a variable's, constant's or template's; "" when
+// not known.
+func sentTypeName(e syntax.Expr, env runtime.Scope) string {
+	switch x := e.(type) {
+	case *syntax.BinaryExpr:
+		if x.Op != nil && x.Op.Kind() == syntax.COLON {
+			return syntax.Name(x.X)
+		}
+	case *syntax.Ident:
+		return declaredTypeName(env, x.String())
+	}
+	return ""
+}
+
+// unqualified is the type name name without its module.
+func unqualified(name string) string {
+	return name[strings.LastIndexByte(name, '.')+1:]
 }
 
 // isSystemRef reports whether v is the system component's reference.
@@ -18834,6 +18854,15 @@ func (m *receiveMatcher) match(head runtime.Object, loopback bool) (bool, runtim
 	// 873-1 22.2.2): `charstring:?` is any charstring, not anything.
 	if m.typeExpr != nil && !(loopback && encodedView(m.typeExpr, m.env)) && !valueOfType(head, m.typeExpr, m.env) {
 		return false, m.tmpl
+	}
+	// Nor one sent as a value of another type, of the same structure or
+	// an alias of it (6.3.4).
+	if m.typeExpr != nil && !loopback {
+		if exec := runtime.FindTestcaseExec(m.env); exec != nil {
+			if sent := exec.SentType(head); sent != "" && unqualified(sent) != unqualified(syntax.Name(m.typeExpr)) {
+				return false, m.tmpl
+			}
+		}
 	}
 	tmpl := m.tmpl
 	if _, headIsRec := head.(*runtime.Record); headIsRec && m.record != nil {

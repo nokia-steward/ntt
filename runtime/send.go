@@ -213,6 +213,12 @@ func (t *TestcaseExec) ReceiverError(op, port string, hasTo bool) Object {
 // other port takes it on its own queue: a mapped port's from the system,
 // as the SUT would answer it, the others' from the running component.
 func (t *TestcaseExec) SendMessage(port string, payload, to Object, hasTo bool) Object {
+	return t.SendTypedMessage(port, payload, "", to, hasTo)
+}
+
+// SendTypedMessage is SendMessage of a value of the type typeName, or of
+// a type not known when it is "".
+func (t *TestcaseExec) SendTypedMessage(port string, payload Object, typeName string, to Object, hasTo bool) Object {
 	key := t.PortKey(port)
 	sender := to
 	if sender == nil {
@@ -254,13 +260,13 @@ func (t *TestcaseExec) SendMessage(port string, payload, to Object, hasTo bool) 
 			}
 		}
 		for _, k := range targets {
-			t.EnqueueMessageFrom(k, payload, from)
+			t.EnqueueTypedMessageFrom(k, payload, from, typeName)
 		}
 		return nil
 	}
 	if t.IsMapped(PortEndpoint{Comp: t.CurrentComponentID(), Port: port}) {
 		sender = SystemComponent
 	}
-	t.EnqueueMessageFrom(key, payload, sender)
+	t.EnqueueTypedMessageFrom(key, payload, sender, typeName)
 	return nil
 }

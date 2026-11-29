@@ -234,6 +234,10 @@ type TestcaseExec struct {
 	// math/rand between the two seeded calls.
 	rndMu sync.Mutex
 	rnd   *rand.Rand
+	// sentTypes holds the type each message payload, a record or a
+	// list, was sent as a value of (6.3.4).
+	sentTypes sync.Map // map[Object]string
+
 	// rndLast is the number rnd last generated on each component, the
 	// seed of its next one (C.6.1).
 	rndLast map[int64]float64
@@ -1058,6 +1062,13 @@ func (t *TestcaseExec) EnqueueMessage(port string, msg Object) {
 // parked on an empty-queue real-port-receive guard can re-enter
 // the first-pass walk. Capacity-1 channel: coalesces bursts.
 func (t *TestcaseExec) EnqueueMessageFrom(port string, msg Object, sender Object) {
+	t.EnqueueTypedMessageFrom(port, msg, sender, "")
+}
+
+// EnqueueTypedMessageFrom is EnqueueMessageFrom of a message sent as a
+// value of the type typeName, which SentType tells of it; "" when that
+// is not known.
+func (t *TestcaseExec) EnqueueTypedMessageFrom(port string, msg Object, sender Object, typeName string) {
 	// An external test port injects by the port TYPE name or the bare
 	// instance name; resolve it to the receiving PTC's per-component
 	// qualified queue key ("\x00c<id>/p") registered at map time, so a
@@ -1077,8 +1088,26 @@ func (t *TestcaseExec) EnqueueMessageFrom(port string, msg Object, sender Object
 	pm := PortMessage{Payload: Share(msg), Sender: sender, Seq: t.msgSeq}
 	t.ports[port] = append(t.ports[port], pm)
 	t.mu.Unlock()
+	if typeName != "" {
+		switch pm.Payload.(type) {
+		case *Record, *List:
+			t.sentTypes.Store(pm.Payload, typeName)
+		}
+	}
 	t.tlDetected(port, pm)
 	t.signalMessageFor(port)
+}
+
+// SentType is the name of the type the message payload, a record or a
+// list taken from a port queue, was sent as a value of, or "".
+func (t *TestcaseExec) SentType(payload Object) string {
+	switch payload.(type) {
+	case *Record, *List:
+		if v, ok := t.sentTypes.Load(payload); ok {
+			return v.(string)
+		}
+	}
+	return ""
 }
 
 // PeekMessage returns the head of the named port's queue without
