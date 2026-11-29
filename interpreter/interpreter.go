@@ -1314,7 +1314,14 @@ func eval(n syntax.Node, env runtime.Scope) runtime.Object {
 
 	case *syntax.ExprStmt:
 		if n, ok := n.Expr.(*syntax.BinaryExpr); ok && n.Op.Kind() == syntax.ASSIGN {
-			return evalAssign(n.X, n.Y, env)
+			r := evalAssign(n.X, n.Y, env)
+			if runtime.IsError(r) {
+				return r
+			}
+			if err := assignedSubtypeError(n.X, env); err != nil {
+				return err
+			}
+			return r
 		}
 		if sig := blockingCallWithoutBlock(n.Expr, env); sig != "" {
 			return runtime.Errorf("call of the blocking signature %s has no response and exception handling part, nor nowait (ETSI ES 201 873-1 22.3.1)", sig)
@@ -8087,6 +8094,14 @@ func evalValueDecl(vd *syntax.ValueDecl, env runtime.Scope) runtime.Object {
 	r := evalValueDeclBody(vd, env)
 	if runtime.IsError(r) {
 		return r
+	}
+	for _, decl := range vd.Decls {
+		if decl == nil || decl.Value == nil || decl.Name == nil {
+			continue
+		}
+		if err := assignedSubtypeError(decl.Name, env); err != nil {
+			return err
+		}
 	}
 	// A value is no map that associates a key with omit (ETSI
 	// 6.2.15.9); a template may be.

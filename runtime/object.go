@@ -346,6 +346,9 @@ type TypeDesc struct {
 	// Length is the length restriction a subtype declaration gives a
 	// list type (`type RoI R length(3..5)`), which lengthof is never below.
 	Length *syntax.LengthExpr
+	// Constraint is the list, range or pattern subtyping a subtype
+	// declaration gives (`type integer T (1, 3..5)`), or nil.
+	Constraint *syntax.ParenExpr
 	// Map is a map type's specification, for the type of its values.
 	Map *syntax.MapSpec
 	// PortIn is the types a port type's `in` and `inout` lists name, the

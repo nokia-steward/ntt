@@ -1582,6 +1582,7 @@ func bindDeclNameScoped(env runtime.Scope, n syntax.Node, scopes []*syntax.WithS
 			}
 			td.ArrayDims, td.ArrayDef = len(d.Field.ArrayDef), d.Field.ArrayDef
 			td.Length = d.Field.LengthConstraint
+			td.Constraint = d.Field.ValueConstraint
 			// A `set of` subtype tags its values unordered so
 			// set-of matching is order-independent (ETSI 6.2.3.2).
 			if spec, ok := d.Field.Type.(*syntax.ListSpec); ok && spec.KindTok != nil &&
