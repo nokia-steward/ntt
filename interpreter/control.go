@@ -947,6 +947,63 @@ func findControlPart(mod *syntax.Module) *syntax.ControlPart {
 			return cp
 		}
 	}
+	// A module control function, `function control(...) runs on C`
+	// (26.2, 16.1.5), is the control part: its formal parameters are
+	// variables of their defaults, and the definitions of its runs on
+	// component, those of the control component, come first.
+	for _, d := range mod.Defs {
+		fn, ok := d.Def.(*syntax.FuncDecl)
+		if !ok || fn.Body == nil || syntax.Name(fn.Name) != "control" || fn.KindTok == nil || fn.KindTok.Kind() != syntax.FUNCTION {
+			continue
+		}
+		if cp, ok := controlFunctions.Load(fn); ok {
+			return cp.(*syntax.ControlPart)
+		}
+		var stmts []syntax.Stmt
+		if fn.RunsOn != nil {
+			if body := componentTypeBodyOf(mod, syntax.Name(fn.RunsOn.Comp)); body != nil {
+				stmts = append(stmts, body.Stmts...)
+			}
+		}
+		if fn.Params != nil {
+			for _, p := range fn.Params.List {
+				if p == nil || p.Name == nil {
+					continue
+				}
+				stmts = append(stmts, &syntax.DeclStmt{Decl: &syntax.ValueDecl{
+					KindTok: varTok{}, Type: p.Type,
+					Decls: []*syntax.Declarator{{Name: p.Name, Value: p.Value}},
+				}})
+			}
+		}
+		stmts = append(stmts, fn.Body.Stmts...)
+		cp := &syntax.ControlPart{Name: fn.Name, Body: &syntax.BlockStmt{LBrace: fn.Body.LBrace, Stmts: stmts, RBrace: fn.Body.RBrace}}
+		actual, _ := controlFunctions.LoadOrStore(fn, cp)
+		return actual.(*syntax.ControlPart)
+	}
+	return nil
+}
+
+// varTok is the `var` keyword of a declaration the interpreter makes.
+type varTok struct{ nameTok }
+
+func (varTok) Kind() syntax.Kind        { return syntax.VAR }
+func (varTok) String() string           { return "var" }
+func (t varTok) FirstTok() syntax.Token { return t }
+func (t varTok) LastTok() syntax.Token  { return t }
+
+// controlFunctions holds the control part each module control function
+// stands for.
+var controlFunctions sync.Map // map[*syntax.FuncDecl]*syntax.ControlPart
+
+// componentTypeBodyOf is the body of the component type name mod
+// declares, or nil.
+func componentTypeBodyOf(mod *syntax.Module, name string) *syntax.BlockStmt {
+	for _, d := range mod.Defs {
+		if c, ok := d.Def.(*syntax.ComponentTypeDecl); ok && syntax.Name(c.Name) == name {
+			return c.Body
+		}
+	}
 	return nil
 }
 

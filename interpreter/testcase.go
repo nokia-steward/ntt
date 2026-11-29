@@ -756,6 +756,10 @@ func findExecuteCallIn(mod *syntax.Module, tcName string, defs []*syntax.ModuleD
 			return args
 		}
 	}
+	// A module control function's (26.2).
+	if cp := findControlPart(mod); cp != nil && cp.Name != nil {
+		return scanBlockForExecute(mod, tcName, cp.Body, argEnv, visited)
+	}
 	return nil
 }
 

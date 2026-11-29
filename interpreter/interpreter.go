@@ -6498,6 +6498,13 @@ func evalSlot(lx syntax.Expr, env runtime.Scope) (runtime.Object, func(runtime.O
 		if runtime.IsError(parent) {
 			return parent, nil
 		}
+		// A map, unbound, an element of which is assigned, is expanded
+		// (6.2.15.7 a).
+		if (parent == runtime.Undefined || parent == nil) && isMapType(lvalueTypeDesc(x.X, env), env) {
+			m := runtime.NewMap()
+			storeReceiver(x.X, m, env)
+			parent = m
+		}
 		switch c := parent.(type) {
 		case *runtime.List:
 			idx := eval(x.Index, env)
@@ -6536,6 +6543,12 @@ func evalSlot(lx syntax.Expr, env runtime.Scope) (runtime.Object, func(runtime.O
 			v, ok := c.Get(key)
 			if !ok {
 				v = runtime.Undefined
+				// The element a part of which is assigned is set to
+				// present (6.2.15.7 a).
+				if empty := emptyValueOf(lvalueTypeDesc(x, env), env); empty != nil && !c.AnyElementsOrNone {
+					c.Set(key, empty)
+					v = empty
+				}
 			}
 			return v, func(nv runtime.Object) {
 				c.Delete(key)
@@ -6625,6 +6638,24 @@ func owned(x syntax.Expr, env runtime.Scope) runtime.Object {
 				m.Set(idx, runtime.Any)
 			}
 		}
+		// An element of a map value referenced to assign a part of it is
+		// expanded: the map, unbound, becomes an empty one, and the
+		// element, not there, an empty value of the map's value type, for
+		// what follows to expand in turn (6.2.15.7 a, b).
+		if isMapType(lvalueTypeDesc(e.X, env), env) {
+			if parent == runtime.Undefined || parent == nil {
+				m := runtime.NewMap()
+				storeReceiver(e.X, m, env)
+				parent = m
+			}
+			if m, ok := parent.(*runtime.Map); ok && !m.AnyElementsOrNone {
+				if _, has := m.Get(idx); !has {
+					if empty := emptyValueOf(lvalueTypeDesc(e, env), env); empty != nil {
+						m.Set(idx, empty)
+					}
+				}
+			}
+		}
 		v := indexValueOf(parent, idx, env)
 		if runtime.IsShared(v) {
 			v = runtime.Unshare(v)
@@ -6633,6 +6664,24 @@ func owned(x syntax.Expr, env runtime.Scope) runtime.Object {
 		return v
 	}
 	return eval(x, env)
+}
+
+// emptyValueOf is the empty value of the type td that a part assigned
+// expands: an empty map, record, set, record of, set of or array; nil for
+// any other type.
+func emptyValueOf(td *runtime.TypeDesc, env runtime.Scope) runtime.Object {
+	switch {
+	case td == nil:
+		return nil
+	case isMapType(td, env):
+		return runtime.NewMap()
+	case listTypeDesc(td, env) != nil:
+		return &runtime.List{ListType: listKindOf(td, env)}
+	}
+	if st := structTypeDecl(td, env); st != nil && st.KindTok != nil && st.KindTok.Kind() != syntax.UNION {
+		return runtime.NewRecord()
+	}
+	return nil
 }
 
 // ownedForField is owned(x) where a field of x is to be assigned: a
