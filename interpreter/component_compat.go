@@ -1,6 +1,7 @@
 package interpreter
 
 import (
+	"os"
 	"strings"
 
 	"github.com/nokia/ntt/runtime"
@@ -47,6 +48,34 @@ func componentDefinitions(root runtime.Scope, module, name string) (map[string]s
 	}
 	walk(module, name, map[*syntax.BlockStmt]bool{})
 	return defs, found
+}
+
+// componentCompatible reports whether the component ref is of a type
+// compatible with the component type name: whether its type has every
+// definition of name's (6.3.3). known is false when name is no component
+// type or ref's type cannot be told.
+func componentCompatible(env runtime.Scope, name string, ref *runtime.ComponentRef) (compatible, known bool) {
+	if ref == nil || ref.TypeName == "" || name == "" {
+		return false, false
+	}
+	root := runtime.RootScope(env)
+	want, ok := componentDefinitions(root, moduleNameFromEnv(env), name)
+	if !ok {
+		return false, false
+	}
+	if name == ref.TypeName {
+		return true, true
+	}
+	have, ok := componentDefinitions(root, ref.Module, ref.TypeName)
+	if !ok {
+		return false, false
+	}
+	for def, decl := range want {
+		if have[def] != decl {
+			return false, true
+		}
+	}
+	return true, true
 }
 
 // portIncompatibleWith returns a port of the component type want, as
@@ -136,4 +165,30 @@ func senderRedirectError(r *syntax.RedirectExpr, msg runtime.PortMessage, env ru
 		}
 	}
 	return nil
+}
+
+// createHostError is the error of the create operation n naming a host
+// the component cannot be deployed on (21.3.1): every component runs on
+// the local host, so any host but that one. nil when n names none.
+func createHostError(n *syntax.CallExpr, env runtime.Scope) runtime.Object {
+	if n.Args == nil || len(n.Args.List) < 2 || isNotUsed(n.Args.List[1]) {
+		return nil
+	}
+	v := eval(n.Args.List[1], env)
+	if runtime.IsError(v) {
+		return v
+	}
+	s, ok := v.(*runtime.String)
+	if !ok {
+		return nil
+	}
+	host := strings.ToLower(s.String())
+	switch host {
+	case "", "localhost", "127.0.0.1", "::1":
+		return nil
+	}
+	if local, err := os.Hostname(); err == nil && strings.EqualFold(local, host) {
+		return nil
+	}
+	return runtime.Errorf("the component cannot be deployed on host %q: components run on the local host only (ETSI 21.3.1)", s.String())
 }

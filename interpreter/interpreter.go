@@ -1742,6 +1742,9 @@ func eval(n syntax.Node, env runtime.Scope) runtime.Object {
 									}
 								}
 							}
+							if err := createHostError(n, env); err != nil {
+								return err
+							}
 							return createComponent(td.Name, typeModule(td), name, n, env)
 						}
 						if ref, ok := recv.(*runtime.ComponentRef); ok {
@@ -13122,6 +13125,9 @@ func evalComponentMethod(ref *runtime.ComponentRef, op string, n *syntax.CallExp
 				}
 			}
 		}
+		if err := createHostError(n, env); err != nil {
+			return err, true
+		}
 		return createComponent(ref.TypeName, ref.Module, name, n, env), true
 	}
 	return nil, false
@@ -18577,8 +18583,14 @@ func fromAddrMatch(sender runtime.Object, addr syntax.Expr, env runtime.Scope) (
 	}
 	// `from P.address:(20..40)` - the address-type qualifier carries
 	// no semantic information at this point; the range template is
-	// in Y.
+	// in Y. `from CT:?` matches a component of a type compatible with
+	// CT only (6.2.11, 6.3.3).
 	if b, ok := addr.(*syntax.BinaryExpr); ok && b.Op != nil && b.Op.Kind() == syntax.COLON {
+		if ref, ok := sender.(*runtime.ComponentRef); ok {
+			if compatible, known := componentCompatible(env, syntax.Name(b.X), ref); known && !compatible {
+				return false, nil
+			}
+		}
 		addr = b.Y
 	}
 	tmpl := eval(addr, env)

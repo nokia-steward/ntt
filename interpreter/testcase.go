@@ -2387,6 +2387,20 @@ func (m *moduleInit) evalDef(i int) *runtime.Error {
 			m.implicitOmitTemplate(t, override)
 		}
 	}
+	// So does a constant (10, 27.7).
+	if vd, ok := d.Def.(*syntax.ValueDecl); ok && vd.KindTok != nil && vd.KindTok.Kind() == syntax.CONST {
+		if opt, _ := optionalAttr(vd.With, fd.scopes); strings.EqualFold(opt, "implicit omit") {
+			td := typeDescOfSpec(vd.Type, m.env)
+			for _, decl := range vd.Decls {
+				if decl == nil || decl.Name == nil {
+					continue
+				}
+				if v, ok := m.env.Get(syntax.Name(decl.Name)); ok && !isThunk(v) {
+					m.env.Set(syntax.Name(decl.Name), withImplicitOmit(v, td, m.env, 0, omitMode{}))
+				}
+			}
+		}
+	}
 	// The type descriptor is bound by its name too, so attribute
 	// lookups like `MyType.encode` keep working.
 	if isTypeDecl(d.Def) {

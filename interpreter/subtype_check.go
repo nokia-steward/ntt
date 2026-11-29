@@ -19,7 +19,7 @@ func subtypeError(typeName string, v runtime.Object, template, partial bool, env
 		return nil
 	}
 	td := lookupTypeDesc(typeName, env)
-	if td == nil || (!template && !completelyInitialised(v, td, env)) {
+	if !restricted(td, env) || (!template && !partial && !completelyInitialised(v, td, env)) {
 		return nil
 	}
 	for depth := 0; td != nil && depth < 8; depth++ {
@@ -54,6 +54,25 @@ func subtypeError(typeName string, v runtime.Object, template, partial bool, env
 		td = lookupTypeDesc(td.Underlying, home)
 	}
 	return nil
+}
+
+// restricted reports whether td, or a type it is a subtype of, has a
+// list, range, pattern or length subtyping.
+func restricted(td *runtime.TypeDesc, env runtime.Scope) bool {
+	for depth := 0; td != nil && depth < 8; depth++ {
+		if td.Constraint != nil || td.Length != nil || listSpecLength(td.Spec) != nil {
+			return true
+		}
+		if td.Underlying == "" || td.Underlying == td.Name {
+			return false
+		}
+		home := td.Home
+		if home == nil {
+			home = env
+		}
+		td = lookupTypeDesc(td.Underlying, home)
+	}
+	return false
 }
 
 // inValueList reports whether v is matched by an entry of the list,
