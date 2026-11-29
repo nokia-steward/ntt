@@ -17191,6 +17191,11 @@ func evalPresencePred(name string, n *syntax.CallExpr, env runtime.Scope) runtim
 		// isvalue is false (ETSI 7.1.8.3). `null` is a bona fide
 		// value and stays true.
 		present = present && builtins.IsConcreteValue(val)
+		// Nor is a record or set a field of which was never given a
+		// value: it is not completely initialised.
+		if _, ok := val.(*runtime.Record); ok && present && isReference(n.Args.List[0]) {
+			present = completelyInitialised(val, lvalueTypeDesc(n.Args.List[0], env), env)
+		}
 	}
 	return runtime.NewBool(present)
 }
