@@ -317,6 +317,13 @@ func eval(n syntax.Node, env runtime.Scope) runtime.Object {
 				src, refs := expandPatternRefSpans(raw, env)
 				return &runtime.String{Value: []rune(src), IsPattern: true, NoCase: nocase, PatternComplex: complex, Refs: refs}
 			}
+			// `pattern c_value & mw_template`: the operands are pattern
+			// text, the characters of a value metacharacters too (B.1.5.0).
+			if raw, ok := patternConcatSource(n.X, env); ok {
+				complex := patternHasComplexMechanism(raw)
+				src, refs := expandPatternRefSpans(raw, env)
+				return &runtime.String{Value: []rune(src), IsPattern: true, NoCase: nocase, PatternComplex: complex, Refs: refs}
+			}
 			v := eval(n.X, env)
 			if runtime.IsError(v) {
 				return v
@@ -2430,7 +2437,7 @@ func resolvePatternRef(ident string, env runtime.Scope) (string, bool) {
 	if ident == "" {
 		return "", false
 	}
-	obj, ok := env.Get(ident)
+	obj, ok := patternRefObject(ident, env)
 	if !ok || obj == nil {
 		return "", false
 	}
@@ -2443,6 +2450,53 @@ func resolvePatternRef(ident string, env runtime.Scope) (string, bool) {
 		}
 	}
 	return "", false
+}
+
+// patternConcatSource is the pattern text of e, a concatenation of
+// string literals, character string values and pattern templates, or
+// false when e is no concatenation or one of something else.
+func patternConcatSource(e syntax.Expr, env runtime.Scope) (string, bool) {
+	b, ok := e.(*syntax.BinaryExpr)
+	if !ok || b.Op == nil || b.Op.Kind() != syntax.CONCAT {
+		return "", false
+	}
+	var part func(e syntax.Expr) (string, bool)
+	part = func(e syntax.Expr) (string, bool) {
+		if b, ok := e.(*syntax.BinaryExpr); ok && b.Op != nil && b.Op.Kind() == syntax.CONCAT {
+			l, ok := part(b.X)
+			if !ok {
+				return "", false
+			}
+			r, ok := part(b.Y)
+			return l + r, ok
+		}
+		if lit, ok := e.(*syntax.ValueLiteral); ok && lit.Tok != nil && lit.Tok.Kind() == syntax.STRING {
+			return unquotePatternLiteral(lit.Tok.String()), true
+		}
+		if s, ok := forceThunk(eval(e, env)).(*runtime.String); ok && s != nil {
+			return string(s.Value), true
+		}
+		return "", false
+	}
+	return part(b)
+}
+
+// patternRefObject is what the reference ident of a pattern stands for:
+// a definition, or a field of one, `c_rec.f` (B.1.5.2).
+func patternRefObject(ident string, env runtime.Scope) (runtime.Object, bool) {
+	if obj, ok := env.Get(ident); ok || !strings.Contains(ident, ".") {
+		return obj, ok
+	}
+	parts := strings.Split(ident, ".")
+	var e syntax.Expr = &syntax.Ident{Tok: nameTok(strings.TrimSpace(parts[0]))}
+	for _, p := range parts[1:] {
+		e = &syntax.SelectorExpr{X: e, Sel: &syntax.Ident{Tok: nameTok(strings.TrimSpace(p))}}
+	}
+	v := eval(e, env)
+	if v == nil || runtime.IsError(v) || v == runtime.Undefined {
+		return nil, false
+	}
+	return v, true
 }
 
 // resolveCharSetRef is what \N{ident} stands for (B.1.5.4): a single
@@ -2458,7 +2512,7 @@ func resolveCharSetRef(ident string, inSet bool, env runtime.Scope) (string, boo
 		}
 		return "?", true
 	}
-	obj, ok := env.Get(ident)
+	obj, ok := patternRefObject(ident, env)
 	if !ok || obj == nil {
 		return "", false
 	}
