@@ -1361,20 +1361,33 @@ func matchRecordOfPerm(vals, pats []runtime.Object) bool {
 		return false
 	}
 	if pl, ok := head.(*runtime.List); ok && pl.ListType == runtime.PERMUTATION {
+		// The values a `*` inside takes are soaked up: any number, or
+		// for `* length(n..m)` n to m of them (B.1.3.3 note 2).
 		var fixed []runtime.Object
-		hasStar := false
+		minTake, maxTake := 0, 0
 		for _, e := range pl.Elements {
+			if lo, hi, ok := boundedStar(e); ok {
+				minTake += lo
+				if hi == -1 || maxTake == -1 {
+					maxTake = -1
+				} else {
+					maxTake += hi
+				}
+				continue
+			}
 			if isStarElem(e) {
-				hasStar = true
+				maxTake = -1
 				continue
 			}
 			fixed = append(fixed, e)
 		}
-		maxTake := len(fixed)
-		if hasStar {
+		minTake += len(fixed)
+		if maxTake == -1 {
 			maxTake = len(vals)
+		} else {
+			maxTake += len(fixed)
 		}
-		for take := len(fixed); take <= maxTake && take <= len(vals); take++ {
+		for take := minTake; take <= maxTake && take <= len(vals); take++ {
 			if permBijection(vals[:take], fixed) && matchRecordOfPerm(vals[take:], rest) {
 				return true
 			}

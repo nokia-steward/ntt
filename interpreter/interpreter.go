@@ -8562,8 +8562,12 @@ func withImplicitOmit(val runtime.Object, td *runtime.TypeDesc, env runtime.Scop
 			if i < 0 || i >= len(out.Elements) {
 				// A value list that ends before the field: the
 				// fields after it are written positionally too.
-				if f.Optional != nil && i < 0 && len(out.FieldNames) == len(out.Elements) && mod.fillAbsent(depth) {
+				switch {
+				case f.Optional == nil || !mod.fillAbsent(depth):
+				case i < 0 && len(out.FieldNames) == len(out.Elements):
 					out.FieldNames = append(out.FieldNames, name)
+					out.Elements = append(out.Elements, runtime.Omit)
+				case i == len(out.Elements):
 					out.Elements = append(out.Elements, runtime.Omit)
 				}
 				continue
@@ -9604,8 +9608,9 @@ func recordOwnAttrs(env runtime.Scope, name string, attrs map[string][]string) {
 }
 
 // applyOwnImplicitOmit sets to omit the optional fields, at any depth, not
-// given a value of the variable lx is rooted at, when its own with clause
-// gives it the optional attribute "implicit omit" (27.7: "recursive
+// given a value of the variable lx is rooted at, when its own with clause,
+// or with none of its own the scope's, gives the optional attribute
+// "implicit omit" (27.7: "recursive
 // procedure is applied to their optional fields after each assignment or
 // usage as out or inout actual parameter").
 func applyOwnImplicitOmit(lx syntax.Expr, env runtime.Scope) {
@@ -9625,6 +9630,15 @@ func applyOwnImplicitOmit(lx syntax.Expr, env runtime.Scope) {
 		return
 	}
 	vals, ok := ownDefAttr(env, root.String(), "optional")
+	if !ok {
+		// The scope's: the testcase's, function's or module's in which
+		// the assignment is (6.2.1.1, 27.7).
+		if a, found := env.Get(activeAttrsKey); found {
+			if td, isTD := a.(*runtime.TypeDesc); isTD {
+				vals, ok = td.Lookup("optional")
+			}
+		}
+	}
 	if !ok || len(vals) == 0 || !strings.EqualFold(strings.TrimSpace(vals[len(vals)-1]), "implicit omit") {
 		return
 	}
