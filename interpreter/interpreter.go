@@ -1477,6 +1477,14 @@ func eval(n syntax.Node, env runtime.Scope) runtime.Object {
 			Isolated: n.RunsOn == nil && n.Mtc == nil && n.System == nil &&
 				n.KindTok.Kind() != syntax.TESTCASE,
 		}
+		if n.KindTok.Kind() != syntax.TESTCASE {
+			if n.Mtc != nil {
+				f.Mtc = syntax.Name(n.Mtc.Comp)
+			}
+			if n.System != nil {
+				f.System = syntax.Name(n.System.Comp)
+			}
+		}
 		if n.KindTok.Kind() == syntax.ALTSTEP {
 			f.IsAltstep = true
 			f.Kind = "altstep"
@@ -10623,6 +10631,9 @@ func applyFunctionStopped(fn *runtime.Function, args []runtime.Object) (runtime.
 		return applyExternalFunction(fn, args)
 	}
 	fenv := bindFunctionParams(fn, args)
+	if err := interfaceClauseError(fn, fenv); err != nil {
+		return err, fenv, false
+	}
 	var raw runtime.Object
 	if runtime.TLActive() && fn.Name != "" {
 		if lexec := tlExec(fenv); lexec != nil {

@@ -1642,6 +1642,10 @@ type Function struct {
 	// it sees no component's variables, so nothing it does can change the
 	// value an `in` parameter was given, other than writing the parameter.
 	Isolated bool
+
+	// Mtc and System are the component types of the function's or
+	// altstep's mtc and system clauses, names in Module, or "".
+	Mtc, System string
 }
 
 func (f *Function) Type() ObjectType { return FUNCTION }

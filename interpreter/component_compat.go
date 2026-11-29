@@ -1,6 +1,8 @@
 package interpreter
 
 import (
+	"strings"
+
 	"github.com/nokia/ntt/runtime"
 	"github.com/nokia/ntt/ttcn3/syntax"
 )
@@ -45,6 +47,53 @@ func componentDefinitions(root runtime.Scope, module, name string) (map[string]s
 	}
 	walk(module, name, map[*syntax.BlockStmt]bool{})
 	return defs, found
+}
+
+// portIncompatibleWith returns a port of the component type want, as
+// wantModule sees it, that the component type have of haveModule lacks,
+// or "" when have is mtc- or system-compatible with want, which looks at
+// port definitions only (6.3.3), or either type cannot be told.
+func portIncompatibleWith(root runtime.Scope, wantModule, want, haveModule, have string) string {
+	if want == "" || have == "" || (want == have && wantModule == haveModule) {
+		return ""
+	}
+	wantDefs, ok := componentDefinitions(root, wantModule, want)
+	if !ok {
+		return ""
+	}
+	haveDefs, ok := componentDefinitions(root, haveModule, have)
+	if !ok {
+		return ""
+	}
+	for name, decl := range wantDefs {
+		if strings.HasPrefix(decl, "port ") && haveDefs[name] != decl {
+			return name
+		}
+	}
+	return ""
+}
+
+// interfaceClauseError is the error of calling fn, declared with an mtc
+// or a system clause, in a testcase whose MTC or test system interface
+// is of a component type not compatible with the clause's (6.3.3,
+// 16.1.0). nil when there is none.
+func interfaceClauseError(fn *runtime.Function, env runtime.Scope) runtime.Object {
+	if fn.Mtc == "" && fn.System == "" {
+		return nil
+	}
+	exec := runtime.FindTestcaseExec(env)
+	if exec == nil {
+		return nil
+	}
+	module, mtc, system := exec.InterfaceTypes()
+	root := runtime.RootScope(env)
+	if name := portIncompatibleWith(root, fn.Module, fn.Mtc, module, mtc); name != "" {
+		return runtime.Errorf("%s %s requires an mtc of type %s; the MTC, of type %s, has no port %s (ETSI 6.3.3)", fn.Kind, fn.Name, fn.Mtc, mtc, name)
+	}
+	if name := portIncompatibleWith(root, fn.Module, fn.System, module, system); name != "" {
+		return runtime.Errorf("%s %s requires a system of type %s; the test system interface, of type %s, has no port %s (ETSI 6.3.3)", fn.Kind, fn.Name, fn.System, system, name)
+	}
+	return nil
 }
 
 // senderRedirectError is the error of the sender redirect of r storing

@@ -80,6 +80,10 @@ type TestcaseExec struct {
 	// system interface is a component of its own, not the MTC's ports.
 	hasSystem bool
 
+	// mtcType and systemType are the component types of the MTC and of
+	// the test system interface, names in interfaceModule (16.3).
+	interfaceModule, mtcType, systemType string
+
 	// deterministicClock, when set, makes strict execution advance the
 	// per-testcase virtual clock to a timer's deadline (firing it
 	// instantly) instead of sleeping real wall-clock time. Timer expiry
@@ -1912,8 +1916,8 @@ func (t *TestcaseExec) ReceiveLock() { t.recvMu.Lock() }
 // ReceiveUnlock releases the receive critical-section mutex.
 func (t *TestcaseExec) ReceiveUnlock() { t.recvMu.Unlock() }
 
-// PeekKind returns the first envelope of the given kind on the port
-// without removing it, or (zero, false) when none is queued.
+// PeekKind returns the port's envelope of the given kind that an
+// operation sees (topOfKind) without removing it, or (zero, false).
 func (t *TestcaseExec) PeekKind(port string, kind PortMsgKind) (PortMessage, bool) {
 	return t.PeekKindLimited(port, kind, -1)
 }
@@ -1929,17 +1933,31 @@ func (t *TestcaseExec) PeekKindLimited(port string, kind PortMsgKind, limit int)
 	if limit = t.visibleLocked(port, limit); limit >= 0 && limit < len(q) {
 		q = q[:limit]
 	}
-	for _, m := range q {
-		if m.Kind == kind {
-			return m, true
-		}
+	if i := topOfKind(q, len(q), kind); i >= 0 {
+		return q[i], true
 	}
 	return PortMessage{}, false
 }
 
-// DequeueKind removes and returns the first envelope of the given kind
-// on the port, stepping over other-kind entries. Used by the
-// procedure receive operations (getcall / getreply / catch).
+// topOfKind is the index of the entry of the given kind among q's first
+// hi that an operation on it sees, or -1. Calls, replies and exceptions
+// share a queue, and getcall, getreply and catch look at its top one only
+// (22.3); a message operation steps over them.
+func topOfKind(q []PortMessage, hi int, kind PortMsgKind) int {
+	for i := 0; i < hi; i++ {
+		switch {
+		case q[i].Kind == kind:
+			return i
+		case kind != MsgMessage && q[i].Kind != MsgMessage:
+			return -1
+		}
+	}
+	return -1
+}
+
+// DequeueKind removes and returns the port's envelope of the given kind
+// that an operation sees (topOfKind). Used by the procedure receive
+// operations (getcall / getreply / catch).
 func (t *TestcaseExec) DequeueKind(port string, kind PortMsgKind) (PortMessage, bool) {
 	return t.DequeueKindLimited(port, kind, -1)
 }
@@ -1954,12 +1972,10 @@ func (t *TestcaseExec) DequeueKindLimited(port string, kind PortMsgKind, limit i
 	if limit = t.visibleLocked(port, limit); limit >= 0 && limit < hi {
 		hi = limit
 	}
-	for i := 0; i < hi; i++ {
-		if q[i].Kind == kind {
-			m := q[i]
-			t.removeLocked(port, i)
-			return m, true
-		}
+	if i := topOfKind(q, hi, kind); i >= 0 {
+		m := q[i]
+		t.removeLocked(port, i)
+		return m, true
 	}
 	return PortMessage{}, false
 }
@@ -2447,6 +2463,25 @@ func (t *TestcaseExec) SetSystemClause(has bool) {
 	t.mu.Lock()
 	t.hasSystem = has
 	t.mu.Unlock()
+}
+
+// SetInterfaceTypes records the component types of the MTC and of the
+// test system interface, names in module. Without a system clause the
+// test system interface is of the MTC's type.
+func (t *TestcaseExec) SetInterfaceTypes(module, mtc, system string) {
+	if system == "" {
+		system = mtc
+	}
+	t.mu.Lock()
+	t.interfaceModule, t.mtcType, t.systemType = module, mtc, system
+	t.mu.Unlock()
+}
+
+// InterfaceTypes returns what SetInterfaceTypes recorded.
+func (t *TestcaseExec) InterfaceTypes() (module, mtc, system string) {
+	t.mu.Lock()
+	defer t.mu.Unlock()
+	return t.interfaceModule, t.mtcType, t.systemType
 }
 
 // systemClause reports whether the testcase has a system clause.

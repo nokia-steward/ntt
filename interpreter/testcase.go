@@ -503,6 +503,13 @@ func runTestcaseIn(env runtime.Scope, exec *runtime.TestcaseExec, trees []*ttcn3
 	mtcRef := newComponentRef(mtcTypeName, "", "", tcEnv)
 	exec.SetMTCID(mtcRef.ID)
 	exec.SetSystemClause(tcNode != nil && tcNode.System != nil)
+	if tcNode != nil && tcNode.RunsOn != nil {
+		systemType := ""
+		if tcNode.System != nil {
+			systemType = syntax.Name(tcNode.System.Comp)
+		}
+		exec.SetInterfaceTypes(moduleNameFromEnv(tcEnv), mtcTypeName, systemType)
+	}
 	// Engage the cooperative scheduler now that the MTC id is known (it is
 	// the root participant that holds the token first).
 	if opts.DeterministicScheduler {
