@@ -61,7 +61,10 @@ func (a *Analyzer) checkMatchingFormRules(tree *ttcn3.Tree, mod *syntax.Module) 
 				if x.Args != nil && len(x.Args.List) > 4 {
 					add(x, "quadruple-arity", fmt.Sprintf("%s: a quadruple denotes a single character, four numbers (ETSI 6.1.1)", sourceText(x)))
 				}
+			case "encvalue", "encvalue_unichar":
+				checkEncvalueOperand(x, add)
 			case "encvalue_o":
+				checkEncvalueOperand(x, add)
 				if x.Args != nil && len(x.Args.List) > 1 {
 					if k := literalKind(unparen(x.Args.List[1])); k != "" && k != "charstring" {
 						add(x.Args.List[1], "codec-arg-type", fmt.Sprintf("the encoding_info %s of encvalue_o is a universal charstring (ETSI C.5.5)", sourceText(x.Args.List[1])))
@@ -70,6 +73,12 @@ func (a *Analyzer) checkMatchingFormRules(tree *ttcn3.Tree, mod *syntax.Module) 
 			case "decvalue_o":
 				if x.Args != nil && len(x.Args.List) == 1 {
 					add(x, "codec-arg-missing", "decvalue_o has its decoded_value parameter (ETSI C.5.6)")
+				}
+			case "rnd":
+				if x.Args != nil && len(x.Args.List) == 1 {
+					if k := literalKind(unparen(x.Args.List[0])); k != "" && k != "float" {
+						add(x.Args.List[0], "rnd-seed-type", fmt.Sprintf("the seed %s of rnd is a float (ETSI C.6.1)", sourceText(x.Args.List[0])))
+					}
 				}
 			}
 		case *syntax.ValueLiteral:
@@ -82,6 +91,10 @@ func (a *Analyzer) checkMatchingFormRules(tree *ttcn3.Tree, mod *syntax.Module) 
 			}
 		case *syntax.StructTypeDecl:
 			checkWithFieldRefs(x, add)
+		case *syntax.SubTypeDecl:
+			if x.Field != nil && x.Field.Type != nil && hasDecodedRef(x.Field.Type) {
+				add(x.Field.Type, "decoded-ref-in-type", "a decoded field reference is no type reference (ETSI A.1.6.8.3)")
+			}
 		}
 		return true
 	})
@@ -236,6 +249,35 @@ func definitionNamed(tree *ttcn3.Tree, name string) (syntax.Node, int) {
 		return true
 	})
 	return def, n
+}
+
+// checkEncvalueOperand reports an encvalue call encoding an untyped
+// compound value: its type is not known (C.5).
+func checkEncvalueOperand(c *syntax.CallExpr, add func(syntax.Node, string, string)) {
+	if c.Args == nil || len(c.Args.List) == 0 {
+		return
+	}
+	if cl, ok := c.Args.List[0].(*syntax.CompositeLiteral); ok {
+		add(cl, "codec-operand-untyped", fmt.Sprintf("%s encodes %s, of a type not known: the type of an in-line template is given (ETSI C.5)", syntax.Name(c.Fun), sourceText(cl)))
+	}
+}
+
+// hasDecodedRef reports whether the type reference t holds a decoded
+// field reference, `PDU.payload=>Inner`.
+func hasDecodedRef(t syntax.Node) bool {
+	found := false
+	syntax.Inspect(t, func(n syntax.Node) bool {
+		switch x := n.(type) {
+		case *syntax.BinaryExpr:
+			if x.Op != nil && x.Op.Kind() == syntax.DECODE {
+				found = true
+			}
+		case *syntax.DecodedExpr:
+			found = true
+		}
+		return !found
+	})
+	return found
 }
 
 // moduleImportsAny reports whether a module of tree imports.

@@ -28,6 +28,7 @@ package semantic
 
 import (
 	"fmt"
+	"regexp"
 	"strings"
 	"unicode"
 
@@ -94,12 +95,46 @@ func (m typeModel) checkBasicSubtypeDecl(f *syntax.Field, add func(syntax.Node, 
 		}
 		others = append(others, e)
 		m.checkListEntry(f, root.kind, e, add)
+		if p, ok := e.(*syntax.PatternExpr); ok {
+			m.checkPatternConstants(f, p, add)
+		}
 	}
 	if isCharKind(root.kind) && len(ranges) > 0 && len(others) > 0 && !m.anyTypeRef(others) {
 		add(others[0], "subtype-char-mixed", fmt.Sprintf(
 			"subtype %s: a %s subtype mixes ranges with %s (ETSI 6.1.2.6.1)", f.Name, root.kind, sourceText(others[0])))
 	}
 	m.checkPatternInParent(f, t, add)
+}
+
+// patternRef is a reference {name} of a pattern.
+var patternRef = regexp.MustCompile(`\{\s*([A-Za-z][A-Za-z0-9_]*)\s*\}`)
+
+// checkPatternConstants reports a constant the pattern of the subtype f
+// refers to that a function call of the module initialises: the values
+// of a subtype are known statically (6.1.2.5).
+func (m typeModel) checkPatternConstants(f *syntax.Field, p *syntax.PatternExpr, add func(syntax.Node, string, string)) {
+	lit, ok := p.X.(*syntax.ValueLiteral)
+	if !ok || lit.Tok == nil || lit.Tok.Kind() != syntax.STRING {
+		return
+	}
+	funcs := map[string]bool{}
+	syntax.Inspect(m.tree.Root, func(n syntax.Node) bool {
+		if fd, ok := n.(*syntax.FuncDecl); ok && fd.Name != nil {
+			funcs[fd.Name.String()] = true
+		}
+		return true
+	})
+	for _, sm := range patternRef.FindAllStringSubmatch(lit.Tok.String(), -1) {
+		def, n := definitionNamed(m.tree, sm[1])
+		d, ok := def.(*syntax.Declarator)
+		if n != 1 || !ok || d.Value == nil {
+			continue
+		}
+		if call := nonStaticCall(d.Value, funcs); call != "" {
+			add(p, "subtype-pattern-not-static", fmt.Sprintf(
+				"subtype %s: the pattern refers to %s, which %s initialises at run time (ETSI 6.1.2.5)", f.Name, sm[1], call))
+		}
+	}
 }
 
 // hasLength reports whether a type of the root kind can have a length

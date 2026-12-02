@@ -131,6 +131,21 @@ func (m typeModel) checkCatch(c *syntax.CallExpr, r *syntax.RedirectExpr, add fu
 		add(c, "catch-signature-not-out", fmt.Sprintf(
 			"%s is in no out or inout list of the port type %s (ETSI 22.3.6 b)", sig.Name, pt.Name))
 	}
+	if r != nil && r.ValueTok != nil {
+		for _, v := range redirectList(r.Value) {
+			b, ok := v.(*syntax.BinaryExpr)
+			if !ok || b.Op == nil || b.Op.Kind() != syntax.ASSIGN {
+				continue
+			}
+			de, ok := b.Y.(*syntax.DecodedExpr)
+			if !ok {
+				continue
+			}
+			if dm := fieldTemplate(c.Args.List[1], syntax.Name(de.X)); dm != nil {
+				m.checkDecodedTarget(b.X, dm, add)
+			}
+		}
+	}
 	exc, ok := m.exceptionRoot(c.Args.List[1])
 	if !ok || !exc.primitive() || sig.Exception == nil {
 		return
@@ -222,6 +237,9 @@ func (m typeModel) checkParamRedirect(c *syntax.CallExpr, r *syntax.RedirectExpr
 			name := syntax.Name(b.Y)
 			if de, ok := b.Y.(*syntax.DecodedExpr); ok {
 				name = syntax.Name(de.X)
+				if dm := paramTemplate(sig, c.Args.List[0], name); dm != nil {
+					m.checkDecodedTarget(b.X, dm, add)
+				}
 			}
 			if name != "" && !hasParam(sig, name) {
 				add(b.Y, "param-redirect-unknown", fmt.Sprintf("%s is not a parameter of the signature %s (ETSI 22.3.2 c)", name, sig.Name))
@@ -246,6 +264,97 @@ func (m typeModel) checkParamRedirect(c *syntax.CallExpr, r *syntax.RedirectExpr
 			add(id, "param-redirect-type", fmt.Sprintf(
 				"the parameter %s of %s, of %s, is redirected to %s, a variable of %s (ETSI 22.3.2)", pars[i].Name, sig.Name, p.kind, id, v.kind))
 		}
+	}
+}
+
+// paramTemplate is the decmatch template the template arg of the
+// signature sig gives its parameter name, or nil.
+func paramTemplate(sig *syntax.SignatureDecl, arg syntax.Expr, name string) *syntax.DecmatchExpr {
+	if ve, ok := arg.(*syntax.ValueExpr); ok {
+		arg = ve.X
+	}
+	b, ok := arg.(*syntax.BinaryExpr)
+	if !ok || b.Op == nil || b.Op.Kind() != syntax.COLON {
+		return nil
+	}
+	cl, ok := b.Y.(*syntax.CompositeLiteral)
+	if !ok || sig.Params == nil {
+		return nil
+	}
+	for i, p := range sig.Params.List {
+		if p == nil || p.Name == nil || p.Name.String() != name {
+			continue
+		}
+		if len(cl.List) > 0 && isAssignNotation(cl.List[0]) {
+			return fieldTemplate(b, name)
+		}
+		if i < len(cl.List) {
+			dm, _ := cl.List[i].(*syntax.DecmatchExpr)
+			return dm
+		}
+	}
+	return nil
+}
+
+// fieldTemplate is the decmatch template the template `T:{...}` gives its
+// field name in assignment notation, or nil.
+func fieldTemplate(e syntax.Expr, name string) *syntax.DecmatchExpr {
+	if b, ok := e.(*syntax.BinaryExpr); ok && b.Op != nil && b.Op.Kind() == syntax.COLON {
+		e = b.Y
+	}
+	cl, ok := e.(*syntax.CompositeLiteral)
+	if !ok {
+		return nil
+	}
+	for _, x := range cl.List {
+		b, ok := x.(*syntax.BinaryExpr)
+		if ok && b.Op != nil && b.Op.Kind() == syntax.ASSIGN && syntax.Name(b.X) == name {
+			dm, _ := b.Y.(*syntax.DecmatchExpr)
+			return dm
+		}
+	}
+	return nil
+}
+
+// checkDecodedTarget reports the variable v an implicitly decoded value
+// is stored into when its type is not compatible with that of the
+// decmatch template dm (22.3.2 m, 22.3.6 n).
+func (m typeModel) checkDecodedTarget(v syntax.Expr, dm *syntax.DecmatchExpr, add func(syntax.Node, string, string)) {
+	id, ok := v.(*syntax.Ident)
+	if !ok {
+		return
+	}
+	vr, ok := m.varRoot(id)
+	if !ok {
+		return
+	}
+	var dr rootType
+	switch x := dm.X.(type) {
+	case *syntax.BinaryExpr:
+		if x.Op == nil || x.Op.Kind() != syntax.COLON {
+			return
+		}
+		if dr, ok = m.typeRoot(m.tree, x.X, 0); !ok {
+			return
+		}
+	case *syntax.Ident:
+		defs := m.tree.LookupWithDB(x, m.db)
+		if len(defs) != 1 {
+			return
+		}
+		td, ok := defs[0].Node.(*syntax.TemplateDecl)
+		if !ok || td.Type == nil {
+			return
+		}
+		if dr, ok = m.typeRoot(defs[0].Tree, td.Type, 0); !ok {
+			return
+		}
+	default:
+		return
+	}
+	if !m.compatible(vr, dr, 0) {
+		add(v, "decoded-target-type", fmt.Sprintf(
+			"%s, of %s, stores what decmatch decodes into %s: the types are not compatible (ETSI 22.3.2 m, 22.3.6 n)", id, vr.kind, dr.kind))
 	}
 }
 

@@ -210,6 +210,7 @@ func (a *Analyzer) Analyze(tree *ttcn3.Tree) []Diagnostic {
 		out = append(out, a.checkEnumValueListRules(mod)...)
 		out = append(out, a.checkReturnValueRules(tree, mod)...)
 		out = append(out, a.checkMatchingFormRules(tree, mod)...)
+		out = append(out, a.checkTypeRecursionRules(tree, mod)...)
 		out = append(out, a.checkSignatureTemplateInitRules(tree, mod)...)
 		out = append(out, a.checkRedirectTargetRules(tree, mod)...)
 		out = append(out, a.checkTemplateDataTypeRules(tree, mod)...)
