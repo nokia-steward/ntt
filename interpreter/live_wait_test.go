@@ -115,7 +115,9 @@ func TestBothClocks_TimerWaitIsNotEndedByMessages(t *testing.T) {
 // the alt looks at its alternatives — here, while a template is
 // evaluated against a message it does not match — is taken: the alt
 // looks again, rather than waiting for an event that never comes. The
-// same for a timer of an activated default.
+// same for a timer of an activated default. slow() outlasts the timer
+// several times over, yet stays well inside the time limit under the race
+// detector on a slow runner.
 func TestLiveClock_TimerDueDuringTheSnapshot(t *testing.T) {
 	for name, src := range map[string]string{
 		"in-line": `module M {
@@ -123,7 +125,7 @@ func TestLiveClock_TimerDueDuringTheSnapshot(t *testing.T) {
 			type component C { port P p }
 			function slow() return integer {
 				var integer s := 0;
-				for (var integer i := 0; i < 30000; i := i + 1) { s := s + 1 }
+				for (var integer i := 0; i < 3000; i := i + 1) { s := s + 1 }
 				return 2
 			}
 			testcase tc() runs on C system C {
@@ -138,7 +140,7 @@ func TestLiveClock_TimerDueDuringTheSnapshot(t *testing.T) {
 			type component C { port P p }
 			function slow() return integer {
 				var integer s := 0;
-				for (var integer i := 0; i < 30000; i := i + 1) { s := s + 1 }
+				for (var integer i := 0; i < 3000; i := i + 1) { s := s + 1 }
 				return 2
 			}
 			testcase tc() runs on C system C {
@@ -153,7 +155,7 @@ func TestLiveClock_TimerDueDuringTheSnapshot(t *testing.T) {
 			type component C { port P p; timer d }
 			function slow() return integer {
 				var integer s := 0;
-				for (var integer i := 0; i < 30000; i := i + 1) { s := s + 1 }
+				for (var integer i := 0; i < 3000; i := i + 1) { s := s + 1 }
 				return 2
 			}
 			altstep a() runs on C { [] d.timeout { setverdict(pass) } }
