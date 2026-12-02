@@ -198,7 +198,8 @@ func (m typeModel) checkSubtypeValue(tree *ttcn3.Tree, t syntax.Expr, v syntax.E
 			return
 		}
 		if f.LengthConstraint != nil {
-			if _, ok := v.(*syntax.CompositeLiteral); ok {
+			switch v.(type) {
+			case *syntax.CompositeLiteral, *syntax.ValueLiteral:
 				m.checkValueLength(f, f.LengthConstraint, v, add)
 			}
 		}

@@ -15,6 +15,7 @@ package semantic
 
 import (
 	"fmt"
+	"math"
 	"strconv"
 	"strings"
 
@@ -292,7 +293,7 @@ func checkValueInBody(
 			Severity: SeverityError,
 			Message: fmt.Sprintf(
 				"value %s violates %q's constraint %s",
-				numericString(val), typeName, spec.describe()),
+				boundString(val), typeName, spec.describe()),
 			Node: be,
 			Span: syntax.SpanOf(be),
 		})
@@ -424,7 +425,7 @@ func checkValueDeclInit(vd *syntax.ValueDecl, tab map[string]valueSpec) []Diagno
 			Severity: SeverityError,
 			Message: fmt.Sprintf(
 				"value %s violates %q's constraint %s",
-				numericString(val), id.String(), spec.describe()),
+				boundString(val), id.String(), spec.describe()),
 			Node: dec,
 			Span: syntax.SpanOf(dec),
 		})
@@ -455,7 +456,7 @@ func checkElementConstraint(rhs syntax.Expr, spec valueSpec, typeName string) []
 			Severity: SeverityError,
 			Message: fmt.Sprintf(
 				"element %s violates %q's element constraint %s",
-				numericString(val), typeName, spec.describe()),
+				boundString(val), typeName, spec.describe()),
 			Node: elem,
 			Span: syntax.SpanOf(elem),
 		})
@@ -531,6 +532,17 @@ func (v valueSpec) includes(n float64) bool {
 	return false
 }
 
+// boundString is a range bound as written, infinity and -infinity too.
+func boundString(f float64) string {
+	switch {
+	case math.IsInf(f, 1):
+		return "infinity"
+	case math.IsInf(f, -1):
+		return "-infinity"
+	}
+	return numericString(f)
+}
+
 func (v valueSpec) describe() string {
 	var parts []string
 	if v.acceptsNaN {
@@ -539,11 +551,11 @@ func (v valueSpec) describe() string {
 	for _, r := range v.ranges {
 		lo := "-infinity"
 		if r.hasLo {
-			lo = numericString(r.lo)
+			lo = boundString(r.lo)
 		}
 		hi := "infinity"
 		if r.hasHi {
-			hi = numericString(r.hi)
+			hi = boundString(r.hi)
 		}
 		if r.loExc {
 			lo = "!" + lo
@@ -729,7 +741,9 @@ func parseValueConstraintWithRefs(pe *syntax.ParenExpr, base string) (valueSpec,
 			r.loExc = loExc
 			r.hiExc = hiExc
 			if isInfinityExpr(xExp) {
-				// open lower bound
+				// -infinity (open) or infinity, a bound all the same:
+				// either can be excluded (6.1.2.3).
+				r.hasLo, r.lo = true, infinityValue(xExp)
 			} else if lo, ok := numericValue(xExp); ok {
 				r.hasLo = true
 				r.lo = lo
@@ -737,7 +751,7 @@ func parseValueConstraintWithRefs(pe *syntax.ParenExpr, base string) (valueSpec,
 				return valueSpec{}, nil, false
 			}
 			if isInfinityExpr(yExp) {
-				// open upper bound
+				r.hasHi, r.hi = true, infinityValue(yExp)
 			} else if hi, ok := numericValue(yExp); ok {
 				r.hasHi = true
 				r.hi = hi
@@ -839,6 +853,9 @@ func numericLiteralValue(e syntax.Expr) (float64, string, bool) {
 		}
 		return 0, "", false
 	}
+	if isInfinityExpr(e) {
+		return infinityValue(e), "float", true
+	}
 	lit, ok := e.(*syntax.ValueLiteral)
 	if !ok || lit.Tok == nil {
 		return 0, "", false
@@ -863,6 +880,17 @@ func numericLiteralValue(e syntax.Expr) (float64, string, bool) {
 // isInfinityExpr returns true for the literal forms TTCN-3 uses to
 // denote unbounded range endpoints: `infinity`, `-infinity` and
 // `+infinity`.
+// infinityValue is the float e, infinity or -infinity, stands for.
+func infinityValue(e syntax.Expr) float64 {
+	if u, ok := e.(*syntax.UnaryExpr); ok && u.Op != nil && u.Op.Kind() == syntax.SUB {
+		return -infinityValue(u.X)
+	}
+	if u, ok := e.(*syntax.UnaryExpr); ok && u.Op != nil && u.Op.Kind() == syntax.ADD {
+		return infinityValue(u.X)
+	}
+	return math.Inf(1)
+}
+
 func isInfinityExpr(e syntax.Expr) bool {
 	switch x := e.(type) {
 	case *syntax.UnaryExpr:
