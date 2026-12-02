@@ -172,7 +172,8 @@ func (m typeModel) checkEnumTemplate(root rootType, call *syntax.CallExpr, add f
 			"%s has no associated value list to match (ETSI A.1.6.1.3)", name))
 		return
 	}
-	if call.Args == nil {
+	if call.Args == nil || len(call.Args.List) == 0 {
+		add(call, "enum-template-empty-list", fmt.Sprintf("%s: the list of integer templates of an enumerated value is not empty (ETSI B.1.2.10)", sourceText(call)))
 		return
 	}
 	for _, a := range call.Args.List {

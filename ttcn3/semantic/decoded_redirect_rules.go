@@ -154,6 +154,15 @@ func decodedFormatDiags(
 		return nil
 	}
 	first := pe.List[0]
+	if k := literalKind(unparen(first)); k != "" && k != "charstring" {
+		return []Diagnostic{{
+			Code:     "decoded-format-not-charstring",
+			Severity: SeverityError,
+			Message:  fmt.Sprintf("`@decoded(%s)`: the encoding format is a charstring, not %s (ETSI 22.2.2, 22.3.2, 22.3.4, 22.3.6)", sourceText(first), k),
+			Node:     de,
+			Span:     syntax.SpanOf(de),
+		}}
+	}
 	id, ok := first.(*syntax.Ident)
 	if !ok || id == nil || id.Tok == nil {
 		return nil

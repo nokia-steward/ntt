@@ -8,7 +8,10 @@
 //   - an anytype value names a type, not anytype itself (6.2.6);
 //   - a union value is written in assignment notation, not as a value
 //     list (6.2.5);
-//   - the index of index notation is an integer (6.2.3).
+//   - the index of index notation is an integer (6.2.3);
+//   - a literal is a value of its field's or definition's basic type, in
+//     field order in value list notation (6.2.1, 15.0 c);
+//   - a character string value is no list (B.1.3.1, B.1.3.2).
 //
 // Values in fields and elements are followed through their field types.
 // A record or set with embedded fields is not looked at.
@@ -37,7 +40,12 @@ func (a *Analyzer) checkAssignmentNotationRules(tree *ttcn3.Tree, mod *syntax.Mo
 				return true
 			}
 			for _, d := range x.Decls {
-				if d != nil && d.Value != nil && len(d.ArrayDef) == 0 {
+				// The literal a value is initialised with is
+				// type-incompatible-value's.
+				if d == nil {
+					continue
+				}
+				if _, ok := d.Value.(*syntax.CompositeLiteral); ok && len(d.ArrayDef) == 0 {
 					m.checkNotation(tree, x.Type, d.Value, 0, add)
 				}
 			}
@@ -53,8 +61,12 @@ func (a *Analyzer) checkAssignmentNotationRules(tree *ttcn3.Tree, mod *syntax.Mo
 
 // checkNotation checks the value v of the type t, of the tree tree.
 func (m typeModel) checkNotation(tree *ttcn3.Tree, t, v syntax.Expr, depth int, add func(syntax.Node, string, string)) {
+	if depth > 8 || tree == nil || t == nil {
+		return
+	}
 	cl, ok := v.(*syntax.CompositeLiteral)
-	if !ok || depth > 8 || tree == nil || t == nil {
+	if !ok {
+		m.checkLiteralFits(tree, t, v, add)
 		return
 	}
 	if sig := m.signatureNamed(tree, t); sig != nil {
@@ -71,6 +83,9 @@ func (m typeModel) checkNotation(tree *ttcn3.Tree, t, v syntax.Expr, depth int, 
 		return
 	}
 	switch root.kind {
+	case "charstring", "universal charstring":
+		add(cl, "notation-list-for-string", fmt.Sprintf(
+			"a %s value is no list: AnyElement and AnyElementsOrNone go into the string itself (ETSI B.1.3.1, B.1.3.2)", root.kind))
 	case "record", "set", "union":
 		st := root.decl
 		if st == nil || hasEmbedded(st) {
@@ -81,7 +96,20 @@ func (m typeModel) checkNotation(tree *ttcn3.Tree, t, v syntax.Expr, depth int, 
 				"a value of the union type %s is written in assignment notation, not as a value list (ETSI 6.2.5)", root.name))
 			return
 		}
-		for _, e := range cl.List {
+		positional := root.kind == "record" && len(cl.List) > 0 && !isAssignNotation(cl.List[0])
+		var fields []*syntax.Field
+		for _, f := range st.Fields {
+			if f != nil && f.Name != nil {
+				fields = append(fields, f)
+			}
+		}
+		for i, e := range cl.List {
+			if positional && i < len(fields) && len(fields[i].ArrayDef) == 0 {
+				if ft := typeSpecExpr(fields[i].Type); ft != nil {
+					m.checkNotation(root.tree, ft, e, depth+1, add)
+				}
+				continue
+			}
 			name, id, ok := assignedName(e)
 			if !ok {
 				continue
@@ -121,6 +149,20 @@ func (m typeModel) checkNotation(tree *ttcn3.Tree, t, v syntax.Expr, depth int, 
 			}
 		}
 	}
+}
+
+// checkLiteralFits reports the literal v when it is no value of the basic
+// type t.
+func (m typeModel) checkLiteralFits(tree *ttcn3.Tree, t, v syntax.Expr, add func(syntax.Node, string, string)) {
+	lit := literalKind(unparen(v))
+	if lit == "" || lit == "verdict" {
+		return
+	}
+	root, ok := m.typeRoot(tree, t, 0)
+	if !ok || !root.primitive() || literalOfKind(lit, root.kind) {
+		return
+	}
+	add(v, "literal-type-mismatch", fmt.Sprintf("%s is no value of %s (ETSI 6.2.1, 15.0 c)", sourceText(v), root.kind))
 }
 
 // assignedName is the name e assigns to in assignment notation,
