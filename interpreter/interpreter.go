@@ -5160,6 +5160,9 @@ func isDynamicTemplate(t *syntax.TemplateDecl, env runtime.Scope) bool {
 	if t.Modif != nil && t.Modif.String() == "@fuzzy" {
 		return true
 	}
+	if hasFuzzyField(t.Value) {
+		return true
+	}
 	a, ok := env.Get(activeAttrsKey)
 	if !ok {
 		return false
@@ -5170,6 +5173,34 @@ func isDynamicTemplate(t *syntax.TemplateDecl, env runtime.Scope) bool {
 	}
 	vals, _ := td.Lookup("template")
 	return len(vals) > 0 && vals[len(vals)-1] == "dynamic"
+}
+
+// hasFuzzyField reports whether the composite literal x, or one nested in
+// it, has a field assignment prefixed by @fuzzy, which is evaluated where
+// the field is used (6.2.1.0, 15.5). The template holding it is evaluated
+// at each use as a whole: its other fields are evaluated again with it,
+// which shows only when they have side effects.
+func hasFuzzyField(x syntax.Expr) bool {
+	c, ok := x.(*syntax.CompositeLiteral)
+	if !ok {
+		return false
+	}
+	for _, e := range c.List {
+		b, ok := e.(*syntax.BinaryExpr)
+		if !ok {
+			if hasFuzzyField(e) {
+				return true
+			}
+			continue
+		}
+		if b.Modif != nil && b.Modif.String() == "@fuzzy" {
+			return true
+		}
+		if b.Op != nil && b.Op.Kind() == syntax.ASSIGN && hasFuzzyField(b.Y) {
+			return true
+		}
+	}
+	return false
 }
 
 // bindDynamicTemplate binds a dynamic template as a fuzzy thunk, which
@@ -7252,9 +7283,26 @@ func functionScope(fn *runtime.Function) runtime.Scope {
 				}
 				return cur.Vars
 			}
+		} else if c, ok := controlComponentOf(fn.Env); ok {
+			home := fn.Home
+			if home == nil {
+				home = fn.Env
+			}
+			return c.vars.View(home)
 		}
 	}
 	return fn.Env
+}
+
+// controlComponentOf is the control component of the control part env
+// belongs to, when that is a module control function with runs on.
+func controlComponentOf(env runtime.Scope) (*controlComponent, bool) {
+	v, ok := env.Get(controlComponentKey)
+	if !ok {
+		return nil, false
+	}
+	c, ok := v.(*controlComponent)
+	return c, ok
 }
 
 // paramWritten reports whether body may write the variable name: assign to

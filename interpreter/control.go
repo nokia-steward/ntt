@@ -373,7 +373,14 @@ func ControlPartIsLoadBearing(trees []*ttcn3.Tree, module string) bool {
 // of module: module itself when it has one, else a module of trees whose
 // control part executes one of them; "" when there is none.
 func ControlModuleFor(trees []*ttcn3.Tree, module string) string {
-	if findControlPart(findModule(trees, module)) != nil {
+	if cp := findControlPart(findModule(trees, module)); cp != nil {
+		// A module control function another module's control part
+		// calls, `M.control(1)` (8.3), runs with the actuals it is given.
+		if cp.Name != nil {
+			if caller := controlCaller(trees, module); caller != "" {
+				return caller
+			}
+		}
 		return module
 	}
 	for _, t := range trees {
@@ -386,6 +393,40 @@ func ControlModuleFor(trees []*ttcn3.Tree, module string) string {
 				continue
 			}
 			if cp := findControlPart(m); cp != nil && executesFrom(trees, m, cp, module) {
+				return syntax.Name(m.Name)
+			}
+		}
+	}
+	return ""
+}
+
+// controlCaller names a module of trees whose control part calls the
+// module control function of module, `module.control(...)`; "" when
+// there is none.
+func controlCaller(trees []*ttcn3.Tree, module string) string {
+	for _, t := range trees {
+		if t == nil || t.Root == nil {
+			continue
+		}
+		for _, n := range t.Modules() {
+			m, ok := n.Node.(*syntax.Module)
+			if !ok || syntax.Name(m.Name) == module {
+				continue
+			}
+			cp := findControlPart(m)
+			if cp == nil {
+				continue
+			}
+			found := false
+			syntax.Inspect(cp, func(n syntax.Node) bool {
+				if call, ok := n.(*syntax.CallExpr); ok {
+					if sel, ok := call.Fun.(*syntax.SelectorExpr); ok && syntax.Name(sel.X) == module && syntax.Name(sel.Sel) == "control" {
+						found = true
+					}
+				}
+				return !found
+			})
+			if found {
 				return syntax.Name(m.Name)
 			}
 		}
@@ -515,7 +556,7 @@ func RunControlWith(trees []*ttcn3.Tree, module string, opts TestcaseOptions) (v
 
 	tlControl(opts.TestLogger, control, "tliSEnter", tlArg("name", tl.QualifiedName(module, "control")), tlArg("kind", tl.String("control")))
 	defer tlControl(opts.TestLogger, control, "tliSLeave", tlArg("name", tl.QualifiedName(module, "control")), tlArg("kind", tl.String("control")))
-	res := eval(control.Body, ctrlEnv)
+	res := evalControlBody(control, ctrlEnv, env)
 	if budget.spent() {
 		if budget.deadlocked {
 			return runtime.ErrorVerdict, "control part deadlocked: it waits with no timer running", nil
@@ -651,7 +692,7 @@ func controlActuals(trees []*ttcn3.Tree, modNode *syntax.Module, module string, 
 		}})
 	ctrlEnv := runtime.NewEnv(moduleScopeOf(env, module))
 	ctrlEnv.Set(runtime.ScopeNameKey, runtime.NewCharstring("control"))
-	eval(cp.Body, ctrlEnv)
+	evalControlBody(cp, ctrlEnv, env)
 	return calls
 }
 
@@ -960,9 +1001,11 @@ func findControlPart(mod *syntax.Module) *syntax.ControlPart {
 			return cp.(*syntax.ControlPart)
 		}
 		var stmts []syntax.Stmt
+		comp := 0
 		if fn.RunsOn != nil {
 			if body := componentTypeBodyOf(mod, syntax.Name(fn.RunsOn.Comp)); body != nil {
 				stmts = append(stmts, body.Stmts...)
+				comp = len(body.Stmts)
 			}
 		}
 		if fn.Params != nil {
@@ -978,7 +1021,10 @@ func findControlPart(mod *syntax.Module) *syntax.ControlPart {
 		}
 		stmts = append(stmts, fn.Body.Stmts...)
 		cp := &syntax.ControlPart{Name: fn.Name, Body: &syntax.BlockStmt{LBrace: fn.Body.LBrace, Stmts: stmts, RBrace: fn.Body.RBrace}}
-		actual, _ := controlFunctions.LoadOrStore(fn, cp)
+		actual, loaded := controlFunctions.LoadOrStore(fn, cp)
+		if !loaded {
+			controlComponentDecls.Store(cp, comp)
+		}
 		return actual.(*syntax.ControlPart)
 	}
 	return nil
@@ -995,6 +1041,43 @@ func (t varTok) LastTok() syntax.Token  { return t }
 // controlFunctions holds the control part each module control function
 // stands for.
 var controlFunctions sync.Map // map[*syntax.FuncDecl]*syntax.ControlPart
+
+// controlComponentDecls holds, for the control part of a module control
+// function with runs on, how many of its first statements declare the
+// variables, constants and timers of the control component (26.2).
+var controlComponentDecls sync.Map // map[*syntax.ControlPart]int
+
+// evalControlBody evaluates control part cp in env, inside root, the
+// scope of the run's modules. The control component of a module control
+// function with runs on has a scope of its own, which a function that
+// runs on the component, of any module, sees as its component's
+// variables (functionScope), as on a test component.
+func evalControlBody(cp *syntax.ControlPart, env *runtime.Env, root runtime.Scope) runtime.Object {
+	n, _ := controlComponentDecls.Load(cp)
+	comp, _ := n.(int)
+	if comp == 0 {
+		return eval(cp.Body, env)
+	}
+	vars := runtime.NewEnv(env)
+	defer endScopeTimers(vars)
+	if res := evalBlockStmts(cp.Body.Stmts[:comp], vars); runtime.IsError(res) {
+		return res
+	}
+	root.Set(controlComponentKey, &controlComponent{vars: vars})
+	return eval(&syntax.BlockStmt{LBrace: cp.Body.LBrace, Stmts: cp.Body.Stmts[comp:], RBrace: cp.Body.RBrace}, vars)
+}
+
+// controlComponent is the scope of the control component's variables.
+type controlComponent struct{ vars *runtime.Env }
+
+const controlComponentKey = "\x00ttcn3:control-component"
+
+func (*controlComponent) Type() runtime.ObjectType { return runtime.ObjectType("CONTROL_COMPONENT") }
+func (*controlComponent) Inspect() string          { return "control component" }
+func (c *controlComponent) Equal(o runtime.Object) bool {
+	other, ok := o.(*controlComponent)
+	return ok && other == c
+}
 
 // componentTypeBodyOf is the body of the component type name mod
 // declares, or nil.

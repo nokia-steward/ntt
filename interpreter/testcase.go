@@ -2251,7 +2251,16 @@ func (m *moduleInit) eval(pass int, strict bool) *runtime.Error {
 		if d == nil {
 			continue
 		}
-		if _, ok := d.Def.(*syntax.ControlPart); ok {
+		if cp, ok := d.Def.(*syntax.ControlPart); ok {
+			// The shorthand control part is a module control function
+			// without parameters (8.3), which another module's
+			// control part may call: `M.control()`.
+			if pass != 0 && cp.Body != nil {
+				m.env.Set("control", &runtime.Function{
+					Env: m.env, Home: m.env, Body: cp.Body, Name: "control",
+					Module: moduleNameFromEnv(m.env), Kind: "function",
+				})
+			}
 			continue
 		}
 		if isType := isTypeDecl(d.Def); isType != (pass == 0) {

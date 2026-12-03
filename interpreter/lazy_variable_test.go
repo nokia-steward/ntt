@@ -36,3 +36,22 @@ func TestLazyAndFuzzyVariables(t *testing.T) {
 		}
 	}`)
 }
+
+// A field assignment prefixed by @fuzzy is evaluated where the field is
+// used, not where the template is declared (6.2.1.0, 15.5).
+func TestFuzzyTemplateFields(t *testing.T) {
+	runPass(t, "M.tc", `module M {
+		type record R { integer num, charstring str }
+		type component C { var integer vc_count := 0; }
+		function f_next() runs on C return integer { vc_count := vc_count + 1; return vc_count; }
+		template R m_name := { num := 5, @fuzzy str := testcasename() }
+		testcase tc() runs on C {
+			if (not match({ 5, "tc" }, m_name)) { setverdict(fail, "module template ", m_name); stop; }
+			template R m_base := { num := 0, str := "a" };
+			template R m_mod modifies m_base := { @fuzzy num := f_next() };
+			var integer a := valueof(m_mod).num, b := valueof(m_mod).num;
+			if (a == b) { setverdict(fail, "modified template ", a, b); stop; }
+			setverdict(pass);
+		}
+	}`)
+}
