@@ -1,9 +1,9 @@
 {
- "summary": "ran 5177 files: 5122 matched, 6 skipped (99.05% match rate)",
+ "summary": "ran 5177 files: 5127 matched, 6 skipped (99.15% match rate)",
  "source": "etsi.json",
- "miss_count": 55,
+ "miss_count": 50,
  "outcomes": {
-  "reject->pass": 28,
+  "reject->pass": 23,
   "reject->none": 11,
   "->": 6,
   "pass->error": 3,
@@ -15,10 +15,10 @@
  "chapters": [
   {
    "chapter": "core_language/06_types_and_values",
-   "misses": 17,
+   "misses": 16,
    "outcomes": {
     "reject->none": 4,
-    "reject->pass": 7,
+    "reject->pass": 6,
     "->": 3,
     "pass->semantic-error": 2,
     "pass->none": 1
@@ -50,13 +50,6 @@
     "reject->pass": 1,
     "pass->error": 1,
     "->": 1
-   }
-  },
-  {
-   "chapter": "core_language/22_communication_operations",
-   "misses": 4,
-   "outcomes": {
-    "reject->pass": 4
    }
   },
   {
@@ -297,14 +290,6 @@
    "expected": "reject",
    "actual": "pass",
    "outcome": "reject->pass",
-   "relpath": "core_language/06_types_and_values/0602_structured_types_and_values/060215_map_types/06021504_index_notation/NegSem_06021504_index_notation_006.ttcn",
-   "message": ""
-  },
-  {
-   "chapter": "core_language/06_types_and_values",
-   "expected": "reject",
-   "actual": "pass",
-   "outcome": "reject->pass",
    "relpath": "core_language/06_types_and_values/0603_type_compatibility/060304_compatibility_of_communication_operations/NegSem_060304_compatibility_of_communication_operations_004.ttcn",
    "message": ""
   },
@@ -475,38 +460,6 @@
    "outcome": "pass->error",
    "relpath": "core_language/20_statement_and_operations_for_alt/2005_default_handling/200500_general/Sem_200500_general_001.ttcn",
    "message": "Error: activate of a default that is not suspended (ETSI ES 201 873-1 20.5.2 e)"
-  },
-  {
-   "chapter": "core_language/22_communication_operations",
-   "expected": "reject",
-   "actual": "pass",
-   "outcome": "reject->pass",
-   "relpath": "core_language/22_communication_operations/2202_message_based_communication/220202_receive_operation/NegSem_220202_ReceiveOperation_023.ttcn",
-   "message": ""
-  },
-  {
-   "chapter": "core_language/22_communication_operations",
-   "expected": "reject",
-   "actual": "pass",
-   "outcome": "reject->pass",
-   "relpath": "core_language/22_communication_operations/2202_message_based_communication/220203_trigger_operation/NegSem_220203_TriggerOperation_023.ttcn",
-   "message": ""
-  },
-  {
-   "chapter": "core_language/22_communication_operations",
-   "expected": "reject",
-   "actual": "pass",
-   "outcome": "reject->pass",
-   "relpath": "core_language/22_communication_operations/2203_procedure_based_communication/220304_getreply_operation/NegSem_220304_getreply_operation_020.ttcn",
-   "message": ""
-  },
-  {
-   "chapter": "core_language/22_communication_operations",
-   "expected": "reject",
-   "actual": "pass",
-   "outcome": "reject->pass",
-   "relpath": "core_language/22_communication_operations/2203_procedure_based_communication/220306_catch_operation/NegSem_220306_catch_operation_014.ttcn",
-   "message": ""
   },
   {
    "chapter": "core_language/D_preprocessing_macros",

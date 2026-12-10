@@ -91,6 +91,38 @@ func (a *Analyzer) checkTypeRules(tree *ttcn3.Tree, mod *syntax.Module) []Diagno
 				add(vd, "range-loop-element-type", fmt.Sprintf("the elements of the list are %s values, not %s (ETSI 19.4.2)", el.kind, t.kind))
 			}
 		case *syntax.RedirectExpr:
+			// A field decoded by `@decoded` that the template matches
+			// with decmatch is stored into a variable of a type the
+			// decmatch template's is compatible with (22.2.2 m, 22.2.3,
+			// 22.3.4, 22.3.6).
+			var items []syntax.Expr
+			for _, e := range append(append([]syntax.Expr(nil), x.Value...), x.Param...) {
+				if p, ok := e.(*syntax.ParenExpr); ok {
+					items = append(items, p.List...)
+				} else {
+					items = append(items, e)
+				}
+			}
+			for _, item := range items {
+				target, field, ok := decodedAssignment(item)
+				if !ok {
+					continue
+				}
+				dm := decmatchOfField(x.X, field)
+				if dm == nil {
+					continue
+				}
+				b, ok := dm.X.(*syntax.BinaryExpr)
+				if !ok || b.Op == nil || b.Op.Kind() != syntax.COLON {
+					continue
+				}
+				t, tok := m.exprRoot(target)
+				v, vok := m.typeRoot(tree, b.X, 0)
+				if tok && vok && (t.primitive() || t.structured()) && (v.primitive() || v.structured()) &&
+					(!sameFamily(t, v) || !m.compatible(t, v, 0)) {
+					add(item, "decoded-redirect-type", fmt.Sprintf("%s is decoded as a %s by decmatch and stored into a %s (ETSI 22.2.2 m)", field, v.kind, t.kind))
+				}
+			}
 			// A verdict redirection stores into a verdicttype (21.3.10).
 			if x.Verdict != nil {
 				if r, ok := m.exprRoot(x.Verdict); ok && (r.primitive() || r.structured()) && r.kind != "verdicttype" {
@@ -314,6 +346,50 @@ func (a *Analyzer) checkTypeRules(tree *ttcn3.Tree, mod *syntax.Module) []Diagno
 }
 
 // hasCallExpr reports whether e calls a function or template.
+// decodedAssignment is the target and the field of `v := @decoded f`.
+func decodedAssignment(e syntax.Expr) (target syntax.Expr, field string, ok bool) {
+	b, ok := e.(*syntax.BinaryExpr)
+	if !ok || b.Op == nil || b.Op.Kind() != syntax.ASSIGN {
+		return nil, "", false
+	}
+	d, ok := b.Y.(*syntax.DecodedExpr)
+	if !ok || d.X == nil {
+		return nil, "", false
+	}
+	id, ok := d.X.(*syntax.Ident)
+	if !ok {
+		return nil, "", false
+	}
+	return b.X, id.String(), true
+}
+
+// decmatchOfField is the decmatch template that the arguments of the
+// receiving operation op give the field named field, or nil.
+func decmatchOfField(op syntax.Expr, field string) *syntax.DecmatchExpr {
+	call, ok := op.(*syntax.CallExpr)
+	if !ok || call.Args == nil {
+		return nil
+	}
+	var found *syntax.DecmatchExpr
+	call.Args.Inspect(func(n syntax.Node) bool {
+		if found != nil {
+			return false
+		}
+		b, ok := n.(*syntax.BinaryExpr)
+		if !ok || b.Op == nil || b.Op.Kind() != syntax.ASSIGN {
+			return true
+		}
+		if id, ok := b.X.(*syntax.Ident); ok && id.String() == field {
+			if dm, ok := b.Y.(*syntax.DecmatchExpr); ok {
+				found = dm
+				return false
+			}
+		}
+		return true
+	})
+	return found
+}
+
 // universalLiteral reports whether e is a character string literal with
 // a character outside the charstring type's, 0 to 127 (6.1.1): a
 // universal charstring (6.5 f).

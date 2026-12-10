@@ -17664,6 +17664,11 @@ func evalIndexRead(n *syntax.IndexExpr, left runtime.Object, env runtime.Scope) 
 			if m.AnyElementsOrNone {
 				return runtime.AnyOrNone
 			}
+			// A key with no value read on the right hand side is an
+			// error (6.2.15.4 c).
+			if !declaredTemplate(n.X, env) {
+				return runtime.Errorf("%s has no value for the key %s (ETSI 6.2.15.4 c)", syntax.Name(n.X), index.Inspect())
+			}
 			return runtime.Undefined
 		}
 		return val

@@ -32,6 +32,11 @@ func TestMapKeys(t *testing.T) {
 			var K k; k.a := 1;
 			var integer i := m[k];
 			setverdict(pass)`, runtime.ErrorVerdict},
+		"missing key on the right": {`var MF m := { [1.0] := "a" };
+			var charstring s := m[2.0];
+			setverdict(pass)`, runtime.ErrorVerdict},
+		"isbound of a missing key": {`var MF m := { [1.0] := "a" };
+			if (not isbound(m[2.0]) and not ispresent(m[2.0])) { setverdict(pass) }`, runtime.PassVerdict},
 		"matching symbol as a key": {`var template charstring t := ?;
 			var template MF m := { [t] := ? };
 			setverdict(pass)`, runtime.ErrorVerdict},
