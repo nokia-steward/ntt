@@ -49,3 +49,14 @@ func TestAny2UnistrCanonical(t *testing.T) {
 		}
 	}
 }
+
+// TestPermutationMembersInitialised: what a permutation lists is
+// completely initialised (15.7.3 b).
+func TestPermutationMembersInitialised(t *testing.T) {
+	if r := Permutation(runtime.NewInt("1"), runtime.Undefined); !runtime.IsError(r) {
+		t.Errorf("permutation(1, <unbound>) = %v, want an error", r)
+	}
+	if r := Permutation(runtime.NewInt("1"), runtime.Any); runtime.IsError(r) {
+		t.Errorf("permutation(1, ?) = %v", r)
+	}
+}

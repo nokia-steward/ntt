@@ -1598,6 +1598,17 @@ func makeSet(lt runtime.ListType, args ...runtime.Object) func(...runtime.Object
 	}
 }
 
+// Permutation is the permutation matching mechanism; what it lists is
+// completely initialised (ETSI 15.7.3 b).
+func Permutation(args ...runtime.Object) runtime.Object {
+	for i, a := range args {
+		if a == runtime.Undefined {
+			return runtime.Errorf("member %d of permutation is uninitialised (ETSI 15.7.3 b)", i+1)
+		}
+	}
+	return &runtime.List{ListType: runtime.PERMUTATION, Elements: args}
+}
+
 func init() {
 	builtins := map[string]func(...runtime.Object) runtime.Object{
 		"float2int(in float f) return integer":                                                     Float2Int,
@@ -1658,7 +1669,7 @@ func init() {
 		"match":       Match,
 		"superset":    makeSet(runtime.SUPERSET),
 		"subset":      makeSet(runtime.SUBSET),
-		"permutation": makeSet(runtime.PERMUTATION),
+		"permutation": Permutation,
 		"complement":  makeSet(runtime.COMPLEMENT),
 	}
 

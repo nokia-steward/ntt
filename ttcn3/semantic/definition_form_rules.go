@@ -7,7 +7,8 @@
 //     the subgroups of one group (8.2.2); groups are public only (8.2.2 b,
 //     8.2.5), friend module declarations private only (8.2.4 a);
 //   - an external function has no runs on, mtc or system clause
-//     (16.1.3), a control function no mtc or system clause (16.1.5);
+//     (16.1.3), a control function no mtc or system clause (16.1.5),
+//     the module control function is public (16.1.5 f);
 //   - a return clause names no open type `any` (6.2.16);
 //   - a union type has at most one default alternative, and no other
 //     alternative of the name of a field of the default alternative
@@ -125,6 +126,12 @@ func checkDefVisibility(d *syntax.ModuleDef, add func(syntax.Node, string, strin
 	case *syntax.FriendDecl:
 		if v != syntax.PRIVATE {
 			add(d.Visibility, "friend-module-visibility", fmt.Sprintf("a friend module declaration is %s; it is private only (ETSI 8.2.4, 8.2.5)", d.Visibility))
+		}
+	case *syntax.FuncDecl:
+		// The function control is the module's execution entry point;
+		// another control function may be private when control calls it.
+		if v != syntax.PUBLIC && isControlFunction(x) && syntax.Name(x.Name) == "control" {
+			add(d.Visibility, "control-function-visibility", fmt.Sprintf("the module control function is %s; as an execution entry point it is public (ETSI 16.1.5 f)", d.Visibility))
 		}
 	}
 }

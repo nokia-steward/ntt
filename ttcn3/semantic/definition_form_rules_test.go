@@ -26,6 +26,8 @@ func TestDefinitionFormRules(t *testing.T) {
 		{"public friend module", "", "public friend module N;", "friend-module-visibility"},
 		{"external function with runs on", "", "external function fx() runs on C return integer;", "external-function-clause"},
 		{"control function with an mtc clause", "", "function @control f() mtc C { }", "control-function-clause"},
+		{"private module control function", "", "private function control() { }", "control-function-visibility"},
+		{"friend module control function", "", "friend function control() { }", "control-function-visibility"},
 		{"return clause of any", "", "external function fx() return any;", "return-open-type"},
 		{"second default alternative", "", "type union U { @default integer i, @default charstring s }", "union-default-twice"},
 		{"alternative of a default field's name", "", "type union U { @default R r, charstring a }", "union-effective-field-twice"},
@@ -52,6 +54,7 @@ func TestDefinitionFormRules(t *testing.T) {
 		{"quadruple of eight numbers", "", "const universal charstring c := char(0, 0, 1, 113, 0, 0, 1, 114);", "quadruple-arity"},
 		{"with reference to no field", "", `type record S { integer a } with { encode (c) "Rule" }`, "with-field-ref-unknown"},
 
+		{"private control function another calls", "", "private function @control f() { } function control() { f() }", ""},
 		{"core language and a package", `language "TTCN-3:2023", "TTCN-3:2018 Object-Oriented"`, "", ""},
 		{"subgroups of the same name in different groups", "", "group g1 { group s { } } group g2 { group s { } }", ""},
 		{"distinct enumerated ranges", "", "type enumerated E { e_a (1 .. 3), e_b (4 .. 8) }", ""},
@@ -61,7 +64,7 @@ func TestDefinitionFormRules(t *testing.T) {
 		{"character set reference of one character", "", `const charstring c := "a"; template charstring t := pattern "\N{c}";`, ""},
 	}
 	ruleCodes := []string{"module-language-twice", "group-name-not-unique", "group-visibility", "friend-module-visibility",
-		"external-function-clause", "control-function-clause", "return-open-type", "union-default-twice", "union-effective-field-twice",
+		"external-function-clause", "control-function-clause", "control-function-visibility", "return-open-type", "union-default-twice", "union-effective-field-twice",
 		"optional-attribute-forbidden", "optional-attribute-twice", "encode-modifier-differs", "enum-value-not-integer",
 		"enum-values-overlap", "enum-value-not-static", "return-value-type", "return-matching-mechanism", "return-template-type", "return-pattern-type",
 		"literal-type-mismatch", "notation-list-for-string", "decmatch-field-type", "decmatch-format-field", "decmatch-format-unknown",
