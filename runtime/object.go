@@ -1933,8 +1933,13 @@ func NewMap() *Map {
 type Record struct {
 	Fields map[string]Object
 	Order  []string
-	shared uint32         // see Share
-	shape  unsafe.Pointer // see Shaped
+	// AnytypeModule is, for an anytype value, the module that declares
+	// the type its chosen field is named by. Types of the same name in
+	// two modules are different alternatives (ETSI 7.1.3). Empty when
+	// unknown or predefined.
+	AnytypeModule string
+	shared        uint32         // see Share
+	shape         unsafe.Pointer // see Shaped
 }
 
 func (r *Record) Get(name string) (Object, bool) {
@@ -2003,6 +2008,9 @@ func (r *Record) Equal(obj Object) bool {
 		if l, isList := obj.(*List); isList && len(l.FieldNames) > 0 {
 			return r.equalNamedList(l)
 		}
+		return false
+	}
+	if r.AnytypeModule != "" && other.AnytypeModule != "" && r.AnytypeModule != other.AnytypeModule {
 		return false
 	}
 	if !sameNames(r, other) {

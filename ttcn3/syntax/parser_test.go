@@ -680,7 +680,9 @@ func TestTypeParametrization(t *testing.T) {
 		{pass, `const int<charstring> x;`},
 		{pass, `const int<universal charstring> x;`},
 		{pass, `const int<anytype> x;`},
-		{fail, `const int x := a(b<x, y> X+2);`},
+		{pass, `const int x := a(b<x, y> X+2);`},
+		{pass, `const boolean x := f(a < b, c > d);`},
+		{pass, `const boolean x := { a < b, c > d };`},
 	}
 	testParse(t, tests, func(p *parser) { p.parseModuleDef() })
 }

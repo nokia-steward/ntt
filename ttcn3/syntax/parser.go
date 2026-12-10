@@ -127,6 +127,11 @@ type parser struct {
 	names map[string]bool
 	uses  map[string]bool
 
+	// typeRef is true while parsing a type reference. Only there can a
+	// name follow type parameters (`T<int> x`); in an expression
+	// `a < b, c > d` are two comparisons.
+	typeRef bool
+
 	// altGuard is true while parsing the operation of an alt guard.
 	// A '[' that follows it can start the next guard rather than an index.
 	altGuard bool
@@ -476,7 +481,8 @@ var operandStart = map[Kind]bool{
 	FAIL:       true,
 	FALSE:      true,
 	FLOAT:      true,
-	//IDENT: true, TODO(5nord) fix conflict, see failing parser tests
+	// IDENT is left out: in a type reference a name follows the type
+	// parameters (`T<int> x`); elsewhere parseRef checks p.typeRef.
 	INCONC:    true,
 	INT:       true,
 	MAP:       true,
@@ -744,6 +750,9 @@ func (p *parser) parseExpr() Expr {
 	if p.trace {
 		defer un(trace(p, "Expr"))
 	}
+
+	defer func(old bool) { p.typeRef = old }(p.typeRef)
+	p.typeRef = false
 
 	x := p.parseBinaryExpr(LowestPrec + 1)
 	if p.tok == HASH {
@@ -1093,7 +1102,7 @@ func (p *parser) parseRef() Expr {
 	}
 
 	p.mark()
-	if x := p.tryTypeParameters(); x != nil && !operandStart[p.tok] {
+	if x := p.tryTypeParameters(); x != nil && !operandStart[p.tok] && (p.tok != IDENT || p.typeRef) {
 		p.commit()
 		return &ParametrizedIdent{Ident: id, Params: x}
 	}
@@ -1519,6 +1528,8 @@ func (p *parser) parseTypeRef() Expr {
 	if p.trace {
 		defer un(trace(p, "TypeRef"))
 	}
+	defer func(old bool) { p.typeRef = old }(p.typeRef)
+	p.typeRef = true
 	return p.parsePrimaryExpr()
 }
 

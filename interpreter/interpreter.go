@@ -1,6 +1,7 @@
 package interpreter
 
 import (
+	"cmp"
 	"encoding/hex"
 	"encoding/json"
 	"encoding/xml"
@@ -5948,6 +5949,31 @@ func canonicalZero(f runtime.Float) runtime.Float {
 	return f
 }
 
+// floatCmp orders two floats as ETSI 7.1.3 does: minus zero is less than
+// zero, and not_a_number is equal to itself and greater than any other
+// value, infinity included.
+func floatCmp(x, y float64) int {
+	switch xn, yn := math.IsNaN(x), math.IsNaN(y); {
+	case xn && yn:
+		return 0
+	case xn:
+		return 1
+	case yn:
+		return -1
+	}
+	if x == 0 && y == 0 {
+		xs, ys := math.Signbit(x), math.Signbit(y)
+		switch {
+		case xs == ys:
+			return 0
+		case xs:
+			return -1
+		}
+		return 1
+	}
+	return cmp.Compare(x, y)
+}
+
 func evalFloatBinary(x runtime.Float, y runtime.Float, op syntax.Kind, env runtime.Scope) runtime.Object {
 	xf, yf := float64(x), float64(y)
 	switch op {
@@ -5968,30 +5994,13 @@ func evalFloatBinary(x runtime.Float, y runtime.Float, op syntax.Kind, env runti
 	case syntax.NE:
 		return runtime.NewBool(!x.Equal(y))
 	case syntax.LT:
-		// TTCN-3 7.1.4: `not_a_number` is treated as the largest
-		// finite float for ordering, so `x < not_a_number` is
-		// true for every regular `x` (including infinity), and
-		// `not_a_number < x` is false. Two NaNs are equal so
-		// `not_a_number < not_a_number` is false.
-		if math.IsNaN(xf) || math.IsNaN(yf) {
-			return runtime.NewBool(!math.IsNaN(xf) && math.IsNaN(yf))
-		}
-		return runtime.NewBool(xf < yf)
+		return runtime.NewBool(floatCmp(xf, yf) < 0)
 	case syntax.LE:
-		if math.IsNaN(xf) || math.IsNaN(yf) {
-			return runtime.NewBool(math.IsNaN(yf))
-		}
-		return runtime.NewBool(xf <= yf)
+		return runtime.NewBool(floatCmp(xf, yf) <= 0)
 	case syntax.GT:
-		if math.IsNaN(xf) || math.IsNaN(yf) {
-			return runtime.NewBool(math.IsNaN(xf) && !math.IsNaN(yf))
-		}
-		return runtime.NewBool(xf > yf)
+		return runtime.NewBool(floatCmp(xf, yf) > 0)
 	case syntax.GE:
-		if math.IsNaN(xf) || math.IsNaN(yf) {
-			return runtime.NewBool(math.IsNaN(xf))
-		}
-		return runtime.NewBool(xf >= yf)
+		return runtime.NewBool(floatCmp(xf, yf) >= 0)
 	case syntax.MOD:
 		// TTCN-3 mod follows Go's math.Mod (truncated). For
 		// IEEE-style remainder we use math.Mod which is the same as
@@ -8444,19 +8453,26 @@ func evalValueDeclBody(vd *syntax.ValueDecl, env runtime.Scope) runtime.Object {
 }
 
 // shapeAnytype gives the value of an anytype's chosen field, named by its
-// type (6.2.6), that type's shape (coerceToType).
+// type (6.2.6), that type's shape (coerceToType), and records the module
+// declaring that type (runtime.Record.AnytypeModule).
 func shapeAnytype(v runtime.Object, env runtime.Scope) runtime.Object {
 	rec, ok := v.(*runtime.Record)
 	if !ok || len(rec.Fields) != 1 {
 		return v
 	}
 	for name, fv := range rec.Fields {
-		nv := coerceToType(fv, lookupTypeDesc(name, env), env)
-		if nv == fv {
+		td := lookupTypeDesc(name, env)
+		mod := ""
+		if td != nil && td.Home != nil {
+			mod = moduleNameFromEnv(td.Home)
+		}
+		nv := coerceToType(fv, td, env)
+		if nv == fv && mod == rec.AnytypeModule {
 			return v
 		}
 		out := runtime.Unshare(runtime.Share(rec)).(*runtime.Record)
 		out.Fields[name] = nv
+		out.AnytypeModule = mod
 		return out
 	}
 	return v

@@ -139,7 +139,7 @@ func shapeOf(v Object) *unsafe.Pointer {
 
 // clone returns a copy of r of its own, holding r's members.
 func (r *Record) clone() *Record {
-	out := &Record{Fields: make(map[string]Object, len(r.Fields)), Order: append([]string(nil), r.Order...)}
+	out := &Record{Fields: make(map[string]Object, len(r.Fields)), Order: append([]string(nil), r.Order...), AnytypeModule: r.AnytypeModule}
 	for k, f := range r.Fields {
 		out.Fields[k] = f
 	}
