@@ -7,6 +7,7 @@ import (
 	"strconv"
 	"strings"
 	"sync"
+	"unicode"
 
 	"github.com/nokia/ntt/runtime"
 )
@@ -1559,7 +1560,7 @@ func matchLengthRestricted(v runtime.Object, lr *runtime.LengthRestricted) (bool
 // (inclusive on both ends). A nil bound represents the corresponding
 // infinity and never excludes a value. Character-string ranges are
 // applied per-character so `("a".."f")` matches `"abc"` but rejects
-// `"akc"` (TTCN-3 B.1.2.5).
+// `"akc"` (TTCN-3 B.1.2.5); an unassigned character is in no range.
 func matchRange(v runtime.Object, r *runtime.Range) bool {
 	if vs, ok := v.(*runtime.String); ok {
 		lo, hi := charBound(r.Lower), charBound(r.Upper)
@@ -1567,6 +1568,9 @@ func matchRange(v runtime.Object, r *runtime.Range) bool {
 			return true
 		}
 		for _, ch := range vs.Value {
+			if !assignedChar(ch) {
+				return false
+			}
 			if lo != nil && (ch < *lo || (r.LowerExcl && ch == *lo)) {
 				return false
 			}
@@ -1600,6 +1604,20 @@ func matchRange(v runtime.Object, r *runtime.Range) bool {
 		}
 	}
 	return true
+}
+
+// assignedChars are the categories of the characters ISO/IEC 10646 assigns:
+// all but Cn, which unicode.C includes.
+var assignedChars = []*unicode.RangeTable{
+	unicode.L, unicode.M, unicode.N, unicode.P, unicode.S, unicode.Z,
+	unicode.Cc, unicode.Cf, unicode.Co, unicode.Cs,
+}
+
+// assignedChar reports whether ch is a position of the character table
+// that is not empty: an empty position between the bounds of a range is
+// no value of it (ETSI 6.1.2.3, B.1.2.5 d).
+func assignedChar(ch rune) bool {
+	return ch < 0x80 || unicode.In(ch, assignedChars...)
 }
 
 // charBound extracts the first rune from a single-character string

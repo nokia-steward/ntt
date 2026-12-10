@@ -1328,7 +1328,52 @@ func Any2Unistr(args ...runtime.Object) runtime.Object {
 		}
 		return runtime.NewUniversalString("UNINITIALIZED")
 	}
+	if len(args) > 1 {
+		if f, ok := args[1].(*runtime.String); ok && f.String() == "canonical" {
+			return runtime.NewUniversalString(canonical(args[0]))
+		}
+	}
 	return runtime.NewUniversalString(args[0].Inspect())
+}
+
+// canonical is the "canonical" format of any2unistr (C.1.33): fields in
+// assignment notation, recursively, an unbound one as "-", spaced as the
+// clause's example is: `{ field1 := 1, field2 := - }`.
+func canonical(v runtime.Object) string {
+	switch x := v.(type) {
+	case nil:
+		return "null"
+	case *runtime.Record:
+		var fields []string
+		for _, name := range x.Names() {
+			fields = append(fields, name+" := "+canonical(x.Fields[name]))
+		}
+		return canonicalBraces(fields)
+	case *runtime.List:
+		var elems []string
+		for i, e := range x.Elements {
+			s := canonical(e)
+			if i < len(x.FieldNames) && x.FieldNames[i] != "" {
+				s = x.FieldNames[i] + " := " + s
+			}
+			elems = append(elems, s)
+		}
+		if x.ListType != runtime.RECORD_OF && x.ListType != runtime.SET_OF {
+			return x.Inspect()
+		}
+		return canonicalBraces(elems)
+	}
+	if v == runtime.Undefined {
+		return "-"
+	}
+	return v.Inspect()
+}
+
+func canonicalBraces(items []string) string {
+	if len(items) == 0 {
+		return "{ }"
+	}
+	return "{ " + strings.Join(items, ", ") + " }"
 }
 
 func Float2Int(args ...runtime.Object) runtime.Object {

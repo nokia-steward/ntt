@@ -69,3 +69,35 @@ func TestAnytypeAlternativesOfModules(t *testing.T) {
 		}
 	}
 }
+
+// TestAltLocalDefinitions: an alt's local definitions are evaluated on
+// entering it and on each repeat, not before every snapshot (20.2).
+func TestAltLocalDefinitions(t *testing.T) {
+	for name, body := range map[string]string{
+		"once per entry": `timer t := 0.05;
+			t.start;
+			alt {
+				var integer x := next();
+				[x == 1] t.timeout { if (n == 1) { setverdict(pass) } else { setverdict(fail) } }
+				[x != 1] t.timeout { setverdict(fail) }
+			}`,
+		"again on repeat": `timer t := 0.02;
+			var integer last := 0;
+			t.start;
+			alt {
+				var integer x := next();
+				[] t.timeout { last := x; if (x < 3) { t.start; repeat } }
+			}
+			if (last == 3 and n == 3) { setverdict(pass) } else { setverdict(fail) }`,
+	} {
+		src := `module M {
+			type component C { var integer n := 0 }
+			function next() runs on C return integer { n := n + 1; return n }
+			testcase tc() runs on C { ` + body + ` }
+		}`
+		v, reason, err := interpreter.RunTestcaseWith([]*ttcn3.Tree{parse(t, src)}, "M.tc", interpreter.TestcaseOptions{})
+		if err != nil || v != runtime.PassVerdict {
+			t.Errorf("%s: %s (%s) %v", name, v, reason, err)
+		}
+	}
+}

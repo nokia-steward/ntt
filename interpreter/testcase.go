@@ -3049,14 +3049,19 @@ func evalAltStmtStrict(n *syntax.AltStmt, env runtime.Scope) runtime.Object {
 	// Blocking is ended by a matching event, this component's stop, or
 	// the testcase's time limit, which a repeated round checks as a
 	// loop's iteration does.
+	// The alt's local declarations are evaluated on entering it and again
+	// on each repeat, not before every snapshot (ETSI 20.2).
+	declare := true
 	for {
-		// Alt-local declarations are re-evaluated each round (ETSI 20.2).
-		for _, s := range n.Body.Stmts {
-			if _, ok := s.(*syntax.CommClause); ok {
-				continue
-			}
-			if r := eval(s, env); needBreak(r) {
-				return r
+		if declare {
+			declare = false
+			for _, s := range n.Body.Stmts {
+				if _, ok := s.(*syntax.CommClause); ok {
+					continue
+				}
+				if r := eval(s, env); needBreak(r) {
+					return r
+				}
 			}
 		}
 
@@ -3164,6 +3169,7 @@ func evalAltStmtStrict(n *syntax.AltStmt, env runtime.Scope) runtime.Object {
 						return r
 					}
 					waitAt = new(byte)
+					declare = true
 					continue
 				case r == runtime.Break:
 					return nil
@@ -3198,6 +3204,7 @@ func evalAltStmtStrict(n *syntax.AltStmt, env runtime.Scope) runtime.Object {
 						return r
 					}
 					waitAt = new(byte)
+					declare = true
 					continue // a body returned Repeat -> re-snapshot
 				} else {
 					return res
@@ -3232,6 +3239,7 @@ func evalAltStmtStrict(n *syntax.AltStmt, env runtime.Scope) runtime.Object {
 				}
 				waiting = false
 				waitAt = new(byte)
+				declare = true
 				continue
 			}
 			return res
@@ -3258,6 +3266,7 @@ func evalAltStmtStrict(n *syntax.AltStmt, env runtime.Scope) runtime.Object {
 					}
 					waiting = false
 					waitAt = new(byte)
+					declare = true
 					continue
 				}
 				return ctl
