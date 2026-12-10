@@ -36,6 +36,10 @@ func (a *Analyzer) checkRaiseOperationRules(mod *syntax.Module) []Diagnostic {
 			return true
 		}
 		opIdent, ok := sel.Sel.(*syntax.Ident)
+		if ok && opIdent.String() == "catch" {
+			diags = append(diags, catchExceptionType(ce, sigExcTypes)...)
+			return true
+		}
 		if !ok || opIdent.String() != "raise" {
 			return true
 		}
@@ -139,6 +143,45 @@ func (a *Analyzer) checkRaiseOperationRules(mod *syntax.Module) []Diagnostic {
 		return true
 	})
 	return diags
+}
+
+// catchExceptionType is the error of `p.catch(S, T: t)` whose type T is
+// not in the exception list of signature S: the types of the exceptions
+// catch is given are defined there explicitly (6.3.4, 22.3.6).
+func catchExceptionType(ce *syntax.CallExpr, sigExcTypes map[string][]string) []Diagnostic {
+	if ce.Args == nil || len(ce.Args.List) < 2 {
+		return nil
+	}
+	sig, ok := ce.Args.List[0].(*syntax.Ident)
+	if !ok {
+		return nil
+	}
+	excList, ok := sigExcTypes[sig.String()]
+	if !ok || len(excList) == 0 {
+		return nil
+	}
+	be, ok := ce.Args.List[1].(*syntax.BinaryExpr)
+	if !ok || be.Op == nil || be.Op.String() != ":" {
+		return nil
+	}
+	id, ok := be.X.(*syntax.Ident)
+	if !ok {
+		return nil
+	}
+	ty := id.String()
+	for _, t := range excList {
+		if t == ty {
+			return nil
+		}
+	}
+	return []Diagnostic{{
+		Code:     "catch-exception-type-not-in-list",
+		Severity: SeverityError,
+		Message: fmt.Sprintf("catch(%s, ...): exception type %q is not in the signature's exception list %v (ETSI 6.3.4, 22.3.6)",
+			sig.String(), ty, excList),
+		Node: be,
+		Span: syntax.SpanOf(be),
+	}}
 }
 
 // compositeCandidates are the types among names, declared in mod, a

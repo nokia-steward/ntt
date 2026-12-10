@@ -2,12 +2,12 @@
 
 Generated from `etsi.json` using the current workspace runner.
 
-- Summary: `ran 5177 files: 5127 matched, 6 skipped (99.15% match rate)`
-- Misses: `50`
+- Summary: `ran 5177 files: 5129 matched, 6 skipped (99.19% match rate)`
+- Misses: `48`
 
 ## Misses By Outcome
 
-- `reject->pass`: `23`
+- `reject->pass`: `21`
 - `reject->none`: `11`
 - `->`: `6`
 - `pass->error`: `3`
@@ -18,14 +18,14 @@ Generated from `etsi.json` using the current workspace runner.
 
 ## Misses By Chapter
 
-- `core_language/06_types_and_values`: `16` (`->`=3, `pass->none`=1, `pass->semantic-error`=2, `reject->none`=4, `reject->pass`=6)
+- `core_language/06_types_and_values`: `15` (`->`=3, `pass->none`=1, `pass->semantic-error`=2, `reject->none`=4, `reject->pass`=5)
 - `core_language/05_basic_language_elements`: `12` (`->`=2, `reject->none`=1, `reject->pass`=9)
 - `core_language/15_templates`: `7` (`pass->fail`=1, `reject->none`=3, `reject->pass`=3)
 - `core_language/16_functions_altsteps_testcases`: `4` (`->`=1, `pass->error`=1, `reject->none`=1, `reject->pass`=1)
 - `core_language/20_statement_and_operations_for_alt`: `3` (`pass->error`=1, `pass->fail`=1, `reject->pass`=1)
 - `oo/501_classes_and_objects`: `3` (`pass->parse-error`=2, `reject->pass`=1)
-- `core_language/07_expressions`: `2` (`reject->pass`=2)
 - `core_language/09_test_configurations`: `2` (`pass->error`=1, `reject->none`=1)
+- `core_language/07_expressions`: `1` (`reject->pass`=1)
 - `core_language/D_preprocessing_macros`: `1` (`reject->none`=1)
 
 ## Top Chapter Details
@@ -44,7 +44,6 @@ Generated from `etsi.json` using the current workspace runner.
 - `core_language/06_types_and_values/0602_structured_types_and_values/060215_map_types/06021501_map_type_definition/NegSem_06021501_map_type_definition_002.ttcn`: ` -> `
 - `core_language/06_types_and_values/0602_structured_types_and_values/060215_map_types/06021501_map_type_definition/NegSem_06021501_map_type_definition_003.ttcn`: `reject -> pass`
 - `core_language/06_types_and_values/0602_structured_types_and_values/060215_map_types/06021501_map_type_definition/NegSem_06021501_map_type_definition_004.ttcn`: `reject -> pass`
-- `core_language/06_types_and_values/0603_type_compatibility/060304_compatibility_of_communication_operations/NegSem_060304_compatibility_of_communication_operations_004.ttcn`: `reject -> pass`
 - `core_language/06_types_and_values/0605_automatic_type/060502_literals/Sem_060502_literals_001.ttcn`: `pass -> semantic-error` - i is declared in another scope unit and is not visible here (ETSI 5.2)
 - `core_language/06_types_and_values/0605_automatic_type/060506_return_values/Sem_060506_return_values_008.ttcn`: `pass -> semantic-error` - value variable "v" cannot be initialised with a `pattern` matcher (ETSI 11.1)
 - `core_language/06_types_and_values/0605_automatic_type/060506_return_values/Sem_060506_return_values_010.ttcn`: `pass -> none`

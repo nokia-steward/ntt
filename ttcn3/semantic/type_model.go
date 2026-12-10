@@ -110,6 +110,9 @@ func (m typeModel) exprRoot(e syntax.Expr) (rootType, bool) {
 		case syntax.COLON:
 			// An in-line template, `T: v`, is of type T.
 			return m.typeRoot(m.tree, x.X, 0)
+		case syntax.DECODE:
+			// A decoded field reference, `f => T`, is of type T (7.3).
+			return m.typeRoot(m.tree, x.Y, 0)
 		case syntax.LT, syntax.GT, syntax.LE, syntax.GE, syntax.EQ, syntax.NE, syntax.AND, syntax.OR, syntax.XOR:
 			return rootType{kind: "boolean"}, true
 		case syntax.MOD, syntax.REM:

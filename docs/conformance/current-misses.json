@@ -1,9 +1,9 @@
 {
- "summary": "ran 5177 files: 5127 matched, 6 skipped (99.15% match rate)",
+ "summary": "ran 5177 files: 5129 matched, 6 skipped (99.19% match rate)",
  "source": "etsi.json",
- "miss_count": 50,
+ "miss_count": 48,
  "outcomes": {
-  "reject->pass": 23,
+  "reject->pass": 21,
   "reject->none": 11,
   "->": 6,
   "pass->error": 3,
@@ -15,10 +15,10 @@
  "chapters": [
   {
    "chapter": "core_language/06_types_and_values",
-   "misses": 16,
+   "misses": 15,
    "outcomes": {
     "reject->none": 4,
-    "reject->pass": 6,
+    "reject->pass": 5,
     "->": 3,
     "pass->semantic-error": 2,
     "pass->none": 1
@@ -70,18 +70,18 @@
    }
   },
   {
-   "chapter": "core_language/07_expressions",
-   "misses": 2,
-   "outcomes": {
-    "reject->pass": 2
-   }
-  },
-  {
    "chapter": "core_language/09_test_configurations",
    "misses": 2,
    "outcomes": {
     "reject->none": 1,
     "pass->error": 1
+   }
+  },
+  {
+   "chapter": "core_language/07_expressions",
+   "misses": 1,
+   "outcomes": {
+    "reject->pass": 1
    }
   },
   {
@@ -287,14 +287,6 @@
   },
   {
    "chapter": "core_language/06_types_and_values",
-   "expected": "reject",
-   "actual": "pass",
-   "outcome": "reject->pass",
-   "relpath": "core_language/06_types_and_values/0603_type_compatibility/060304_compatibility_of_communication_operations/NegSem_060304_compatibility_of_communication_operations_004.ttcn",
-   "message": ""
-  },
-  {
-   "chapter": "core_language/06_types_and_values",
    "expected": "pass",
    "actual": "semantic-error",
    "outcome": "pass->semantic-error",
@@ -315,14 +307,6 @@
    "actual": "none",
    "outcome": "pass->none",
    "relpath": "core_language/06_types_and_values/0605_automatic_type/060506_return_values/Sem_060506_return_values_010.ttcn",
-   "message": ""
-  },
-  {
-   "chapter": "core_language/07_expressions",
-   "expected": "reject",
-   "actual": "pass",
-   "outcome": "reject->pass",
-   "relpath": "core_language/07_expressions/0703_decoded_field_reference/NegSem_0703_decoded_field_reference_001.ttcn",
    "message": ""
   },
   {
