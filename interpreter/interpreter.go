@@ -279,6 +279,7 @@ func eval(n syntax.Node, env runtime.Scope) runtime.Object {
 							// timer the response-block alt parks on so
 							// `catch(timeout)` can fire (ETSI 22.3.1).
 							pushCallTimeout(ce, callEnv)
+							callEnv.Set(procCallTimeoutGuardKey, runtime.Bool(catchesTimeout(n.Body)))
 						}
 					}
 				}
@@ -16695,6 +16696,25 @@ func pushCallSignature(ce *syntax.CallExpr, env runtime.Scope) func() {
 // an exception catch that needs a MsgException that never arrives).
 const procCallTimeoutKey = "\x00ttcn3:proc-call-timeout"
 
+// procCallTimeoutGuardKey is true in a call block with a catch(timeout)
+// clause: the timeout is that clause's, not a catch of any exception's
+// before it (ETSI Sem_220301_CallOperation_020).
+const procCallTimeoutGuardKey = "\x00ttcn3:proc-call-timeout-guard"
+
+// catchesTimeout reports whether the call block body has a catch(timeout)
+// clause.
+func catchesTimeout(body *syntax.BlockStmt) bool {
+	if body == nil {
+		return false
+	}
+	for _, st := range body.Stmts {
+		if cc, ok := st.(*syntax.CommClause); ok && isCatchTimeoutGuard(cc.Comm) {
+			return true
+		}
+	}
+	return false
+}
+
 // currentCallSignature returns the signature of the enclosing blocking
 // call response block, or "" when there is none.
 func currentCallSignature(env runtime.Scope) string {
@@ -16761,16 +16781,35 @@ func callTimeoutTimer(env runtime.Scope) *runtime.TimerHandle {
 // timeout timer rather than a queued MsgException. A `-> redirect` /
 // `from` / `to` wrapper is peeled first for robustness.
 func isCatchTimeoutGuard(g syntax.Node) bool {
+	ce, ok := catchGuard(g)
+	if !ok || ce == nil || ce.Args == nil || len(ce.Args.List) != 1 {
+		return false
+	}
+	id, ok := ce.Args.List[0].(*syntax.Ident)
+	return ok && id.String() == "timeout"
+}
+
+// isCatchAnyGuard reports whether g is a catch of any exception, `p.catch`
+// with no signature: it also catches the timeout exception of the call
+// (ETSI 22.3.6).
+func isCatchAnyGuard(g syntax.Node) bool {
+	ce, ok := catchGuard(g)
+	return ok && (ce == nil || ce.Args == nil || len(ce.Args.List) == 0)
+}
+
+// catchGuard reports whether the guard g is a catch operation, without its
+// from and redirect parts, and gives its call: nil for a bare `p.catch`.
+func catchGuard(g syntax.Node) (*syntax.CallExpr, bool) {
 	es, ok := g.(*syntax.ExprStmt)
 	if !ok {
-		return false
+		return nil, false
 	}
 	expr := es.Expr
 	for {
 		switch e := expr.(type) {
 		case *syntax.RedirectExpr:
 			if e == nil || e.X == nil {
-				return false
+				return nil, false
 			}
 			expr = e.X
 			continue
@@ -16782,23 +16821,18 @@ func isCatchTimeoutGuard(g syntax.Node) bool {
 		}
 		break
 	}
-	ce, ok := expr.(*syntax.CallExpr)
-	if !ok {
-		return false
+	isCatch := func(x syntax.Expr) bool {
+		sel, ok := x.(*syntax.SelectorExpr)
+		if !ok {
+			return false
+		}
+		op, ok := sel.Sel.(*syntax.Ident)
+		return ok && op.String() == "catch"
 	}
-	sel, ok := ce.Fun.(*syntax.SelectorExpr)
-	if !ok {
-		return false
+	if ce, ok := expr.(*syntax.CallExpr); ok {
+		return ce, isCatch(ce.Fun)
 	}
-	op, ok := sel.Sel.(*syntax.Ident)
-	if !ok || op.String() != "catch" {
-		return false
-	}
-	if ce.Args == nil || len(ce.Args.List) != 1 {
-		return false
-	}
-	id, ok := ce.Args.List[0].(*syntax.Ident)
-	return ok && id.String() == "timeout"
+	return nil, isCatch(expr)
 }
 
 // procReceiveIsUnqualified reports whether a getreply / catch receive

@@ -37,6 +37,40 @@ var ucsFormats = map[string]bool{
 
 var charSetRef = regexp.MustCompile(`\\N\{\s*([A-Za-z][A-Za-z0-9_.]*)\s*\}`)
 
+// usiArg reports whether e is a short identifier of the USI-like notation
+// of char (6.1.1.0): U or u, an optional +, and 1..8 hexadecimal digits.
+func usiArg(e syntax.Expr) bool {
+	text := ""
+	switch x := e.(type) {
+	case *syntax.Ident:
+		text = x.String()
+	case *syntax.BinaryExpr:
+		id, ok := x.X.(*syntax.Ident)
+		if !ok || x.Op == nil || x.Op.Kind() != syntax.ADD || x.Y == nil {
+			return false
+		}
+		text = id.String() + x.Y.FirstTok().String()
+		if x.Y.FirstTok() != x.Y.LastTok() {
+			return false
+		}
+	default:
+		return false
+	}
+	if len(text) < 2 || text[0] != 'U' && text[0] != 'u' {
+		return false
+	}
+	digits := text[1:]
+	if len(digits) > 8 {
+		return false
+	}
+	for _, c := range digits {
+		if !strings.ContainsRune("0123456789abcdefABCDEF", c) {
+			return false
+		}
+	}
+	return true
+}
+
 func (a *Analyzer) checkMatchingFormRules(tree *ttcn3.Tree, mod *syntax.Module) []Diagnostic {
 	if tree == nil || mod == nil {
 		return nil
@@ -58,7 +92,7 @@ func (a *Analyzer) checkMatchingFormRules(tree *ttcn3.Tree, mod *syntax.Module) 
 		case *syntax.CallExpr:
 			switch syntax.Name(x.Fun) {
 			case "char":
-				if x.Args != nil && len(x.Args.List) > 4 {
+				if x.Args != nil && len(x.Args.List) > 4 && !usiArg(x.Args.List[0]) {
 					add(x, "quadruple-arity", fmt.Sprintf("%s: a quadruple denotes a single character, four numbers (ETSI 6.1.1)", sourceText(x)))
 				}
 			case "encvalue", "encvalue_unichar":

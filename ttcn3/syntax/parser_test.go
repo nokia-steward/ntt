@@ -155,6 +155,7 @@ func TestFuncDecls(t *testing.T) {
 		{pass, `function f() return record of record {}[3] {}`},
 		{pass, `function f() return template set { integer a } {}`},
 		{pass, `function f(@lazy @deterministic integer p) {}`},
+		{pass, `function f(in @deterministic @lazy integer p) {}`},
 		{pass, `function f(in integer x, out integer y,) {}`},
 		{pass, `function f(record { integer a, } x,) {}`},
 		{pass, `signature f(integer x, charstring y,);`},
@@ -277,7 +278,9 @@ func TestValueDecls(t *testing.T) {
 		{pass, `var map from integer to charstring m;`},
 		{pass, `const record of integer c := {1, 2, 3};`},
 		{fail, `const record of integer := {1, 2, 3};`},
-		{fail, `var @deterministic @lazy integer x;`},
+		{pass, `var @deterministic @lazy integer x;`},
+		{fail, `var @lazy @fuzzy integer x;`},
+		{fail, `var @deterministic @lazy @deterministic integer x;`},
 		{fail, `var @lazy @fuzzy integer x;`},
 		{pass, `timer x, y := 1.0, y;`},
 		{pass, `port P x[len], y := 1, z := 2 ;`},
@@ -310,7 +313,7 @@ func TestTemplateDecls(t *testing.T) {
 		{pass, `template @lazy a[-] x(int i) modifies y := ?;`},
 		{pass, `template @fuzzy @deterministic integer x := ?;`},
 		{pass, `template RoI x(in integer numbers...) := {};`},
-		{fail, `template @deterministic @fuzzy integer x := ?;`},
+		{pass, `template @deterministic @fuzzy integer x := ?;`},
 		{pass, `template(omit)    int x := ?;`},
 		{pass, `template(value)   int x := ?;`},
 		{pass, `template(present) int x := ?;`},
@@ -683,6 +686,9 @@ func TestTypeParametrization(t *testing.T) {
 		{pass, `const int x := a(b<x, y> X+2);`},
 		{pass, `const boolean x := f(a < b, c > d);`},
 		{pass, `const boolean x := { a < b, c > d };`},
+		{pass, `const universal charstring x := char(U0171, u+0171, U+00AB, U00000171);`},
+		{fail, `const integer x := u+0171;`},
+		{fail, `const integer x := f(U+0171);`},
 	}
 	testParse(t, tests, func(p *parser) { p.parseModuleDef() })
 }

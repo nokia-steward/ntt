@@ -209,6 +209,9 @@ func (p *parser) grow(n int) {
 		if kind == IDENT && end-begin > 1 {
 			kind = Lookup(p.src[begin:end])
 		}
+		if kind == MALFORMED && p.usiDigits(begin, end) {
+			kind = INT
+		}
 		tok := token{Kind: kind, Begin: begin, End: end}
 		p.tokens = append(p.tokens, tok)
 		if !p.ignoreToken(kind) {
@@ -223,6 +226,47 @@ func (p *parser) grow(n int) {
 			n--
 		}
 	}
+}
+
+// usiDigits reports whether src[begin:end], which the scanner found to be
+// no number, is the hexadecimal digits of a short identifier `U+0171` in
+// char(...) (ETSI 6.1.1.0): `U` or `u` and `+` directly before it, inside
+// the parentheses of char. Leading zeros are allowed there.
+func (p *parser) usiDigits(begin, end int) bool {
+	for _, c := range p.src[begin:end] {
+		if !isDigit(c) && !('a' <= c|0x20 && c|0x20 <= 'f') {
+			return false
+		}
+	}
+	// The tokens before it, without white space and comments; the
+	// parser may have consumed them already.
+	var prev []token
+	for i := len(p.tokens) - 1; i >= 0 && len(prev) < 64; i-- {
+		if t := p.tokens[i]; !p.ignoreToken(t.Kind) {
+			prev = append(prev, t)
+		}
+	}
+	if len(prev) < 4 {
+		return false
+	}
+	plus, u := prev[0], prev[1]
+	if plus.Kind != ADD || plus.End != begin || u.Kind != IDENT || u.End != plus.Begin {
+		return false
+	}
+	if name := string(p.src[u.Begin:u.End]); name != "U" && name != "u" {
+		return false
+	}
+	for i := 2; i+1 < len(prev); i++ {
+		switch t := prev[i]; t.Kind {
+		case LPAREN:
+			fn := prev[i+1]
+			return fn.Kind == IDENT && string(p.src[fn.Begin:fn.End]) == "char"
+		case COMMA, IDENT, ADD, INT:
+		default:
+			return false
+		}
+	}
+	return false
 }
 
 func (p *parser) peek(i int) Token {
@@ -1553,15 +1597,15 @@ func (p *parser) parseTypeOrNestedTypeDef() Expr {
 	return x
 }
 
-// parseModifiers parses an optional "@lazy" or "@fuzzy" modifier followed by
-// an optional "@deterministic" modifier.
+// parseModifiers parses an optional "@lazy" or "@fuzzy" modifier and an
+// optional "@deterministic" modifier, in either order (ETSI 5.1).
 func (p *parser) parseModifiers() (modif Token, deterministic Token) {
 	for p.tok == MODIF {
 		tok := p.peek(1)
 		switch {
 		case tok.String() == "@deterministic" && deterministic == nil:
 			deterministic = p.consume()
-		case tok.String() != "@deterministic" && modif == nil && deterministic == nil:
+		case tok.String() != "@deterministic" && modif == nil:
 			modif = p.consume()
 		default:
 			p.error(tok, "unexpected modifier %s", tok.String())

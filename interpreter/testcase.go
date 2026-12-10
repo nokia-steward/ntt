@@ -3449,7 +3449,7 @@ func clausesNeedPoll(stmts []syntax.Stmt, where, depth int, scope, own runtime.S
 		if cc.Comm == nil {
 			continue
 		}
-		if isCatchTimeoutGuard(cc.Comm) {
+		if isCatchTimeoutGuard(cc.Comm) || isCatchAnyGuard(cc.Comm) && callTimeoutTimer(scope) != nil {
 			return true
 		}
 		es, ok := cc.Comm.(*syntax.ExprStmt)
@@ -3777,6 +3777,9 @@ func nextAltTimerVirtualDeadline(n *syntax.AltStmt, env runtime.Scope) (float64,
 		if isCatchTimeoutGuard(comm) {
 			consider(callTimeoutTimer(scope))
 			return
+		}
+		if isCatchAnyGuard(comm) {
+			consider(callTimeoutTimer(scope))
 		}
 		es, ok := comm.(*syntax.ExprStmt)
 		if !ok {
@@ -4402,7 +4405,7 @@ func commGuardMatches(g syntax.Node, env runtime.Scope) bool {
 						}
 						// A procedure guard takes a call, reply or
 						// exception, never a message (ETSI 22.3).
-						return false
+						return op.String() == "catch" && catchCallTimeout(g, env)
 					}
 				}
 			}
@@ -4446,6 +4449,11 @@ func commGuardMatches(g syntax.Node, env runtime.Scope) bool {
 		}
 	}
 	v := eval(g, env)
+	// A catch of any exception also catches the call's timeout (22.3.6),
+	// when no exception came.
+	if b, ok := v.(runtime.Bool); (!ok || !bool(b)) && !runtime.IsError(v) && isCatchAnyGuard(g) && catchCallTimeout(g, env) {
+		return true
+	}
 	if b, ok := v.(runtime.Bool); ok {
 		return bool(b)
 	}
@@ -4453,6 +4461,25 @@ func commGuardMatches(g syntax.Node, env runtime.Scope) bool {
 		storeGuardError(v)
 	}
 	return false
+}
+
+// catchCallTimeout reports whether the timeout of the enclosing blocking
+// call has come, which a catch of any exception also catches (ETSI
+// 22.3.6), and takes it. A catch(timeout) clause of the call block takes
+// it instead.
+func catchCallTimeout(g syntax.Node, env runtime.Scope) bool {
+	if v, ok := env.Get(procCallTimeoutGuardKey); ok && v == runtime.Bool(true) {
+		return false
+	}
+	th := callTimeoutTimer(env)
+	if th == nil || !timerExpired(th, env) {
+		return false
+	}
+	th.Fire()
+	if exec := tlExec(env); exec != nil {
+		tlCatchTimeout(exec, g, env)
+	}
+	return true
 }
 
 // isBarePortGuardOp reports whether op is a port operation a guard may

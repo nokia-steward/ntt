@@ -55,6 +55,7 @@ func TestDefinitionFormRules(t *testing.T) {
 		{"with reference to no field", "", `type record S { integer a } with { encode (c) "Rule" }`, "with-field-ref-unknown"},
 
 		{"private control function another calls", "", "private function @control f() { } function control() { f() }", ""},
+		{"five short identifiers", "", "const universal charstring c := char(U0171, u0171, U+0171, u+171, U00000171);", ""},
 		{"core language and a package", `language "TTCN-3:2023", "TTCN-3:2018 Object-Oriented"`, "", ""},
 		{"subgroups of the same name in different groups", "", "group g1 { group s { } } group g2 { group s { } }", ""},
 		{"distinct enumerated ranges", "", "type enumerated E { e_a (1 .. 3), e_b (4 .. 8) }", ""},
