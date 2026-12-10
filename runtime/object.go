@@ -1832,14 +1832,18 @@ func (m *Map) Pairs() []pair {
 	return out
 }
 
+// mapKey is the bucket of a key. A key of any type is allowed (6.2.15);
+// one without a hash shares the bucket of its type, where Equal finds it.
+func mapKey(key Object) hashKey {
+	if k, ok := key.(hashable); ok {
+		return k.hashKey()
+	}
+	return hashKey{Type: key.Type()}
+}
+
 // Get returns the value for the given key.
 func (m *Map) Get(key Object) (Object, bool) {
-	k, ok := key.(hashable)
-	if !ok {
-		return Errorf("%s is not hashable", key.Type()), false
-	}
-
-	for _, p := range m.pairs[k.hashKey()] {
+	for _, p := range m.pairs[mapKey(key)] {
 		if p.Key.Equal(key) {
 			return p.Value, true
 		}
@@ -1847,26 +1851,24 @@ func (m *Map) Get(key Object) (Object, bool) {
 	return nil, false
 }
 
+// Set gives key the value val, replacing the value it had.
 func (m *Map) Set(key Object, val Object) Object {
-	k, ok := key.(hashable)
-	if !ok {
-		return Errorf("%s is not hashable", key.Type())
+	h := mapKey(key)
+	for i, p := range m.pairs[h] {
+		if p.Key.Equal(key) {
+			m.pairs[h][i].Value = val
+			return val
+		}
 	}
-	h := k.hashKey()
 	m.pairs[h] = append(m.pairs[h], pair{Key: key, Value: val})
 	return val
 }
 
 // Delete removes the entry for `key`. Returns true when an entry was
-// removed; false when the key wasn't present (or the key isn't a
-// hashable type). The TTCN-3 6.2.15.3 `unmap(M, k)` operation lowers
-// to this method.
+// removed; false when the key wasn't present. The TTCN-3 6.2.15.3
+// `unmap(M, k)` operation lowers to this method.
 func (m *Map) Delete(key Object) bool {
-	k, ok := key.(hashable)
-	if !ok {
-		return false
-	}
-	h := k.hashKey()
+	h := mapKey(key)
 	bucket := m.pairs[h]
 	for i, p := range bucket {
 		if p.Key.Equal(key) {
@@ -1907,26 +1909,17 @@ func (m *Map) Equal(obj Object) bool {
 	if !ok {
 		return false
 	}
-	if m.AnyElementsOrNone != other.AnyElementsOrNone || len(m.pairs) != len(other.pairs) {
+	if m.AnyElementsOrNone != other.AnyElementsOrNone || m.Len() != other.Len() {
 		return false
 	}
-
-	for k, a := range m.pairs {
-		b, ok := other.pairs[k]
-		if !ok {
-			return false
-		}
-		if len(a) != len(b) {
-			return false
-		}
-
-		for i, v := range a {
-			if !v.Value.Equal(b[i].Value) {
+	for _, bucket := range m.pairs {
+		for _, p := range bucket {
+			v, ok := other.Get(p.Key)
+			if !ok || !p.Value.Equal(v) {
 				return false
 			}
 		}
 	}
-
 	return true
 }
 

@@ -2768,6 +2768,9 @@ func evalMapAssignmentList(exprs []syntax.Expr, env runtime.Scope) runtime.Objec
 		if runtime.IsError(key) {
 			return key
 		}
+		if key = mapKey(key, nil, env); runtime.IsError(key) {
+			return key
+		}
 		// Every index evaluates to a different value (ETSI 6.2.0,
 		// 6.2.15.2 a).
 		if _, dup := m.Get(key); dup {
@@ -2786,6 +2789,48 @@ func evalMapAssignmentList(exprs []syntax.Expr, env runtime.Scope) runtime.Objec
 // assignment or mixed notation (ETSI 6.2.0, 6.2.15.2 a).
 func duplicateIndexError(key runtime.Object) runtime.Object {
 	return runtime.Errorf("index %s appears more than once in the notation (ETSI 6.2.0, 6.2.15.2 a)", key.Inspect())
+}
+
+// mapKey is key as an index of a map of the type td, in the shape of the
+// map's key type, or the error of key: a key is completely initialised
+// (6.2.15.4 a) and holds no matching symbol, of a map value or a map
+// template (6.2.15.9).
+func mapKey(key runtime.Object, td *runtime.TypeDesc, env runtime.Scope) runtime.Object {
+	if key == runtime.Omit || builtins.HasMatchingMechanism(key) {
+		return runtime.Errorf("the key %s of a map is not a value (ETSI 6.2.15.9)", key.Inspect())
+	}
+	kt := mapKeyTypeDesc(td, env)
+	if kt != nil {
+		key = coerceToType(key, kt, env)
+	}
+	if !completelyInitialised(key, kt, env) {
+		return runtime.Errorf("the key %s of a map is not completely initialised (ETSI 6.2.15.4 a)", key.Inspect())
+	}
+	return key
+}
+
+// isMapValue reports whether v is a map.
+func isMapValue(v runtime.Object) bool {
+	_, ok := v.(*runtime.Map)
+	return ok
+}
+
+// mapKeyTypeDesc is the key type of the map type td, or nil.
+func mapKeyTypeDesc(td *runtime.TypeDesc, env runtime.Scope) *runtime.TypeDesc {
+	for i := 0; td != nil && i < 16; i++ {
+		home := td.Home
+		if home == nil {
+			home = env
+		}
+		if td.Map != nil {
+			return typeDescOfSpec(td.Map.FromType, home)
+		}
+		if td.Underlying == "" {
+			return nil
+		}
+		td = lookupTypeDesc(td.Underlying, home)
+	}
+	return nil
 }
 
 // evalMapTemplateList is the map template `{*, [k] := v, ...}` (ETSI
@@ -6301,7 +6346,9 @@ func evalAssign(lhs syntax.Expr, rhs syntax.Expr, env runtime.Scope) (res runtim
 		// idx is a record-of integer of length N stores X at
 		// `v[idx[0]][idx[1]]...[idx[N-1]]`. Walk to the
 		// penultimate container and overwrite its slot.
-		if il, ok := idx.(*runtime.List); ok && il != nil && allInts(il) {
+		// A map's key is one index, whatever its type.
+		if il, ok := idx.(*runtime.List); ok && il != nil && allInts(il) &&
+			!isMapValue(container) && !isMapType(lvalueTypeDesc(l.X, env), env) {
 			multiIndexStore(container, il.Elements, val, isNotation(rhs))
 			return nil
 		}
@@ -6353,6 +6400,9 @@ func evalAssign(lhs syntax.Expr, rhs syntax.Expr, env runtime.Scope) (res runtim
 				isMap = true
 			}
 			if isMap {
+				if idx = mapKey(idx, lvalueTypeDesc(l.X, env), env); runtime.IsError(idx) {
+					return idx
+				}
 				// A map value associates no key with omit (ETSI
 				// 6.2.15.9); a map template may.
 				if val == runtime.Omit && !declaredTemplate(l.X, env) {
@@ -6641,6 +6691,9 @@ func evalSlot(lx syntax.Expr, env runtime.Scope) (runtime.Object, func(runtime.O
 		case *runtime.Map:
 			key := eval(x.Index, env)
 			if runtime.IsError(key) {
+				return key, nil
+			}
+			if key = mapKey(key, lvalueTypeDesc(x.X, env), env); runtime.IsError(key) {
 				return key, nil
 			}
 			v, ok := c.Get(key)
@@ -9183,18 +9236,26 @@ func coerceToShape(val runtime.Object, td *runtime.TypeDesc, env runtime.Scope, 
 		if home == nil {
 			home = env
 		}
+		ktd := typeDescOfSpec(td.Map.FromType, home)
 		vtd := typeDescOfSpec(td.Map.ToType, home)
-		if vtd == nil {
+		if ktd == nil && vtd == nil {
 			return val
 		}
 		var out *runtime.Map
 		for _, p := range m.Pairs() {
-			if nv := coerceToTypeDepth(p.Value, vtd, env, depth+1); nv != p.Value {
+			nk, nv := p.Key, p.Value
+			if ktd != nil {
+				nk = coerceToTypeDepth(p.Key, ktd, env, depth+1)
+			}
+			if vtd != nil {
+				nv = coerceToTypeDepth(p.Value, vtd, env, depth+1)
+			}
+			if nk != p.Key || nv != p.Value {
 				if out == nil {
 					out = runtime.Unshare(runtime.Share(m)).(*runtime.Map)
 				}
 				out.Delete(p.Key)
-				out.Set(p.Key, nv)
+				out.Set(nk, nv)
 			}
 		}
 		if out != nil {
@@ -17481,8 +17542,8 @@ func evalIndexRead(n *syntax.IndexExpr, left runtime.Object, env runtime.Scope) 
 	// integer of length N is shorthand for the chained
 	// `v[idx[0]][idx[1]]...[idx[N-1]]`. We unfold the list
 	// here so the per-element fallthrough below handles the
-	// final read uniformly.
-	if il, ok := index.(*runtime.List); ok && il != nil && allInts(il) {
+	// final read uniformly. A map's key is one index, whatever its type.
+	if il, ok := index.(*runtime.List); ok && il != nil && allInts(il) && left.Type() != runtime.MAP {
 		cur := left
 		for _, e := range il.Elements {
 			if cur == nil || cur == runtime.Undefined {
@@ -17592,6 +17653,9 @@ func evalIndexRead(n *syntax.IndexExpr, left runtime.Object, env runtime.Scope) 
 		// (ETSI 6.2.15.4).
 		if index == runtime.AnyOrNone {
 			return runtime.NewBool(m.AnyElementsOrNone)
+		}
+		if index = mapKey(index, lvalueTypeDesc(n.X, env), env); runtime.IsError(index) {
+			return index
 		}
 		val, ok := m.Get(index)
 		if !ok || val == nil {

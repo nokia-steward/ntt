@@ -56,9 +56,24 @@ func (a *Analyzer) checkRunsOnMissingRules(mod *syntax.Module) []Diagnostic {
 		}
 		params := collectFuncParamNames(fn)
 		locals := collectFuncLocalNames(fn.Body)
+		// In `c:p` the port belongs to component c, not to the
+		// running component (21.1.1).
+		otherPorts := map[*syntax.Ident]bool{}
+		syntax.Inspect(fn.Body, func(n syntax.Node) bool {
+			if be, ok := n.(*syntax.BinaryExpr); ok && be.Op != nil && be.Op.Kind() == syntax.COLON {
+				y := be.Y
+				if ix, ok := y.(*syntax.IndexExpr); ok {
+					y = ix.X
+				}
+				if id, ok := y.(*syntax.Ident); ok {
+					otherPorts[id] = true
+				}
+			}
+			return true
+		})
 		syntax.Inspect(fn.Body, func(n syntax.Node) bool {
 			id, ok := n.(*syntax.Ident)
-			if !ok || id == nil || id.Tok == nil {
+			if !ok || id == nil || id.Tok == nil || otherPorts[id] {
 				return true
 			}
 			name := id.String()

@@ -1,53 +1,42 @@
 {
- "summary": "ran 5177 files: 5088 matched, 12 skipped (98.51% match rate)",
+ "summary": "ran 5177 files: 5117 matched, 6 skipped (98.96% match rate)",
  "source": "etsi.json",
- "miss_count": 89,
+ "miss_count": 60,
  "outcomes": {
-  "reject->pass": 38,
-  "reject->none": 22,
-  "->": 12,
-  "pass->fail": 6,
-  "pass->error": 5,
-  "pass->none": 2,
+  "reject->pass": 29,
+  "reject->none": 15,
+  "->": 6,
+  "pass->error": 3,
+  "pass->fail": 2,
   "pass->parse-error": 2,
-  "pass->semantic-error": 2
+  "pass->semantic-error": 2,
+  "pass->none": 1
  },
  "chapters": [
   {
    "chapter": "core_language/06_types_and_values",
-   "misses": 33,
+   "misses": 22,
    "outcomes": {
-    "reject->pass": 9,
-    "reject->none": 11,
-    "pass->fail": 4,
-    "->": 5,
-    "pass->error": 2,
-    "pass->semantic-error": 1,
+    "reject->none": 8,
+    "reject->pass": 8,
+    "->": 3,
+    "pass->semantic-error": 2,
     "pass->none": 1
    }
   },
   {
    "chapter": "core_language/05_basic_language_elements",
-   "misses": 14,
+   "misses": 12,
    "outcomes": {
-    "reject->pass": 11,
+    "reject->pass": 9,
     "reject->none": 1,
     "->": 2
    }
   },
   {
-   "chapter": "core_language/22_communication_operations",
-   "misses": 11,
-   "outcomes": {
-    "reject->pass": 10,
-    "reject->none": 1
-   }
-  },
-  {
    "chapter": "core_language/15_templates",
-   "misses": 9,
+   "misses": 7,
    "outcomes": {
-    "->": 2,
     "pass->fail": 1,
     "reject->none": 3,
     "reject->pass": 3
@@ -55,13 +44,19 @@
   },
   {
    "chapter": "core_language/16_functions_altsteps_testcases",
-   "misses": 5,
+   "misses": 4,
    "outcomes": {
     "reject->none": 1,
     "reject->pass": 1,
     "pass->error": 1,
-    "->": 1,
-    "pass->semantic-error": 1
+    "->": 1
+   }
+  },
+  {
+   "chapter": "core_language/22_communication_operations",
+   "misses": 4,
+   "outcomes": {
+    "reject->pass": 4
    }
   },
   {
@@ -97,35 +92,6 @@
    }
   },
   {
-   "chapter": "core_language/27_specifying_attributes",
-   "misses": 2,
-   "outcomes": {
-    "->": 1,
-    "reject->none": 1
-   }
-  },
-  {
-   "chapter": "core_language/B_matching_incoming_values",
-   "misses": 2,
-   "outcomes": {
-    "reject->none": 2
-   }
-  },
-  {
-   "chapter": "core_language/08_modules",
-   "misses": 1,
-   "outcomes": {
-    "->": 1
-   }
-  },
-  {
-   "chapter": "core_language/C_predefined_functions",
-   "misses": 1,
-   "outcomes": {
-    "pass->none": 1
-   }
-  },
-  {
    "chapter": "core_language/D_preprocessing_macros",
    "misses": 1,
    "outcomes": {
@@ -148,22 +114,6 @@
    "actual": "pass",
    "outcome": "reject->pass",
    "relpath": "core_language/05_basic_language_elements/0504_parametrization/050401_formal_parameters/05040102_parameters_of_kind_template/NegSem_05040102_parameters_of_kind_template_010.ttcn",
-   "message": ""
-  },
-  {
-   "chapter": "core_language/05_basic_language_elements",
-   "expected": "reject",
-   "actual": "pass",
-   "outcome": "reject->pass",
-   "relpath": "core_language/05_basic_language_elements/0504_parametrization/050401_formal_parameters/05040102_parameters_of_kind_template/NegSem_05040102_parameters_of_kind_template_020.ttcn",
-   "message": ""
-  },
-  {
-   "chapter": "core_language/05_basic_language_elements",
-   "expected": "reject",
-   "actual": "pass",
-   "outcome": "reject->pass",
-   "relpath": "core_language/05_basic_language_elements/0504_parametrization/050401_formal_parameters/05040102_parameters_of_kind_template/NegSem_05040102_parameters_of_kind_template_021.ttcn",
    "message": ""
   },
   {
@@ -249,14 +199,6 @@
   {
    "chapter": "core_language/06_types_and_values",
    "expected": "reject",
-   "actual": "pass",
-   "outcome": "reject->pass",
-   "relpath": "core_language/06_types_and_values/0601_basic_types_and_values/060102_subtyping_of_basic_types/06010202_lists_of_types/NegSem_06010202_ListOfTypes_005.ttcn",
-   "message": ""
-  },
-  {
-   "chapter": "core_language/06_types_and_values",
-   "expected": "reject",
    "actual": "none",
    "outcome": "reject->none",
    "relpath": "core_language/06_types_and_values/0601_basic_types_and_values/060102_subtyping_of_basic_types/06010205_pattern_subtyping_of_character_string_types/NegSyn_06010205_StringPattern_002.ttcn",
@@ -268,30 +210,6 @@
    "actual": "none",
    "outcome": "reject->none",
    "relpath": "core_language/06_types_and_values/0602_structured_types_and_values/060201_record_type_and_values/06020101_referencing_fields_of_record_type/NegSem_06020101_ReferencingRecordFields_001.ttcn",
-   "message": ""
-  },
-  {
-   "chapter": "core_language/06_types_and_values",
-   "expected": "pass",
-   "actual": "fail",
-   "outcome": "pass->fail",
-   "relpath": "core_language/06_types_and_values/0602_structured_types_and_values/060201_record_type_and_values/06020104_embedding_fields/Sem_06020104_embedding_fields_002.ttcn",
-   "message": ""
-  },
-  {
-   "chapter": "core_language/06_types_and_values",
-   "expected": "pass",
-   "actual": "fail",
-   "outcome": "pass->fail",
-   "relpath": "core_language/06_types_and_values/0602_structured_types_and_values/060201_record_type_and_values/06020104_embedding_fields/Sem_06020104_embedding_fields_003.ttcn",
-   "message": "field c not promoted"
-  },
-  {
-   "chapter": "core_language/06_types_and_values",
-   "expected": "pass",
-   "actual": "fail",
-   "outcome": "pass->fail",
-   "relpath": "core_language/06_types_and_values/0602_structured_types_and_values/060201_record_type_and_values/06020104_embedding_fields/Sem_06020104_embedding_fields_004.ttcn",
    "message": ""
   },
   {
@@ -344,14 +262,6 @@
   },
   {
    "chapter": "core_language/06_types_and_values",
-   "expected": "pass",
-   "actual": "fail",
-   "outcome": "pass->fail",
-   "relpath": "core_language/06_types_and_values/0602_structured_types_and_values/060205_unions/06020504_embedding_fields/Sem_06020504_embedding_fields_001.ttcn",
-   "message": "a.R is not chosen"
-  },
-  {
-   "chapter": "core_language/06_types_and_values",
    "expected": "reject",
    "actual": "pass",
    "outcome": "reject->pass",
@@ -379,23 +289,7 @@
    "expected": "",
    "actual": "",
    "outcome": "->",
-   "relpath": "core_language/06_types_and_values/0602_structured_types_and_values/060213_subtyping_of_structured_types/06021302_list_subtyping/NegSem_06021302_ListSubtyping_001.ttcn",
-   "message": ""
-  },
-  {
-   "chapter": "core_language/06_types_and_values",
-   "expected": "",
-   "actual": "",
-   "outcome": "->",
    "relpath": "core_language/06_types_and_values/0602_structured_types_and_values/060213_subtyping_of_structured_types/06021302_list_subtyping/NegSem_06021302_ListSubtyping_002.ttcn",
-   "message": ""
-  },
-  {
-   "chapter": "core_language/06_types_and_values",
-   "expected": "",
-   "actual": "",
-   "outcome": "->",
-   "relpath": "core_language/06_types_and_values/0602_structured_types_and_values/060213_subtyping_of_structured_types/06021302_list_subtyping/NegSem_06021302_ListSubtyping_003.ttcn",
    "message": ""
   },
   {
@@ -441,30 +335,6 @@
   {
    "chapter": "core_language/06_types_and_values",
    "expected": "reject",
-   "actual": "none",
-   "outcome": "reject->none",
-   "relpath": "core_language/06_types_and_values/0603_type_compatibility/060301_non-structured_types/NegSem_060301_non_structured_types_005.ttcn",
-   "message": ""
-  },
-  {
-   "chapter": "core_language/06_types_and_values",
-   "expected": "reject",
-   "actual": "none",
-   "outcome": "reject->none",
-   "relpath": "core_language/06_types_and_values/0603_type_compatibility/060301_non-structured_types/NegSem_060301_non_structured_types_006.ttcn",
-   "message": ""
-  },
-  {
-   "chapter": "core_language/06_types_and_values",
-   "expected": "reject",
-   "actual": "none",
-   "outcome": "reject->none",
-   "relpath": "core_language/06_types_and_values/0603_type_compatibility/060301_non-structured_types/NegSem_060301_non_structured_types_010.ttcn",
-   "message": ""
-  },
-  {
-   "chapter": "core_language/06_types_and_values",
-   "expected": "reject",
    "actual": "pass",
    "outcome": "reject->pass",
    "relpath": "core_language/06_types_and_values/0603_type_compatibility/060304_compatibility_of_communication_operations/NegSem_060304_compatibility_of_communication_operations_004.ttcn",
@@ -473,10 +343,10 @@
   {
    "chapter": "core_language/06_types_and_values",
    "expected": "pass",
-   "actual": "error",
-   "outcome": "pass->error",
+   "actual": "semantic-error",
+   "outcome": "pass->semantic-error",
    "relpath": "core_language/06_types_and_values/0605_automatic_type/060502_literals/Sem_060502_literals_001.ttcn",
-   "message": "Error: identifier not found: i"
+   "message": "i is declared in another scope unit and is not visible here (ETSI 5.2)"
   },
   {
    "chapter": "core_language/06_types_and_values",
@@ -485,14 +355,6 @@
    "outcome": "reject->none",
    "relpath": "core_language/06_types_and_values/0605_automatic_type/060503_index_lists/NegSem_060503_index_lists_001.ttcn",
    "message": ""
-  },
-  {
-   "chapter": "core_language/06_types_and_values",
-   "expected": "pass",
-   "actual": "error",
-   "outcome": "pass->error",
-   "relpath": "core_language/06_types_and_values/0605_automatic_type/060503_index_lists/Sem_060503_index_lists_002.ttcn",
-   "message": "Error: float is not hashable"
   },
   {
    "chapter": "core_language/06_types_and_values",
@@ -527,14 +389,6 @@
    "message": ""
   },
   {
-   "chapter": "core_language/08_modules",
-   "expected": "",
-   "actual": "",
-   "outcome": "->",
-   "relpath": "core_language/08_modules/0801_definition_of_a_module/NegSyn_0801_DefinitionOfAModule_001.ttcn",
-   "message": ""
-  },
-  {
    "chapter": "core_language/09_test_configurations",
    "expected": "reject",
    "actual": "none",
@@ -549,14 +403,6 @@
    "outcome": "pass->error",
    "relpath": "core_language/09_test_configurations/0901_communication_ports/Sem_0901_Communication_ports_004.ttcn",
    "message": "test system deadlocked: every component is blocked and no timer can fire"
-  },
-  {
-   "chapter": "core_language/15_templates",
-   "expected": "",
-   "actual": "",
-   "outcome": "->",
-   "relpath": "core_language/15_templates/1503_global_and_local_templates/NegSyn_1503_GlobalAndLocalTemplates_006.ttcn",
-   "message": ""
   },
   {
    "chapter": "core_language/15_templates",
@@ -615,14 +461,6 @@
    "message": ""
   },
   {
-   "chapter": "core_language/15_templates",
-   "expected": "",
-   "actual": "",
-   "outcome": "->",
-   "relpath": "core_language/15_templates/15_toplevel/NegSyn_15_TopLevel_001.ttcn",
-   "message": ""
-  },
-  {
    "chapter": "core_language/16_functions_altsteps_testcases",
    "expected": "reject",
    "actual": "none",
@@ -655,14 +493,6 @@
    "message": ""
   },
   {
-   "chapter": "core_language/16_functions_altsteps_testcases",
-   "expected": "pass",
-   "actual": "semantic-error",
-   "outcome": "pass->semantic-error",
-   "relpath": "core_language/16_functions_altsteps_testcases/1603_testcases/Syn_1603_testcases_004.ttcn",
-   "message": "testcase references component member \"messagePort\" (declared in component GeneralComp) but has no `runs on` clause (ETSI 16.1)"
-  },
-  {
    "chapter": "core_language/20_statement_and_operations_for_alt",
    "expected": "reject",
    "actual": "pass",
@@ -691,14 +521,6 @@
    "expected": "reject",
    "actual": "pass",
    "outcome": "reject->pass",
-   "relpath": "core_language/22_communication_operations/2202_message_based_communication/220201_send_operation/NegSem_220201_SendOperation_011.ttcn",
-   "message": ""
-  },
-  {
-   "chapter": "core_language/22_communication_operations",
-   "expected": "reject",
-   "actual": "pass",
-   "outcome": "reject->pass",
    "relpath": "core_language/22_communication_operations/2202_message_based_communication/220202_receive_operation/NegSem_220202_ReceiveOperation_023.ttcn",
    "message": ""
   },
@@ -708,38 +530,6 @@
    "actual": "pass",
    "outcome": "reject->pass",
    "relpath": "core_language/22_communication_operations/2202_message_based_communication/220203_trigger_operation/NegSem_220203_TriggerOperation_023.ttcn",
-   "message": ""
-  },
-  {
-   "chapter": "core_language/22_communication_operations",
-   "expected": "reject",
-   "actual": "none",
-   "outcome": "reject->none",
-   "relpath": "core_language/22_communication_operations/2203_procedure_based_communication/220301_call_operation/NegSem_220301_CallOperation_020.ttcn",
-   "message": ""
-  },
-  {
-   "chapter": "core_language/22_communication_operations",
-   "expected": "reject",
-   "actual": "pass",
-   "outcome": "reject->pass",
-   "relpath": "core_language/22_communication_operations/2203_procedure_based_communication/220302_getcall_operation/NegSem_220302_getcall_operation_017.ttcn",
-   "message": ""
-  },
-  {
-   "chapter": "core_language/22_communication_operations",
-   "expected": "reject",
-   "actual": "pass",
-   "outcome": "reject->pass",
-   "relpath": "core_language/22_communication_operations/2203_procedure_based_communication/220303_reply_operation/NegSem_220303_ReplyOperation_010.ttcn",
-   "message": ""
-  },
-  {
-   "chapter": "core_language/22_communication_operations",
-   "expected": "reject",
-   "actual": "pass",
-   "outcome": "reject->pass",
-   "relpath": "core_language/22_communication_operations/2203_procedure_based_communication/220304_getreply_operation/NegSem_220304_getreply_operation_014.ttcn",
    "message": ""
   },
   {
@@ -755,63 +545,7 @@
    "expected": "reject",
    "actual": "pass",
    "outcome": "reject->pass",
-   "relpath": "core_language/22_communication_operations/2203_procedure_based_communication/220305_raise_operation/NegSem_220305_raise_operation_009.ttcn",
-   "message": ""
-  },
-  {
-   "chapter": "core_language/22_communication_operations",
-   "expected": "reject",
-   "actual": "pass",
-   "outcome": "reject->pass",
    "relpath": "core_language/22_communication_operations/2203_procedure_based_communication/220306_catch_operation/NegSem_220306_catch_operation_014.ttcn",
-   "message": ""
-  },
-  {
-   "chapter": "core_language/22_communication_operations",
-   "expected": "reject",
-   "actual": "pass",
-   "outcome": "reject->pass",
-   "relpath": "core_language/22_communication_operations/2204_the_check_operation/NegSem_2204_the_check_operation_005.ttcn",
-   "message": ""
-  },
-  {
-   "chapter": "core_language/27_specifying_attributes",
-   "expected": "",
-   "actual": "",
-   "outcome": "->",
-   "relpath": "core_language/27_specifying_attributes/2701_attribute_mechanism/270101_scope_of_attributes/NegSem_270101_ScopeOfAttributes_001.ttcn",
-   "message": ""
-  },
-  {
-   "chapter": "core_language/27_specifying_attributes",
-   "expected": "reject",
-   "actual": "none",
-   "outcome": "reject->none",
-   "relpath": "core_language/27_specifying_attributes/2707_optional_attributes/NegSem_2707_OptionalAttributes_002.ttcn",
-   "message": ""
-  },
-  {
-   "chapter": "core_language/B_matching_incoming_values",
-   "expected": "reject",
-   "actual": "none",
-   "outcome": "reject->none",
-   "relpath": "core_language/B_matching_incoming_values/B01_template_matching/B0104_matching_attributes_of_values/B010402_ifPresent_indicator/NegSem_B010402_ifPresent_indicator_001.ttcn",
-   "message": ""
-  },
-  {
-   "chapter": "core_language/B_matching_incoming_values",
-   "expected": "reject",
-   "actual": "none",
-   "outcome": "reject->none",
-   "relpath": "core_language/B_matching_incoming_values/B01_template_matching/B0105_matching_character_pattern/B010504_match_referenced_characters/NegSem_B010504_match_referenced_characters_001.ttcn",
-   "message": ""
-  },
-  {
-   "chapter": "core_language/C_predefined_functions",
-   "expected": "pass",
-   "actual": "none",
-   "outcome": "pass->none",
-   "relpath": "core_language/C_predefined_functions/C06_Other_functions/C0602_The_testcasename_function/Sem_C0602_The_testcasename_function_001.ttcn",
    "message": ""
   },
   {

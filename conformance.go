@@ -578,18 +578,85 @@ func firstTestcaseName(tree *ttcn3.Tree) (string, bool) {
 			continue
 		}
 		modName := syntax.Name(mod.Name)
+		first := ""
+		tests := map[string]bool{}
+		funcs := map[string]*syntax.FuncDecl{}
+		var control *syntax.ControlPart
 		for _, def := range mod.Defs {
-			fn, ok := def.Def.(*syntax.FuncDecl)
-			if !ok {
-				continue
+			switch d := def.Def.(type) {
+			case *syntax.FuncDecl:
+				if d.KindTok != nil && d.KindTok.Kind() == syntax.FUNCTION && d.Body != nil {
+					funcs[syntax.Name(d.Name)] = d
+				}
+				if d.IsTest() {
+					name := syntax.Name(d.Name)
+					tests[name] = true
+					if first == "" {
+						first = name
+					}
+				}
+			case *syntax.ControlPart:
+				if control == nil {
+					control = d
+				}
 			}
-			if !fn.IsTest() {
-				continue
-			}
-			return modName + "." + syntax.Name(fn.Name), true
 		}
+		if first == "" {
+			continue
+		}
+		// The testcase the control part executes first, when it
+		// executes one of this module's: a module may define testcases
+		// its control part never runs.
+		if name := firstExecuted(control, tests, funcs); name != "" {
+			return modName + "." + name, true
+		}
+		return modName + "." + first, true
 	}
 	return "", false
+}
+
+// firstExecuted names the first testcase of tests that control executes,
+// directly or in a function of funcs it calls; "" when there is none.
+func firstExecuted(control *syntax.ControlPart, tests map[string]bool, funcs map[string]*syntax.FuncDecl) string {
+	if control == nil || control.Body == nil {
+		return ""
+	}
+	found := ""
+	seen := map[string]bool{}
+	var walk func(body *syntax.BlockStmt)
+	walk = func(body *syntax.BlockStmt) {
+		body.Inspect(func(n syntax.Node) bool {
+			if found != "" {
+				return false
+			}
+			call, ok := n.(*syntax.CallExpr)
+			if !ok {
+				return true
+			}
+			id, ok := call.Fun.(*syntax.Ident)
+			if !ok {
+				return true
+			}
+			if fn := funcs[id.String()]; fn != nil && !seen[id.String()] {
+				seen[id.String()] = true
+				walk(fn.Body)
+				return true
+			}
+			if id.String() != "execute" || call.Args == nil || len(call.Args.List) == 0 {
+				return true
+			}
+			tc, ok := call.Args.List[0].(*syntax.CallExpr)
+			if !ok {
+				return true
+			}
+			if id, ok := tc.Fun.(*syntax.Ident); ok && tests[id.String()] {
+				found = id.String()
+			}
+			return true
+		})
+	}
+	walk(control.Body)
+	return found
 }
 
 func enforceConformanceBaseline(current ConformanceSummary) error {
