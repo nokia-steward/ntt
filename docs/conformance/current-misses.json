@@ -1,0 +1,481 @@
+{
+ "summary": "ran 5177 files: 5129 matched, 6 skipped (99.19% match rate)",
+ "source": "etsi.json",
+ "miss_count": 48,
+ "outcomes": {
+  "reject->pass": 21,
+  "reject->none": 11,
+  "->": 6,
+  "pass->error": 3,
+  "pass->fail": 2,
+  "pass->parse-error": 2,
+  "pass->semantic-error": 2,
+  "pass->none": 1
+ },
+ "chapters": [
+  {
+   "chapter": "core_language/06_types_and_values",
+   "misses": 15,
+   "outcomes": {
+    "reject->none": 4,
+    "reject->pass": 5,
+    "->": 3,
+    "pass->semantic-error": 2,
+    "pass->none": 1
+   }
+  },
+  {
+   "chapter": "core_language/05_basic_language_elements",
+   "misses": 12,
+   "outcomes": {
+    "reject->pass": 9,
+    "reject->none": 1,
+    "->": 2
+   }
+  },
+  {
+   "chapter": "core_language/15_templates",
+   "misses": 7,
+   "outcomes": {
+    "pass->fail": 1,
+    "reject->none": 3,
+    "reject->pass": 3
+   }
+  },
+  {
+   "chapter": "core_language/16_functions_altsteps_testcases",
+   "misses": 4,
+   "outcomes": {
+    "reject->none": 1,
+    "reject->pass": 1,
+    "pass->error": 1,
+    "->": 1
+   }
+  },
+  {
+   "chapter": "core_language/20_statement_and_operations_for_alt",
+   "misses": 3,
+   "outcomes": {
+    "reject->pass": 1,
+    "pass->fail": 1,
+    "pass->error": 1
+   }
+  },
+  {
+   "chapter": "oo/501_classes_and_objects",
+   "misses": 3,
+   "outcomes": {
+    "pass->parse-error": 2,
+    "reject->pass": 1
+   }
+  },
+  {
+   "chapter": "core_language/09_test_configurations",
+   "misses": 2,
+   "outcomes": {
+    "reject->none": 1,
+    "pass->error": 1
+   }
+  },
+  {
+   "chapter": "core_language/07_expressions",
+   "misses": 1,
+   "outcomes": {
+    "reject->pass": 1
+   }
+  },
+  {
+   "chapter": "core_language/D_preprocessing_macros",
+   "misses": 1,
+   "outcomes": {
+    "reject->none": 1
+   }
+  }
+ ],
+ "misses": [
+  {
+   "chapter": "core_language/05_basic_language_elements",
+   "expected": "reject",
+   "actual": "pass",
+   "outcome": "reject->pass",
+   "relpath": "core_language/05_basic_language_elements/0504_parametrization/050401_formal_parameters/05040101_parameters_of_kind_value/NegSem_05040101_parameters_of_kind_value_010.ttcn",
+   "message": ""
+  },
+  {
+   "chapter": "core_language/05_basic_language_elements",
+   "expected": "reject",
+   "actual": "pass",
+   "outcome": "reject->pass",
+   "relpath": "core_language/05_basic_language_elements/0504_parametrization/050401_formal_parameters/05040102_parameters_of_kind_template/NegSem_05040102_parameters_of_kind_template_010.ttcn",
+   "message": ""
+  },
+  {
+   "chapter": "core_language/05_basic_language_elements",
+   "expected": "reject",
+   "actual": "pass",
+   "outcome": "reject->pass",
+   "relpath": "core_language/05_basic_language_elements/0504_parametrization/050401_formal_parameters/05040104_parameters_of_kind_port/NegSem_05040104_parameters_of_kind_port_004.ttcn",
+   "message": ""
+  },
+  {
+   "chapter": "core_language/05_basic_language_elements",
+   "expected": "reject",
+   "actual": "pass",
+   "outcome": "reject->pass",
+   "relpath": "core_language/05_basic_language_elements/0504_parametrization/050402_actual_parameters/NegSem_050402_actual_parameters_221.ttcn",
+   "message": ""
+  },
+  {
+   "chapter": "core_language/05_basic_language_elements",
+   "expected": "reject",
+   "actual": "pass",
+   "outcome": "reject->pass",
+   "relpath": "core_language/05_basic_language_elements/0504_parametrization/050402_actual_parameters/NegSem_050402_actual_parameters_223.ttcn",
+   "message": ""
+  },
+  {
+   "chapter": "core_language/05_basic_language_elements",
+   "expected": "reject",
+   "actual": "pass",
+   "outcome": "reject->pass",
+   "relpath": "core_language/05_basic_language_elements/0504_parametrization/050402_actual_parameters/NegSem_050402_actual_parameters_224.ttcn",
+   "message": ""
+  },
+  {
+   "chapter": "core_language/05_basic_language_elements",
+   "expected": "reject",
+   "actual": "pass",
+   "outcome": "reject->pass",
+   "relpath": "core_language/05_basic_language_elements/0504_parametrization/050402_actual_parameters/NegSem_050402_actual_parameters_225.ttcn",
+   "message": ""
+  },
+  {
+   "chapter": "core_language/05_basic_language_elements",
+   "expected": "reject",
+   "actual": "pass",
+   "outcome": "reject->pass",
+   "relpath": "core_language/05_basic_language_elements/0504_parametrization/050402_actual_parameters/NegSem_050402_actual_parameters_229.ttcn",
+   "message": ""
+  },
+  {
+   "chapter": "core_language/05_basic_language_elements",
+   "expected": "reject",
+   "actual": "pass",
+   "outcome": "reject->pass",
+   "relpath": "core_language/05_basic_language_elements/0504_parametrization/050402_actual_parameters/NegSem_050402_actual_parameters_230.ttcn",
+   "message": ""
+  },
+  {
+   "chapter": "core_language/05_basic_language_elements",
+   "expected": "reject",
+   "actual": "none",
+   "outcome": "reject->none",
+   "relpath": "core_language/05_basic_language_elements/0504_parametrization/0504_toplevel/NegSyn_0504_forbidden_parametrization_001.ttcn",
+   "message": ""
+  },
+  {
+   "chapter": "core_language/05_basic_language_elements",
+   "expected": "",
+   "actual": "",
+   "outcome": "->",
+   "relpath": "core_language/05_basic_language_elements/0505_cyclic_definitions/NegSem_0505_cyclic_definitions_001.ttcn",
+   "message": ""
+  },
+  {
+   "chapter": "core_language/05_basic_language_elements",
+   "expected": "",
+   "actual": "",
+   "outcome": "->",
+   "relpath": "core_language/05_basic_language_elements/05_toplevel/NegSyn_05_TopLevel_001.ttcn",
+   "message": ""
+  },
+  {
+   "chapter": "core_language/06_types_and_values",
+   "expected": "reject",
+   "actual": "none",
+   "outcome": "reject->none",
+   "relpath": "core_language/06_types_and_values/0602_structured_types_and_values/060201_record_type_and_values/060201_toplevel/NegSem_060201_RecordTypeValues_001.ttcn",
+   "message": ""
+  },
+  {
+   "chapter": "core_language/06_types_and_values",
+   "expected": "reject",
+   "actual": "none",
+   "outcome": "reject->none",
+   "relpath": "core_language/06_types_and_values/0602_structured_types_and_values/060202_set_type_and_values/NegSem_060202_SetTypeValues_002.ttcn",
+   "message": ""
+  },
+  {
+   "chapter": "core_language/06_types_and_values",
+   "expected": "reject",
+   "actual": "none",
+   "outcome": "reject->none",
+   "relpath": "core_language/06_types_and_values/0602_structured_types_and_values/060203_records_and_sets_of_single_types/NegSem_060203_records_and_sets_of_single_types_001.ttcn",
+   "message": ""
+  },
+  {
+   "chapter": "core_language/06_types_and_values",
+   "expected": "reject",
+   "actual": "none",
+   "outcome": "reject->none",
+   "relpath": "core_language/06_types_and_values/0602_structured_types_and_values/060203_records_and_sets_of_single_types/NegSem_060203_records_and_sets_of_single_types_002.ttcn",
+   "message": ""
+  },
+  {
+   "chapter": "core_language/06_types_and_values",
+   "expected": "reject",
+   "actual": "pass",
+   "outcome": "reject->pass",
+   "relpath": "core_language/06_types_and_values/0602_structured_types_and_values/060212_addressing_entities_inside_sut/NegSem_060212_AddressingEntitiesInsideSut_002.ttcn",
+   "message": ""
+  },
+  {
+   "chapter": "core_language/06_types_and_values",
+   "expected": "reject",
+   "actual": "pass",
+   "outcome": "reject->pass",
+   "relpath": "core_language/06_types_and_values/0602_structured_types_and_values/060212_addressing_entities_inside_sut/NegSem_060212_AddressingEntitiesInsideSut_003.ttcn",
+   "message": ""
+  },
+  {
+   "chapter": "core_language/06_types_and_values",
+   "expected": "reject",
+   "actual": "pass",
+   "outcome": "reject->pass",
+   "relpath": "core_language/06_types_and_values/0602_structured_types_and_values/060212_addressing_entities_inside_sut/NegSem_060212_AddressingEntitiesInsideSut_004.ttcn",
+   "message": ""
+  },
+  {
+   "chapter": "core_language/06_types_and_values",
+   "expected": "",
+   "actual": "",
+   "outcome": "->",
+   "relpath": "core_language/06_types_and_values/0602_structured_types_and_values/060213_subtyping_of_structured_types/06021302_list_subtyping/NegSem_06021302_ListSubtyping_002.ttcn",
+   "message": ""
+  },
+  {
+   "chapter": "core_language/06_types_and_values",
+   "expected": "",
+   "actual": "",
+   "outcome": "->",
+   "relpath": "core_language/06_types_and_values/0602_structured_types_and_values/060215_map_types/06021501_map_type_definition/NegSem_06021501_map_type_definition_001.ttcn",
+   "message": ""
+  },
+  {
+   "chapter": "core_language/06_types_and_values",
+   "expected": "",
+   "actual": "",
+   "outcome": "->",
+   "relpath": "core_language/06_types_and_values/0602_structured_types_and_values/060215_map_types/06021501_map_type_definition/NegSem_06021501_map_type_definition_002.ttcn",
+   "message": ""
+  },
+  {
+   "chapter": "core_language/06_types_and_values",
+   "expected": "reject",
+   "actual": "pass",
+   "outcome": "reject->pass",
+   "relpath": "core_language/06_types_and_values/0602_structured_types_and_values/060215_map_types/06021501_map_type_definition/NegSem_06021501_map_type_definition_003.ttcn",
+   "message": ""
+  },
+  {
+   "chapter": "core_language/06_types_and_values",
+   "expected": "reject",
+   "actual": "pass",
+   "outcome": "reject->pass",
+   "relpath": "core_language/06_types_and_values/0602_structured_types_and_values/060215_map_types/06021501_map_type_definition/NegSem_06021501_map_type_definition_004.ttcn",
+   "message": ""
+  },
+  {
+   "chapter": "core_language/06_types_and_values",
+   "expected": "pass",
+   "actual": "semantic-error",
+   "outcome": "pass->semantic-error",
+   "relpath": "core_language/06_types_and_values/0605_automatic_type/060502_literals/Sem_060502_literals_001.ttcn",
+   "message": "i is declared in another scope unit and is not visible here (ETSI 5.2)"
+  },
+  {
+   "chapter": "core_language/06_types_and_values",
+   "expected": "pass",
+   "actual": "semantic-error",
+   "outcome": "pass->semantic-error",
+   "relpath": "core_language/06_types_and_values/0605_automatic_type/060506_return_values/Sem_060506_return_values_008.ttcn",
+   "message": "value variable \"v\" cannot be initialised with a `pattern` matcher (ETSI 11.1)"
+  },
+  {
+   "chapter": "core_language/06_types_and_values",
+   "expected": "pass",
+   "actual": "none",
+   "outcome": "pass->none",
+   "relpath": "core_language/06_types_and_values/0605_automatic_type/060506_return_values/Sem_060506_return_values_010.ttcn",
+   "message": ""
+  },
+  {
+   "chapter": "core_language/07_expressions",
+   "expected": "reject",
+   "actual": "pass",
+   "outcome": "reject->pass",
+   "relpath": "core_language/07_expressions/07_toplevel/NegSem_07_toplevel_004.ttcn",
+   "message": ""
+  },
+  {
+   "chapter": "core_language/09_test_configurations",
+   "expected": "reject",
+   "actual": "none",
+   "outcome": "reject->none",
+   "relpath": "core_language/09_test_configurations/0901_communication_ports/NegSem_0901_Communication_ports_002.ttcn",
+   "message": ""
+  },
+  {
+   "chapter": "core_language/09_test_configurations",
+   "expected": "pass",
+   "actual": "error",
+   "outcome": "pass->error",
+   "relpath": "core_language/09_test_configurations/0901_communication_ports/Sem_0901_Communication_ports_004.ttcn",
+   "message": "test system deadlocked: every component is blocked and no timer can fire"
+  },
+  {
+   "chapter": "core_language/15_templates",
+   "expected": "pass",
+   "actual": "fail",
+   "outcome": "pass->fail",
+   "relpath": "core_language/15_templates/1506_referencing_elements_of_templates_or_template_fields/150601_referencing_individual_string_elements/Sem_150601_ReferencingIndividualStringElements_003.ttcn",
+   "message": ""
+  },
+  {
+   "chapter": "core_language/15_templates",
+   "expected": "reject",
+   "actual": "none",
+   "outcome": "reject->none",
+   "relpath": "core_language/15_templates/1506_referencing_elements_of_templates_or_template_fields/150603_referencing_record_of_and_set_elements/NegSem_150603_ReferencingRecordOfAndSetElements_011.ttcn",
+   "message": ""
+  },
+  {
+   "chapter": "core_language/15_templates",
+   "expected": "reject",
+   "actual": "none",
+   "outcome": "reject->none",
+   "relpath": "core_language/15_templates/1506_referencing_elements_of_templates_or_template_fields/150603_referencing_record_of_and_set_elements/NegSem_150603_ReferencingRecordOfAndSetElements_012.ttcn",
+   "message": ""
+  },
+  {
+   "chapter": "core_language/15_templates",
+   "expected": "reject",
+   "actual": "none",
+   "outcome": "reject->none",
+   "relpath": "core_language/15_templates/1506_referencing_elements_of_templates_or_template_fields/150603_referencing_record_of_and_set_elements/NegSem_150603_ReferencingRecordOfAndSetElements_013.ttcn",
+   "message": ""
+  },
+  {
+   "chapter": "core_language/15_templates",
+   "expected": "reject",
+   "actual": "pass",
+   "outcome": "reject->pass",
+   "relpath": "core_language/15_templates/1506_referencing_elements_of_templates_or_template_fields/150603_referencing_record_of_and_set_elements/NegSem_150603_ReferencingRecordOfAndSetElements_015.ttcn",
+   "message": ""
+  },
+  {
+   "chapter": "core_language/15_templates",
+   "expected": "reject",
+   "actual": "pass",
+   "outcome": "reject->pass",
+   "relpath": "core_language/15_templates/1506_referencing_elements_of_templates_or_template_fields/150606_Referencing_map_elements/NegSem_150606_Referencing_map_elements_003.ttcn",
+   "message": ""
+  },
+  {
+   "chapter": "core_language/15_templates",
+   "expected": "reject",
+   "actual": "pass",
+   "outcome": "reject->pass",
+   "relpath": "core_language/15_templates/1506_referencing_elements_of_templates_or_template_fields/150606_Referencing_map_elements/NegSem_150606_Referencing_map_elements_005.ttcn",
+   "message": ""
+  },
+  {
+   "chapter": "core_language/16_functions_altsteps_testcases",
+   "expected": "reject",
+   "actual": "none",
+   "outcome": "reject->none",
+   "relpath": "core_language/16_functions_altsteps_testcases/1601_functions/160102_predefined_functions/NegSem_160102_predefined_functions_009.ttcn",
+   "message": ""
+  },
+  {
+   "chapter": "core_language/16_functions_altsteps_testcases",
+   "expected": "reject",
+   "actual": "pass",
+   "outcome": "reject->pass",
+   "relpath": "core_language/16_functions_altsteps_testcases/1601_functions/160102_predefined_functions/NegSem_160102_predefined_functions_039.ttcn",
+   "message": ""
+  },
+  {
+   "chapter": "core_language/16_functions_altsteps_testcases",
+   "expected": "pass",
+   "actual": "error",
+   "outcome": "pass->error",
+   "relpath": "core_language/16_functions_altsteps_testcases/1601_functions/1601_toplevel/Sem_1601_toplevel_004.ttcn",
+   "message": "Error: function f ended without a return statement (ETSI 16.1.0)"
+  },
+  {
+   "chapter": "core_language/16_functions_altsteps_testcases",
+   "expected": "",
+   "actual": "",
+   "outcome": "->",
+   "relpath": "core_language/16_functions_altsteps_testcases/1602_altsteps/160201_invoking_altsteps/NegSyn_160201_invoking_altsteps_001.ttcn",
+   "message": ""
+  },
+  {
+   "chapter": "core_language/20_statement_and_operations_for_alt",
+   "expected": "reject",
+   "actual": "pass",
+   "outcome": "reject->pass",
+   "relpath": "core_language/20_statement_and_operations_for_alt/2004_the_interleave_statement/NegSem_2004_InterleaveStatement_001.ttcn",
+   "message": ""
+  },
+  {
+   "chapter": "core_language/20_statement_and_operations_for_alt",
+   "expected": "pass",
+   "actual": "fail",
+   "outcome": "pass->fail",
+   "relpath": "core_language/20_statement_and_operations_for_alt/2004_the_interleave_statement/Sem_2004_InterleaveStatement_017.ttcn",
+   "message": "Unexpected traces:  {1, 2, 9, 4} {1, 3, 9, 4}"
+  },
+  {
+   "chapter": "core_language/20_statement_and_operations_for_alt",
+   "expected": "pass",
+   "actual": "error",
+   "outcome": "pass->error",
+   "relpath": "core_language/20_statement_and_operations_for_alt/2005_default_handling/200500_general/Sem_200500_general_001.ttcn",
+   "message": "Error: activate of a default that is not suspended (ETSI ES 201 873-1 20.5.2 e)"
+  },
+  {
+   "chapter": "core_language/D_preprocessing_macros",
+   "expected": "reject",
+   "actual": "none",
+   "outcome": "reject->none",
+   "relpath": "core_language/D_preprocessing_macros/D05_macro_scope/NegSem_D05_macro_scope_001.ttcn",
+   "message": ""
+  },
+  {
+   "chapter": "oo/501_classes_and_objects",
+   "expected": "pass",
+   "actual": "parse-error",
+   "outcome": "pass->parse-error",
+   "relpath": "oo/501_classes_and_objects/50101_classes/5010106_constructor_invocation/Sem_5010106_ConstructorInvocation_002.ttcn",
+   "message": "5 errors occurred:\n\t* testdata/ttcn3-conformance-tests/ATS/oo/501_classes_and_objects/50101_classes/5010106_constructor_invocation/Sem_5010106_ConstructorInvocation_002.ttcn:24:3-24:11: expected '{', ..."
+  },
+  {
+   "chapter": "oo/501_classes_and_objects",
+   "expected": "pass",
+   "actual": "parse-error",
+   "outcome": "pass->parse-error",
+   "relpath": "oo/501_classes_and_objects/50101_classes/5010110_visibility/Sem_50101010_Visibility_002.ttcn",
+   "message": "1 error occurred:\n\t* testdata/ttcn3-conformance-tests/ATS/oo/501_classes_and_objects/50101_classes/5010110_visibility/Sem_50101010_Visibility_002.ttcn:33:1-33:2: expected '}', found EOF\n\n"
+  },
+  {
+   "chapter": "oo/501_classes_and_objects",
+   "expected": "reject",
+   "actual": "pass",
+   "outcome": "reject->pass",
+   "relpath": "oo/501_classes_and_objects/50102_objects/5010205_of_operator/Sem_5010205_OfOperator_001.ttcn",
+   "message": ""
+  }
+ ]
+}

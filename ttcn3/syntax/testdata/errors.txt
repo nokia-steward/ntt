@@ -544,20 +544,20 @@ template @lazy @fuzzy integer t := 1;
 ERROR 1:16-1:22: unexpected modifier @fuzzy
 
 ===
-Modifier after deterministic
+Second lazy or fuzzy modifier
 ===
-function f(@deterministic @lazy integer a) {}
+function f(@lazy @fuzzy integer a) {}
 ---
 (Root
   Nodes: (ModuleDef
     Def: (FuncDecl KindTok: "function"
       Name: (Ident "f")
       Params: (FormalPars
-        List: (FormalPar Deterministic: "@deterministic"
+        List: (FormalPar Modif: "@lazy"
           Type: (Ident "integer")
           Name: (Ident "a")))
       Body: (BlockStmt))))
-ERROR 1:27-1:32: unexpected modifier @lazy
+ERROR 1:18-1:24: unexpected modifier @fuzzy
 
 ===
 Garbage in formal parameters
