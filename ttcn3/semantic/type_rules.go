@@ -63,6 +63,9 @@ func (a *Analyzer) checkTypeRules(tree *ttcn3.Tree, mod *syntax.Module) []Diagno
 			if t, v, ok := assignPair(target, x.Y); ok && !m.compatible(t, v, 0) {
 				add(x, "type-incompatible-assignment", fmt.Sprintf("a %s value is assigned to the %s %s (ETSI 6.3.1, 19.1)", v.kind, t.kind, sourceText(target)))
 			}
+			if t, ok := m.exprRoot(target); ok && t.kind == "charstring" && universalLiteral(x.Y) {
+				add(x, "type-incompatible-assignment", fmt.Sprintf("%s holds characters a charstring does not, assigned to the charstring %s (ETSI 6.1.1, 6.3.1)", sourceText(x.Y), sourceText(target)))
+			}
 		}
 	}
 	mod.Inspect(func(n syntax.Node) bool {
@@ -168,6 +171,9 @@ func (a *Analyzer) checkTypeRules(tree *ttcn3.Tree, mod *syntax.Module) []Diagno
 				}
 				if v, ok := m.exprRoot(d.Value); ok && (v.primitive() || v.structured()) && t.primitive() == v.primitive() && !m.compatible(t, v, 0) {
 					add(d, "type-incompatible-value", fmt.Sprintf("a %s value is no initial value of the %s %s (ETSI 6.3.1)", v.kind, t.kind, syntax.Name(d.Name)))
+				}
+				if t.kind == "charstring" && universalLiteral(d.Value) {
+					add(d, "type-incompatible-value", fmt.Sprintf("%s holds characters a charstring does not, no initial value of the charstring %s (ETSI 6.1.1, 6.3.1)", sourceText(d.Value), syntax.Name(d.Name)))
 				}
 			}
 		case *syntax.BinaryExpr:
@@ -308,6 +314,22 @@ func (a *Analyzer) checkTypeRules(tree *ttcn3.Tree, mod *syntax.Module) []Diagno
 }
 
 // hasCallExpr reports whether e calls a function or template.
+// universalLiteral reports whether e is a character string literal with
+// a character outside the charstring type's, 0 to 127 (6.1.1): a
+// universal charstring (6.5 f).
+func universalLiteral(e syntax.Expr) bool {
+	v, ok := e.(*syntax.ValueLiteral)
+	if !ok || v.Tok == nil || v.Tok.Kind() != syntax.STRING {
+		return false
+	}
+	for _, r := range v.Tok.String() {
+		if r > 127 {
+			return true
+		}
+	}
+	return false
+}
+
 func hasCallExpr(e syntax.Expr) bool {
 	found := false
 	syntax.Inspect(e, func(n syntax.Node) bool {

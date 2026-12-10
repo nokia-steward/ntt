@@ -51,7 +51,7 @@ func subtypeError(typeName string, v runtime.Object, template, partial bool, env
 		if td.Underlying == "" || td.Underlying == td.Name {
 			break
 		}
-		td = lookupTypeDesc(td.Underlying, home)
+		td = underlyingTypeDesc(td, home)
 	}
 	return nil
 }
@@ -70,7 +70,7 @@ func restricted(td *runtime.TypeDesc, env runtime.Scope) bool {
 		if home == nil {
 			home = env
 		}
-		td = lookupTypeDesc(td.Underlying, home)
+		td = underlyingTypeDesc(td, home)
 	}
 	return false
 }
@@ -199,4 +199,52 @@ func assignedSubtypeError(lhs syntax.Expr, env runtime.Scope) runtime.Object {
 		return nil
 	}
 	return subtypeError(declaredTypeName(env, id.String()), v, declaredTemplate(root, env), partial, env)
+}
+
+// underlyingTypeDesc is the type td is a subtype of: a type by its name,
+// or the type of a field of a record, set or union type, `type T.f S`,
+// whose subtyping S keeps (6.2.1.1, 6.2.2, 6.2.5.1). nil when there is
+// none.
+func underlyingTypeDesc(td *runtime.TypeDesc, env runtime.Scope) *runtime.TypeDesc {
+	if u := lookupTypeDesc(td.Underlying, env); u != nil {
+		return u
+	}
+	ref, ok := td.Spec.(*syntax.RefSpec)
+	if !ok {
+		return nil
+	}
+	return fieldRefTypeDesc(ref.X, env, 0)
+}
+
+// fieldRefTypeDesc is the type e names, a type or a field of one, `T.f`
+// or `T.f.g`: of a field, its type with the field's own subtyping.
+func fieldRefTypeDesc(e syntax.Expr, env runtime.Scope, depth int) *runtime.TypeDesc {
+	sel, ok := e.(*syntax.SelectorExpr)
+	if !ok || depth > 8 {
+		return lookupTypeDesc(syntax.Name(e), env)
+	}
+	base := fieldRefTypeDesc(sel.X, env, depth+1)
+	st := structTypeDecl(base, env)
+	if st == nil {
+		return nil
+	}
+	name := syntax.Name(sel.Sel)
+	for _, f := range st.Fields {
+		if f == nil || fieldName(f) != name {
+			continue
+		}
+		home := base.Home
+		if home == nil {
+			home = env
+		}
+		return &runtime.TypeDesc{
+			Name:       syntax.Name(e),
+			Underlying: fieldTypeName(f),
+			Constraint: f.ValueConstraint,
+			Length:     f.LengthConstraint,
+			Spec:       f.Type,
+			Home:       home,
+		}
+	}
+	return nil
 }

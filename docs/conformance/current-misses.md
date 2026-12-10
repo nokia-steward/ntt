@@ -2,13 +2,13 @@
 
 Generated from `etsi.json` using the current workspace runner.
 
-- Summary: `ran 5177 files: 5117 matched, 6 skipped (98.96% match rate)`
-- Misses: `60`
+- Summary: `ran 5177 files: 5122 matched, 6 skipped (99.05% match rate)`
+- Misses: `55`
 
 ## Misses By Outcome
 
-- `reject->pass`: `29`
-- `reject->none`: `15`
+- `reject->pass`: `28`
+- `reject->none`: `11`
 - `->`: `6`
 - `pass->error`: `3`
 - `pass->fail`: `2`
@@ -18,7 +18,7 @@ Generated from `etsi.json` using the current workspace runner.
 
 ## Misses By Chapter
 
-- `core_language/06_types_and_values`: `22` (`->`=3, `pass->none`=1, `pass->semantic-error`=2, `reject->none`=8, `reject->pass`=8)
+- `core_language/06_types_and_values`: `17` (`->`=3, `pass->none`=1, `pass->semantic-error`=2, `reject->none`=4, `reject->pass`=7)
 - `core_language/05_basic_language_elements`: `12` (`->`=2, `reject->none`=1, `reject->pass`=9)
 - `core_language/15_templates`: `7` (`pass->fail`=1, `reject->none`=3, `reject->pass`=3)
 - `core_language/16_functions_altsteps_testcases`: `4` (`->`=1, `pass->error`=1, `reject->none`=1, `reject->pass`=1)
@@ -33,14 +33,10 @@ Generated from `etsi.json` using the current workspace runner.
 
 ### `core_language/06_types_and_values`
 
-- `core_language/06_types_and_values/0601_basic_types_and_values/060102_subtyping_of_basic_types/06010205_pattern_subtyping_of_character_string_types/NegSyn_06010205_StringPattern_002.ttcn`: `reject -> none`
-- `core_language/06_types_and_values/0602_structured_types_and_values/060201_record_type_and_values/06020101_referencing_fields_of_record_type/NegSem_06020101_ReferencingRecordFields_001.ttcn`: `reject -> none`
 - `core_language/06_types_and_values/0602_structured_types_and_values/060201_record_type_and_values/060201_toplevel/NegSem_060201_RecordTypeValues_001.ttcn`: `reject -> none`
-- `core_language/06_types_and_values/0602_structured_types_and_values/060202_set_type_and_values/NegSem_060202_SetTypeValues_001.ttcn`: `reject -> none`
 - `core_language/06_types_and_values/0602_structured_types_and_values/060202_set_type_and_values/NegSem_060202_SetTypeValues_002.ttcn`: `reject -> none`
 - `core_language/06_types_and_values/0602_structured_types_and_values/060203_records_and_sets_of_single_types/NegSem_060203_records_and_sets_of_single_types_001.ttcn`: `reject -> none`
 - `core_language/06_types_and_values/0602_structured_types_and_values/060203_records_and_sets_of_single_types/NegSem_060203_records_and_sets_of_single_types_002.ttcn`: `reject -> none`
-- `core_language/06_types_and_values/0602_structured_types_and_values/060205_unions/06020501_referencing_fields_of_union_type/NegSem_06020501_referencing_fields_of_union_type_005.ttcn`: `reject -> pass`
 - `core_language/06_types_and_values/0602_structured_types_and_values/060212_addressing_entities_inside_sut/NegSem_060212_AddressingEntitiesInsideSut_002.ttcn`: `reject -> pass`
 - `core_language/06_types_and_values/0602_structured_types_and_values/060212_addressing_entities_inside_sut/NegSem_060212_AddressingEntitiesInsideSut_003.ttcn`: `reject -> pass`
 - `core_language/06_types_and_values/0602_structured_types_and_values/060212_addressing_entities_inside_sut/NegSem_060212_AddressingEntitiesInsideSut_004.ttcn`: `reject -> pass`
@@ -52,8 +48,8 @@ Generated from `etsi.json` using the current workspace runner.
 - `core_language/06_types_and_values/0602_structured_types_and_values/060215_map_types/06021504_index_notation/NegSem_06021504_index_notation_006.ttcn`: `reject -> pass`
 - `core_language/06_types_and_values/0603_type_compatibility/060304_compatibility_of_communication_operations/NegSem_060304_compatibility_of_communication_operations_004.ttcn`: `reject -> pass`
 - `core_language/06_types_and_values/0605_automatic_type/060502_literals/Sem_060502_literals_001.ttcn`: `pass -> semantic-error` - i is declared in another scope unit and is not visible here (ETSI 5.2)
-- `core_language/06_types_and_values/0605_automatic_type/060503_index_lists/NegSem_060503_index_lists_001.ttcn`: `reject -> none`
-- ... `2` more in `current-misses.json`
+- `core_language/06_types_and_values/0605_automatic_type/060506_return_values/Sem_060506_return_values_008.ttcn`: `pass -> semantic-error` - value variable "v" cannot be initialised with a `pattern` matcher (ETSI 11.1)
+- `core_language/06_types_and_values/0605_automatic_type/060506_return_values/Sem_060506_return_values_010.ttcn`: `pass -> none`
 
 ### `core_language/05_basic_language_elements`
 

@@ -138,11 +138,19 @@ func autoTypeProblem(e syntax.Expr, enums, values map[string]bool, depth int) st
 			return ""
 		}
 		var elems []syntax.Expr
+		indexType := ""
 		for _, el := range x.List {
 			if b, ok := el.(*syntax.BinaryExpr); ok && b.Op != nil && b.Op.Kind() == syntax.ASSIGN {
 				if ix, ok := b.X.(*syntax.IndexExpr); ok && ix.X == nil {
 					if why := autoTypeProblem(ix.Index, enums, values, depth+1); why != "" {
 						return why
+					}
+					// The indexes have a common type (6.5 k, l).
+					if t := literalType(ix.Index); t != "" {
+						if indexType != "" && t != indexType {
+							return fmt.Sprintf("indexes of the types %s and %s", indexType, t)
+						}
+						indexType = t
 					}
 				}
 				el = b.Y
@@ -179,6 +187,35 @@ func elementsProblem(elems []syntax.Expr, enums, values map[string]bool, depth i
 	}
 	if !typed && len(elems) > 0 {
 		return "no element of the notation"
+	}
+	return ""
+}
+
+// literalType is the type of e when e is a literal of the integer, float,
+// boolean, charstring, bitstring, hexstring or octetstring type, or "".
+func literalType(e syntax.Expr) string {
+	x, ok := e.(*syntax.ValueLiteral)
+	if !ok || x.Tok == nil {
+		return ""
+	}
+	switch x.Tok.Kind() {
+	case syntax.INT:
+		return "integer"
+	case syntax.FLOAT:
+		return "float"
+	case syntax.TRUE, syntax.FALSE:
+		return "boolean"
+	case syntax.STRING:
+		return "charstring"
+	case syntax.BSTRING:
+		switch s := x.Tok.String(); s[len(s)-1] {
+		case 'B', 'b':
+			return "bitstring"
+		case 'H', 'h':
+			return "hexstring"
+		case 'O', 'o':
+			return "octetstring"
+		}
 	}
 	return ""
 }

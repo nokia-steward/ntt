@@ -11,6 +11,7 @@ func TestAutomaticTypeProblems(t *testing.T) {
 	for _, init := range []string{
 		`{}`, `red`, `{ null, null }`, `{ a := 1, b := null }`,
 		`{ [0] := null, [1] := null }`, `(?, ?)`, `superset(null, null)`,
+		`{ ["a"] := 1, [1] := 2 }`, `{ [1] := 1, [1.0] := 2 }`,
 	} {
 		tree := parse(t, `module M {
 			type enumerated E { red, green }
@@ -22,6 +23,7 @@ func TestAutomaticTypeProblems(t *testing.T) {
 	}
 	for _, init := range []string{
 		`{ x := 1, y := omit }`, `{ {}, { 1 }, { 3 } }`, `E:red`, `(1, ?)`, `{ 1, 2 }`,
+		`{ ["a"] := 1, ["b"] := 2 }`, `{ [1] := 1, [2] := 2 }`,
 	} {
 		tree := parse(t, `module M {
 			type enumerated E { red, green }

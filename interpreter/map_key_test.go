@@ -49,3 +49,27 @@ func TestMapKeys(t *testing.T) {
 		}
 	}
 }
+
+// TestFieldTypeSubtype: `type T.f S` keeps the subtyping of field f
+// (6.2.1.1).
+func TestFieldTypeSubtype(t *testing.T) {
+	for name, tc := range map[string]struct {
+		value string
+		want  runtime.Verdict
+	}{
+		"inside":  {"10", runtime.PassVerdict},
+		"outside": {"11", runtime.ErrorVerdict},
+	} {
+		src := `module M {
+			type record R { integer f1 (1 .. 10), charstring f2 optional }
+			type R CR ({1, omit}, {2, "xyz"});
+			type CR.f1 I;
+			type component C {}
+			testcase tc() runs on C { var I v := ` + tc.value + `; setverdict(pass) }
+		}`
+		v, reason, err := interpreter.RunTestcaseWith([]*ttcn3.Tree{parse(t, src)}, "M.tc", interpreter.TestcaseOptions{})
+		if err != nil || v != tc.want {
+			t.Errorf("%s: %s (%s) %v, want %s", name, v, reason, err, tc.want)
+		}
+	}
+}
