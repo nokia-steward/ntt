@@ -1761,6 +1761,17 @@ reading; "fixing" the negative would just flip which side fails (a wash).
   example) lists the continuation of the branch first, so 2 is received
   first: `{1, 2, 9, 4}`, as ntt gives.
 
+- **`NegSem_06021501_map_type_definition_004`** (2026-12-10): like
+  `_001`-`_003`, it expects the 6.2.15.1 restriction that V4.17.1 makes
+  void, here a record with a map field as an operand of `==`.
+- **`Sem_060506_return_values_010`** (2026-12-10): it expects `pass` but
+  sets no verdict; its module is named `..._009`.
+- **`Sem_060502_literals_001`** (2026-12-10): it passes `i`, which no
+  scope declares, to an `inout` parameter; ntt rejects the unknown name.
+- **`Sem_060506_return_values_008`** (2026-12-10): it calls `setpass`,
+  which does not exist, and initialises a value variable, declared with
+  `var` and an automatic type, with `pattern "a*"` (11.1).
+
 ---
 
 ## Bucket 3 — Risky semantic rejections (would regress positives)
