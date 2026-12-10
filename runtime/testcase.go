@@ -212,6 +212,9 @@ type TestcaseExec struct {
 	connMu      sync.Mutex
 	connections map[PortEndpoint]map[PortEndpoint]bool
 	mapEdges    map[PortEndpoint]map[PortEndpoint]bool
+	// wired are the endpoints ever connected or mapped: such a port of
+	// the MTC is no test system interface (ReceiverError).
+	wired map[PortEndpoint]bool
 
 	// virtualClock is a monotonic per-testcase virtual time (in
 	// seconds). It starts at 0 and is advanced by `T.timeout` to the
@@ -1312,6 +1315,22 @@ func (t *TestcaseExec) ConnectPorts(a, b PortEndpoint) {
 	}
 	t.connections[a][b] = true
 	t.connections[b][a] = true
+	t.wire(a, b)
+}
+
+// wire records that a and b were connected or mapped. connMu is held.
+func (t *TestcaseExec) wire(a, b PortEndpoint) {
+	if t.wired == nil {
+		t.wired = map[PortEndpoint]bool{}
+	}
+	t.wired[a], t.wired[b] = true, true
+}
+
+// wasWired reports whether ep was ever connected or mapped.
+func (t *TestcaseExec) wasWired(ep PortEndpoint) bool {
+	t.connMu.Lock()
+	defer t.connMu.Unlock()
+	return t.wired[ep]
 }
 
 // DisconnectPorts removes the connection between two endpoints (ETSI
@@ -1579,6 +1598,7 @@ func (t *TestcaseExec) MapPorts(a, b PortEndpoint) {
 	}
 	t.mapEdges[a][b] = true
 	t.mapEdges[b][a] = true
+	t.wire(a, b)
 }
 
 // UnmapPorts removes a specific mapping edge (`unmap(self:p,

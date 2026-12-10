@@ -187,7 +187,8 @@ func (t *TestcaseExec) SendError(op, port string) Object {
 // 22.3.1 e, 22.3.3 d, 22.3.5 c). A port neither connected nor mapped has
 // no receiver (22.2.1 f): but for a port of the MTC of a testcase without
 // a system clause, whose ports are the test system interface (16.3) and
-// whose loopback stands in for the SUT.
+// whose loopback stands in for the SUT, unless it was connected or mapped
+// and is no longer: a disconnected or unmapped port.
 func (t *TestcaseExec) ReceiverError(op, port string, hasTo bool) Object {
 	ep := PortEndpoint{Comp: t.CurrentComponentID(), Port: port}
 	peers := t.LivePeers(ep, false)
@@ -195,7 +196,7 @@ func (t *TestcaseExec) ReceiverError(op, port string, hasTo bool) Object {
 		return Errorf("%s on port %s, connected to %d ports, without a to clause (ETSI 22.2.1 d)", op, port, len(peers))
 	}
 	if len(t.ConnectedPeers(ep)) == 0 && !t.IsMapped(ep) && t.PortDriver(t.PortKey(port)) == nil &&
-		(t.systemClause() || ep.Comp != t.MTCID()) {
+		(t.systemClause() || ep.Comp != t.MTCID() || t.wasWired(ep)) {
 		return Errorf("%s on port %s, which is neither connected nor mapped (ETSI 22.2.1 f)", op, port)
 	}
 	return nil

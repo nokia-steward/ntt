@@ -2240,6 +2240,9 @@ func eval(n syntax.Node, env runtime.Scope) runtime.Object {
 				return runtime.AnyOrNone
 			}
 		}
+		if err := lengthBoundUnbound(n.Size, env); err != nil {
+			return err
+		}
 		lo, hi, ok := evalLengthBounds(n.Size, env)
 		if !ok {
 			return inner
@@ -11493,6 +11496,28 @@ func escapeCharstringForPattern(s string) string {
 		b.WriteRune(r)
 	}
 	return b.String()
+}
+
+// lengthBoundUnbound is the error of a bound of the length matching
+// attribute size that is a variable or parameter not initialised (ETSI
+// 15.7.4 b), or nil.
+func lengthBoundUnbound(size *syntax.ParenExpr, env runtime.Scope) runtime.Object {
+	if size == nil || len(size.List) == 0 {
+		return nil
+	}
+	bounds := []syntax.Expr{size.List[0]}
+	if r, ok := size.List[0].(*syntax.BinaryExpr); ok && r.Op != nil && r.Op.Kind() == syntax.RANGE {
+		bounds = []syntax.Expr{r.X, r.Y}
+	}
+	for _, b := range bounds {
+		if !isValueReference(b) {
+			continue
+		}
+		if v := eval(b, env); v == runtime.Undefined {
+			return runtime.Errorf("the bound %s of length is uninitialised (ETSI 15.7.4 b)", syntax.Name(b))
+		}
+	}
+	return nil
 }
 
 func evalLengthBounds(size *syntax.ParenExpr, env runtime.Scope) (int, int, bool) {
