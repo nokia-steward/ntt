@@ -19062,8 +19062,11 @@ type receiveMatcher struct {
 	// the map-based record a message payload record is: matched by field
 	// name, not by an order a map has not.
 	record *runtime.Record
-	json   *runtime.TypeDesc
-	xml    *xmlLoopbackTransform
+	// subtype is the type of the template, whose subtype a received value
+	// complies with to be matched at all (ETSI B.1.5.0).
+	subtype string
+	json    *runtime.TypeDesc
+	xml     *xmlLoopbackTransform
 }
 
 func newReceiveMatcher(n *syntax.CallExpr, env runtime.Scope) *receiveMatcher {
@@ -19112,6 +19115,14 @@ func (m *receiveMatcher) evaluate() {
 		}
 	}
 	m.tmpl = tmpl
+	switch {
+	case m.typeExpr != nil:
+		m.subtype = syntax.Name(m.typeExpr)
+	default:
+		if id, ok := first.(*syntax.Ident); ok {
+			m.subtype = declaredTypeName(m.env, id.String())
+		}
+	}
 	if td := receiveTemplateTypeDesc(first, m.env); td != nil && isJSONEncodedType(td) {
 		m.json = td
 	}
@@ -19154,6 +19165,11 @@ func (m *receiveMatcher) match(head runtime.Object, loopback bool) (bool, runtim
 	}
 	if m.xml != nil {
 		head = applyXMLLoopbackTransform(head, m.xml)
+	}
+	// A value outside the subtype of the template's type is never
+	// provided for matching (B.1.5.0).
+	if m.subtype != "" && runtime.IsError(subtypeError(m.subtype, head, false, false, m.env)) {
+		return false, tmpl
 	}
 	res := builtins.Match(head, tmpl)
 	if b, ok := res.(runtime.Bool); ok {

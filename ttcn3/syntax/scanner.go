@@ -221,8 +221,14 @@ func (s *Scanner) scanWhitespace() {
 	}
 }
 
+// scanLine scans to the end of the line: LF, VT, FF and CR denote newline
+// (ETSI A.1.5.1).
 func (s *Scanner) scanLine() {
-	for s.pos < len(s.src) && s.src[s.pos] != '\n' {
+	for s.pos < len(s.src) {
+		switch s.src[s.pos] {
+		case '\n', '\v', '\f', '\r':
+			return
+		}
 		s.pos++
 	}
 }
