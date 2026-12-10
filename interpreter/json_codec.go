@@ -430,16 +430,6 @@ func octetstringBytes(x *runtime.Binarystring) []byte {
 	return out
 }
 
-// decodeJSON builds the value of type t that JSON text src encodes. The
-// text must be one JSON value, with no member named twice in an object.
-func decodeJSON(src string, t jsonType, env runtime.Scope) (runtime.Object, error) {
-	v, used, err := decodeJSONPrefix(src, t, env)
-	if err == nil && strings.TrimSpace(src[used:]) != "" {
-		return nil, jsonSyntaxError{errors.New("more than one value")}
-	}
-	return v, err
-}
-
 // decodeJSONPrefix decodes the JSON value src starts with, and returns
 // the number of bytes of src it takes. Text that ends before the value
 // does is an error wrapping io.ErrUnexpectedEOF.

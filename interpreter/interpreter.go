@@ -18149,7 +18149,7 @@ func sentTypeName(e syntax.Expr, env runtime.Scope) string {
 	return ""
 }
 
-// unqualified is the type name name without its module.
+// unqualified is the type name without its module.
 func unqualified(name string) string {
 	return name[strings.LastIndexByte(name, '.')+1:]
 }
