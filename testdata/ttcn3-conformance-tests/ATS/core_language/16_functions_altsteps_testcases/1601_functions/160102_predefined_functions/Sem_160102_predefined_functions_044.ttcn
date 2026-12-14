@@ -15,14 +15,13 @@ module Sem_160102_predefined_functions_044 {
     type component GeneralComp {
     }
 
-
     testcase TC_Sem_160102_predefined_functions_044 () runs on GeneralComp {
 
-         var bitstring v_2 := '11101'B; //bitstring
+        var bitstring v_2 := '11101'B; //bitstring
 
-      //bitstring
-        if(match(any2unistr(v_2),"'11101'B")) { setverdict(pass,"Result: ",any2unistr(v_2));}
-         else{setverdict(fail,"Result is: ",any2unistr(v_2), " Expected:'11101'B");}
+        //bitstring
+        if(match(any2unistr(v_2), "'11101'B")) { setverdict(pass, "Result: ", any2unistr(v_2));}
+        else{setverdict(fail, "Result is: ", any2unistr(v_2), " Expected:'11101'B");}
 
     }
 

@@ -28,9 +28,9 @@ module NegSem_050402_actual_parameters_152 {
         t_tmr.start;
         a_test(1);
         setverdict(pass);
-	}
+    }
 
-	control {
-		execute(TC_NegSem_050402_actual_parameters_152());
-	}
+    control {
+        execute(TC_NegSem_050402_actual_parameters_152());
+    }
 }

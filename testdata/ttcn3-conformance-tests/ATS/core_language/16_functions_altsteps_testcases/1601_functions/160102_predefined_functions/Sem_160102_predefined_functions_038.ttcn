@@ -8,29 +8,26 @@
 /* The following requirements are tested:
  * This function converts an octetstring to an UTF-16 Little Endian byte order universal charstring.*/
 
-
 module Sem_160102_predefined_functions_038 {
-
 
     type component GeneralComp {
     }
 
-
     testcase TC_Sem_160102_predefined_functions_038 () runs on GeneralComp {
 
-    //octetstring:
+        //octetstring:
         var octetstring v_0 := '410042004300'O;
 
-    // predefined function for universal charstring to octetstring conversion:
-        var universal charstring v_decode := oct2unichar(v_0, "UTF-16LE");        //expected value: ABC
+        // predefined function for universal charstring to octetstring conversion:
+        var universal charstring v_decode := oct2unichar(v_0, "UTF-16LE"); //expected value: ABC
         var universal charstring v_1 := "ABC";
 
-        if( match(v_decode,v_1)
+        if( match(v_decode, v_1)
         ) {
-            setverdict(pass,"Decoded value for: ", v_0, " is ", v_decode);
+            setverdict(pass, "Decoded value for: ", v_0, " is ", v_decode);
         }
         else {
-            setverdict(fail,"encoded value is: ", v_decode, " expected ", v_1);
+            setverdict(fail, "encoded value is: ", v_decode, " expected ", v_1);
         }
     }
 

@@ -12,11 +12,9 @@
 
 module Pos_050202_name_conversion_rules_027 {
 
-   import from schema_Pos_050202_name_conversion_rules_027 language "XSD" all;
+    import from schema_Pos_050202_name_conversion_rules_027 language "XSD" all;
 
-   template MyType m_msg := conjunct_;
-
-
+    template MyType m_msg := conjunct_;
 
     /**
      * @desc The timeout given in seconds after which the test case will be stopped.
@@ -57,7 +55,7 @@ module Pos_050202_name_conversion_rules_027 {
 
         alt {
             // compare the encoded message with the reference XML file
-            []    p.check(receive(Raw:?) -> value v_rcv) {
+            [] p.check(receive(Raw:?) -> value v_rcv) {
                 log("XML message ", v_rcv);
                 if (matchFile(v_rcv, "Pos_050202_name_conversion_rules_027.xml", { "Pos_050202_name_conversion_rules_027.xsd" }, v_matchError)) {
                     alt {
@@ -82,6 +80,5 @@ module Pos_050202_name_conversion_rules_027 {
     control {
         execute(TC_Pos_050202_name_conversion_rules_027(), PX_TC_EXECUTION_TIMEOUT);
     }
-
 
 }

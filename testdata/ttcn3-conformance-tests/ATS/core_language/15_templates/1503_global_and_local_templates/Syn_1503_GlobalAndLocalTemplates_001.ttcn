@@ -13,7 +13,7 @@ module Syn_1503_GlobalAndLocalTemplates_001 {
         boolean field3
     }
 
-    template MyMessageType m_myTemplate(integer p_myFormalParam):= {
+    template MyMessageType m_myTemplate(integer p_myFormalParam) := {
         field1 := p_myFormalParam,
         field2 := pattern "abc*xyz",
         field3 := true

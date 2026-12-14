@@ -7,75 +7,74 @@
 
 module Sem_B010204_any_value_or_none_001 {
 
-	type enumerated EnumeratedType {e_black, e_white, e_green};
+    type enumerated EnumeratedType {e_black, e_white, e_green};
 
-	type record RecordType {
- 	 integer  a optional,
- 	 integer  b optional,
- 	 boolean  c
-	}
+    type record RecordType {
+        integer a optional,
+        integer b optional,
+        boolean c
+    }
 
-	type union UnionType {
- 	 integer  a,
- 	 EnumeratedType  b,
- 	 boolean  c
-	}
+    type union UnionType {
+        integer a,
+        EnumeratedType b,
+        boolean c
+    }
 
-	type record MessageType {
-  	 integer  		field1 optional,
-  	 charstring  	field2 optional,
-  	 EnumeratedType field3 optional,
-  	 RecordType		field4 optional,
-  	 UnionType		field5 optional,
-  	 RecordType		field6
-	}
+    type record MessageType {
+        integer field1 optional,
+        charstring field2 optional,
+        EnumeratedType field3 optional,
+        RecordType field4 optional,
+        UnionType field5 optional,
+        RecordType field6
+    }
 
     type port loopbackPort message {
-	  inout MessageType
-	}
-
-
-type component GeneralComp {
-	  port loopbackPort messagePort
-}
-
-testcase TC_Sem_B010204_any_value_or_none_001() runs on GeneralComp {
-
-    var MessageType v_testMessage;
-
- template MessageType mw_matchingTemplate:=
- {
-  field1 := *,
-  field2 := *,
-  field3 := *,
-  field4 := *,
-  field5 := *,
-  field6 := {a:=1,b:=*,c:=true}
- }
-
- v_testMessage:=  {
-  field1 := 2,
-  field2 := "test string",
-  field3 := e_black,
-  field4 := {a:=1,b:=omit,c:=true},
-  field5 := {a:=1},
-  field6 := {a:=1,b:=omit,c:=true}
- }
-
- messagePort.send(v_testMessage);
-
-    alt {
-     [] messagePort.receive(mw_matchingTemplate) {
-        setverdict(pass);
-     }
-     [] messagePort.receive {
-        setverdict(fail);
-     }
+        inout MessageType
     }
-}
 
-control{
-    execute(TC_Sem_B010204_any_value_or_none_001());
-}
+    type component GeneralComp {
+        port loopbackPort messagePort
+    }
+
+    testcase TC_Sem_B010204_any_value_or_none_001() runs on GeneralComp {
+
+        var MessageType v_testMessage;
+
+        template MessageType mw_matchingTemplate :=
+        {
+            field1 := *,
+            field2 := *,
+            field3 := *,
+            field4 := *,
+            field5 := *,
+            field6 := {a := 1, b := *, c := true}
+        }
+
+        v_testMessage := {
+            field1 := 2,
+            field2 := "test string",
+            field3 := e_black,
+            field4 := {a := 1, b := omit, c := true},
+            field5 := {a := 1},
+            field6 := {a := 1, b := omit, c := true}
+        }
+
+        messagePort.send(v_testMessage);
+
+        alt {
+            [] messagePort.receive(mw_matchingTemplate) {
+                setverdict(pass);
+            }
+            [] messagePort.receive {
+                setverdict(fail);
+            }
+        }
+    }
+
+    control{
+        execute(TC_Sem_B010204_any_value_or_none_001());
+    }
 
 }

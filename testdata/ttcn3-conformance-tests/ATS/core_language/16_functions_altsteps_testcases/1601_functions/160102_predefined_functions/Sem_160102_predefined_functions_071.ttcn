@@ -7,12 +7,9 @@
  ***************************************************/
 //NOT working with TestCast 6.8.2.5 -test fails
 
-
 /* The following requirements are tested:
 
  * this test focuses on the predefined functions decvalue_unichar (utf-8) with charstring input*/
-
-
 
 module Sem_160102_predefined_functions_071 {
 
@@ -22,22 +19,20 @@ module Sem_160102_predefined_functions_071 {
 
     testcase TC_Sem_160102_predefined_functions_071 () runs on GeneralComp {
 
+        //encoded text:
+        var universal charstring v_enc := encvalue_unichar("aBcDeF", "UTF-8");
 
-    //encoded text:
-   var universal charstring v_enc := encvalue_unichar("aBcDeF","UTF-8");
+        //decode:
+        var charstring v_test_dec;
+        var integer v_res := decvalue_unichar(v_enc, v_test_dec, "UTF-8"); //decode (UTF-8)
 
+        if (v_res == 0) {
+            setverdict(pass, "Decoded ", v_enc , " with result ", v_res);
+        } else {
+            setverdict(fail, "Unexpected decoding result: Decoded ", v_enc , " with result ", v_res);
+        }
 
-    //decode:
-    var charstring v_test_dec;
-    var integer v_res:= decvalue_unichar(v_enc,v_test_dec,"UTF-8"); //decode (UTF-8)
-
-    if (v_res == 0) {
-          setverdict(pass, "Decoded ", v_enc , " with result ", v_res);
-    } else {
-          setverdict(fail, "Unexpected decoding result: Decoded ", v_enc , " with result ", v_res);
     }
-
-   }
 
     control{
 

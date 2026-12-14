@@ -15,21 +15,21 @@
 
 module NegSem_200502_the_activate_operation_006 {
 
-	type port P message {
-		inout integer;
-	}
+    type port P message {
+        inout integer;
+    }
 
-	type component GeneralComp {
-		port P p;
-	}
+    type component GeneralComp {
+        port P p;
+    }
 
-	altstep a(timer t_tmr) {
-		[] t_tmr.timeout { log ("Timeout in default"); }
-	}
+    altstep a(timer t_tmr) {
+        [] t_tmr.timeout { log ("Timeout in default"); }
+    }
 
-	testcase TC_NegSem_200502_the_activate_operation_006() runs on GeneralComp {
+    testcase TC_NegSem_200502_the_activate_operation_006() runs on GeneralComp {
         setverdict(pass);
-	}
+    }
 
     function f_test() {
         timer t_tmr := 1.0, t_tmr2;
@@ -40,8 +40,8 @@ module NegSem_200502_the_activate_operation_006 {
         }
     }
 
-	control{
+    control{
         f_test();
-		execute(TC_NegSem_200502_the_activate_operation_006());
-	}
+        execute(TC_NegSem_200502_the_activate_operation_006());
+    }
 }

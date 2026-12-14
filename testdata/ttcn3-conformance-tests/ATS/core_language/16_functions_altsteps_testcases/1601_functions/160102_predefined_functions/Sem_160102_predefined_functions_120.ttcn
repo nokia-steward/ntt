@@ -13,26 +13,23 @@
 
 module NegSem_160102_predefined_functions_037 {
 
-type component GeneralComp {
-}
+    type component GeneralComp {
+    }
 
+    testcase TC_NegSem_160102_predefined_functions_037 () runs on GeneralComp {
 
-testcase TC_NegSem_160102_predefined_functions_037 () runs on GeneralComp {
+        var template bitstring Mytemp := '00101*'B;
+        var template bitstring v_i;
 
+        v_i := substr(Mytemp, 1, 2); //error: contains a matching mechanism other than AnyElement
+        if (v_i.value == '01'B) { setverdict(pass); }
+        else { setverdict(fail); }
+    }
 
-    var template bitstring Mytemp := '00101*'B;
-    var template bitstring v_i;
+    control{
 
- 	v_i:=substr(Mytemp,1,2);		//error: contains a matching mechanism other than AnyElement
-    if (v_i.value == '01'B) { setverdict(pass); }
-    else { setverdict(fail); }
-}
+        execute(TC_NegSem_160102_predefined_functions_037());
 
-
-control{
-
-    execute(TC_NegSem_160102_predefined_functions_037());
-
-}
+    }
 
 }

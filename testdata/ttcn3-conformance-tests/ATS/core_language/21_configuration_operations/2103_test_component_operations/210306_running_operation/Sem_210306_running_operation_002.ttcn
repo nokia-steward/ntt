@@ -15,15 +15,15 @@ module Sem_210306_running_operation_002 {
     testcase TC_Sem_210306_running_operation_002() runs on GeneralComp system GeneralComp {
         var GeneralComp ptc;
         var GeneralComp ptc2;
-        ptc:=GeneralComp.create;
-        ptc2:=GeneralComp.create;
+        ptc := GeneralComp.create;
+        ptc2 := GeneralComp.create;
 
         ptc.start(f1());
         ptc2.start(f1());
 
         ptc.kill;
 
-		// Any component running test that from two test components at least one is running or not
+        // Any component running test that from two test components at least one is running or not
         if (any component.running == true) { //ptc2 running
             setverdict(pass);
         } else {

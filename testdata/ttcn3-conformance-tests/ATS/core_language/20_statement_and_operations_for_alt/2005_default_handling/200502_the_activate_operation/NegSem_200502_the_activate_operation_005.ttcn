@@ -11,21 +11,21 @@
 
 module NegSem_200502_the_activate_operation_005 {
 
-	type component GeneralComp {
-	}
+    type component GeneralComp {
+    }
 
-	function f() runs on GeneralComp {
-		alt {
-			[] any port.receive {}
-		}
-	}
+    function f() runs on GeneralComp {
+        alt {
+            [] any port.receive {}
+        }
+    }
 
-	testcase TC_NegSem_200502_the_activate_operation_005() runs on GeneralComp {
-		activate(f());
-		setverdict(pass);
-	}
+    testcase TC_NegSem_200502_the_activate_operation_005() runs on GeneralComp {
+        activate(f());
+        setverdict(pass);
+    }
 
-	control{
-		execute(TC_NegSem_200502_the_activate_operation_005());
-	}
+    control{
+        execute(TC_NegSem_200502_the_activate_operation_005());
+    }
 }

@@ -32,7 +32,7 @@ module Sem_060212_AddressingEntitiesInsideSut_002 {
         // port 1 has charstring address
         p1.send(5) to v_char;
 
-		// port 2 has integer address
+        // port 2 has integer address
         p2.send(5) to v_int;
         p2.send(5) to 5;
 

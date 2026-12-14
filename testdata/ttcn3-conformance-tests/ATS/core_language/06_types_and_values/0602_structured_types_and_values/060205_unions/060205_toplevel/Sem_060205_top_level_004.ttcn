@@ -10,25 +10,25 @@
 
 module Sem_060205_top_level_004 {
     type component GeneralComp {
-	}
+    }
 
     type union U {
-		@default integer option1,
-		charstring option2
-	}
+        @default integer option1,
+        charstring option2
+    }
 
     testcase TC_Sem_060205_top_level_004() runs on GeneralComp {
-		var U v_choice := 12345;	// implicit usage of the default alternative: v_choice := { option1 := 34 }
-		var U v_anotherChoice := 5;	// implicit usage of the default alternative: v_choice := { option1 := 34 }
+        var U v_choice := 12345;    // implicit usage of the default alternative: v_choice := { option1 := 34 }
+        var U v_anotherChoice := 5; // implicit usage of the default alternative: v_choice := { option1 := 34 }
 
-		var U v_res := v_choice + v_anotherChoice; // implicit usage of the default of v_choice and v_anotherChoice
+        var U v_res := v_choice + v_anotherChoice; // implicit usage of the default of v_choice and v_anotherChoice
 
         if (ischosen(v_res.option1) and v_res.option1 == 12350) { setverdict(pass); }
         else { setverdict(fail); }
 
-	}
+    }
 
-	control{
-		execute(TC_Sem_060205_top_level_004());
-	}
+    control{
+        execute(TC_Sem_060205_top_level_004());
+    }
 }

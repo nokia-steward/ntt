@@ -3,21 +3,21 @@
 // @verdict  pass accept, ttcn3verdict:pass
 module Sem_060506_return_values_009 {
 
-type component GeneralComp {}
+    type component GeneralComp {}
 
-type integer int with { extension "ext" }
-type record of universal charstring RoS;
+    type integer int with { extension "ext" }
+    type record of universal charstring RoS;
 
-testcase TC_Sem_060506_return_values_009() runs on GeneralComp {
-	var v := int.extension;
-	var Ros expected := { "ext" };
-	if (v == expected) {
-		setverdict(pass);
-	}
-}
+    testcase TC_Sem_060506_return_values_009() runs on GeneralComp {
+        var v := int.extension;
+        var Ros expected := { "ext" };
+        if (v == expected) {
+            setverdict(pass);
+        }
+    }
 
-control {
-	execute(TC_Sem_060506_return_values_009());
-}
+    control {
+        execute(TC_Sem_060506_return_values_009());
+    }
 
 }

@@ -7,11 +7,11 @@
 
 module Syn_1508_TemplateRestrictions_003 {
 
-type record ExampleType {
-	integer a,
-	boolean b optional
-}
+    type record ExampleType {
+        integer a,
+        boolean b optional
+    }
 
-template(value) ExampleType exampleOmit := {1, true};
+    template(value) ExampleType exampleOmit := {1, true};
 
 }

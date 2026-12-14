@@ -25,7 +25,7 @@ module NegSem_2004_InterleaveStatement_004 {
     testcase TC_NegSem_2004_InterleaveStatement_004() runs on GeneralComp {
         p.send(charstring:"foo");
         p.send(charstring:"bar");
-		p.send(charstring:"ding");
+        p.send(charstring:"ding");
 
         interleave {
             [] p.receive(charstring:"bar") {

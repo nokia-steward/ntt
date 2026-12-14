@@ -3,6 +3,6 @@
 // @verdict  pass reject
 module NegSem_060502_literals_002 {
 
-modulepar template mpar := ?
+    modulepar template mpar := ?
 
 }

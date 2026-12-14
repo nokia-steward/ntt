@@ -3,6 +3,6 @@
 // @verdict  pass accept
 module Sem_050403_variadic_parameters_003 {
 
-altstep as1(in integer items...) {}
+    altstep as1(in integer items...) {}
 
 }

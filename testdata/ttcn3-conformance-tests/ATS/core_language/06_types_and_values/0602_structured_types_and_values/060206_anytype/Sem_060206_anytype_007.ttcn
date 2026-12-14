@@ -6,29 +6,28 @@
  ***************************************************/
 module Sem_060206_anytype_007{
 
- type component GeneralComp {
-			var anytype MyVarOne;
-			var universal charstring MyVarThree;
-			    }
+    type component GeneralComp {
+        var anytype MyVarOne;
+        var universal charstring MyVarThree;
+    }
 
-testcase TC_Sem_060206_anytype_007() runs on GeneralComp {
+    testcase TC_Sem_060206_anytype_007() runs on GeneralComp {
 
+        MyVarOne.universal charstring := "FF80"; //a universal charstring in anytype
 
-	MyVarOne.universal charstring := "FF80";		//a universal charstring in anytype
+        MyVarThree := MyVarOne.universal charstring;
 
- 	MyVarThree:=MyVarOne.universal charstring;
+        if (MyVarThree=="FF80") {
+            setverdict(pass);
+        }
+        else {
+            setverdict(fail);
+        }
 
-  	    if (MyVarThree=="FF80") {
-	    setverdict(pass);
-      		}
-      	   else {
-	    setverdict(fail);
-	  }
+    }
 
-}
-
-control {
-    execute(TC_Sem_060206_anytype_007());
-}
+    control {
+        execute(TC_Sem_060206_anytype_007());
+    }
 
 }

@@ -7,30 +7,30 @@
 
 module Sem_1509_MatchOperation_009 language "TTCN-3:2016"{
 
-type component GeneralComp { }
+    type component GeneralComp { }
 
-type set MySet {
-	charstring field1,
-	boolean field2
-}
+    type set MySet {
+        charstring field1,
+        boolean field2
+    }
 
-template MySet mw_receiveTemplate := {
-	field1 := "ab*de",
-	field2 := ?
-}
+    template MySet mw_receiveTemplate := {
+        field1 := "ab*de",
+        field2 := ?
+    }
 
-testcase TC_Sem_1509_MatchOperation_009() runs on GeneralComp {
-	var integer v_value := 20;
+    testcase TC_Sem_1509_MatchOperation_009() runs on GeneralComp {
+        var integer v_value := 20;
 
-	if (match(v_value, mw_receiveTemplate)) {
-		setverdict(fail);
-	} else {
-		setverdict(pass);
-	}
-}
+        if (match(v_value, mw_receiveTemplate)) {
+            setverdict(fail);
+        } else {
+            setverdict(pass);
+        }
+    }
 
-control{
-    execute(TC_Sem_1509_MatchOperation_009());
-}
+    control{
+        execute(TC_Sem_1509_MatchOperation_009());
+    }
 
 }

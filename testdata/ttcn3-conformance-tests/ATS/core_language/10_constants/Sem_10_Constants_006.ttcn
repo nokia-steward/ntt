@@ -17,19 +17,19 @@ module Sem_10_Constants_006 {
     }
 
     testcase TC_Sem_10_Constants_006() runs on GeneralComp {
-        const MyRecordType c_mRT1 := {'1010'B,true,"string"};
+        const MyRecordType c_mRT1 := {'1010'B, true, "string"};
         const MyRecordType c_mRT2 := {field1 := '1010'B,
-                                     field2 := true,
-                                     field3 := "string"};
+            field2 := true,
+            field3 := "string"};
 
         if (c_mRT1==c_mRT2)
-            {
-                setverdict(pass);
-            }
-            else {
-                setverdict(fail);
-            }
-    }// end testcase
+        {
+            setverdict(pass);
+        }
+        else {
+            setverdict(fail);
+        }
+    } // end testcase
 
     control{
         execute(TC_Sem_10_Constants_006());

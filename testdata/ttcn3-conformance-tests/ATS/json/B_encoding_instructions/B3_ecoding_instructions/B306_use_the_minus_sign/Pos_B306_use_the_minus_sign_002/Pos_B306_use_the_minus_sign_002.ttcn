@@ -13,7 +13,7 @@ module Pos_B306_use_the_minus_sign_002 {
 
     import from JSON all;
 
-    template Integer m_msg := 31 with {encode "JSON"; variant "useMinus"};    // ensure that useMinus does not has effect on JSON.Integer
+    template Integer m_msg := 31 with {encode "JSON"; variant "useMinus"}; // ensure that useMinus does not has effect on JSON.Integer
 
     /**
      * @desc The timeout given in seconds after which the test case will be stopped.
@@ -53,7 +53,7 @@ module Pos_B306_use_the_minus_sign_002 {
 
         alt {
             // compare the encoded message with the reference JSON file
-            []  p.check(receive(Raw:?) -> value v_rcv) {
+            [] p.check(receive(Raw:?) -> value v_rcv) {
                 log("JSON message: ", v_rcv);
                 if (matchFile(v_rcv, "Pos_B306_use_the_minus_sign_002.json", v_matchError)) {
                     alt {

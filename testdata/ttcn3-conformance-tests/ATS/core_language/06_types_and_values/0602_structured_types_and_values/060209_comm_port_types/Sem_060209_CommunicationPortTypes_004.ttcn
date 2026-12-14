@@ -48,7 +48,7 @@ module Sem_060209_CommunicationPortTypes_004 {
     const MyMessageType3 c_myTemplate3 := {
         h1 := false,
         h2 := {
-            h1:= true,
+            h1 := true,
             h2 := omit
         }
     }

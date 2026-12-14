@@ -11,17 +11,17 @@
 // shall result in an error.
 
 module NegSem_06021504_index_notation_006 {
-	type map from charstring to integer TMap1;
-	type component C {}
+    type map from charstring to integer TMap1;
+    type component C {}
 
-	testcase TC_NegSem_06021504_index_notation_006() runs on C {
-		var TMap1 v_map := { ["test"] := 1, ["xyz"] := 5 };
-		var charstring v_key := "abc";
-		var integer v_val := v_map[v_key] := 6.5;
-		setverdict(pass);
-	}
+    testcase TC_NegSem_06021504_index_notation_006() runs on C {
+        var TMap1 v_map := { ["test"] := 1, ["xyz"] := 5 };
+        var charstring v_key := "abc";
+        var integer v_val := v_map[v_key] := 6.5;
+        setverdict(pass);
+    }
 
-	control {
-		execute(TC_NegSem_06021504_index_notation_006());
-	}
+    control {
+        execute(TC_NegSem_06021504_index_notation_006());
+    }
 }

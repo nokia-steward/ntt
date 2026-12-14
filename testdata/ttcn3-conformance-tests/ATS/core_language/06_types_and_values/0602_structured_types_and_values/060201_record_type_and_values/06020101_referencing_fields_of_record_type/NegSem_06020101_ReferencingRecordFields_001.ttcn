@@ -6,26 +6,26 @@
  ***************************************************/
 module NegSem_06020101_ReferencingRecordFields_001 {
 
-type component GeneralComp {
-}
+    type component GeneralComp {
+    }
 
- type record R {
-  integer field1 (1 .. 10),
-  charstring field2 optional
- }
+    type record R {
+        integer field1 (1 .. 10),
+        charstring field2 optional
+    }
 
- type R ConstrainedRecord ({1, omit}, {2, "xyz"}, {3, "zyx"}) ;
+    type R ConstrainedRecord ({1, omit}, {2, "xyz"}, {3, "zyx"}) ;
 
- type ConstrainedRecord.field1 MyInteger;
+    type ConstrainedRecord.field1 MyInteger;
 
-testcase TC_NegSem_06020101_ReferencingRecordFields_001() runs on GeneralComp {
+    testcase TC_NegSem_06020101_ReferencingRecordFields_001() runs on GeneralComp {
 
- var MyInteger v_int := 11;  // assignment from outside of the carried over (1 .. 10) range constraint
+        var MyInteger v_int := 11; // assignment from outside of the carried over (1 .. 10) range constraint
 
-}
+    }
 
-control {
-    execute(TC_NegSem_06020101_ReferencingRecordFields_001());
-}
+    control {
+        execute(TC_NegSem_06020101_ReferencingRecordFields_001());
+    }
 
 }

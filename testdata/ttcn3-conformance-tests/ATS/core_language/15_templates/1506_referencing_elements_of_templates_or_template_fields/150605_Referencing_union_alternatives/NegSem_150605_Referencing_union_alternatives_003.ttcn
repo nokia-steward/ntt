@@ -5,48 +5,40 @@
  ** @verdict  pass reject
  *****************************************************************/
 
- //Restriction a)
+//Restriction a)
 /*referencing an alternative of a union template
 or template field to which Omit, AnyValueOrNone, a template list or a complemented list is assigned, at the right hand side of an assignment, shall cause an error.*/
-
 
 module NegSem_150605_Referencing_union_alternatives_003 {
 
     type union My_Union {
-        integer   u1,
-        float     u2
+        integer u1,
+        float u2
     }
 
-    type record ExampleType {	// Exampletype record with union
-	    integer a,
-	    My_Union b optional
-       }
+    type record ExampleType { // Exampletype record with union
+        integer a,
+        My_Union b optional
+    }
 
-
-
-    type component GeneralComp {  }
-
+    type component GeneralComp { }
 
     testcase TC_NegSem_150605_Referencing_union_alternatives_003() runs on GeneralComp {
 
+        var template ExampleType m_template;
+        var template integer m_template_2;
 
+        //assign values to template:
 
+        m_template.a := 10;
+        m_template.b.u1 := (1, 2);
+        m_template.b.u2 := 2.0;
 
-    var template ExampleType m_template;
-    var template integer m_template_2;
+        m_template_2 := m_template.b.u1; //error: value list
 
-    //assign values to template:
+        setverdict(pass);
 
-		m_template.a:=10;
-		m_template.b.u1:=(1,2);
-		m_template.b.u2:=2.0;
-
-		m_template_2 := m_template.b.u1;		//error: value list
-
-      setverdict(pass);
-
-
- }
+    }
 
     control{
         execute(TC_NegSem_150605_Referencing_union_alternatives_003());

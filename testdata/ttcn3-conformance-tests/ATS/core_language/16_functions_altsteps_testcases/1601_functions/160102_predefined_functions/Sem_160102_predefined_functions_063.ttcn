@@ -10,8 +10,6 @@
 
  * this test focuses on the predefined functions encvalue_unichar (utf8)*/
 
-
-
 module Sem_160102_predefined_functions_063 {
 
     type component GeneralComp {
@@ -20,16 +18,14 @@ module Sem_160102_predefined_functions_063 {
 
     testcase TC_Sem_160102_predefined_functions_063 () runs on GeneralComp {
 
-    var charstring v_test := "abc";
+        var charstring v_test := "abc";
 
-     //Encoding:
+        //Encoding:
 
-    var universal charstring v_test_enc_8 := encvalue_unichar(v_test,"UTF-8"); //encode to universal charstring UTF-8
-    setverdict(pass,"Encoded value: ", v_test_enc_8);
+        var universal charstring v_test_enc_8 := encvalue_unichar(v_test, "UTF-8"); //encode to universal charstring UTF-8
+        setverdict(pass, "Encoded value: ", v_test_enc_8);
 
     }
-
-
 
     control{
 

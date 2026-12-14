@@ -12,7 +12,7 @@ module Sem_160102_predefined_functions_006 {
     testcase TC_Sem_160102_predefined_functions_006 () runs on GeneralComp {
         var float v_random1;
 
-        v_random1:=rnd(0.0);
+        v_random1 := rnd(0.0);
         if( match(rnd(0.0), v_random1) and not match(rnd(1.0), v_random1) ) {
             setverdict(pass);
         } else {

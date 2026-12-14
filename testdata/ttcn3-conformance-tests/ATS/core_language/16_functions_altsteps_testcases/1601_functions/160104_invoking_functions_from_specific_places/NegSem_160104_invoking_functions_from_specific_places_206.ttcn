@@ -22,24 +22,24 @@ module NegSem_160104_invoking_functions_from_specific_places_206 {
 
     type component GeneralComp {
         port P p;
-		var integer vc_int;
-	}
+        var integer vc_int;
+    }
 
-	function f_test() runs on GeneralComp return boolean {
-		vc_int := 1;
-		return true;
-	}
+    function f_test() runs on GeneralComp return boolean {
+        vc_int := 1;
+        return true;
+    }
 
     testcase TC_NegSem_160104_invoking_functions_from_specific_places_206() runs on GeneralComp system GeneralComp {
         connect(mtc:p, mtc:p);
         p.send(1);
-		alt {
+        alt {
             [f_test()] p.receive(integer:?) {}
         }
-		setverdict(pass);
-	}
+        setverdict(pass);
+    }
 
-	control {
-		execute(TC_NegSem_160104_invoking_functions_from_specific_places_206());
-	}
+    control {
+        execute(TC_NegSem_160104_invoking_functions_from_specific_places_206());
+    }
 }

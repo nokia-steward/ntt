@@ -7,30 +7,27 @@
 
 module NegSem_1508_TemplateRestrictions_039 {
 
-    type record ExampleType {	// Exampletype record integer and a boolean
-       	integer a,
-		boolean b
-       }
+    type record ExampleType { // Exampletype record integer and a boolean
+        integer a,
+        boolean b
+    }
 
-	type component GeneralComp {
-	}
+    type component GeneralComp {
+    }
 
+    template (value) ExampleType m_baseTemplate(template (present) integer MyintTemplate := *) := {
+        a := MyintTemplate, // template (present) MyintTemplate contains anyvalueornone(*), which is not allowed with value restriction
+        b := true
+    }
 
+    testcase TC_NegSem_1508_TemplateRestrictions_039() runs on GeneralComp {
 
-	template (value) ExampleType m_baseTemplate(template (present) integer MyintTemplate := *) :={
-		a := MyintTemplate,	// template (present) MyintTemplate contains anyvalueornone(*), which is not allowed with value restriction
-		b := true
-	}
-
-	testcase TC_NegSem_1508_TemplateRestrictions_039() runs on GeneralComp {
-
-
-		if (ispresent(m_baseTemplate.a) == true) {
-      		setverdict(pass);
-		} else {
+        if (ispresent(m_baseTemplate.a) == true) {
+            setverdict(pass);
+        } else {
             setverdict(fail);
-       }
- }
+        }
+    }
 
     control{
         execute(TC_NegSem_1508_TemplateRestrictions_039());

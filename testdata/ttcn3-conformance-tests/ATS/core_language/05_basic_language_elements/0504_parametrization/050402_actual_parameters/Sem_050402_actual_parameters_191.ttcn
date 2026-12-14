@@ -13,7 +13,7 @@
 module Sem_050402_actual_parameters_191 {
 
     type component GeneralComp {
-	}
+    }
 
     type record R {
         integer field1,
@@ -29,9 +29,9 @@ module Sem_050402_actual_parameters_191 {
         var R v_rec;
         v_rec.field1 := 1;
         f_test(v_rec);
-	}
+    }
 
-	control {
-		execute(TC_Sem_050402_actual_parameters_191());
-	}
+    control {
+        execute(TC_Sem_050402_actual_parameters_191());
+    }
 }

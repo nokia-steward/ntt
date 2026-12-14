@@ -20,12 +20,12 @@ module NegSem_1602_toplevel_033 {
 
     type component GeneralComp {
         port P p;
-	}
+    }
 
-	function f_test() runs on GeneralComp system GeneralComp return boolean {
-		map(mtc:p, system:p);
+    function f_test() runs on GeneralComp system GeneralComp return boolean {
+        map(mtc:p, system:p);
         return true;
-	}
+    }
 
     altstep a_rcv(boolean p_par := f_test()) runs on GeneralComp system GeneralComp {
         [] p.receive(integer:?) {}
@@ -34,15 +34,15 @@ module NegSem_1602_toplevel_033 {
     testcase TC_NegSem_1602_toplevel_033() runs on GeneralComp system GeneralComp {
         connect(mtc:p, mtc:p);
         p.send(1);
-		disconnect(mtc:p, mtc:p);
+        disconnect(mtc:p, mtc:p);
         alt {
-	        [] a_rcv();
+            [] a_rcv();
             [] any timer.timeout {}
         }
-		setverdict(pass);
-	}
+        setverdict(pass);
+    }
 
-	control {
-		execute(TC_NegSem_1602_toplevel_033());
-	}
+    control {
+        execute(TC_NegSem_1602_toplevel_033());
+    }
 }

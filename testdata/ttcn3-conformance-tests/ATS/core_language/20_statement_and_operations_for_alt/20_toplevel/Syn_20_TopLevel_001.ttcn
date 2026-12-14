@@ -7,30 +7,30 @@
 
 module Syn_20_TopLevel_001 {
 
-type port MyPort message {
-    inout charstring
-}
+    type port MyPort message {
+        inout charstring
+    }
 
-type component GeneralComp {
-    port MyPort p;
-}
+    type component GeneralComp {
+        port MyPort p;
+    }
 
-template charstring m_test := "ping";
+    template charstring m_test := "ping";
 
-testcase TC_Syn_20_TopLevel_001() runs on GeneralComp {
-    var boolean guard := false;
-    p.send(m_test);
-    alt {
-        [] p.receive(m_test) {
-            setverdict(pass);
-        }
-        [guard == true] p.receive(m_test) {
-            setverdict(fail);
-        }
-        [else] {
-            setverdict(fail);
+    testcase TC_Syn_20_TopLevel_001() runs on GeneralComp {
+        var boolean guard := false;
+        p.send(m_test);
+        alt {
+            [] p.receive(m_test) {
+                setverdict(pass);
+            }
+            [guard == true] p.receive(m_test) {
+                setverdict(fail);
+            }
+            [else] {
+                setverdict(fail);
+            }
         }
     }
-}
 
 }

@@ -19,7 +19,6 @@ module NegSem_150606_Referencing_map_elements_010 {
 
     type map from charstring to HostInfo address;
 
-
     type component GeneralComp {
     }
 

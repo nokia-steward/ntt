@@ -6,27 +6,25 @@
  ***************************************************/
 module Sem_1906_do_while_statement_001 {
 
-type component GeneralComp {
-}
+    type component GeneralComp {
+    }
 
-testcase TC_Sem_1906_do_while_statement_001 () runs on GeneralComp{
- var integer v_j:=1;
+    testcase TC_Sem_1906_do_while_statement_001 () runs on GeneralComp{
+        var integer v_j := 1;
 
- do {
-  v_j:=v_j+1;
- } while(v_j<10);
+        do {
+            v_j := v_j+1;
+        } while(v_j<10);
 
-  if( v_j==10 ) { setverdict(pass); }
-  else  { setverdict(fail); }
+        if( v_j==10 ) { setverdict(pass); }
+        else { setverdict(fail); }
 
+    }
 
-}
+    control{
 
+        execute(TC_Sem_1906_do_while_statement_001());
 
-control{
-
-    execute(TC_Sem_1906_do_while_statement_001());
-
-}
+    }
 
 }

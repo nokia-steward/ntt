@@ -7,27 +7,27 @@
 
 module Sem_1511_ConcatenatingTemplatesOfStringAndListTypes_015 {
 
-type component GeneralComp { }
+    type component GeneralComp { }
 
-type record of charstring RecOfChar;
+    type record of charstring RecOfChar;
 
-template RecOfChar m_myRec_par(integer p_num) := {"ABC"} & ? & * length(p_num) & {"EF"};
+    template RecOfChar m_myRec_par(integer p_num) := {"ABC"} & ? & * length(p_num) & {"EF"};
 
-testcase TC_Sem_1511_ConcatenatingTemplatesOfStringAndListTypes_015() runs on GeneralComp {
-    var integer v_int := 3;
-    var template RecOfChar v_recofChar;
-    v_recofChar :={ "ABC" } & { "Z" } & { "Z" } & { "Z" } & { "EF" };
+    testcase TC_Sem_1511_ConcatenatingTemplatesOfStringAndListTypes_015() runs on GeneralComp {
+        var integer v_int := 3;
+        var template RecOfChar v_recofChar;
+        v_recofChar := { "ABC" } & { "Z" } & { "Z" } & { "Z" } & { "EF" };
 
-    if (match(valueof(v_recofChar), m_myRec_par(2))) {
-        setverdict(pass);
-    } else {
-        setverdict(fail);
+        if (match(valueof(v_recofChar), m_myRec_par(2))) {
+            setverdict(pass);
+        } else {
+            setverdict(fail);
+        }
+
     }
 
-}
-
-control{
-    execute(TC_Sem_1511_ConcatenatingTemplatesOfStringAndListTypes_015());
-}
+    control{
+        execute(TC_Sem_1511_ConcatenatingTemplatesOfStringAndListTypes_015());
+    }
 
 }

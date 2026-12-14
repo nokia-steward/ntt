@@ -12,19 +12,19 @@
 
 module Sem_220202_ReceiveOperation_006 {
 
-	type port P message {
-		inout integer;
-	}
+    type port P message {
+        inout integer;
+    }
 
     type component GeneralComp
-	{
-		port P p;
-	}
+    {
+        port P p;
+    }
 
-	function f() runs on GeneralComp
-	{
+    function f() runs on GeneralComp
+    {
         p.send(1);
-	}
+    }
 
     const integer c_ptcCount := 3;
 
@@ -39,7 +39,7 @@ module Sem_220202_ReceiveOperation_006 {
 
         for (var integer i := 0; i < c_ptcCount; i := i + 1) {
             alt {
-                [] p.receive(integer:?) from v_ptcs[0] { setverdict(pass); } // expected 1 from match
+                [] p.receive(integer:?) from v_ptcs[0] { setverdict(pass); }          // expected 1 from match
                 [] p.receive(integer:?) { v_receiveCounter := v_receiveCounter + 1; } // expected 2 other received messages
             }
         }

@@ -10,13 +10,12 @@ module NegSem_160104_invoking_functions_from_specific_places_003 {
         inout integer
     }
 
-
     type component GeneralComp {
         port loopbackPort messagePort
     }
 
     function f_test() return boolean {
-        setverdict(inconc);		//setting verdict within a function inside a boolean guard
+        setverdict(inconc); //setting verdict within a function inside a boolean guard
         return true;
     }
 
@@ -25,8 +24,8 @@ module NegSem_160104_invoking_functions_from_specific_places_003 {
 
         messagePort.send(1);
         alt {
-            [f_test()] messagePort.receive { v_i:=0; }
-            [] messagePort.receive { v_i:=1; }
+            [f_test()] messagePort.receive { v_i := 0; }
+            [] messagePort.receive { v_i := 1; }
         }
     }
 

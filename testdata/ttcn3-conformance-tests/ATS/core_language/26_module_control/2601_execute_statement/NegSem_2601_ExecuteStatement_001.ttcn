@@ -7,14 +7,14 @@
 
 module NegSem_2601_ExecuteStatement_001 {
 
-type component GeneralComp { }
+    type component GeneralComp { }
 
-testcase TC_NegSem_2601_ExecuteStatement_001() runs on GeneralComp {
-	setverdict(pass);
-}
+    testcase TC_NegSem_2601_ExecuteStatement_001() runs on GeneralComp {
+        setverdict(pass);
+    }
 
-control {
-	execute(TC_NegSem_2601_ExecuteStatement_001(), 1);
-}
+    control {
+        execute(TC_NegSem_2601_ExecuteStatement_001(), 1);
+    }
 
 }

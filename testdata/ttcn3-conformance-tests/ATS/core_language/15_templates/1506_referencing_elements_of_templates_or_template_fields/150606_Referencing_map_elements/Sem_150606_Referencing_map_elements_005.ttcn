@@ -42,9 +42,9 @@ module Sem_150606_Referencing_map_elements_005 {
         log (v_productTemplate); // expecting *
         if (istemplatekind(v_productTemplate, "*")) {
             setverdict(pass);
-         } else {
-             setverdict(fail);
-         }
+        } else {
+            setverdict(fail);
+        }
     }
 
     control{

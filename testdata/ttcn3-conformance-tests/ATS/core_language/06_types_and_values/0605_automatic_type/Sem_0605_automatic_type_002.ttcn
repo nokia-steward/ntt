@@ -3,9 +3,9 @@
 // @verdict  pass accept
 module Sem_0605_automatic_type_002 {
 
-function f() {
-	var template t1 := 1;
-	var omit t2 := 2;
-}
+    function f() {
+        var template t1 := 1;
+        var omit t2 := 2;
+    }
 
 }

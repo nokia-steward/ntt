@@ -11,8 +11,8 @@ module NegSem_06010204_StringLenghtRestrict_003 {
 
     testcase TC_NegSem_06010204_StringLenghtRestrict_003() runs on GeneralComp {
         var HexStrings1 v_b1;
-        v_b1 := 'FE00'H;	//invalid length 4
-		setverdict(pass);
+        v_b1 := 'FE00'H; //invalid length 4
+        setverdict(pass);
     }
 
     control{

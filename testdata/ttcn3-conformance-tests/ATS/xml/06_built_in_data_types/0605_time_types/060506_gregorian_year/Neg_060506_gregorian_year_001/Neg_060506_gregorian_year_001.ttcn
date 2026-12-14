@@ -10,7 +10,6 @@ module Neg_060506_gregorian_year_001 {
 
     template E1 m_msg := "99";
 
-
     /**
      * @desc The timeout given in seconds after which the test case will be stopped.
      */

@@ -16,28 +16,27 @@
 
 module Sem_270103_attributes_of_imported_elements_001 {
 
-	import from Sem_270103_attributes_of_imported_elements_001_import {
-		type MyType
-	} with {
-		display "ASP"
-	};
+    import from Sem_270103_attributes_of_imported_elements_001_import {
+        type MyType
+    } with {
+        display "ASP"
+    };
 
-	type component GeneralComp {}
+    type component GeneralComp {}
 
-	testcase TC_Sem_270103_attributes_of_imported_elements_001() runs on GeneralComp {
-		if (MyType.display == "ASP") {
-			setverdict(pass);
-		} else {
-			setverdict(fail);
-		}
-	}
+    testcase TC_Sem_270103_attributes_of_imported_elements_001() runs on GeneralComp {
+        if (MyType.display == "ASP") {
+            setverdict(pass);
+        } else {
+            setverdict(fail);
+        }
+    }
 
-	control{
-		execute(TC_Sem_270103_attributes_of_imported_elements_001());
-	}
+    control{
+        execute(TC_Sem_270103_attributes_of_imported_elements_001());
+    }
 }
 
 module Sem_270103_attributes_of_imported_elements_001_import {
-	type integer MyType;
+    type integer MyType;
 }
-

@@ -3,16 +3,16 @@
 // @verdict  pass reject
 module NegSem_060504_references_001 {
 
-type component GeneralComp {}
+    type component GeneralComp {}
 
-template integer t_int := ?;
+    template integer t_int := ?;
 
-testcase TC_NegSem_060504_references_001() runs on GeneralComp {
-	var v := t_int; // error: v must be declared as template explicitly.
-}
+    testcase TC_NegSem_060504_references_001() runs on GeneralComp {
+        var v := t_int; // error: v must be declared as template explicitly.
+    }
 
-control {
-	execute(TC_NegSem_060504_references_001());
-}
+    control {
+        execute(TC_NegSem_060504_references_001());
+    }
 
 }

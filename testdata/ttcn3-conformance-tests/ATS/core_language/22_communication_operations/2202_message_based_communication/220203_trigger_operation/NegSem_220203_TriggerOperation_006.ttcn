@@ -10,20 +10,20 @@
 // Failure of this decoding shall cause a test case error.
 
 module NegSem_220203_TriggerOperation_006 {
-	type record R
+    type record R
     {
         integer id,
         charstring payload
     }
 
-	type port P message {
-		inout R;
-	}
+    type port P message {
+        inout R;
+    }
 
     type component GeneralComp
-	{
-		port P p;
-	}
+    {
+        port P p;
+    }
 
     testcase TC_NegSem_220203_TriggerOperation_006() runs on GeneralComp {
         var integer v_src := 1953719668, v_res with { encode "32bit" };

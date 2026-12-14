@@ -21,23 +21,23 @@ module NegSem_160104_invoking_functions_from_specific_places_317 {
 
     type component GeneralComp {
         port P p;
-	}
+    }
 
-		function f_test() runs on GeneralComp return boolean {
+    function f_test() runs on GeneralComp return boolean {
         p.setencode(integer, "Binary");
-		return true;
-	}
+        return true;
+    }
 
     testcase TC_NegSem_160104_invoking_functions_from_specific_places_317() runs on GeneralComp system GeneralComp {
         connect(mtc:p, mtc:p);
         p.send(1);
-		alt {
+        alt {
             [f_test()] p.receive(integer:?) {}
         }
-		setverdict(pass);
-	}
+        setverdict(pass);
+    }
 
-	control {
-		execute(TC_NegSem_160104_invoking_functions_from_specific_places_317());
-	}
+    control {
+        execute(TC_NegSem_160104_invoking_functions_from_specific_places_317());
+    }
 }

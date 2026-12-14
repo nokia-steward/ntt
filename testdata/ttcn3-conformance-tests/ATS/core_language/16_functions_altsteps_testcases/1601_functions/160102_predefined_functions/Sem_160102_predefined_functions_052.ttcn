@@ -10,7 +10,6 @@
 
 module Sem_160102_predefined_functions_052 {
 
-
     type component GeneralComp {
     }
 
@@ -19,10 +18,10 @@ module Sem_160102_predefined_functions_052 {
 
     testcase TC_Sem_160102_predefined_functions_052 () runs on GeneralComp {
 
-      var template MyRecofInt v_5 := *; //anyvalue (*)
+        var template MyRecofInt v_5 := *; //anyvalue (*)
 
-      if ( match(istemplatekind(v_5, "AnyValueOrNone"), true)) {setverdict(pass," AnyValueOrNone: ", istemplatekind(v_5, "AnyValueOrNone"));}
-           else{setverdict(fail,"  AnyValueOrNone:",istemplatekind(v_5, "AnyValueOrNone"), " expected result: true");}
+        if ( match(istemplatekind(v_5, "AnyValueOrNone"), true)) {setverdict(pass, " AnyValueOrNone: ", istemplatekind(v_5, "AnyValueOrNone"));}
+        else{setverdict(fail, "  AnyValueOrNone:", istemplatekind(v_5, "AnyValueOrNone"), " expected result: true");}
 
     }
     control{

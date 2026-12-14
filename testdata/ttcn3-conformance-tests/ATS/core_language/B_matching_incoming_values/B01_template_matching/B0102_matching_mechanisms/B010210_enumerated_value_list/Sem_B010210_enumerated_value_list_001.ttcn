@@ -8,29 +8,25 @@
 // The following requirements are tested:
 /*The template matches only those enumerated values of the same name where the associated integer values is matched by at least one of the integer templates.*/
 
-
 module Sem_B010210_enumerated_value_list_001 {
 
-
     type enumerated MyFirstEnum {
-	  First_enum(0), Second_enum(1), other_enum(2..200)
-	}
+        First_enum(0), Second_enum(1), other_enum(2..200)
+    }
 
     type port messagePortType message {
-    inout MyFirstEnum;
+        inout MyFirstEnum;
     }
 
-    template integer m_Int :=(10..100);
-
+    template integer m_Int := (10..100);
 
     type component GeneralComp {
-    port messagePortType messagePort;
+        port messagePortType messagePort;
     }
-
 
     testcase TC_Sem_B010210_enumerated_value_list_001() runs on GeneralComp {
 
-        template MyFirstEnum mw_matchingTemplate:= other_enum(m_Int);    // matches other_enum(10..100)
+        template MyFirstEnum mw_matchingTemplate := other_enum(m_Int); // matches other_enum(10..100)
 
         var MyFirstEnum v_message := other_enum(11);
 

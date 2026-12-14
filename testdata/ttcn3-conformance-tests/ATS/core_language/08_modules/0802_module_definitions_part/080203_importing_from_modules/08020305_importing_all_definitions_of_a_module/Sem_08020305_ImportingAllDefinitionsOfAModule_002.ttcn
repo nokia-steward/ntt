@@ -7,26 +7,26 @@
 
 module Sem_08020305_ImportingAllDefinitionsOfAModule_002 {
 
-import from Sem_08020305_ImportingAllDefinitionsOfAModule_002_import all except {
-	const all;
-};
-import from Sem_08020305_ImportingAllDefinitionsOfAModule_002_import all; // second import overrides the first
+    import from Sem_08020305_ImportingAllDefinitionsOfAModule_002_import all except {
+        const all;
+    };
+    import from Sem_08020305_ImportingAllDefinitionsOfAModule_002_import all; // second import overrides the first
 
-type component GeneralComp {}
+    type component GeneralComp {}
 
-testcase TC_Sem_08020305_ImportingAllDefinitionsOfAModule_002() runs on GeneralComp {
-	if (c_myconst == 43532) {
-		setverdict(pass);
-	} else {
-		setverdict(fail);
-	}
-}
+    testcase TC_Sem_08020305_ImportingAllDefinitionsOfAModule_002() runs on GeneralComp {
+        if (c_myconst == 43532) {
+            setverdict(pass);
+        } else {
+            setverdict(fail);
+        }
+    }
 
-control{
-    execute(TC_Sem_08020305_ImportingAllDefinitionsOfAModule_002());
-}
+    control{
+        execute(TC_Sem_08020305_ImportingAllDefinitionsOfAModule_002());
+    }
 }
 
 module Sem_08020305_ImportingAllDefinitionsOfAModule_002_import {
-	const integer c_myconst := 43532;
+    const integer c_myconst := 43532;
 }

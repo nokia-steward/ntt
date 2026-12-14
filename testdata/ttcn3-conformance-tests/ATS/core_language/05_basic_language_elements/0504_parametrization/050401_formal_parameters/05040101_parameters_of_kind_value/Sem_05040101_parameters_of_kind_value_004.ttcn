@@ -15,7 +15,6 @@ module Sem_05040101_parameters_of_kind_value_004 {
     type component GeneralComp {
     }
 
-
     testcase TC_Sem_05040101_parameters_of_kind_value_004() runs on GeneralComp {
         if (ENUMERATED_MODULE_PARAMETER == e_black ) {
             setverdict(pass);
@@ -25,7 +24,6 @@ module Sem_05040101_parameters_of_kind_value_004 {
         }
 
     }
-
 
     control{
         execute(TC_Sem_05040101_parameters_of_kind_value_004());

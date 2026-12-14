@@ -11,7 +11,7 @@
 
 module Sem_1508_TemplateRestrictions_026 {
 
-	type component GeneralComp { }
+    type component GeneralComp { }
 
     type record ExampleType {
         integer a,
@@ -27,9 +27,9 @@ module Sem_1508_TemplateRestrictions_026 {
         a := 21
     }
 
-	testcase TC_Sem_1508_TemplateRestrictions_026() runs on GeneralComp {
+    testcase TC_Sem_1508_TemplateRestrictions_026() runs on GeneralComp {
         if (match(valueof(m_modifiedTemplate.a), 21) and
-            match(valueof(m_modifiedTemplate.b), true)
+                match(valueof(m_modifiedTemplate.b), true)
         ) {
             setverdict(pass);
         } else {

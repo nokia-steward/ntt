@@ -7,65 +7,63 @@
 
 module NegSem_1907_label_statement_001 {
 
-
-	type record MessageType {
-  	 integer  		field1,
-  	 charstring  	field2
-	}
+    type record MessageType {
+        integer field1,
+        charstring field2
+    }
 
     type port loopbackPort message {
-	  inout MessageType
-	}
+        inout MessageType
+    }
 
-type component GeneralComp {
-	  port loopbackPort messagePort
-}
+    type component GeneralComp {
+        port loopbackPort messagePort
+    }
 
-function f_test ( integer p_integer := 0 ) runs on GeneralComp return integer {
- label L1;
- return p_integer+1;
-}
+    function f_test ( integer p_integer := 0 ) runs on GeneralComp return integer {
+        label L1;
+        return p_integer+1;
+    }
 
+    altstep AltSet1() runs on GeneralComp {
+        var integer v_LocalVar := f_test(); // local variable
 
-altstep AltSet1() runs on GeneralComp {
-  var integer v_LocalVar := f_test();   // local variable
+        [] messagePort.receive {
+            label L_A;
+            setverdict(pass);
+            label L_B;
+        }
 
-     [] messagePort.receive {
-      label L_A;
-        setverdict(pass);
-      label L_B;
-     }
+    }
 
-}
+    testcase TC_NegSem_1907_label_statement_001 () runs on GeneralComp {
+        var MessageType v_testMessage;
+        timer t_timer;
 
-testcase TC_NegSem_1907_label_statement_001 () runs on GeneralComp {
- var MessageType v_testMessage;
- timer t_timer;
+        v_testMessage := {
+            field1 := 1,
+            field2 := "test string"
+        }
 
- v_testMessage:=  {
-  field1 := 1,
-  field2 := "test string"
- }
+        messagePort.send(v_testMessage);
+        t_timer.start( 1.0 );
+        label L1;
 
- messagePort.send(v_testMessage);
- t_timer.start( 1.0 );
- label L1;
+        alt {
+            [] AltSet1();
+            [] messagePort.receive {
+                label L2;
+                setverdict(pass);
+            }
+            [] t_timer.timeout {
+                label L3;
+            }
+        }
+        label L1; //conflicting label names
+    }
 
- alt {
-  [] AltSet1();
-  [] messagePort.receive {
-      label L2;
-      setverdict(pass);
-     }
-  [] t_timer.timeout {
-      label L3;
-     }
- }
- label L1;		//conflicting label names
-}
-
-control{
-    execute(TC_NegSem_1907_label_statement_001());
-}
+    control{
+        execute(TC_NegSem_1907_label_statement_001());
+    }
 
 }

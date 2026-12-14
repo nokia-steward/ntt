@@ -19,30 +19,29 @@ module Sem_0901_Communication_ports_008 {
         port P p;
     }
 
-	function checkMapped() runs on GeneralComp
-	{
-		if(p.checkstate("Mapped")) {
-			setverdict(pass);
-		} else {
-			setverdict(fail);
-		}
-	}
+    function checkMapped() runs on GeneralComp
+    {
+        if(p.checkstate("Mapped")) {
+            setverdict(pass);
+        } else {
+            setverdict(fail);
+        }
+    }
 
     testcase TC_Sem_0901_Communication_ports_007() runs on GeneralComp system GeneralComp {
-		// components are created alive so that their mappings are not destroyed when behaviour stops
-		var GeneralComp v_ptc1 := GeneralComp.create alive,
-			v_ptc2 := GeneralComp.create alive;
-		map(self:p, system:p);
-		map(v_ptc1:p, system:p);
-		map(v_ptc2:p, system:p);
-		v_ptc1.start(checkMapped());
-		v_ptc2.start(checkMapped());
-		checkMapped();
-		all component.done;
+        // components are created alive so that their mappings are not destroyed when behaviour stops
+        var GeneralComp v_ptc1 := GeneralComp.create alive,
+            v_ptc2 := GeneralComp.create alive;
+        map(self:p, system:p);
+        map(v_ptc1:p, system:p);
+        map(v_ptc2:p, system:p);
+        v_ptc1.start(checkMapped());
+        v_ptc2.start(checkMapped());
+        checkMapped();
+        all component.done;
     }
 
     control{
         execute(TC_Sem_0901_Communication_ports_007());
     }
 }
-

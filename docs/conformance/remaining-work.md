@@ -29,6 +29,14 @@ not the declaration. Over some 1,600 TTCN-3 files outside the suite the
 new checks reported one case, in a test that expects the error.
 Remaining by clause, see [current-misses.md](current-misses.md).
 
+**2026-12-14 — corpus refreshed to upstream `main` `12f14c1d` (2026-11-24):
+5131 / 5180 matched (99.17%).** The three upstream commits since `89ad548f`
+reformat 4835 files, mark 16 tests `@status unvalidated` (13 of them also
+`ai-generated`) and add `Sem_1101_ValueVars_008` and
+`Sem_150802_ImplicitRestrictions_028`/`_029`. Every file that was there
+before has the outcome it had. Two of the new tests match;
+`Sem_150802_ImplicitRestrictions_029` is in Bucket 2.
+
 **2026-11-17 — corpus refreshed to upstream `main` `89ad548f` (2026-11-16):
 5065 / 5177 matched (98.22%).** The one upstream commit since `74e68f94`
 adds 13 tests of interleaves over several steps, of defaults and of
@@ -1753,6 +1761,12 @@ reading; "fixing" the negative would just flip which side fails (a wash).
   allows. The test predates that rule; upstream's
   `Sem_2004_InterleaveStatement_023` (89ad548f) expects the same
   construct to be accepted. ntt follows the standard and accepts it.
+- **`Sem_150802_ImplicitRestrictions_029`** (2026-12-14, upstream
+  12f14c1d, marked unvalidated): it assigns an unrestricted signature
+  template to a `var template (present)` and expects it to be accepted.
+  Table 13 (15.8) accepts only a value or a template(present) there, and
+  ntt reports the assignment. Its sibling `_028` assigns an element of a
+  map template, whose implicit restriction (table 13c) fits, and matches.
 - **`Sem_2004_InterleaveStatement_017`** (2026-11-17, upstream 89ad548f,
   marked unverified): with messages 2 and 4 both queued when its first
   branch, having received 1, reaches `receive(2)`, it expects the second

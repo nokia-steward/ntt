@@ -3,20 +3,20 @@
 // @verdict  pass accept, ttcn3verdict:pass
 module Sem_060504_references_006 {
 
-type component GeneralComp {}
+    type component GeneralComp {}
 
-function verifyType(inout template integer ti) {
-	setverdict(pass);
-}
+    function verifyType(inout template integer ti) {
+        setverdict(pass);
+    }
 
-testcase TC_Sem_060504_references_006() runs on GeneralComp {
-	var template integer t1 := ?;
-	var template v := modifies t1 := 2;
-	verifyType(v);
-}
+    testcase TC_Sem_060504_references_006() runs on GeneralComp {
+        var template integer t1 := ?;
+        var template v := modifies t1 := 2;
+        verifyType(v);
+    }
 
-control {
-	execute(TC_Sem_060504_references_006());
-}
+    control {
+        execute(TC_Sem_060504_references_006());
+    }
 
 }

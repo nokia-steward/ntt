@@ -12,7 +12,7 @@
 module Sem_050402_actual_parameters_176 {
 
     type component GeneralComp {
-	}
+    }
 
     function f_test (integer p_val1, integer p_val2 := 20, integer p_val3, integer p_val4 := 40, integer p_val5) {
         if ( match(p_val1, 1) and match(p_val2, 20) and match(p_val3, 3) and match(p_val4, 40) and match(p_val5, 5)) { setverdict(pass); }
@@ -21,9 +21,9 @@ module Sem_050402_actual_parameters_176 {
 
     testcase TC_Sem_050402_actual_parameters_176() runs on GeneralComp {
         f_test(1, -, 3, -, 5);
-	}
+    }
 
-	control {
-		execute(TC_Sem_050402_actual_parameters_176());
-	}
+    control {
+        execute(TC_Sem_050402_actual_parameters_176());
+    }
 }

@@ -5,35 +5,35 @@
  ** @verdict  pass accept
  ***************************************************/
 
- /* The following requirements are tested:
- * present restriction:
- * The present operatoion checks if a template instance fullfils conditions of the present template restriction.
- */
+/* The following requirements are tested:
+* present restriction:
+* The present operatoion checks if a template instance fullfils conditions of the present template restriction.
+*/
 
 module Sem_1512_ThePresentOperation_001 {
 
-	type component GeneralComp {
-  }
+    type component GeneralComp {
+    }
 
-	type record ExampleType {
-		integer a, boolean b optional
-	}
+    type record ExampleType {
+        integer a, boolean b optional
+    }
 
-	testcase TC_Sem_1512_ThePresentOperation_001()
-		runs on GeneralComp {
+    testcase TC_Sem_1512_ThePresentOperation_001()
+        runs on GeneralComp {
 
-		template ExampleType m_originalValue := {1, true}
+        template ExampleType m_originalValue := {1, true}
 
-		template(present) ExampleType m_targetValue := present(m_originalValue);
+        template(present) ExampleType m_targetValue := present(m_originalValue);
 
-		if (match(valueof(m_targetValue), m_originalValue)) {
-			setverdict(pass);
-		} else {
-			setverdict(fail);
-		}
-	}
+        if (match(valueof(m_targetValue), m_originalValue)) {
+            setverdict(pass);
+        } else {
+            setverdict(fail);
+        }
+    }
 
-	control {
-		execute(TC_Sem_1512_ThePresentOperation_001());
-	};
+    control {
+        execute(TC_Sem_1512_ThePresentOperation_001());
+    };
 }

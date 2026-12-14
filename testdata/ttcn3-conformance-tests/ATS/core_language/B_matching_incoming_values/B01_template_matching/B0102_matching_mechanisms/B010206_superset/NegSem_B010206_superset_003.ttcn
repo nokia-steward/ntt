@@ -6,40 +6,39 @@
  ***************************************************/
 
 module NegSem_B010206_superset_003 {
-	type set of integer SoI;
+    type set of integer SoI;
 
-	type SoI MessageType;
+    type SoI MessageType;
 
-	type port loopbackPort message {
-		inout MessageType;
-	}
-
-
-	type component GeneralComp {
-		port loopbackPort messagePort;
-	}
-
-	testcase TC_NegSem_B010206_superset_003() runs on GeneralComp {
-
-		var MessageType v_testMessage;
-
-		template MessageType mw_matchingTemplate := superset(1,10,3);
-
-		v_testMessage := {1};
-
- messagePort.send(v_testMessage);
-
-    alt {
-     [] messagePort.receive(mw_matchingTemplate) { // mismatch
-        setverdict(pass);
-     }
-     [] messagePort.receive {
-        setverdict(fail);
-     }
+    type port loopbackPort message {
+        inout MessageType;
     }
 
-	}
-	control {
-		execute(TC_NegSem_B010206_superset_003());
-	}
+    type component GeneralComp {
+        port loopbackPort messagePort;
+    }
+
+    testcase TC_NegSem_B010206_superset_003() runs on GeneralComp {
+
+        var MessageType v_testMessage;
+
+        template MessageType mw_matchingTemplate := superset(1, 10, 3);
+
+        v_testMessage := {1};
+
+        messagePort.send(v_testMessage);
+
+        alt {
+            [] messagePort.receive(mw_matchingTemplate) { // mismatch
+                setverdict(pass);
+            }
+            [] messagePort.receive {
+                setverdict(fail);
+            }
+        }
+
+    }
+    control {
+        execute(TC_NegSem_B010206_superset_003());
+    }
 }

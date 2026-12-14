@@ -10,22 +10,22 @@
 
 module Sem_08020301_GeneralFormatOfImport_021 {
 
-	import from Sem_08020301_GeneralFormatOfImport_021_import -> Imported {type My_type} ;
+    import from Sem_08020301_GeneralFormatOfImport_021_import -> Imported {type My_type} ;
 
-	type component GeneralComp {}
+    type component GeneralComp {}
 
     testcase TC_Sem_08020301_GeneralFormatOfImport_021() runs on GeneralComp {
-	   var Imported.My_type v_1 := 2;
-       setverdict(pass);
+        var Imported.My_type v_1 := 2;
+        setverdict(pass);
     }
 
     control {
-	    // testing if parameter names are imported
+        // testing if parameter names are imported
         execute(TC_Sem_08020301_GeneralFormatOfImport_021());
     }
 }
 
 module Sem_08020301_GeneralFormatOfImport_021_import {
- 	type integer My_type;		//integer type
+    type integer My_type; //integer type
 
 }

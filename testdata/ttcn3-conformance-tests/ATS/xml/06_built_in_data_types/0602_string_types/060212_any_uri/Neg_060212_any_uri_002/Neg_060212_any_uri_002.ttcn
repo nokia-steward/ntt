@@ -8,9 +8,7 @@ module Neg_060212_any_uri_002 {
 
     import from schema_Neg_060212_any_uri_002 language "XSD" all;
 
-    template E1 m_msg := "http://etsi.org	";//String with no HT - Horizontal TAB
-
-
+    template E1 m_msg := "http://etsi.org	"; //String with no HT - Horizontal TAB
 
     /**
      * @desc The timeout given in seconds after which the test case will be stopped.

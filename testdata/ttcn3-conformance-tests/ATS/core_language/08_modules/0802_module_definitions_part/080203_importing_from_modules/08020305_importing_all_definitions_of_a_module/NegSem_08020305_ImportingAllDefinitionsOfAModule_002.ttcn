@@ -12,37 +12,37 @@
 
 module NegSem_08020305_ImportingAllDefinitionsOfAModule_002 {
 
-import from NegSem_08020305_ImportingAllDefinitionsOfAModule_002_import all except {
-// everything is excluded again
-	group all;
-	type all;
-	template all;
-	const c_test1;
-	testcase all;
-	altstep all;
-	function all;
-	signature all;
-	modulepar all;
-	const c_test2; // error: const present more than once in the except part
-};
+    import from NegSem_08020305_ImportingAllDefinitionsOfAModule_002_import all except {
+        // everything is excluded again
+        group all;
+        type all;
+        template all;
+        const c_test1;
+        testcase all;
+        altstep all;
+        function all;
+        signature all;
+        modulepar all;
+        const c_test2; // error: const present more than once in the except part
+    };
 
-type component GeneralComp {}
+    type component GeneralComp {}
 
-testcase TC_NegSem_08020305_ImportingAllDefinitionsOfAModule_002() runs on GeneralComp {
-	if (c_myconst == 43532) {
-		setverdict(fail);
-	} else {
-		setverdict(pass);
-	}
-}
+    testcase TC_NegSem_08020305_ImportingAllDefinitionsOfAModule_002() runs on GeneralComp {
+        if (c_myconst == 43532) {
+            setverdict(fail);
+        } else {
+            setverdict(pass);
+        }
+    }
 
-control{
-    execute(TC_NegSem_08020305_ImportingAllDefinitionsOfAModule_002());
-}
+    control{
+        execute(TC_NegSem_08020305_ImportingAllDefinitionsOfAModule_002());
+    }
 }
 
 module NegSem_08020305_ImportingAllDefinitionsOfAModule_002_import {
-	const integer c_myconst := 43532;
-	const integer c_test1 := 0;
-	const integer c_test2 := 1;
+    const integer c_myconst := 43532;
+    const integer c_test1 := 0;
+    const integer c_test2 := 1;
 }

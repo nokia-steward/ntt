@@ -12,21 +12,20 @@
 module NegSem_160102_predefined_functions_063 {
 
     type component GeneralComp {
-	}
-
+    }
 
     type set of integer MySOItype;
 
-    template MySOItype MySOI := {1,2,3};
+    template MySOItype MySOI := {1, 2, 3};
 
     testcase TC_NegSem_160102_predefined_functions_063() runs on GeneralComp {
-	var integer v_i;
+        var integer v_i;
 
- 	v_i:=sizeof(MySOI);		// deprecated feature (G.4): template is a set of integers
- 	setverdict(pass, v_i);
-	}
+        v_i := sizeof(MySOI); // deprecated feature (G.4): template is a set of integers
+        setverdict(pass, v_i);
+    }
 
-	control {
-		execute(TC_NegSem_160102_predefined_functions_063());
-	}
+    control {
+        execute(TC_NegSem_160102_predefined_functions_063());
+    }
 }

@@ -12,24 +12,24 @@
 // member is assigned to the second element, etc.
 module Sem_060203_records_and_sets_of_single_types_008 {
 
-	type component GeneralComp {
-	}
+    type component GeneralComp {
+    }
 
-	type record of integer RoI;
+    type record of integer RoI;
 
-	testcase TC_Sem_060203_records_and_sets_of_single_types_008() runs on GeneralComp {
+    testcase TC_Sem_060203_records_and_sets_of_single_types_008() runs on GeneralComp {
 
-		var RoI v_rec := { 0, 1, - };
-		if (match(v_rec[0], 0) and match(v_rec[1], 1) and not isbound(v_rec[2])) {
-			setverdict(pass);
-		}
-		else {
-			setverdict(fail);
-		}
-	}
+        var RoI v_rec := { 0, 1, - };
+        if (match(v_rec[0], 0) and match(v_rec[1], 1) and not isbound(v_rec[2])) {
+            setverdict(pass);
+        }
+        else {
+            setverdict(fail);
+        }
+    }
 
-	control {
-		execute(TC_Sem_060203_records_and_sets_of_single_types_008());
-	}
+    control {
+        execute(TC_Sem_060203_records_and_sets_of_single_types_008());
+    }
 
 }

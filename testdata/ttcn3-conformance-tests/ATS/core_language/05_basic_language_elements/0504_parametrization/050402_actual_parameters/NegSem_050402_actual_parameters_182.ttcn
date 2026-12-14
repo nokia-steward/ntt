@@ -22,14 +22,14 @@ module NegSem_050402_actual_parameters_182 {
     testcase TC_NegSem_050402_actual_parameters_182(out template integer p_val) runs on GeneralComp {
         p_val := ?;
         setverdict(pass);
-	}
+    }
 
     function f_caller(in R p_param) {
         execute(TC_NegSem_050402_actual_parameters_182(p_param.field1)); // tested parameter passing
     }
 
-	control {
+    control {
         var R mw_t := { field1 := 1 };
-		f_caller(mw_t);
-	}
+        f_caller(mw_t);
+    }
 }

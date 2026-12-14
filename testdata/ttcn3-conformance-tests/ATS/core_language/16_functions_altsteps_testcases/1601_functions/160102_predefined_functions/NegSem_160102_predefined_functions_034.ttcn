@@ -10,26 +10,25 @@
 
 module NegSem_160102_predefined_functions_034 {
 
-type record R
-{
-	integer field1,
-	integer field2
-}
+    type record R
+    {
+        integer field1,
+        integer field2
+    }
 
-type component GeneralComp {
-}
+    type component GeneralComp {
+    }
 
+    testcase TC_NegSem_160102_predefined_functions_034 () runs on GeneralComp {
+        template R v_test := { field1 := 1, field2 := - }
+        var bitstring v_res := encvalue(v_test);
+        setverdict(fail, "The previous encvalue call should have caused an error");
+    }
 
-testcase TC_NegSem_160102_predefined_functions_034 () runs on GeneralComp {
-	template R v_test := { field1 := 1, field2 := - }
-	var bitstring v_res := encvalue(v_test);
-	setverdict(fail, "The previous encvalue call should have caused an error");
-}
+    control{
 
-control{
+        execute(TC_NegSem_160102_predefined_functions_034());
 
-    execute(TC_NegSem_160102_predefined_functions_034());
-
-}
+    }
 
 }

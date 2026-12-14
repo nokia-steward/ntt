@@ -5,32 +5,31 @@
  ** @verdict  pass  reject
  ***************************************************/
 
- //Restriction c)
+//Restriction c)
 /*If the left-hand side of the assignment is a reference to a non-optional value object (i.e. a value definition, a mandatory field, a record/set of/array element, a union alternative, a value parameter),
 the right-hand side shall not be a reference to an omitted field or the omit symbol.*/
 
 module NegSem_1901_assignments_005{
 
-type component GeneralComp {
-}
+    type component GeneralComp {
+    }
 
- type set of integer Myset;
+    type set of integer Myset;
 
-testcase TC_NegSem_1901_assignments_005 () runs on GeneralComp system GeneralComp {
+    testcase TC_NegSem_1901_assignments_005 () runs on GeneralComp system GeneralComp {
 
- var Myset v_i;
+        var Myset v_i;
 
-   v_i:={11,omit};	//assignment not allowed
+        v_i := {11, omit}; //assignment not allowed
 
-    setverdict(pass,v_i);
+        setverdict(pass, v_i);
 
-}
+    }
 
+    control{
 
-control{
+        execute(TC_NegSem_1901_assignments_005());
 
-    execute(TC_NegSem_1901_assignments_005());
-
-}
+    }
 
 }

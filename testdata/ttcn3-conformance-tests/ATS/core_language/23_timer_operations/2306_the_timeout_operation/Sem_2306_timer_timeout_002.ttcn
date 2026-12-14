@@ -6,7 +6,6 @@
  ***************************************************/
 // #reqname  /Requirements/23 Timer operations/23.6 The Timeout operation/Timeout operational semantics/Timeout a timer that is already timed out
 
-
 module Sem_2306_timer_timeout_002 {
     type component TComp{
         timer t_timedout_timer := 0.5;
@@ -29,8 +28,7 @@ module Sem_2306_timer_timeout_002 {
     }
     control{
 
-            execute(TC_Sem_2306_timer_timeout_002())
-
+        execute(TC_Sem_2306_timer_timeout_002())
 
     }
 }

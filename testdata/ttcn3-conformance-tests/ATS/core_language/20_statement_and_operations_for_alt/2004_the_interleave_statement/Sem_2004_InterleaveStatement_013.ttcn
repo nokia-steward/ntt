@@ -15,40 +15,40 @@
 
 module Sem_2004_InterleaveStatement_013 {
 
-   	type port P message {
-		inout integer;
-	}
+    type port P message {
+        inout integer;
+    }
 
-	type component GeneralComp {
-		port P p;
-	}
+    type component GeneralComp {
+        port P p;
+    }
 
-	altstep a() runs on GeneralComp {
-		[] p.receive(integer:?) {
-			setverdict(fail, "altstep a() invocated.");
+    altstep a() runs on GeneralComp {
+        [] p.receive(integer:?) {
+            setverdict(fail, "altstep a() invocated.");
             break;
-		}
-	}
+        }
+    }
 
-	testcase TC_Sem_2004_InterleaveStatement_013() runs on GeneralComp {
+    testcase TC_Sem_2004_InterleaveStatement_013() runs on GeneralComp {
         timer t := 3.0;
-		activate(a());
+        activate(a());
         t.start;
-		p.send(integer:1);
-		interleave @nodefault {
-			[] p.receive(integer:5) {
+        p.send(integer:1);
+        interleave @nodefault {
+            [] p.receive(integer:5) {
                 // not expected: should lead to default invocation,
                 // due to @nodefualt altstep a() never called
-				setverdict(fail);
-			}
-            [] t.timeout{
-               setverdict(pass);
-               break;
+                setverdict(fail);
             }
-		}
-	}
+            [] t.timeout{
+                setverdict(pass);
+                break;
+            }
+        }
+    }
 
-	control{
-		execute(TC_Sem_2004_InterleaveStatement_013());
-	}
+    control{
+        execute(TC_Sem_2004_InterleaveStatement_013());
+    }
 }

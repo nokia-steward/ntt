@@ -11,7 +11,7 @@
 module Sem_190301_select_union_statement_007 {
 
     type component GeneralComp {
-	}
+    }
 
     testcase TC_Sem_190301_select_union_statement_007() runs on GeneralComp {
         var anytype v_any;
@@ -21,22 +21,22 @@ module Sem_190301_select_union_statement_007 {
 
         select union (v_any) {
             case (charstring) {
-                if(match(v_any.charstring,"abc"))
+                if(match(v_any.charstring, "abc"))
                 {setverdict(pass, v_any.charstring);}
             } case (integer) {
-                if(match(v_any.integer,2))
+                if(match(v_any.integer, 2))
                 {setverdict(pass, v_any.integer);}
             } case (float) {
-                if(match(v_any.float,1.2))
+                if(match(v_any.float, 1.2))
                 {setverdict(pass, v_any.float);}
             }
-               case else {
+            case else {
                 setverdict(fail);
             }
         }
-	}
+    }
 
-	control {
-		execute(TC_Sem_190301_select_union_statement_007());
-	}
+    control {
+        execute(TC_Sem_190301_select_union_statement_007());
+    }
 }

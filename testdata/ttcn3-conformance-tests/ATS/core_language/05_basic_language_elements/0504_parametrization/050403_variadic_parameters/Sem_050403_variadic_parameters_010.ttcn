@@ -3,36 +3,36 @@
 // @verdict  pass accept, ttcn3verdict:pass
 module Sem_050403_variadic_parameters_010 {
 
-type record of integer RoI;
-type component GeneralComp {}
+    type record of integer RoI;
+    type component GeneralComp {}
 
-function len(in integer args...) return integer {
-	return lengthof(args);
-}
+    function len(in integer args...) return integer {
+        return lengthof(args);
+    }
 
-testcase TC_Sem_050403_variadic_parameters_010() runs on GeneralComp {
-	if (len({}...) == 0) {
-		setverdict(pass);
-	} else {
-		setverdict(fail, "len({}...) != 0");
-	}
+    testcase TC_Sem_050403_variadic_parameters_010() runs on GeneralComp {
+        if (len({}...) == 0) {
+            setverdict(pass);
+        } else {
+            setverdict(fail, "len({}...) != 0");
+        }
 
-	if (len({1, 2, 3}...) == 3) {
-		setverdict(pass);
-	} else {
-		setverdict(fail, "len({1,2,3}...) != 3");
-	}
+        if (len({1, 2, 3}...) == 3) {
+            setverdict(pass);
+        } else {
+            setverdict(fail, "len({1,2,3}...) != 3");
+        }
 
-	var RoI r := {1, 2, 3};
-	if (len(r...) == 3) {
-		setverdict(pass);
-	} else {
-		setverdict(fail, "len(r...) != 3");
-	}
-}
+        var RoI r := {1, 2, 3};
+        if (len(r...) == 3) {
+            setverdict(pass);
+        } else {
+            setverdict(fail, "len(r...) != 3");
+        }
+    }
 
-control {
-	execute(TC_Sem_050403_variadic_parameters_010());
-}
+    control {
+        execute(TC_Sem_050403_variadic_parameters_010());
+    }
 
 }

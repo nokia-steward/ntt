@@ -12,7 +12,7 @@
 module NegSem_050402_actual_parameters_098 {
 
     type component GeneralComp {
-	}
+    }
 
     function f_test(timer t_par) {
         t_par.start;
@@ -22,9 +22,9 @@ module NegSem_050402_actual_parameters_098 {
 
     testcase TC_NegSem_050402_actual_parameters_098() runs on GeneralComp {
         f_test(5.0); // tested parameter passing: it should not be possible to pass a float value to a timer parameter
-	}
+    }
 
-	control {
-		execute(TC_NegSem_050402_actual_parameters_098());
-	}
+    control {
+        execute(TC_NegSem_050402_actual_parameters_098());
+    }
 }

@@ -1,6 +1,7 @@
 /*****************************************************************
  ** @author   TTF T056
  ** @version  0.0.1
+ ** @status   unvalidated ai-generated
  ** @purpose  1:20.4, Verify that invoking an altstep as an alternative inside an embedded alt statement within an interleave statement is rejected (CR7195).
  ** @verdict  pass reject
  *****************************************************************/

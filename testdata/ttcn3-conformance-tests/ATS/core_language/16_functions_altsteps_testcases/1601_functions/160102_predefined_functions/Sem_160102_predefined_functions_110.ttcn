@@ -15,7 +15,6 @@ bits in the least significant octet will be 0. The bit length can be assigned to
 parameter bit_length.
 */
 
-
 module Sem_160102_predefined_functions_110 {
 
     type component GeneralComp {
@@ -29,16 +28,16 @@ module Sem_160102_predefined_functions_110 {
 
         //Encoding:
         var octetstring v_enc := encvalue_o(v_bitstr); //encode the non octet based bitstring to octetstring
-        var bitstring v_bitEnc := encvalue(v_bitstr); //encode the non octet based bitstring to bitstring
+        var bitstring v_bitEnc := encvalue(v_bitstr);  //encode the non octet based bitstring to bitstring
 
         while (lengthof(v_bitEnc) mod 8 > 0) { // right padding, because bit2oct uses left padding by default
             v_bitEnc[lengthof(v_bitEnc)] := '0'B;
         }
 
         if (v_enc == bit2oct(v_bitEnc)) {
-              setverdict(pass);
+            setverdict(pass);
         } else {
-              setverdict(fail,v_enc);
+            setverdict(fail, v_enc);
         }
 
     }

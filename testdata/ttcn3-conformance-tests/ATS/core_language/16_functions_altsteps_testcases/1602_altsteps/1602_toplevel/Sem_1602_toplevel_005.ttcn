@@ -1,6 +1,7 @@
 /*****************************************************************
  ** @author   TTF T056
  ** @version  0.0.1
+ ** @status   unvalidated ai-generated
  ** @purpose  1:16.2, Verify that an interleave altstep can be invoked as an alternative in an alt statement and activated as a default, handling reversed message arrival order (CR7619).
  ** @verdict  pass accept, ttcn3verdict:pass
  *****************************************************************/

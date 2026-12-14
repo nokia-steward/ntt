@@ -7,10 +7,10 @@
 
 module NegSem_1508_TemplateRestrictions_013 {
 
-type record ExampleType {
-	integer f1
-}
+    type record ExampleType {
+        integer f1
+    }
 
-template(omit) ExampleType exampleOmitAny := {complement(2,3)};
+    template(omit) ExampleType exampleOmitAny := {complement(2, 3)};
 
 }

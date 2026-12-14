@@ -3,8 +3,8 @@
 // @verdict  pass accept
 module Sem_06020204_embedding_fields_001 {
 
-type set S {
-	integer
-}
+    type set S {
+        integer
+    }
 
 }

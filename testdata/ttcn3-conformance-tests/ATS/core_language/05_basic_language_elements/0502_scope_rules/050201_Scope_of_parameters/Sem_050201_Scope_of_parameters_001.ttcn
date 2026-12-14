@@ -7,37 +7,35 @@
  ***************************************************/
 module Sem_050201_Scope_of_parameters_001 {
 
-type component GeneralComp {
-}
-
-function f_formalParameterScope_in(in integer p_myParameter) {
- p_myParameter := 1;
-    if (p_myParameter == 1){
-        setverdict(pass);
+    type component GeneralComp {
     }
-    else {
-        setverdict(fail);
+
+    function f_formalParameterScope_in(in integer p_myParameter) {
+        p_myParameter := 1;
+        if (p_myParameter == 1){
+            setverdict(pass);
+        }
+        else {
+            setverdict(fail);
+        }
     }
-}
 
+    testcase TC_Sem_050201_Scope_of_parameters_001() runs on GeneralComp {
 
-testcase TC_Sem_050201_Scope_of_parameters_001()  runs on GeneralComp  {
+        var integer v_int := 0;
+        f_formalParameterScope_in(v_int);
 
-    var integer v_int := 0;
-    f_formalParameterScope_in(v_int);
-
-    if (v_int == 0) {
-	setverdict(pass);
+        if (v_int == 0) {
+            setverdict(pass);
+        }
+        else {
+            setverdict(fail);
+        }
     }
-    else {
-        setverdict(fail);
+
+    control{
+        execute(TC_Sem_050201_Scope_of_parameters_001());
+
     }
-}
-
-
-control{
-    execute(TC_Sem_050201_Scope_of_parameters_001());
-
-}
 
 }

@@ -1,0 +1,36 @@
+/*****************************************************************
+ ** @author   TTF 032
+ ** @version  0.0.1
+ ** @status  unvalidated
+ ** @purpose  1:15.8.2, Ensure that referenced item have implicit template restriction.
+ ** @verdict  pass accept, ttcn3verdict:pass
+ *****************************************************************/
+
+/*
+ * Reference element of a 'parameters of a signature' template without restriction.
+ * (see Table 13C: Implicit restrictions)
+ *
+ */
+module Sem_150802_ImplicitRestrictions_029{
+
+    type component GeneralComp { }
+
+    signature MyProcedure (in integer p1);
+
+    testcase TC_Sem_150802_ImplicitRestrictions_029() runs on GeneralComp {
+        var template MyProcedure m_proc := {p1 := 1};
+
+        var template (present) MyProcedure v_proc := m_proc;
+
+        if (ispresent(v_proc)) {
+            setverdict(pass);
+        } else {
+            setverdict(fail);
+        }
+    }
+
+    control{
+        execute(TC_Sem_150802_ImplicitRestrictions_029());
+    }
+
+}

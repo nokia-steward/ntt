@@ -16,20 +16,20 @@
 // in different modules.
 
 module NegSem_0505_cyclic_definitions_002 {
-	import from NegSem_0505_cyclic_definitions_002_import { const c_test1 }
-	type record ARecordType { integer a, integer b };
-	const ARecordType c_test2 := { 1 , c_test1.b}; // c_test2 refers to c_test1
+    import from NegSem_0505_cyclic_definitions_002_import { const c_test1 }
+    type record ARecordType { integer a, integer b };
+    const ARecordType c_test2 := { 1 , c_test1.b}; // c_test2 refers to c_test1
 
-	testcase TC_Sem_0505_cyclic_definitions_005() runs on GeneralComp system GeneralComp {
-		log(c_test2);
-	}
+    testcase TC_Sem_0505_cyclic_definitions_005() runs on GeneralComp system GeneralComp {
+        log(c_test2);
+    }
 
-	control{
-	    execute(TC_Sem_0505_cyclic_definitions_005());
-	}
+    control{
+        execute(TC_Sem_0505_cyclic_definitions_005());
+    }
 }
 
 module NegSem_0505_cyclic_definitions_002_import {
-	import from NegSem_0505_cyclic_definitions_002 all;
-	const ARecordType c_test1 := { 1 , c_test2.b}; // c_test1 refers to c_test2
+    import from NegSem_0505_cyclic_definitions_002 all;
+    const ARecordType c_test1 := { 1 , c_test2.b}; // c_test1 refers to c_test2
 }

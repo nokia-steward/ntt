@@ -14,7 +14,6 @@ module Pos_060405_json_literals_003{
 
     template Null m_msg := null_;
 
-
     /**
      * @desc The timeout given in seconds after which the test case will be stopped.
      */
@@ -53,7 +52,7 @@ module Pos_060405_json_literals_003{
 
         alt {
             // compare the encoded message with the reference JSON file
-            []  p.check(receive(Raw:?) -> value v_rcv) {
+            [] p.check(receive(Raw:?) -> value v_rcv) {
                 log("JSON message: ", v_rcv);
                 if (matchFile(v_rcv, "Pos_060405_json_literals_003.json", v_matchError)) {
                     alt {

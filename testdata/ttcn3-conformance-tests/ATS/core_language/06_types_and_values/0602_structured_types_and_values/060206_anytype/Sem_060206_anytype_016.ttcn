@@ -6,40 +6,37 @@
  ***************************************************/
 module Sem_060206_anytype_016 {
 
-type union MyUnion1 {
-integer number,
-charstring string
-};
+    type union MyUnion1 {
+        integer number,
+        charstring string
+    };
 
+    type component GeneralComp {
 
-type component GeneralComp {
+        var anytype x; // anytype x variable
+        var MyUnion1 y;
 
-	var anytype x;	// anytype x variable
-	var MyUnion1 y;
+    }
 
-}
+    testcase TC_Sem_060206_anytype_0016() runs on GeneralComp {
 
+        y.number := 11;
+        y.string := "abc"; // Union y contains field1=abc and field2=true
 
-testcase TC_Sem_060206_anytype_0016() runs on GeneralComp {
+        x.MyUnion1 := y; // anytype x now gets the type MyUnion1 and the values given by y.
 
-y.number:=11;
-y.string := "abc";	// Union y contains field1=abc and field2=true
+        if (valueof(x.MyUnion1)==valueof(y))
+        {
+            setverdict(pass);
+        }
+        else {
+            setverdict(fail);
+        }
 
+    }
 
-x.MyUnion1:= y;	// anytype x now gets the type MyUnion1 and the values given by y.
-
-      if (valueof(x.MyUnion1)==valueof(y))
-	  {
-	    setverdict(pass);
-      }
-      else {
-	    setverdict(fail);
-	  }
-
-}
-
-control {
-    execute(TC_Sem_060206_anytype_0016());
-}
+    control {
+        execute(TC_Sem_060206_anytype_0016());
+    }
 
 }

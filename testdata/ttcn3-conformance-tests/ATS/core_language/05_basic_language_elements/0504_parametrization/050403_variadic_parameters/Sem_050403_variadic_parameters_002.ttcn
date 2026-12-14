@@ -3,6 +3,6 @@
 // @verdict  pass accept
 module Sem_050403_variadic_parameters_002 {
 
-function f(in integer i...) {}
+    function f(in integer i...) {}
 
 }

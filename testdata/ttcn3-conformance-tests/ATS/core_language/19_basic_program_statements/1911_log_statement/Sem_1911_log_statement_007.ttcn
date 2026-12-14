@@ -6,32 +6,31 @@
  ***************************************************/
 
 // The following requirements are tested:
- /*
- * checkstate operation -> return value (true or false)
- * */
+/*
+* checkstate operation -> return value (true or false)
+* */
 module Sem_1911_log_statement_007 {
 
     type port MyMessagePortType message
-	{
-		inout integer
+    {
+        inout integer
     }
 
     type component GeneralComp {
-    port MyMessagePortType p_myPort;
+        port MyMessagePortType p_myPort;
     }
 
+    testcase TC_Sem_1911_log_statement_007 () runs on GeneralComp{
 
-testcase TC_Sem_1911_log_statement_007 () runs on GeneralComp{
+        log("Checkstate : ", p_myPort.checkstate("Started"));
+        setverdict(pass);
 
-    log("Checkstate : ", p_myPort.checkstate("Started"));
-    setverdict(pass);
+    }
 
-}
+    control{
 
-control{
+        execute(TC_Sem_1911_log_statement_007());
 
-    execute(TC_Sem_1911_log_statement_007());
-
-}
+    }
 
 }

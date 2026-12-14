@@ -8,7 +8,6 @@
 // #reqname  /Requirements/23 Timer operations/23.6 The Timeout operation/The any keyword used with the timeout operation succeeds if the timeout-list is not empty./Wait for timers in scope of the alt
 // #reqname  /Requirements/23 Timer operations/23.7 Summary of use of any and all with timers/Allow any timer.timeout
 
-
 module Sem_2306_timer_timeout_004 {
     type component TComp{
         timer t_timer[2] := {1.0, 1.1};
@@ -30,8 +29,7 @@ module Sem_2306_timer_timeout_004 {
     }
     control{
 
-            execute(TC_Sem_2306_timer_timeout_004())
-
+        execute(TC_Sem_2306_timer_timeout_004())
 
     }
 }

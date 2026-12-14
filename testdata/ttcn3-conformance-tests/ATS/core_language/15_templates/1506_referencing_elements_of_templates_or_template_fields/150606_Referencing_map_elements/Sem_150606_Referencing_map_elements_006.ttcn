@@ -57,9 +57,9 @@ module Sem_150606_Referencing_map_elements_006 {
         };
         if (match(v_val, v_template)) {
             setverdict(pass);
-         } else {
-             setverdict(fail);
-         }
+        } else {
+            setverdict(fail);
+        }
     }
 
     control{

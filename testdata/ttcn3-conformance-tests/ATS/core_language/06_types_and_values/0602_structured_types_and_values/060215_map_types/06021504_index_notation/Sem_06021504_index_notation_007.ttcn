@@ -11,11 +11,11 @@
 // The right-hand side of the assignment shall resolve into a boolean value in this case.
 
 module Sem_06021504_index_notation_007 {
-	type map from charstring to charstring TMap;
-	type component C {}
+    type map from charstring to charstring TMap;
+    type component C {}
 
-	testcase TC_Sem_06021504_index_notation_007() runs on C {
-		var template TMap v_map := {
+    testcase TC_Sem_06021504_index_notation_007() runs on C {
+        var template TMap v_map := {
             ["first_name"] := "John",
             ["surname"] := "Doe"
         }
@@ -27,13 +27,13 @@ module Sem_06021504_index_notation_007 {
         v_map[*] := true; // adding the AnyElementsOrNone field
 
         if (match(v_val, v_map)) { // shall match as AnyElementsOrNone is active and matches the city field
-		    setverdict(pass);
+            setverdict(pass);
         } else {
             setverdict(fail);
         }
-	}
+    }
 
-	control {
-		execute(TC_Sem_06021504_index_notation_007());
-	}
+    control {
+        execute(TC_Sem_06021504_index_notation_007());
+    }
 }

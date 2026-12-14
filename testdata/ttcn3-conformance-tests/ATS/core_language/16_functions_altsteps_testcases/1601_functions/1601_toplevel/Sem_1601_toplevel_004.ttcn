@@ -3,18 +3,18 @@
 // @verdict  pass accept
 module Sem_1601_toplevel_004 {
 
-type component GeneralComp {}
+    type component GeneralComp {}
 
-function f() return record of record {}[3] {
-	setverdict(pass);
-}
+    function f() return record of record {}[3] {
+        setverdict(pass);
+    }
 
-testcase TC_Sem_1601_toplevel_004() runs on GeneralComp {
-	f();
-}
+    testcase TC_Sem_1601_toplevel_004() runs on GeneralComp {
+        f();
+    }
 
-control {
-	execute(TC_Sem_1601_toplevel_004());
-}
+    control {
+        execute(TC_Sem_1601_toplevel_004());
+    }
 
 }

@@ -9,27 +9,27 @@
  **/
 
 module NegSem_2401_SetverdictError_001 {
-	type component GeneralComp {};
+    type component GeneralComp {};
 
-	testcase TC_NegSem_2401_SetverdictError_001_setverdict(out boolean pb_error_occurred) runs on GeneralComp {
-		pb_error_occurred := true;
-		setverdict(error);
-		// Must abort here
-		pb_error_occurred := false;
-		setverdict(pass)
-	}
+    testcase TC_NegSem_2401_SetverdictError_001_setverdict(out boolean pb_error_occurred) runs on GeneralComp {
+        pb_error_occurred := true;
+        setverdict(error);
+        // Must abort here
+        pb_error_occurred := false;
+        setverdict(pass)
+    }
 
-	testcase TC_NegSem_2401_SetverdictError_001_check_error_occured(boolean b_error_occurred) runs on GeneralComp {
-		if (b_error_occurred) {
-			setverdict(pass);
-		} else {
-			setverdict(fail)
-		}
-	}
+    testcase TC_NegSem_2401_SetverdictError_001_check_error_occured(boolean b_error_occurred) runs on GeneralComp {
+        if (b_error_occurred) {
+            setverdict(pass);
+        } else {
+            setverdict(fail)
+        }
+    }
 
-	control {
-		var boolean b_error_occurred := true;
-		execute(TC_NegSem_2401_SetverdictError_001_setverdict(b_error_occurred));
-		execute(TC_NegSem_2401_SetverdictError_001_check_error_occured(b_error_occurred));
-	}
+    control {
+        var boolean b_error_occurred := true;
+        execute(TC_NegSem_2401_SetverdictError_001_setverdict(b_error_occurred));
+        execute(TC_NegSem_2401_SetverdictError_001_check_error_occured(b_error_occurred));
+    }
 }

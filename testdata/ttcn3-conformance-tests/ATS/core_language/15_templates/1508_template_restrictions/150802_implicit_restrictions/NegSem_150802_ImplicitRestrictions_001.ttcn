@@ -12,25 +12,24 @@
  */
 module NegSem_150802_ImplicitRestrictions_001 {
 
-type component GeneralComp { }
+    type component GeneralComp { }
 
-type record ExampleType {
-	integer a,
-	boolean b optional
-}
+    type record ExampleType {
+        integer a,
+        boolean b optional
+    }
 
-template(omit) ExampleType exampleOmit := omit;
+    template(omit) ExampleType exampleOmit := omit;
 
-testcase TC_NegSem_150802_ImplicitRestrictions_001() runs on GeneralComp {
+    testcase TC_NegSem_150802_ImplicitRestrictions_001() runs on GeneralComp {
 
-	var template(omit) integer v_omit_a :=  exampleOmit.a;  //Not allowed
+        var template(omit) integer v_omit_a := exampleOmit.a; //Not allowed
 
-	setverdict(fail);
-}
+        setverdict(fail);
+    }
 
-control{
-	execute(TC_NegSem_150802_ImplicitRestrictions_001());
-}
-
+    control{
+        execute(TC_NegSem_150802_ImplicitRestrictions_001());
+    }
 
 }

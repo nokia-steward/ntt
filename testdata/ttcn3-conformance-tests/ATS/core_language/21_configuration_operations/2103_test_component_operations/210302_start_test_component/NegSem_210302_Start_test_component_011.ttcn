@@ -11,31 +11,31 @@
 
 module NegSem_210302_Start_test_component_011 {
 
-	type port P message {
-		inout integer;
-	}
+    type port P message {
+        inout integer;
+    }
 
     type P PortArray[2];
 
-	type component GeneralComp {
+    type component GeneralComp {
         port P p[2];
-	}
+    }
 
     function f_behaviour(PortArray p_ports) runs on GeneralComp {
         p_ports[0].receive(integer:?);
         setverdict(pass);
     }
 
-	testcase TC_NegSem_210302_Start_test_component_011() runs on GeneralComp system GeneralComp {
+    testcase TC_NegSem_210302_Start_test_component_011() runs on GeneralComp system GeneralComp {
         var GeneralComp v_ptc := GeneralComp.create("PTC");
         connect(self:p[0], self:p[0]);
-		p[0].send(1);
+        p[0].send(1);
         v_ptc.start(f_behaviour(p));
         v_ptc.done;
-		setverdict(pass);
-	}
+        setverdict(pass);
+    }
 
-	control{
-	    execute(TC_NegSem_210302_Start_test_component_011());
-	}
+    control{
+        execute(TC_NegSem_210302_Start_test_component_011());
+    }
 }

@@ -7,32 +7,31 @@
 
 module Sem_1508_TemplateRestrictions_005 {
 
-type component GeneralComp { }
+    type component GeneralComp { }
 
-type record ExampleType {
-	integer a,
-	boolean b optional
-}
+    type record ExampleType {
+        integer a,
+        boolean b optional
+    }
 
-template(value) ExampleType exampleValue := {1, true};
+    template(value) ExampleType exampleValue := {1, true};
 
-testcase TC_Sem_1508_TemplateRestrictions_005() runs on GeneralComp {
-	var template(value) ExampleType v_value;
+    testcase TC_Sem_1508_TemplateRestrictions_005() runs on GeneralComp {
+        var template(value) ExampleType v_value;
 
-	v_value := exampleValue;
+        v_value := exampleValue;
 
-	if (match(valueof(v_value.a), 1) and
-	    match(valueof(v_value.b), true)
-	    ) {
-		setverdict(pass);
-	} else {
-		setverdict(fail);
-	}
-}
+        if (match(valueof(v_value.a), 1) and
+                match(valueof(v_value.b), true)
+        ) {
+            setverdict(pass);
+        } else {
+            setverdict(fail);
+        }
+    }
 
-control{
-    execute(TC_Sem_1508_TemplateRestrictions_005());
-}
-
+    control{
+        execute(TC_Sem_1508_TemplateRestrictions_005());
+    }
 
 }

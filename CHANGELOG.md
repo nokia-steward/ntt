@@ -250,6 +250,12 @@ single functional test doubles as a performance probe. See
 
 ### Changed
 
+- **The ETSI conformance corpus is upstream 12f14c1d** (2026-11-24), which
+  reformats the tests, marks 16 of them `@status unvalidated` and adds 3:
+  ntt matches 2 of the new ones, 5131 of 5180 files (99.17%).
+  `Sem_150802_ImplicitRestrictions_029` expects an unrestricted template
+  to be accepted by a `template(present)` variable, which table 13 does
+  not allow.
 - **The ETSI conformance corpus is upstream 89ad548f** (2026-11-16), which
   adds 13 tests of interleaves, defaults and interleave altsteps: ntt
   matches 12 of them, 5065 of 5177 files (98.22%).

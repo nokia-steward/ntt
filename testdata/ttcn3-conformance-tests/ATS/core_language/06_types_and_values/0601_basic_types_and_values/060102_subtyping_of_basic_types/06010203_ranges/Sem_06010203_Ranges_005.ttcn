@@ -17,7 +17,7 @@ module Sem_06010203_Ranges_005 {
         v_c1 := "e";
         v_c1 := "bcde";
         v_c1 := "bbeeebccdee";
-		setverdict(pass);
+        setverdict(pass);
     }
 
     control{

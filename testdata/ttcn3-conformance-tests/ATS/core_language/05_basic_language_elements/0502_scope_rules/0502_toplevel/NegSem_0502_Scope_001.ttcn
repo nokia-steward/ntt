@@ -7,23 +7,23 @@
  ***************************************************/
 module NegSem_0502_Scope_001 {
 
-type component GeneralComp {
-    var integer vc_component := 0;
-}
-
-function f_funcScope() runs on GeneralComp {
-    var integer v_function := 0;
-}
-
-testcase TC_NegSem_0502_Scope_001() runs on GeneralComp {
-    f_funcScope();
-    if ( match(v_function, 0) ){
+    type component GeneralComp {
+        var integer vc_component := 0;
     }
-}
 
-control{
-    var integer v_control := 0;
-    execute(TC_NegSem_0502_Scope_001());
-}
+    function f_funcScope() runs on GeneralComp {
+        var integer v_function := 0;
+    }
+
+    testcase TC_NegSem_0502_Scope_001() runs on GeneralComp {
+        f_funcScope();
+        if ( match(v_function, 0) ){
+        }
+    }
+
+    control{
+        var integer v_control := 0;
+        execute(TC_NegSem_0502_Scope_001());
+    }
 
 }

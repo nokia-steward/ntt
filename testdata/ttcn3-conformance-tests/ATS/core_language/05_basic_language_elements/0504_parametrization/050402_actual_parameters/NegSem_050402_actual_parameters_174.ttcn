@@ -28,14 +28,13 @@ module NegSem_050402_actual_parameters_174 {
         else { setverdict(fail); }
     }
 
-
     testcase TC_NegSem_050402_actual_parameters_174() runs on GeneralComp {
         var integer v_val := 5;
         t.start;
         f_caller(v_val); // this parameter passing is not a subject of the test
-	}
+    }
 
-	control {
-		execute(TC_NegSem_050402_actual_parameters_174());
-	}
+    control {
+        execute(TC_NegSem_050402_actual_parameters_174());
+    }
 }

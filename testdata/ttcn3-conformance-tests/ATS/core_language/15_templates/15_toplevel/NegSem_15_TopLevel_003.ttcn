@@ -7,12 +7,12 @@
 
 module NegSem_15_TopLevel_003 {
 
-type record MyRecord {
-	default def
-}
+    type record MyRecord {
+        default def
+    }
 
-template MyRecord mw_myRecord := {
-    def := ?
-}
+    template MyRecord mw_myRecord := {
+        def := ?
+    }
 
 }

@@ -16,9 +16,9 @@
 // and in the instantiation of out and inout parameters (see notes 4 and 6).
 
 module NegSem_160104_invoking_functions_from_specific_places_082 {
-	type record R {
-		integer field1
-	}
+    type record R {
+        integer field1
+    }
 
     type port P message {
         inout R;
@@ -26,27 +26,27 @@ module NegSem_160104_invoking_functions_from_specific_places_082 {
 
     type component GeneralComp {
         port P p;
-		var integer vc_int;
-	}
+        var integer vc_int;
+    }
 
-	function f_out (out integer p_out) {
-		p_out := 1;
-	}
+    function f_out (out integer p_out) {
+        p_out := 1;
+    }
 
-	function f_test() runs on GeneralComp return template integer {
-		f_out(vc_int);
-		return ?;
-	}
+    function f_test() runs on GeneralComp return template integer {
+        f_out(vc_int);
+        return ?;
+    }
 
     testcase TC_NegSem_160104_invoking_functions_from_specific_places_082() runs on GeneralComp system GeneralComp {
         template @fuzzy R mw_test := { field1 := f_test() };
         connect(mtc:p, mtc:p);
         p.send(R:{ field1 := 1 });
-		p.receive(mw_test);
-		setverdict(pass);
-	}
+        p.receive(mw_test);
+        setverdict(pass);
+    }
 
-	control {
-		execute(TC_NegSem_160104_invoking_functions_from_specific_places_082());
-	}
+    control {
+        execute(TC_NegSem_160104_invoking_functions_from_specific_places_082());
+    }
 }

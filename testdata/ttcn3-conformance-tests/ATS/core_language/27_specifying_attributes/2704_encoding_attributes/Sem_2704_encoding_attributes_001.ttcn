@@ -16,30 +16,30 @@
 module Sem_2704_encoding_attributes_001 {
 
     type component GeneralComp {
-	}
+    }
 
-	type charstring MyType; // Normally encoded according to the "Global encoding rule"
-	group myRecords {
-		type record MyPDU1 {
-			integer field1, // field1 will be encoded according to "Rule 3"
-			boolean field2, // field2 will be encoded according to "Rule 3"
-			MyType field3 // field3 will be encoded according to "Rule 2"
-		} with { encode (field1, field2) "Rule 3" }
-	} with { encode "Rule 2" }
+    type charstring MyType; // Normally encoded according to the "Global encoding rule"
+    group myRecords {
+        type record MyPDU1 {
+            integer field1, // field1 will be encoded according to "Rule 3"
+            boolean field2, // field2 will be encoded according to "Rule 3"
+            MyType field3   // field3 will be encoded according to "Rule 2"
+        } with { encode (field1, field2) "Rule 3" }
+    } with { encode "Rule 2" }
 
-	type record of universal charstring RoUC;
+    type record of universal charstring RoUC;
 
-	testcase TC_Sem_2704_encoding_attributes_001 () runs on GeneralComp {
-		var RoUC v_enc := MyPDU1.encode;
-		if(v_enc == { "Rule 2" }) {
-			setverdict(pass);
-		} else {
-			setverdict(fail);
-		}
-	}
+    testcase TC_Sem_2704_encoding_attributes_001 () runs on GeneralComp {
+        var RoUC v_enc := MyPDU1.encode;
+        if(v_enc == { "Rule 2" }) {
+            setverdict(pass);
+        } else {
+            setverdict(fail);
+        }
+    }
 
-	control{
-		execute(TC_Sem_2704_encoding_attributes_001());
-	}
+    control{
+        execute(TC_Sem_2704_encoding_attributes_001());
+    }
 
 } with { encode "Global encoding rule" }

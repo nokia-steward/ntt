@@ -5,36 +5,34 @@
  ** @verdict  pass accept, ttcn3verdict:pass
  *****************************************************************/
 
-
 module Sem_08020301_GeneralFormatOfImport_002 {
 
-import from Sem_08020301_GeneralFormatOfImport_002_import {
-	modulepar px_enum;
-};
+    import from Sem_08020301_GeneralFormatOfImport_002_import {
+        modulepar px_enum;
+    };
 
-type component GeneralComp {}
+    type component GeneralComp {}
 
-testcase TC_Sem_08020301_GeneralFormatOfImport_002() runs on GeneralComp {
+    testcase TC_Sem_08020301_GeneralFormatOfImport_002() runs on GeneralComp {
 
-	if (px_enum == enumX) { //this must be a recognized enum value
-		setverdict(pass);
-	} else {
-		setverdict(fail);
-	}
-}
+        if (px_enum == enumX) { //this must be a recognized enum value
+            setverdict(pass);
+        } else {
+            setverdict(fail);
+        }
+    }
 
-control{
-    execute(TC_Sem_08020301_GeneralFormatOfImport_002());
-}
+    control{
+        execute(TC_Sem_08020301_GeneralFormatOfImport_002());
+    }
 }
 
 module Sem_08020301_GeneralFormatOfImport_002_import {
-	import from Sem_08020301_GeneralFormatOfImport_002_import_2 all;
+    import from Sem_08020301_GeneralFormatOfImport_002_import_2 all;
 
-	modulepar EnumType px_enum:=enumX;
+    modulepar EnumType px_enum := enumX;
 }
 
-
 module Sem_08020301_GeneralFormatOfImport_002_import_2 {
-	type enumerated EnumType {enumX, enumY, enumZ};
+    type enumerated EnumType {enumX, enumY, enumZ};
 }

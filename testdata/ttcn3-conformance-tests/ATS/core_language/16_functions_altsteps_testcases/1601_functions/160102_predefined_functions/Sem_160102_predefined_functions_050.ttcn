@@ -10,7 +10,6 @@
 
 module Sem_160102_predefined_functions_050 {
 
-
     type component GeneralComp {
     }
 
@@ -18,11 +17,11 @@ module Sem_160102_predefined_functions_050 {
     type record of integer MyRecofInt;
 
     testcase TC_Sem_160102_predefined_functions_050 () runs on GeneralComp {
-    var template MyRecofInt v_1 := {1,2,3,4,5}; // specific value of integer type
-    var template integer v_3 := complement(all from v_1, 10); //component
+        var template MyRecofInt v_1 := {1, 2, 3, 4, 5};           // specific value of integer type
+        var template integer v_3 := complement(all from v_1, 10); //component
 
-     if ( match(istemplatekind(v_3, "complement"), true)) {setverdict(pass," component: ", istemplatekind(v_3, "complement"));}
-           else{setverdict(fail,"  componenet:",istemplatekind(v_3, "complement"), " expected result: true");}
+        if ( match(istemplatekind(v_3, "complement"), true)) {setverdict(pass, " component: ", istemplatekind(v_3, "complement"));}
+        else{setverdict(fail, "  componenet:", istemplatekind(v_3, "complement"), " expected result: true");}
 
     }
     control{

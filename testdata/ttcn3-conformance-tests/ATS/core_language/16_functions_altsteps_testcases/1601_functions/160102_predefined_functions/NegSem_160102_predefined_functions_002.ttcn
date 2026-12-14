@@ -12,7 +12,7 @@ module NegSem_160102_predefined_functions_002 {
     testcase TC_NegSem_160102_predefined_functions_002 () runs on GeneralComp {
         var charstring v_i;
 
-        v_i:=int2char(-1);
+        v_i := int2char(-1);
     }
 
     control {

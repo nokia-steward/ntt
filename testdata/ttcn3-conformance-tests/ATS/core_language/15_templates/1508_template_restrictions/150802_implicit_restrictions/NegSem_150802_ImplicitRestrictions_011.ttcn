@@ -12,22 +12,21 @@
  */
 module NegSem_150802_ImplicitRestrictions_011 {
 
-type component GeneralComp { }
+    type component GeneralComp { }
 
-type set of integer SetOfInt;
+    type set of integer SetOfInt;
 
-testcase TC_NegSem_150802_ImplicitRestrictions_011() runs on GeneralComp {
+    testcase TC_NegSem_150802_ImplicitRestrictions_011() runs on GeneralComp {
 
-	template (present) SetOfInt m_exampleValue := {1, 2} & {3, 4};
+        template (present) SetOfInt m_exampleValue := {1, 2} & {3, 4};
 
-	var template (omit) integer  v_omit := m_exampleValue[2]; //Not allowed
+        var template (omit) integer v_omit := m_exampleValue[2]; //Not allowed
 
-	setverdict(fail);
-}
+        setverdict(fail);
+    }
 
-control{
-	execute(TC_NegSem_150802_ImplicitRestrictions_011());
-}
-
+    control{
+        execute(TC_NegSem_150802_ImplicitRestrictions_011());
+    }
 
 }

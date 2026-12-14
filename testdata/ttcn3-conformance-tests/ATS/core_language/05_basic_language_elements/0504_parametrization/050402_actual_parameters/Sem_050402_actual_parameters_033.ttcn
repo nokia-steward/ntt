@@ -19,10 +19,10 @@ module Sem_050402_actual_parameters_033 {
     testcase TC_Sem_050402_actual_parameters_033(in integer p_val) runs on GeneralComp {
         if (p_val == 4) { setverdict(pass); }
         else { setverdict(fail); }
-	}
+    }
 
-	control {
+    control {
         var integer v_val := 4;
-		execute(TC_Sem_050402_actual_parameters_033(v_val)); // tested parameter passing
-	}
+        execute(TC_Sem_050402_actual_parameters_033(v_val)); // tested parameter passing
+    }
 }

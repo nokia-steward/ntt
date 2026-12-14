@@ -12,28 +12,28 @@
 
 module Sem_070103_RelationalOperators_057 {
 
-type map from charstring to charstring TMap;
+    type map from charstring to charstring TMap;
 
-type component GeneralComp {
-}
+    type component GeneralComp {
+    }
 
-testcase TC_Sem_070103_RelationalOperators_057() runs on GeneralComp {
-	var TMap v_map1 := {
-        ["first_name"] := "John",
-        ["surname"] := "Doe"
-    }, v_map2;
-	v_map2["surname"] := "Doe";
-    v_map2["first_name"] := "Joe";
+    testcase TC_Sem_070103_RelationalOperators_057() runs on GeneralComp {
+        var TMap v_map1 := {
+            ["first_name"] := "John",
+            ["surname"] := "Doe"
+        }, v_map2;
+        v_map2["surname"] := "Doe";
+        v_map2["first_name"] := "Joe";
 
-	if ( v_map1 != v_map2 ) {
-		setverdict(pass);
-	} else {
-		setverdict(fail);
-	}
-}
+        if ( v_map1 != v_map2 ) {
+            setverdict(pass);
+        } else {
+            setverdict(fail);
+        }
+    }
 
-control{
-    execute(TC_Sem_070103_RelationalOperators_057());
-}
+    control{
+        execute(TC_Sem_070103_RelationalOperators_057());
+    }
 
 }

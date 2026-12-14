@@ -8,21 +8,20 @@
 module NegSem_060301_non_structured_types_004 {
     type universal charstring ConstrainedUChar (char(0, 0, 1, 111) .. char(0, 0, 1, 113));
 
-type component GeneralComp {
-}
+    type component GeneralComp {
+    }
 
-testcase TC_NegSem_060301_non_structured_types_004() runs on GeneralComp {
+    testcase TC_NegSem_060301_non_structured_types_004() runs on GeneralComp {
 
-    var universal charstring v_uChar := char(0, 0, 1, 122);
-    var ConstrainedUChar v_constrainedUChar;
+        var universal charstring v_uChar := char(0, 0, 1, 122);
+        var ConstrainedUChar v_constrainedUChar;
 
+        v_constrainedUChar := v_uChar; // char not in range
 
-    v_constrainedUChar:=v_uChar; // char not in range
+    }
 
-}
-
-control{
-    execute(TC_NegSem_060301_non_structured_types_004());
-}
+    control{
+        execute(TC_NegSem_060301_non_structured_types_004());
+    }
 
 }

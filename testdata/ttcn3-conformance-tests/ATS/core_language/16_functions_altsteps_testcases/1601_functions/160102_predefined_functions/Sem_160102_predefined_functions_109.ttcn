@@ -14,7 +14,7 @@ string produced by the log operation (i.e. the same as if the parameter value wa
 
 module Sem_160102_predefined_functions_109 {
 
-        type record MyRec {
+    type record MyRec {
         integer field1,
         boolean field2,
         integer field3 optional
@@ -24,14 +24,14 @@ module Sem_160102_predefined_functions_109 {
 
     testcase TC_Sem_160102_predefined_functions_109 () runs on GeneralComp {
 
-        var template MyRec v_4 := {1,false,-};
+        var template MyRec v_4 := {1, false, -};
 
         if(match(any2unistr(v_4, "SometingElse"), pattern "\s#(,)\{\s#(,)field1\s#(,):=\s#(,)1\s#(,)\,\s#(,)field2\s#(,):=\s#(,)false\s#(,)\,\s#(,)field3\s#(,):=\s#(,)(\-)\s#(,)\}\s#(,)" )) {
-            setverdict(pass,"Result: ",any2unistr(v_4));
+            setverdict(pass, "Result: ", any2unistr(v_4));
         } else {
-            setverdict(fail,"Result is: ",any2unistr(v_4), " Expected:{ field1 := 1, field2 := false, field3 := UNINITIALIZED }");
+            setverdict(fail, "Result is: ", any2unistr(v_4), " Expected:{ field1 := 1, field2 := false, field3 := UNINITIALIZED }");
         }
-   }
+    }
 
     control{
         execute(TC_Sem_160102_predefined_functions_109());

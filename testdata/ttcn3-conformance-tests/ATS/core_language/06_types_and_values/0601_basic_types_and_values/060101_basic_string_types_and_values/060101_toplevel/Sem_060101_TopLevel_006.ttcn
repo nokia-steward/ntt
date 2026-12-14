@@ -11,12 +11,12 @@ module Sem_060101_TopLevel_006 {
     type component GeneralComp {}
 
     testcase TC_Sem_611_TopLevel_006() runs on GeneralComp {
-    	if (lengthof(c_s1) > 10) {
-    		setverdict(pass);
-    	}
-    	else {
-    		setverdict(fail);
-    	}
+        if (lengthof(c_s1) > 10) {
+            setverdict(pass);
+        }
+        else {
+            setverdict(fail);
+        }
     }
 
     control{

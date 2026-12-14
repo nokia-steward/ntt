@@ -12,17 +12,17 @@
 
 module Sem_210101_connect_and_map_operations_011 {
 
-	type port myport message {
-	  in integer
-	}
+    type port myport message {
+        in integer
+    }
 
-    type component Mysystem	{
- 	    port myport messagePort;
-	}
+    type component Mysystem {
+        port myport messagePort;
+    }
 
     testcase TC_Sem_210101_connect_and_map_operations_011() runs on Mysystem system Mysystem {
         var Mysystem MyCompA := Mysystem.create,
-        MyCompB := Mysystem.create;
+            MyCompB := Mysystem.create;
         connect(MyCompA:messagePort, MyCompB:messagePort);
         setverdict(pass);
     }
@@ -31,4 +31,3 @@ module Sem_210101_connect_and_map_operations_011 {
         execute(TC_Sem_210101_connect_and_map_operations_011(), 5.0);
     }
 }
-

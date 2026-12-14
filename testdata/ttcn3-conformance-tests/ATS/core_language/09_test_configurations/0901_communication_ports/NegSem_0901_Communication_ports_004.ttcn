@@ -9,8 +9,6 @@
  * Therefore mapping GeneralComp port p2 with TSI port P1 gives an error.
  * */
 
-
-
 module NegSem_0901_Communication_ports_004 {
 
     type port MyPort message {
@@ -23,22 +21,21 @@ module NegSem_0901_Communication_ports_004 {
         port MyPort p2;
     }
 
-        type component SystemComp
+    type component SystemComp
     {
         port MyPort p1;
     }
 
     testcase TC_NegSem_0901_Communication_ports_004() runs on GeneralComp system SystemComp {
 
-//create a test component
+        //create a test component
         var GeneralComp v_ptc := GeneralComp.create;
-		connect(self:p1, v_ptc:p1);
-		map(self:p1, system:p1); // error: v_ptc.p1 is already mapped to SystemComp.p1
-		setverdict(pass);
+        connect(self:p1, v_ptc:p1);
+        map(self:p1, system:p1); // error: v_ptc.p1 is already mapped to SystemComp.p1
+        setverdict(pass);
     }
 
     control{
         execute(TC_NegSem_0901_Communication_ports_004());
     }
 }
-

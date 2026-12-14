@@ -11,6 +11,6 @@
 // referenced as MapValueType.to.
 
 module Sem_06021506_accessing_the_values_001 {
-	type map from charstring to integer TMap1;
-	template TMap1.to m_values := {1, 2 }
+    type map from charstring to integer TMap1;
+    template TMap1.to m_values := {1, 2 }
 }

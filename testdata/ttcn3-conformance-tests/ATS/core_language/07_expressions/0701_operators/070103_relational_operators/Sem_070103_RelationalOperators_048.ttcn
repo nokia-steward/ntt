@@ -11,30 +11,30 @@
 
 module Sem_070103_RelationalOperators_048 {
 
-type component GeneralComp {
-}
+    type component GeneralComp {
+    }
 
-type anytype Atype_1;
+    type anytype Atype_1;
 
-type anytype Atype_2;
+    type anytype Atype_2;
 
-testcase TC_Sem_070103_RelationalOperators_048() runs on GeneralComp {
+    testcase TC_Sem_070103_RelationalOperators_048() runs on GeneralComp {
 
-    var Atype_1 v_any1;
-    var Atype_2 v_any2;
+        var Atype_1 v_any1;
+        var Atype_2 v_any2;
 
-    v_any1.integer := 2;
-    v_any2.integer := 4;
+        v_any1.integer := 2;
+        v_any2.integer := 4;
 
-	if (v_any1.integer < v_any2.integer) {
-		setverdict(pass);
-	} else {
-		setverdict(fail);
-	}
-}
+        if (v_any1.integer < v_any2.integer) {
+            setverdict(pass);
+        } else {
+            setverdict(fail);
+        }
+    }
 
-control{
-    execute(TC_Sem_070103_RelationalOperators_048());
-}
+    control{
+        execute(TC_Sem_070103_RelationalOperators_048());
+    }
 
 }

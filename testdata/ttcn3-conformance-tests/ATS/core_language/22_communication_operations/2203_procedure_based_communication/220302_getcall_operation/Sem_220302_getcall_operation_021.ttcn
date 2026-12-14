@@ -13,19 +13,19 @@
 
 module Sem_220302_getcall_operation_021 {
 
-	signature S() return integer;
+    signature S() return integer;
 
-	type port P procedure {
-		inout S;
-	}
+    type port P procedure {
+        inout S;
+    }
 
     type component GeneralComp {
-		port P p;
-	}
+        port P p;
+    }
 
-	function f() runs on GeneralComp {
+    function f() runs on GeneralComp {
         p.call(S:{}, nowait);
-	}
+    }
 
     const integer c_ptcCount := 3;
 

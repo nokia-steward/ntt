@@ -6,23 +6,21 @@
  ***************************************************/
 module Sem_1902_if_else_statement_002 {
 
-type component GeneralComp {
+    type component GeneralComp {
+    }
+
+    testcase TC_Sem_1902_if_else_statement_003 () runs on GeneralComp{
+
+        if (var integer v_i := 1; match(v_i, 2) ) { // use of init statement
+            setverdict(fail);
+        }
+        else if(match(v_i, 1)) { setverdict(pass) }; //else if shorthand notation
+    }
+
+    control{
+
+        execute(TC_Sem_1902_if_else_statement_003());
+
+    }
+
 }
-
-testcase TC_Sem_1902_if_else_statement_003 () runs on GeneralComp{
-
- if (var integer v_i:=1; match(v_i, 2) ) { // use of init statement
-   setverdict(fail);
- }
- else if(match(v_i, 1)) { setverdict(pass) };  //else if shorthand notation
-}
-
-
-control{
-
-    execute(TC_Sem_1902_if_else_statement_003());
-
-}
-
-}
-

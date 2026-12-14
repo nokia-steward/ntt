@@ -20,7 +20,7 @@ module NegSem_2602_TheControlPart_018 {
     template MyProcedure s_call := { 2, true }
 
     function f_createComp() return MTCComp {
-        return  MTCComp.create;
+        return MTCComp.create;
     }
 
     control {

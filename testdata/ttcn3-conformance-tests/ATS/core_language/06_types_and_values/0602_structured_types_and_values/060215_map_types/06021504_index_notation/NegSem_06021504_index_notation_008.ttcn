@@ -13,20 +13,20 @@
 // indicating if the AnyElementsOrNone is present within the map template.
 
 module NegSem_06021504_index_notation_008 {
-	type map from charstring to charstring TMap;
-	type component C {}
+    type map from charstring to charstring TMap;
+    type component C {}
 
-	testcase TC_NegSem_06021504_index_notation_008() runs on C {
-		var template TMap v_map := {
+    testcase TC_NegSem_06021504_index_notation_008() runs on C {
+        var template TMap v_map := {
             ["first_name"] := "John",
             ["surname"] := "Doe"
         }
         var charstring v_str := v_map[*]; // type mismatch expected, the RHS resolves to a boolean value
-		log (v_str);
+        log (v_str);
         setverdict(pass);
-	}
+    }
 
-	control {
-		execute(TC_NegSem_06021504_index_notation_008());
-	}
+    control {
+        execute(TC_NegSem_06021504_index_notation_008());
+    }
 }

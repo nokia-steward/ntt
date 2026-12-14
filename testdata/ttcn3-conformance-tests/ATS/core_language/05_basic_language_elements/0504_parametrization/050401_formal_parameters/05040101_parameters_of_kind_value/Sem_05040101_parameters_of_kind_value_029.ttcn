@@ -24,7 +24,7 @@ module Sem_05040101_parameters_of_kind_value_029 {
     }
 
     testcase TC_Sem_05040101_parameters_of_kind_value_029() runs on C {
-		var P v_port := p;
+        var P v_port := p;
         f_test(v_port);
     }
 

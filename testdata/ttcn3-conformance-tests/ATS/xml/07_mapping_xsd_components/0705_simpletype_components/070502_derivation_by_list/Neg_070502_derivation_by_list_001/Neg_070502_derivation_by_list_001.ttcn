@@ -10,11 +10,9 @@
 // that the base type shall be determined by an anonymous inner list item type.
 module Neg_070502_derivation_by_list_001 {
 
-   import from schema_Neg_070502_derivation_by_list_001 language "XSD" all;
+    import from schema_Neg_070502_derivation_by_list_001 language "XSD" all;
 
-   template MyType m_msg := { "abcd", "efgh" };
-
-
+    template MyType m_msg := { "abcd", "efgh" };
 
     /**
      * @desc The timeout given in seconds after which the test case will be stopped.
@@ -55,7 +53,7 @@ module Neg_070502_derivation_by_list_001 {
 
         alt {
             // compare the encoded message with the reference XML file
-            []    p.check(receive(Raw:?) -> value v_rcv) {
+            [] p.check(receive(Raw:?) -> value v_rcv) {
                 log("XML message ", v_rcv);
                 if (matchFile(v_rcv, "Neg_070502_derivation_by_list_001.xml", { "Neg_070502_derivation_by_list_001.xsd" }, v_matchError)) {
                     alt {
@@ -80,6 +78,5 @@ module Neg_070502_derivation_by_list_001 {
     control {
         execute(TC_Neg_070502_derivation_by_list_001(), PX_TC_EXECUTION_TIMEOUT);
     }
-
 
 }

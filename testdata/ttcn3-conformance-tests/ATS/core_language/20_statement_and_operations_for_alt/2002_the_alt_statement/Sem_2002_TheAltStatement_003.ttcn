@@ -7,33 +7,33 @@
 
 module Sem_2002_TheAltStatement_003 {
 
-type port MyPort message {
-	inout charstring
-}
+    type port MyPort message {
+        inout charstring
+    }
 
-type component GeneralComp {
-	port MyPort p;
-}
+    type component GeneralComp {
+        port MyPort p;
+    }
 
-template charstring m_test := "ping";
+    template charstring m_test := "ping";
 
-testcase TC_Sem_2002_TheAltStatement_003() runs on GeneralComp {
-	p.send(m_test);
-	alt {
-		[] p.receive(m_test) {
-			setverdict(pass);
-		}
-		[] p.receive(m_test) {
-			setverdict(fail);
-		}
-		[] p.receive(m_test) {
-			setverdict(fail);
-		}
-	}
-}
+    testcase TC_Sem_2002_TheAltStatement_003() runs on GeneralComp {
+        p.send(m_test);
+        alt {
+            [] p.receive(m_test) {
+                setverdict(pass);
+            }
+            [] p.receive(m_test) {
+                setverdict(fail);
+            }
+            [] p.receive(m_test) {
+                setverdict(fail);
+            }
+        }
+    }
 
-control {
-	execute(TC_Sem_2002_TheAltStatement_003());
-}
+    control {
+        execute(TC_Sem_2002_TheAltStatement_003());
+    }
 
 }

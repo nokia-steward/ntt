@@ -3,17 +3,17 @@
 // @verdict  pass accept, ttcn3verdict:pass
 module Sem_060506_return_values_009 {
 
-type component GeneralComp {}
+    type component GeneralComp {}
 
-altstep as() {}
+    altstep as() {}
 
-testcase TC_Sem_060506_return_values_009() runs on GeneralComp {
-	var v := activate(as());
-	deactivate(v);
-}
+    testcase TC_Sem_060506_return_values_009() runs on GeneralComp {
+        var v := activate(as());
+        deactivate(v);
+    }
 
-control {
-	execute(TC_Sem_060506_return_values_009());
-}
+    control {
+        execute(TC_Sem_060506_return_values_009());
+    }
 
 }

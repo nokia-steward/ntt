@@ -13,80 +13,77 @@
  * Are safe to be used in replay and getreplay operations, but they shall not be used in call and getcall operations.
  */
 module NegSem_1503_GlobalAndLocalTemplates_008 {
-	signature p_NegSem_1503_GlobalAndLocalTemplates_008_SignatureTemplate(in integer p_in,
-										   inout integer p_inout,
-										   out integer p_out);
+    signature p_NegSem_1503_GlobalAndLocalTemplates_008_SignatureTemplate(in integer p_in,
+                                                                          inout integer p_inout,
+                                                                          out integer p_out);
 
+    template p_NegSem_1503_GlobalAndLocalTemplates_008_SignatureTemplate s_notToUseInCallTemplate := {
+        p_in := -, //NotUsedSymbol?
+        p_inout := 2,
+        p_out := -
+    }
 
-	template p_NegSem_1503_GlobalAndLocalTemplates_008_SignatureTemplate s_notToUseInCallTemplate := {
-		p_in := -, //NotUsedSymbol?
-		p_inout := 2,
-		p_out := -
-	}
+    type port remotePort procedure {
+        inout p_NegSem_1503_GlobalAndLocalTemplates_008_SignatureTemplate;
+    }
 
+    type component GeneralComp {
+        port remotePort PCO;
+    }
 
-	type port remotePort procedure {
-		inout p_NegSem_1503_GlobalAndLocalTemplates_008_SignatureTemplate;
-	}
+    function f_ClientQuery() runs on GeneralComp {
 
-	type component GeneralComp {
-		port remotePort PCO;
-	}
+        PCO.call(p_NegSem_1503_GlobalAndLocalTemplates_008_SignatureTemplate:s_notToUseInCallTemplate, 5.0) { //Error: shall not be used in call
+            [] PCO.getreply(p_NegSem_1503_GlobalAndLocalTemplates_008_SignatureTemplate:?) {
+                // any reply is accepted
+                setverdict(pass);
+            }
+            [] PCO.catch(timeout) {
+                setverdict(fail);
+            }
+        };
+    }
 
-	function f_ClientQuery() runs on GeneralComp {
+    function f_ServerResponses() runs on GeneralComp {
 
-		PCO.call(p_NegSem_1503_GlobalAndLocalTemplates_008_SignatureTemplate:s_notToUseInCallTemplate, 5.0) { //Error: shall not be used in call
-			[] PCO.getreply(p_NegSem_1503_GlobalAndLocalTemplates_008_SignatureTemplate:?) {
-					// any reply is accepted
-					setverdict(pass);
-				}
-			[] PCO.catch(timeout) {
-					setverdict(fail);
-				}
-		};
-	}
+        timer t_timeout := 30.0;
 
-	function f_ServerResponses() runs on GeneralComp {
+        t_timeout.start;
 
-		timer t_timeout := 30.0;
+        alt {
+            [] PCO.getcall(p_NegSem_1503_GlobalAndLocalTemplates_008_SignatureTemplate:s_notToUseInCallTemplate) { //Error: shall not be used in getcall
+                setverdict(fail);
+            }
+            [] t_timeout.timeout {
+                setverdict(fail);
+            }
+        }
+    }
 
-		t_timeout.start;
+    testcase TC_NegSem_1503_GlobalAndLocalTemplates_008()
+        runs on GeneralComp system GeneralComp {
+        var GeneralComp server := GeneralComp.create("RemoteProcedure Service");
+        var GeneralComp client := GeneralComp.create("RemoteProcedure Client");
+        // map the PTCs to the system port
+        connect(server:PCO, client:PCO);
 
-		alt {
-		[] PCO.getcall(p_NegSem_1503_GlobalAndLocalTemplates_008_SignatureTemplate:s_notToUseInCallTemplate) { //Error: shall not be used in getcall
-				setverdict(fail);
-			}
-		[] t_timeout.timeout {
-				setverdict(fail);
-			}
-		}
-	}
+        server.start(f_ServerResponses());
+        client.start(f_ClientQuery());
 
+        alt {
+            [] client.done {
+                server.stop;
+            }
+        }
 
-	testcase TC_NegSem_1503_GlobalAndLocalTemplates_008()
-		runs on GeneralComp system GeneralComp {
-		var GeneralComp server := GeneralComp.create("RemoteProcedure Service");
-		var GeneralComp client := GeneralComp.create("RemoteProcedure Client");
-		// map the PTCs to the system port
-		connect(server:PCO, client:PCO);
+        alt {
+            [] all component.done {}
+        }
 
-		server.start(f_ServerResponses());
-		client.start(f_ClientQuery());
+        disconnect(server:PCO);
+    }
 
-		alt {
-		[] client.done {
-				server.stop;
-			}
-		}
-
-		alt {
-		[] all component.done {}
-		}
-
-		disconnect(server:PCO);
-	}
-
-	control {
-		execute(TC_NegSem_1503_GlobalAndLocalTemplates_008());
-	};
+    control {
+        execute(TC_NegSem_1503_GlobalAndLocalTemplates_008());
+    };
 }

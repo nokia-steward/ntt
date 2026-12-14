@@ -15,7 +15,7 @@ module Sem_0601020602_StringMixing_002 {
         v_c := "abcdefgh";
         v_c := pattern "abc?def";
         v_c := pattern "abc*xyz";
-		setverdict(pass);
+        setverdict(pass);
     }
 
     control{

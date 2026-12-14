@@ -11,9 +11,9 @@
 
 module Sem_06020103_nested_type_definitions_for_field_types_002 {
     // Example from the specification, 2nd part
-	type record MyRecordTypeWithSubtypedFields
-	{
-		integer    field1 (1 .. 100),
-		charstring field2 length ( 2 .. 255 )
-	}
+    type record MyRecordTypeWithSubtypedFields
+    {
+        integer field1 (1 .. 100),
+        charstring field2 length ( 2 .. 255 )
+    }
 }

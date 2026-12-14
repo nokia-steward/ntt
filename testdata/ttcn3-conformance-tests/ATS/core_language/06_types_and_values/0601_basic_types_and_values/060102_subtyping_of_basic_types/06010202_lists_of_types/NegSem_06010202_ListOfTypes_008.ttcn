@@ -5,15 +5,14 @@
  ** @verdict  pass reject
  ***************************************************/
 module NegSem_06010202_ListOfTypes_008 {
-    type boolean MyBoolean1 (false);	//only "false" is accepted
-
+    type boolean MyBoolean1 (false); //only "false" is accepted
 
     type component GeneralComp {}
 
     testcase TC_NegSem_06010202_ListOfTypes_008() runs on GeneralComp {
         var MyBoolean1 v_b;
         v_b := true; // invalid
-		setverdict(pass);
+        setverdict(pass);
     }
 
     control{

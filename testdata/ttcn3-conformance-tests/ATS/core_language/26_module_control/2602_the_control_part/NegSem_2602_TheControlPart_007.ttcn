@@ -20,13 +20,13 @@ module NegSem_2602_TheControlPart_007 {
     }
 
     function f_createComp() return MTCComp {
-        return  MTCComp.create;
+        return MTCComp.create;
     }
 
     control {
         var MTCComp v_myComp := f_createComp(); // assume create was accepted
         if (v_myComp.alive) {
-        // should be rejected
+            // should be rejected
         }
     }
 

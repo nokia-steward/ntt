@@ -7,30 +7,29 @@
 
 module Sem_1508_TemplateRestrictions_002 {
 
-type component GeneralComp { }
+    type component GeneralComp { }
 
-type record ExampleType {
-	integer a,
-	boolean b optional
-}
+    type record ExampleType {
+        integer a,
+        boolean b optional
+    }
 
-template(omit) ExampleType exampleOmit := omit;
+    template(omit) ExampleType exampleOmit := omit;
 
-testcase TC_Sem_1508_TemplateRestrictions_002() runs on GeneralComp {
-	var template(omit) ExampleType v_omit;
+    testcase TC_Sem_1508_TemplateRestrictions_002() runs on GeneralComp {
+        var template(omit) ExampleType v_omit;
 
-	v_omit := exampleOmit;
+        v_omit := exampleOmit;
 
-	if ( ispresent(v_omit) ) {
-		setverdict(fail);
-	} else {
-		setverdict(pass);
-	}
-}
+        if ( ispresent(v_omit) ) {
+            setverdict(fail);
+        } else {
+            setverdict(pass);
+        }
+    }
 
-control{
-    execute(TC_Sem_1508_TemplateRestrictions_002());
-}
-
+    control{
+        execute(TC_Sem_1508_TemplateRestrictions_002());
+    }
 
 }

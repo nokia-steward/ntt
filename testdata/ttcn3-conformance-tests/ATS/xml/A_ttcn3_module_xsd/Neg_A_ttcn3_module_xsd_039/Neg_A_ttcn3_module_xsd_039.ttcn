@@ -6,11 +6,9 @@
  ***************************************************/
 module Neg_A_ttcn3_module_xsd_039 {
 
-	import from XSD all;
+    import from XSD all;
 
-	template GDay m_msg := "18";
-
-
+    template GDay m_msg := "18";
 
     /**
      * @desc The timeout given in seconds after which the test case will be stopped.

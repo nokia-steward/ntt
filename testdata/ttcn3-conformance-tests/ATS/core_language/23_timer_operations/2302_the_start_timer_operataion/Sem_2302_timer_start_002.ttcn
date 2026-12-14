@@ -6,7 +6,6 @@
  ***************************************************/
 // #reqname  /Requirements/23 Timer operations/23.2 The start timer operation/timer can be restarted by repeated start operation
 
-
 module Sem_2302_timer_start_002 {
     type component TComp{
     }
@@ -46,8 +45,7 @@ module Sem_2302_timer_start_002 {
     }
     control{
 
-            execute(TC_Sem_2302_timer_start_002())
-
+        execute(TC_Sem_2302_timer_start_002())
 
     }
 }

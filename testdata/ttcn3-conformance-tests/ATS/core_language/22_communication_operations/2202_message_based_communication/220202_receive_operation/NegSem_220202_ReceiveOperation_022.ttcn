@@ -15,12 +15,12 @@ module NegSem_220202_ReceiveOperation_022 {
     type integer address;
 
     type port P message {
-		inout integer;
-	}
+        inout integer;
+    }
 
     type component GeneralComp {
-		port P p;
-	}
+        port P p;
+    }
 
     testcase TC_NegSem_220202_ReceiveOperation_022() runs on GeneralComp {
         var address v_addr;

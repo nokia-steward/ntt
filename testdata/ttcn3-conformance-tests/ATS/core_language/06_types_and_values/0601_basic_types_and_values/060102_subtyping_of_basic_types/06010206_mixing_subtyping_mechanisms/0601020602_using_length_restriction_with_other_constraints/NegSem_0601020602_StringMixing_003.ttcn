@@ -11,7 +11,7 @@ module NegSem_0601020602_StringMixing_003 {
 
     testcase TC_NegSem_0601020602_StringMixing_003() runs on GeneralComp {
         var MyString v_c := "abc1xyz"; // char 1 not allowed
-		setverdict(pass);
+        setverdict(pass);
     }
 
     control{

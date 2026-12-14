@@ -8,7 +8,6 @@
 // b) Restrictions on referencing elements of templates or template fields are described in clause
 // EXAMPLE 8
 
-
 module NegSem_1505_ModifiedTemplates_009 {
 
     type component GeneralComp {
@@ -20,18 +19,18 @@ module NegSem_1505_ModifiedTemplates_009 {
         boolean field3
     }
 
-	template(present) MyRecordType m_myValueRecTemplate :=
-	{
-		field1 := 123,
-		field2 := "A string",
-		field3 := true
-	}
+    template(present) MyRecordType m_myValueRecTemplate :=
+    {
+        field1 := 123,
+        field2 := "A string",
+        field3 := true
+    }
 
     testcase TC_NegSem_1505_ModifiedTemplates_009() runs on GeneralComp {
-		template (value) MyRecordType m_myUnrestrictedRecTemplate modifies m_myValueRecTemplate :=	{
-			field2 := "A modified string" // field1, field3 is unchanged
-		}
-		// ERROR the modified template has different restriction from the base template
+        template (value) MyRecordType m_myUnrestrictedRecTemplate modifies m_myValueRecTemplate := {
+            field2 := "A modified string" // field1, field3 is unchanged
+        }
+        // ERROR the modified template has different restriction from the base template
 
         setverdict(fail);
     }
@@ -39,6 +38,5 @@ module NegSem_1505_ModifiedTemplates_009 {
     control{
         execute(TC_NegSem_1505_ModifiedTemplates_009());
     }
-
 
 }

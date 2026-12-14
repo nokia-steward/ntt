@@ -23,13 +23,13 @@ module Sem_050402_actual_parameters_148 {
     testcase TC_Sem_050402_actual_parameters_148(inout template(present) integer p_val) runs on GeneralComp {
         if (match(11, p_val)) { setverdict(pass); }
         else { setverdict(fail); }
-	}
+    }
 
     function f_caller(in template(present) R p_param) {
         execute(TC_Sem_050402_actual_parameters_148(p_param.field1)); // tested parameter passing
     }
 
-	control {
-		f_caller({field1 := 11 });
-	}
+    control {
+        f_caller({field1 := 11 });
+    }
 }

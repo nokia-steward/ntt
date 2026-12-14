@@ -12,25 +12,24 @@
  */
 module Sem_150802_ImplicitRestrictions_015{
 
-type component GeneralComp { }
+    type component GeneralComp { }
 
-type anytype A;
+    type anytype A;
 
-testcase TC_Sem_150802_ImplicitRestrictions_015() runs on GeneralComp {
-	var template A m_anytype := { integer := 12345};
+    testcase TC_Sem_150802_ImplicitRestrictions_015() runs on GeneralComp {
+        var template A m_anytype := { integer := 12345};
 
-	var template (present) integer v_int := m_anytype.integer;
+        var template (present) integer v_int := m_anytype.integer;
 
-	if (ispresent(v_int)) {
-		setverdict(pass);
-	} else {
-		setverdict(fail);
-	}
-}
+        if (ispresent(v_int)) {
+            setverdict(pass);
+        } else {
+            setverdict(fail);
+        }
+    }
 
-control{
-	execute(TC_Sem_150802_ImplicitRestrictions_015());
-}
-
+    control{
+        execute(TC_Sem_150802_ImplicitRestrictions_015());
+    }
 
 }

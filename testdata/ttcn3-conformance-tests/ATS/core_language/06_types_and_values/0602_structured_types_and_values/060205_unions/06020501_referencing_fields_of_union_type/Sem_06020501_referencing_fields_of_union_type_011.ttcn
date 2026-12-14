@@ -14,42 +14,38 @@
 
 module Sem_06020501_referencing_fields_of_union_type_011 {
 
-	type record of integer RI;
+    type record of integer RI;
 
     type record R {
         RI field1 optional,
         integer field2
     }
 
+    type union MyUnionType
+    {
+        integer option1,
+        R option2
+    };
 
+    type component GeneralComp {
+    };
 
-	type union MyUnionType
-	{
-		integer option1,
-		R option2
-	};
+    testcase TC_Sem_06020501_referencing_fields_of_union_type_011 () runs on GeneralComp {
+        var MyUnionType v_mut;
 
-	type component GeneralComp {
-	};
+        var R myRec := {-, 1 } with { optional "implicit omit" };
 
+        v_mut.option2 := myRec;
 
-	testcase TC_Sem_06020501_referencing_fields_of_union_type_011 () runs on GeneralComp {
-		var MyUnionType v_mut;
+        if (match(v_mut.option2, {omit, 1 })) {
+            setverdict(pass);
+        }
+        else {
+            setverdict(fail);
+        }
+    }
 
-		var R myRec := {-, 1 } with { optional "implicit omit" };
-
-		v_mut.option2 := myRec;
-
-
-		if (match(v_mut.option2, {omit, 1 })) {
-			setverdict(pass);
-		}
-		else {
-			setverdict(fail);
-		}
-	}
-
-	control {
-		execute(TC_Sem_06020501_referencing_fields_of_union_type_011());
-	}
+    control {
+        execute(TC_Sem_06020501_referencing_fields_of_union_type_011());
+    }
 }

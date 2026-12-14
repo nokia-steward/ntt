@@ -3,22 +3,22 @@
 // @verdict  pass accept, ttcn3verdict:pass
 module Sem_060506_return_values_003 {
 
-type component GeneralComp {}
+    type component GeneralComp {}
 
-type integer Alias;
-template Alias t := 1;
+    type integer Alias;
+    template Alias t := 1;
 
-function verifyType(inout Alias a) {
-	setverdict(pass);
-}
+    function verifyType(inout Alias a) {
+        setverdict(pass);
+    }
 
-testcase TC_Sem_060506_return_values_003() runs on GeneralComp {
-	var v := valueof(t);
-	verifyType(v);
-}
+    testcase TC_Sem_060506_return_values_003() runs on GeneralComp {
+        var v := valueof(t);
+        verifyType(v);
+    }
 
-control {
-	execute(TC_Sem_060506_return_values_003());
-}
+    control {
+        execute(TC_Sem_060506_return_values_003());
+    }
 
 }

@@ -12,15 +12,15 @@
 // strings allowed for the decvalue_unichar function (specified in clause C.5.4).
 
 module Sem_220302_getcall_operation_019 {
-	signature S(universal charstring p_par);
+    signature S(universal charstring p_par);
 
-	type port P procedure {
-		inout S;
-	}
+    type port P procedure {
+        inout S;
+    }
 
     type component GeneralComp {
-		port P p;
-	}
+        port P p;
+    }
 
     function f_server() runs on GeneralComp {
         var integer v_res with { variant "32 bit" };

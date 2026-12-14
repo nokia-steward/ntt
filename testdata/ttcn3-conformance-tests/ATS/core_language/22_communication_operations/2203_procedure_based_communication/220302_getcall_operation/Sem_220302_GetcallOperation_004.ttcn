@@ -20,7 +20,6 @@ module Sem_220302_GetcallOperation_004 {
     */
     signature p_Sem_220302_GetcallOperation_004(in integer p_par1, out integer p_par2, inout integer p_par3) return integer;
 
-
     template p_Sem_220302_GetcallOperation_004 s_returnTemplate := {
         p_par1 := -,
         p_par2 := 4,
@@ -49,16 +48,16 @@ module Sem_220302_GetcallOperation_004 {
     }
 
     function f_ClientQuery(GeneralComp p_myAddress) runs on GeneralComp {
-        var integer v_zero:=0;
-        var integer v_one:=1;
-        var boolean first:=true;
-		v_myAddress := p_myAddress;
+        var integer v_zero := 0;
+        var integer v_one := 1;
+        var boolean first := true;
+        v_myAddress := p_myAddress;
 
         PCO.call(p_Sem_220302_GetcallOperation_004:s_callTemplate, 3.0) {
 
             [first] PCO.getreply(p_Sem_220302_GetcallOperation_004:s_returnTemplate value 1) {
-                first:=false;
-                setverdict(fail);  //receiving a reply is not expected for client2 query
+                first := false;
+                setverdict(fail); //receiving a reply is not expected for client2 query
             }
             [] PCO.catch (timeout) {
                 setverdict(pass);
@@ -70,7 +69,7 @@ module Sem_220302_GetcallOperation_004 {
         var GeneralComp v_clientAddress;
         var integer v_par1;
         var integer v_par3;
-        timer t_timeout:=30.0;
+        timer t_timeout := 30.0;
 
         template p_Sem_220302_GetcallOperation_004 s_acceptTemplate := {
             p_par1 := ?,
@@ -78,21 +77,19 @@ module Sem_220302_GetcallOperation_004 {
             p_par3 := ?
         };
 
-
         t_timeout.start;
 
-     alt {
-      [] PCO.getcall(p_Sem_220302_GetcallOperation_004:s_acceptTemplate) from p_clientAddress -> param(v_par1, - , v_par3) sender v_clientAddress {
-          PCO.reply(p_Sem_220302_GetcallOperation_004:{p_par1 := -, p_par2 := v_par1+v_par3, p_par3 := v_par1+v_par3+1} value v_par1) to v_clientAddress;  	//procedure return values are sent
-		  repeat;
-	  }
-      [] t_timeout.timeout {
-        setverdict(fail);
-      }
-     }
+        alt {
+            [] PCO.getcall(p_Sem_220302_GetcallOperation_004:s_acceptTemplate) from p_clientAddress -> param(v_par1, - , v_par3) sender v_clientAddress {
+                PCO.reply(p_Sem_220302_GetcallOperation_004:{p_par1 := -, p_par2 := v_par1+v_par3, p_par3 := v_par1+v_par3+1} value v_par1) to v_clientAddress; //procedure return values are sent
+                repeat;
+            }
+            [] t_timeout.timeout {
+                setverdict(fail);
+            }
+        }
 
     }
-
 
     function f_setAddress(GeneralComp p_myAddress) runs on GeneralComp {
         v_myAddress := p_myAddress;
@@ -106,9 +103,9 @@ module Sem_220302_GetcallOperation_004 {
         connect(server:PCO, client:PCO);
         connect(server:PCO, client2:PCO);
 
-       server.start(f_ServerResponses(client));
-       client.start(f_setAddress(client));
-       client2.start(f_ClientQuery(client));
+        server.start(f_ServerResponses(client));
+        client.start(f_setAddress(client));
+        client2.start(f_ClientQuery(client));
 
         interleave {
             [] client.done {}

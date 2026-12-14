@@ -10,15 +10,15 @@
 
 module NegSem_220203_TriggerOperation_016 {
 
-	type port P message {
-		inout integer;
+    type port P message {
+        inout integer;
         address integer;
-	}
+    }
 
     type component GeneralComp
-	{
-		port P p;
-	}
+    {
+        port P p;
+    }
 
     testcase TC_NegSem_220203_TriggerOperation_016() runs on GeneralComp {
         var P.address v_addr1 := 1, v_addr2 := 2, v_addr3 := null;

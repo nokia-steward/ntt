@@ -11,20 +11,20 @@
 // the map. The length of the map value is equal to the length of the set of values.
 
 module Sem_06021506_accessing_the_values_003 {
-	type map from charstring to integer MapValueType;
-	type component C {}
+    type map from charstring to integer MapValueType;
+    type component C {}
 
-	testcase TC_Sem_06021506_accessing_the_values_003() runs on C {
-		var MapValueType v_map := { ["a"] := 0, ["b"] := 0, ["c"] := 1 };
-		var MapValueType.to v_values := v_map.to;
-		if (match(v_values, {0,1,0})) { // yields true
-			setverdict(pass);
-		} else {
-			setverdict(fail);
-		}
-	}
+    testcase TC_Sem_06021506_accessing_the_values_003() runs on C {
+        var MapValueType v_map := { ["a"] := 0, ["b"] := 0, ["c"] := 1 };
+        var MapValueType.to v_values := v_map.to;
+        if (match(v_values, {0, 1, 0})) { // yields true
+            setverdict(pass);
+        } else {
+            setverdict(fail);
+        }
+    }
 
-	control {
-		execute(TC_Sem_06021506_accessing_the_values_003());
-	}
+    control {
+        execute(TC_Sem_06021506_accessing_the_values_003());
+    }
 }

@@ -12,29 +12,28 @@
 
 module Sem_210303_Stop_test_component_005 {
 
-	type component GeneralComp {
-	}
+    type component GeneralComp {
+    }
 
     function f_ptcBehaviour() runs on GeneralComp {
-		timer t_tmr := 1.0;
-		t_tmr.start;
-		t_tmr.timeout;
+        timer t_tmr := 1.0;
+        t_tmr.start;
+        t_tmr.timeout;
     }
 
     function f_ptcSecondBehaviour() runs on GeneralComp {
         setverdict(pass);
     }
 
-
-	testcase TC_Sem_210303_Stop_test_component_005() runs on GeneralComp system GeneralComp {
+    testcase TC_Sem_210303_Stop_test_component_005() runs on GeneralComp system GeneralComp {
         var GeneralComp v_ptc := GeneralComp.create("PTC") alive;
         v_ptc.start(f_ptcBehaviour());
         v_ptc.stop;
         v_ptc.start(f_ptcSecondBehaviour());
         v_ptc.done;
-	}
+    }
 
-	control{
-	    execute(TC_Sem_210303_Stop_test_component_005());
-	}
+    control{
+        execute(TC_Sem_210303_Stop_test_component_005());
+    }
 }

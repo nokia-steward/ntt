@@ -7,45 +7,44 @@
 
 module NegSem_070103_RelationalOperators_006 {
 
-type component GeneralComp {
-}
+    type component GeneralComp {
+    }
 
- type set IntegerSet1 {
-  integer a1 optional,
-  integer a2 optional,
-  integer a3 optional
- };
+    type set IntegerSet1 {
+        integer a1 optional,
+        integer a2 optional,
+        integer a3 optional
+    };
 
- type set IntegerSet2 {
-  integer a4 optional,
-  integer a5 optional,
-  integer a6 optional
- };
+    type set IntegerSet2 {
+        integer a4 optional,
+        integer a5 optional,
+        integer a6 optional
+    };
 
- type set LargeSet {
-  integer a1 optional,
-  integer a2 optional,
-  integer a3 optional,
-  integer a4 optional,
-  integer a5 optional,
-  integer a6 optional
- };
+    type set LargeSet {
+        integer a1 optional,
+        integer a2 optional,
+        integer a3 optional,
+        integer a4 optional,
+        integer a5 optional,
+        integer a6 optional
+    };
 
+    testcase TC_NegSem_070103_RelationalOperators_006() runs on GeneralComp {
+        const IntegerSet1 c_set1 := {a1 := 0, a2 := omit, a3 := 2};
+        const IntegerSet2 c_set2 := {a4 := 3, a5 := 5, a6 := omit};
+        const LargeSet c_large := {a1 := 0, a2 := omit, a3 := 2, a4 := 3, a5 := 5, a6 := omit};
 
-testcase TC_NegSem_070103_RelationalOperators_006() runs on GeneralComp {
-	const IntegerSet1 c_set1 := {a1:=0,a2:=omit,a3:=2};
-	const IntegerSet2 c_set2 := {a4:=3,a5:=5,a6:=omit};
-	const LargeSet   c_large := {a1:=0,a2:=omit,a3:=2,a4:=3,a5:=5,a6:=omit};
+        if ( c_set1 & c_set2 == c_large ) {
+            setverdict(fail);
+        } else {
+            setverdict(fail);
+        }
+    }
 
-	if ( c_set1 & c_set2 == c_large ) {
-		setverdict(fail);
-	} else {
-		setverdict(fail);
-	}
-}
-
-control{
-    execute(TC_NegSem_070103_RelationalOperators_006());
-}
+    control{
+        execute(TC_NegSem_070103_RelationalOperators_006());
+    }
 
 }

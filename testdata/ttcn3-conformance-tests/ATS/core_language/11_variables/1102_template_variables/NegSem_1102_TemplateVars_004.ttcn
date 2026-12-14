@@ -16,34 +16,32 @@ module NegSem_1102_TemplateVars_004 {
     type set of address MySet;
 
     type port loopbackPort message {
-	  inout integer
-	}
+        inout integer
+    }
 
     type component GeneralComp {
-	  port loopbackPort messagePort
+        port loopbackPort messagePort
     }
 
+    testcase TC_NegSem_1102_TemplateVars_004() runs on GeneralComp {
 
+        var MySet R1 := {[0] := null};
 
-testcase TC_NegSem_1102_TemplateVars_004() runs on GeneralComp {
+        var template integer v_set := R1[0]; //error
 
-   var MySet R1:= {[0] := null};
+        messagePort.send(R1[0]);
 
-    var template integer v_set := R1[0]; //error
-
- messagePort.send(R1[0]);
-
-    alt {
-     [] messagePort.receive(v_set) {
-        setverdict(pass,v_set);
-     }
-     [] messagePort.receive {
-        setverdict(fail,v_set);
-     }
+        alt {
+            [] messagePort.receive(v_set) {
+                setverdict(pass, v_set);
+            }
+            [] messagePort.receive {
+                setverdict(fail, v_set);
+            }
+        }
     }
-}
-control{
-    execute(TC_NegSem_1102_TemplateVars_004());
-}
+    control{
+        execute(TC_NegSem_1102_TemplateVars_004());
+    }
 
 }

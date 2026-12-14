@@ -10,28 +10,26 @@
 
 module NegSem_150602_ReferencingRecordAndSetFields_006 {
 
-type component GeneralComp { }
+    type component GeneralComp { }
 
-type integer address;
+    type integer address;
 
-type record MyRecordOne {
-	address f1
-}
+    type record MyRecordOne {
+        address f1
+    }
 
-testcase TC_NegSem_150602_ReferencingRecordAndSetFields_006() runs on GeneralComp {
-	var template MyRecordOne m_R1 := {
-		f1 := null
-	}
-	var template MyRecordOne m_R2 := {
-		f1 := m_R1.f1.f1 // access to a field with null shall cause an error!
-	}
-	setverdict(pass);
-}
+    testcase TC_NegSem_150602_ReferencingRecordAndSetFields_006() runs on GeneralComp {
+        var template MyRecordOne m_R1 := {
+            f1 := null
+        }
+        var template MyRecordOne m_R2 := {
+            f1 := m_R1.f1.f1 // access to a field with null shall cause an error!
+        }
+        setverdict(pass);
+    }
 
-control{
-    execute(TC_NegSem_150602_ReferencingRecordAndSetFields_006());
-}
-
-
+    control{
+        execute(TC_NegSem_150602_ReferencingRecordAndSetFields_006());
+    }
 
 }

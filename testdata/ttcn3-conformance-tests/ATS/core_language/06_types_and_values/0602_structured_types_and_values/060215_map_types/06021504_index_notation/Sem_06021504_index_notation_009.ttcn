@@ -11,24 +11,24 @@
 // argument.
 
 module Sem_06021504_index_notation_009 {
-	type map from charstring to charstring TMap;
-	type component C {}
+    type map from charstring to charstring TMap;
+    type component C {}
 
-	testcase TC_Sem_06021504_index_notation_009() runs on C {
-		var template TMap v_map := {
-			*,
+    testcase TC_Sem_06021504_index_notation_009() runs on C {
+        var template TMap v_map := {
+            *,
             ["first_name"] := "John",
             ["surname"] := "Doe"
         }
 
         if (isbound(v_map[*])) { // AnyElementsOrNone is present
-		    setverdict(pass);
+            setverdict(pass);
         } else {
             setverdict(fail);
         }
-	}
+    }
 
-	control {
-		execute(TC_Sem_06021504_index_notation_009());
-	}
+    control {
+        execute(TC_Sem_06021504_index_notation_009());
+    }
 }

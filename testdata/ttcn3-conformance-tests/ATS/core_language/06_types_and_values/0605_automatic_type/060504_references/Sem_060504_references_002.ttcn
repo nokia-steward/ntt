@@ -6,20 +6,20 @@
 
 module Sem_060504_references_002 {
 
-//type component GeneralComp {}
+    //type component GeneralComp {}
 
-//function verifyType(inout integer a[3]) {
-//	setverdict(pass);
-//}
+    //function verifyType(inout integer a[3]) {
+    //	setverdict(pass);
+    //}
 
-//testcase TC_Sem_060504_references_002() runs on GeneralComp {
-//	var integer a[3];
-//	var v := a;
-//	verifyType(v);
-//}
+    //testcase TC_Sem_060504_references_002() runs on GeneralComp {
+    //	var integer a[3];
+    //	var v := a;
+    //	verifyType(v);
+    //}
 
-//control {
-//	execute(TC_Sem_060504_references_002());
-//}
+    //control {
+    //	execute(TC_Sem_060504_references_002());
+    //}
 
 }

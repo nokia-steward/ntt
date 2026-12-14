@@ -7,59 +7,57 @@
 
 module Sem_B010503_match_n_times_003 {
 
-
-	type record MessageType {
-  	 charstring  	field1,
-  	 charstring		field2,
-  	 charstring		field3,
-  	 charstring		field4,
-  	 charstring		field5
-	}
+    type record MessageType {
+        charstring field1,
+        charstring field2,
+        charstring field3,
+        charstring field4,
+        charstring field5
+    }
 
     type port loopbackPort message {
-	  inout MessageType
-	}
-
-
-type component GeneralComp {
-	  port loopbackPort messagePort
-}
-
-testcase TC_Sem_B010503_match_n_times_003() runs on GeneralComp {
-
-    var MessageType v_testMessage;
-
- template MessageType mw_matchingTemplate:=
- {
-  field1 := pattern "[e-t]#4",
-  field2 := pattern "test[e-t]+", 	//mismatching number of characters
-  field3 := pattern "[e-t]#(3,5)",
-  field4 := pattern "[e-t]#(3,)",
-  field5 := pattern "[e-t]#(,5)"
- }
-
- v_testMessage:=  {
-  field1 := "test",
-  field2 := "test",
-  field3 := "test",
-  field4 := "test",
-  field5 := "test"
- }
-
- messagePort.send(v_testMessage);
-
-    alt {
-     [] messagePort.receive(mw_matchingTemplate) {
-        setverdict(fail);
-     }
-     [] messagePort.receive {
-        setverdict(pass);
-     }
+        inout MessageType
     }
-}
 
-control{
-    execute(TC_Sem_B010503_match_n_times_003());
-}
+    type component GeneralComp {
+        port loopbackPort messagePort
+    }
+
+    testcase TC_Sem_B010503_match_n_times_003() runs on GeneralComp {
+
+        var MessageType v_testMessage;
+
+        template MessageType mw_matchingTemplate :=
+        {
+            field1 := pattern "[e-t]#4",
+            field2 := pattern "test[e-t]+", //mismatching number of characters
+            field3 := pattern "[e-t]#(3,5)",
+            field4 := pattern "[e-t]#(3,)",
+            field5 := pattern "[e-t]#(,5)"
+        }
+
+        v_testMessage := {
+            field1 := "test",
+            field2 := "test",
+            field3 := "test",
+            field4 := "test",
+            field5 := "test"
+        }
+
+        messagePort.send(v_testMessage);
+
+        alt {
+            [] messagePort.receive(mw_matchingTemplate) {
+                setverdict(fail);
+            }
+            [] messagePort.receive {
+                setverdict(pass);
+            }
+        }
+    }
+
+    control{
+        execute(TC_Sem_B010503_match_n_times_003());
+    }
 
 }

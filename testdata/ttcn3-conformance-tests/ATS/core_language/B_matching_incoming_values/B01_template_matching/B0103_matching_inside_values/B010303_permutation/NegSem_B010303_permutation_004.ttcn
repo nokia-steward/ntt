@@ -11,28 +11,27 @@
 
 module NegSem_B010303_permutation_004 {
 
-	type record of float RoF;
-	type record of integer RoI;
+    type record of float RoF;
+    type record of integer RoI;
 
-	template RoF t_source := { ?, * }
-	// float value is not compatible with integer (even though the actual symbols are
-	// generic and would work with integer elements too)
-	template RoI t_perm1 := { permutation ( 3, all from t_source ) };
+    template RoF t_source := { ?, * }
+    // float value is not compatible with integer (even though the actual symbols are
+    // generic and would work with integer elements too)
+    template RoI t_perm1 := { permutation ( 3, all from t_source ) };
 
+    type component GeneralComp {
+    }
 
-	type component GeneralComp {
-	}
+    testcase TC_NegSem_B010303_permutation_004() runs on GeneralComp {
+        if (match({ 2, 3 }, t_perm1)) {
+            setverdict(pass);
+        } else {
+            setverdict(fail);
+        }
+    }
 
-	testcase TC_NegSem_B010303_permutation_004() runs on GeneralComp {
-		if (match({ 2, 3 }, t_perm1)) {
-			setverdict(pass);
-		} else {
-			setverdict(fail);
-		}
-	}
-
-	control{
-	    execute(TC_NegSem_B010303_permutation_004());
-	}
+    control{
+        execute(TC_NegSem_B010303_permutation_004());
+    }
 
 }

@@ -11,23 +11,23 @@
 
 module Sem_050401_top_level_009 {
 
-	type component GeneralComp {
-	}
+    type component GeneralComp {
+    }
 
     function fx(inout integer p_int) {
         p_int := p_int + 3;
     }
 
-	function f(in integer p_int) {
+    function f(in integer p_int) {
         fx(p_int);
         setverdict(pass);
-	}
+    }
 
-	testcase TC_Sem_050401_top_level_009() runs on GeneralComp {
-		f(5);
-	}
+    testcase TC_Sem_050401_top_level_009() runs on GeneralComp {
+        f(5);
+    }
 
-	control{
-		execute(TC_Sem_050401_top_level_009());
-	}
+    control{
+        execute(TC_Sem_050401_top_level_009());
+    }
 }

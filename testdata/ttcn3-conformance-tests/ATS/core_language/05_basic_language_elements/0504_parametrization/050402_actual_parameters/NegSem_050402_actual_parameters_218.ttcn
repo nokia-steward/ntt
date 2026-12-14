@@ -18,25 +18,25 @@ module NegSem_050402_actual_parameters_218 {
 
     type component GeneralComp {
         port P p;
-		timer tc_tmr := 0.1;
-	}
+        timer tc_tmr := 0.1;
+    }
 
-	function f_test() runs on GeneralComp return template integer {
-		if (tc_tmr.running) { return ?; }
-		else { return 1; }
-	}
+    function f_test() runs on GeneralComp return template integer {
+        if (tc_tmr.running) { return ?; }
+        else { return 1; }
+    }
 
-    function f_param(template @fuzzy @deterministic integer p_param) runs on GeneralComp  {
+    function f_param(template @fuzzy @deterministic integer p_param) runs on GeneralComp {
         log(p_param); // causes validation
     }
 
     testcase TC_NegSem_050402_actual_parameters_218() runs on GeneralComp system GeneralComp {
-		tc_tmr.start;
+        tc_tmr.start;
         f_param(f_test());
-		setverdict(pass);
-	}
+        setverdict(pass);
+    }
 
-	control {
-		execute(TC_NegSem_050402_actual_parameters_218());
-	}
+    control {
+        execute(TC_NegSem_050402_actual_parameters_218());
+    }
 }

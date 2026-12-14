@@ -42,10 +42,10 @@ module Sem_06020101_ReferencingRecordFields_012 {
         var R v_rec;
         v_rec.field1.option1[0].nested1 := 0;
         if (isbound(v_rec) and isbound(v_rec.field1) and not isbound(v_rec.field2) and
-            match(v_rec.field1.option1[0].nested1, 0) and not isbound(v_rec.field1.option1[0].nested2)) {
-	        setverdict(pass);
+                match(v_rec.field1.option1[0].nested1, 0) and not isbound(v_rec.field1.option1[0].nested2)) {
+            setverdict(pass);
         } else {
-	        setverdict(fail);
+            setverdict(fail);
         }
     }
 

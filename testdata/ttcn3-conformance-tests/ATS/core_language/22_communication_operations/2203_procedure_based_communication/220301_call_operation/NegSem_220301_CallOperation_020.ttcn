@@ -11,18 +11,18 @@
 
 module NegSem_220301_CallOperation_020 {
 
-	signature S() noblock;
+    signature S() noblock;
 
-	type port P procedure {
-		inout S;
-	}
+    type port P procedure {
+        inout S;
+    }
 
     type component GeneralComp {
-		port P p;
-	}
+        port P p;
+    }
 
     testcase TC_NegSem_220301_CallOperation_020() runs on GeneralComp system GeneralComp {
-		p.call(S:{});
+        p.call(S:{});
     }
 
     control {

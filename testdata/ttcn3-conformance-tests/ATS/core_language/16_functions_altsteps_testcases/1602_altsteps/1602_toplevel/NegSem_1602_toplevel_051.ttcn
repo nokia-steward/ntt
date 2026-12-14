@@ -20,16 +20,15 @@ module NegSem_1602_toplevel_051 {
 
     type component GeneralComp {
         port P p;
-	}
+    }
 
     function f_test() return integer {
         var @fuzzy integer v_int := f_eval();
         return v_int;
     }
 
-
     altstep a_rcv(integer p_par := f_test()) runs on GeneralComp {
-		[] p.receive(p_par) {}
+        [] p.receive(p_par) {}
     }
 
     function f_eval() return integer {
@@ -39,14 +38,14 @@ module NegSem_1602_toplevel_051 {
     testcase TC_NegSem_1602_toplevel_051() runs on GeneralComp system GeneralComp {
         connect(mtc:p, mtc:p);
         p.send(1);
-		alt {
-	        [] a_rcv();
+        alt {
+            [] a_rcv();
             [] any timer.timeout {}
         }
-		setverdict(pass);
-	}
+        setverdict(pass);
+    }
 
-	control {
-		execute(TC_NegSem_1602_toplevel_051());
-	}
+    control {
+        execute(TC_NegSem_1602_toplevel_051());
+    }
 }

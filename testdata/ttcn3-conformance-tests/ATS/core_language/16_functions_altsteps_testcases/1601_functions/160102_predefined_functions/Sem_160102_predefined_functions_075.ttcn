@@ -11,8 +11,6 @@
 
  * this test focuses on the predefined functions decvalue_unichar (utf-32) with charstring input*/
 
-
-
 module Sem_160102_predefined_functions_075 {
 
     type component GeneralComp {
@@ -21,22 +19,20 @@ module Sem_160102_predefined_functions_075 {
 
     testcase TC_Sem_160102_predefined_functions_075 () runs on GeneralComp {
 
+        //encoded text:
+        var universal charstring v_enc := encvalue_unichar("aBc", "UTF-32"); //encode UTF-32
 
-    //encoded text:
-   var universal charstring v_enc := encvalue_unichar("aBc","UTF-32"); //encode UTF-32
+        //decode:
+        var charstring v_test_dec;
+        var integer v_res := decvalue_unichar(v_enc, v_test_dec, "UTF-32"); //decode (UTF-32)
 
+        if (v_res == 0) {
+            setverdict(pass, "Decoded ", v_enc , " with result ", v_res);
+        } else {
+            setverdict(fail, "Unexpected decoding result: Decoded ", v_enc , " with result ", v_res);
+        }
 
-    //decode:
-    var charstring v_test_dec;
-    var integer v_res:= decvalue_unichar(v_enc,v_test_dec,"UTF-32"); //decode (UTF-32)
-
-    if (v_res == 0) {
-          setverdict(pass, "Decoded ", v_enc , " with result ", v_res);
-    } else {
-          setverdict(fail, "Unexpected decoding result: Decoded ", v_enc , " with result ", v_res);
     }
-
-   }
 
     control{
 

@@ -11,8 +11,8 @@
 
 module Sem_050401_top_level_017 {
 
-	type component GeneralComp {
-	}
+    type component GeneralComp {
+    }
 
     type record R1 {
         integer field1,
@@ -24,19 +24,19 @@ module Sem_050401_top_level_017 {
         integer option2
     }
 
-	function f(out R2 p_rec) {
+    function f(out R2 p_rec) {
         p_rec.option1 := 1;
         p_rec.option2 := 2;
-	}
+    }
 
-	testcase TC_Sem_050401_top_level_017() runs on GeneralComp {
+    testcase TC_Sem_050401_top_level_017() runs on GeneralComp {
         var R1 v_rec;
-		f(v_rec);
+        f(v_rec);
         if (match(v_rec, {1, 2})) { setverdict(pass); }
         else { setverdict(fail, "v_rec value not matching ", v_rec, R1:{1, 2}); }
-	}
+    }
 
-	control{
-		execute(TC_Sem_050401_top_level_017());
-	}
+    control{
+        execute(TC_Sem_050401_top_level_017());
+    }
 }

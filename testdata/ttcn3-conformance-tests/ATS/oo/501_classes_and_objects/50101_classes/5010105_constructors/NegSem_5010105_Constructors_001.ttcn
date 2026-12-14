@@ -10,7 +10,7 @@ module NegSem_5010105_Constructors_001 language "TTCN-3:2018 Object-Oriented" {
     }
 
     type class MyClass {
-       var integer v_i;
+        var integer v_i;
 
         create(out integer v_i) {
             this.v_i := v_i;

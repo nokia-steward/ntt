@@ -5,18 +5,17 @@
  ** @verdict  pass accept, ttcn3verdict:pass
  ***************************************************/
 
- /*The following requirement is tested: Restriction c) Using the dot notation (see clauses When using direct assignment notation in a scope where the optional
+/*The following requirement is tested: Restriction c) Using the dot notation (see clauses When using direct assignment notation in a scope where the optional
 attribute is set to "implicit omit", the uninitialized optional fields in the referenced value, shall implicitly be set
 to omit after the assignment in the new value, while mandatory fields shall remain unchanged
 */
 
 module Sem_10_Constants_012 {
 
-      type union U {
-		@default integer option1,
-		charstring option2
-	}
-
+    type union U {
+        @default integer option1,
+        charstring option2
+    }
 
     type component GeneralComp {
     }
@@ -25,12 +24,12 @@ module Sem_10_Constants_012 {
         const U c_mST3 := 12345; // implicit usage of the default alternative: c_mST3 := { option1 := 12345 }
 
         if (match(c_mST3, 12345))
-            {
-                setverdict(pass);
-            }
-            else {
-                setverdict(fail);
-            }
+        {
+            setverdict(pass);
+        }
+        else {
+            setverdict(fail);
+        }
     }
 
     control{

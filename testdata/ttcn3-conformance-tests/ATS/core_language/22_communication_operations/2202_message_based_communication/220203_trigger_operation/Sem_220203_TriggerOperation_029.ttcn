@@ -9,29 +9,28 @@
 // Restriction m)	The @nodefault modifier is allowed only in stand-alone trigger statements.
 
 module Sem_220203_TriggerOperation_029 {
-	type port P message {
-		inout integer;
-	}
-
-    type component GeneralComp {
-		port P messagePort;
-	}
-
-    function f1 ( ) runs on GeneralComp {
-             messagePort.send(1) to mtc;
+    type port P message {
+        inout integer;
     }
 
+    type component GeneralComp {
+        port P messagePort;
+    }
+
+    function f1 ( ) runs on GeneralComp {
+        messagePort.send(1) to mtc;
+    }
 
     testcase TC_Sem_220203_TriggerOperation_029() runs on GeneralComp system GeneralComp {
         var integer v_int;
 
         // create PTC
         var GeneralComp ptc;
-        ptc:=GeneralComp.create;
-        connect(self:messagePort,ptc:messagePort);
+        ptc := GeneralComp.create;
+        connect(self:messagePort, ptc:messagePort);
         ptc.start(f1());
 
-        @nodefault messagePort.trigger(integer:?) -> value v_int;    // stand-alone statement @nodefault modifier
+        @nodefault messagePort.trigger(integer:?) -> value v_int; // stand-alone statement @nodefault modifier
         if (v_int == 1) {
             setverdict(pass);
         } else {
@@ -39,7 +38,7 @@ module Sem_220203_TriggerOperation_029 {
         }
 
         //remove PTC
-        disconnect(self:messagePort,ptc:messagePort);
+        disconnect(self:messagePort, ptc:messagePort);
         ptc.stop;
 
     }

@@ -10,27 +10,27 @@
 
 module Sem_060207_arrays_010 {
 
-	type component GeneralComp {
-	}
+    type component GeneralComp {
+    }
 
     type integer MyArrayType1[3];
     type record length (3) of integer MyRecordOfType1;
 
-	testcase TC_Sem_060207_arrays_010() runs on GeneralComp {
+    testcase TC_Sem_060207_arrays_010() runs on GeneralComp {
 
         var MyArrayType1 a1 := {7, 8, 9};
         var MyRecordOfType1 r1 := {7, 8, 9};
 
-		if (r1 == a1) {
-			setverdict(pass);
-		}
-		else {
-			setverdict(fail);
-		}
-	}
+        if (r1 == a1) {
+            setverdict(pass);
+        }
+        else {
+            setverdict(fail);
+        }
+    }
 
-	control {
-		execute(TC_Sem_060207_arrays_010());
-	}
+    control {
+        execute(TC_Sem_060207_arrays_010());
+    }
 
 }

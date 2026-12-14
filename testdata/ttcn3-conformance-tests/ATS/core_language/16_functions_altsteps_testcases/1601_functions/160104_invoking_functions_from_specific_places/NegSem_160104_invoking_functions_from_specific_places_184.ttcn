@@ -22,26 +22,26 @@ module NegSem_160104_invoking_functions_from_specific_places_184 {
 
     type component GeneralComp {
         port P p;
-	}
+    }
 
-	function f_test() runs on GeneralComp return boolean {
-		p.clear;
+    function f_test() runs on GeneralComp return boolean {
+        p.clear;
         return true;
-	}
+    }
 
     testcase TC_NegSem_160104_invoking_functions_from_specific_places_184() runs on GeneralComp system GeneralComp {
-		timer t_tmr := 0.1;
-		t_tmr.start;
+        timer t_tmr := 0.1;
+        t_tmr.start;
         connect(mtc:p, mtc:p);
         p.send(1);
-		alt {
-			[f_test()] p.receive(integer:?) {}
-			[] t_tmr.timeout {}
-		}
-		setverdict(pass);
-	}
+        alt {
+            [f_test()] p.receive(integer:?) {}
+            [] t_tmr.timeout {}
+        }
+        setverdict(pass);
+    }
 
-	control {
-		execute(TC_NegSem_160104_invoking_functions_from_specific_places_184());
-	}
+    control {
+        execute(TC_NegSem_160104_invoking_functions_from_specific_places_184());
+    }
 }

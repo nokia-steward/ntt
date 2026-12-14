@@ -17,21 +17,21 @@ module NegSem_0602_TopLevel_006 {
         integer field2,
         integer field3
     }
-        type component GeneralComp {
+    type component GeneralComp {
     }
 
-testcase TC_NegSem_0602_TopLevel_006() runs on GeneralComp {
+    testcase TC_NegSem_0602_TopLevel_006() runs on GeneralComp {
 
-      var MySetType v_s := {1, 2, field1 := 3    // error, field1 is already given
-      };
+        var MySetType v_s := {1, 2, field1 := 3 // error, field1 is already given
+        };
 
-     if ( match(v_s, {1,2,3})) {
+        if ( match(v_s, {1, 2, 3})) {
             setverdict(pass);
         }
-    else{
-        setverdict(fail);
+        else{
+            setverdict(fail);
+        }
     }
-}
     control {
         execute(TC_NegSem_0602_TopLevel_006());
     }

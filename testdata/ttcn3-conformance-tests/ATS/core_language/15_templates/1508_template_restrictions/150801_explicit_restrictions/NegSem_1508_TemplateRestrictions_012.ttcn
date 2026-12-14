@@ -7,11 +7,10 @@
 
 module NegSem_1508_TemplateRestrictions_012 {
 
-type record ExampleType {
-	charstring b
-}
+    type record ExampleType {
+        charstring b
+    }
 
-template(omit) ExampleType exampleOmitAny := {"abcde" ifpresent};
-
+    template(omit) ExampleType exampleOmitAny := {"abcde" ifpresent};
 
 }

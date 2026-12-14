@@ -16,9 +16,9 @@ module Sem_210302_Start_test_component_006 {
         inout integer;
     }
 
-	type component GeneralComp {
+    type component GeneralComp {
         port P p;
-	}
+    }
 
     function f_ptcBehaviour() runs on GeneralComp {
         connect(self:p, self:p); // loopback
@@ -29,17 +29,16 @@ module Sem_210302_Start_test_component_006 {
         p.receive(integer:?);
     }
 
-
-	testcase TC_Sem_210302_Start_test_component_006() runs on GeneralComp system GeneralComp {
+    testcase TC_Sem_210302_Start_test_component_006() runs on GeneralComp system GeneralComp {
         var GeneralComp v_ptc := GeneralComp.create("PTC") alive;
         v_ptc.start(f_ptcBehaviour());
         v_ptc.done;
         v_ptc.start(f_ptcSecondBehaviour());
         v_ptc.done;
-		setverdict(pass);
-	}
+        setverdict(pass);
+    }
 
-	control{
-	    execute(TC_Sem_210302_Start_test_component_006());
-	}
+    control{
+        execute(TC_Sem_210302_Start_test_component_006());
+    }
 }

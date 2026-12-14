@@ -13,30 +13,30 @@
 module Sem_27010200_general_010 {
 
     type component GeneralComp {
-	}
+    }
 
-	type record R {
-		integer field1,
-		integer field2
-	} with { encode @local "Rule1" }
+    type record R {
+        integer field1,
+        integer field2
+    } with { encode @local "Rule1" }
 
-	type record of universal charstring RoUC;
+    type record of universal charstring RoUC;
 
-	testcase TC_Sem_27010200_general_010 () runs on GeneralComp {
-		var RoUC v_enc1 := R.encode,
-			v_enc2 := R.field1.encode,
-			v_enc3 := R.field2.encode;
-		if(lengthof(v_enc1) == 1 and v_enc1[0] == "Rule1" and
-		   lengthof(v_enc2) == 0 and
-		   lengthof(v_enc3) == 0) {
-			setverdict(pass);
-		} else {
-			setverdict(fail);
-		}
-	}
+    testcase TC_Sem_27010200_general_010 () runs on GeneralComp {
+        var RoUC v_enc1 := R.encode,
+            v_enc2 := R.field1.encode,
+            v_enc3 := R.field2.encode;
+        if(lengthof(v_enc1) == 1 and v_enc1[0] == "Rule1" and
+                lengthof(v_enc2) == 0 and
+                lengthof(v_enc3) == 0) {
+            setverdict(pass);
+        } else {
+            setverdict(fail);
+        }
+    }
 
-	control {
-		execute(TC_Sem_27010200_general_010());
-	}
+    control {
+        execute(TC_Sem_27010200_general_010());
+    }
 
 }

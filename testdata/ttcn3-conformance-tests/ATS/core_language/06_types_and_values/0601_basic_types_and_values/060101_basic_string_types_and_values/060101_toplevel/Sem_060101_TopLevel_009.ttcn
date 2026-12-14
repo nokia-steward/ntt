@@ -16,16 +16,16 @@ module Sem_060101_TopLevel_009 {
     type component GeneralComp {}
 
     testcase TC_Sem_060101_TopLevel_009() runs on GeneralComp {
-        var bitstring v_a  := '0101\
+        var bitstring v_a := '0101\
                                 1010'B;
 
-    	if (match(lengthof(v_a), 8))
+        if (match(lengthof(v_a), 8))
         {
-    		setverdict(pass,"Size of v_a is:",lengthof(v_a));
-    	}
-    	else {
-    		setverdict(fail,"Size of v_a is:",lengthof(v_a));
-    	}
+            setverdict(pass, "Size of v_a is:", lengthof(v_a));
+        }
+        else {
+            setverdict(fail, "Size of v_a is:", lengthof(v_a));
+        }
     }
 
     control{

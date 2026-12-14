@@ -12,18 +12,18 @@
 
 module Sem_060207_arrays_021 {
 
-	type component GeneralComp {
-	}
+    type component GeneralComp {
+    }
 
-	testcase TC_Sem_060207_arrays_021() runs on GeneralComp {
+    testcase TC_Sem_060207_arrays_021() runs on GeneralComp {
         var integer v_arr[2..5] := { 2, 3, 4, 5 };
         v_arr[2] := 200;
         if (v_arr == { 200, 3, 4, 5 }) { setverdict(pass); }
         else { setverdict(fail); }
-	}
+    }
 
-	control {
-		execute(TC_Sem_060207_arrays_021());
-	}
+    control {
+        execute(TC_Sem_060207_arrays_021());
+    }
 
 }

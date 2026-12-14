@@ -14,7 +14,7 @@ module Sem_0601020602_StringMixing_006 {
         v_c := 'FF1111'O;
         v_c := '101010A3'O;
         v_c := 'FFFFFFFFFF'O;
-		setverdict(pass);
+        setverdict(pass);
     }
 
     control{

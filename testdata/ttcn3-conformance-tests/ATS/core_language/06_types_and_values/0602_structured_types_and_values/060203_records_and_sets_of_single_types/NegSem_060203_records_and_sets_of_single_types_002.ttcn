@@ -6,20 +6,20 @@
  ***************************************************/
 module NegSem_060203_records_and_sets_of_single_types_002 {
 
- type component GeneralComp {
- }
+    type component GeneralComp {
+    }
 
- type record of record length (5) of integer ConstrainedStructure (1 .. 10);
- type ConstrainedStructure[-] RecordOfInt;
+    type record of record length (5) of integer ConstrainedStructure (1 .. 10);
+    type ConstrainedStructure[-] RecordOfInt;
 
-testcase TC_NegSem_060203_records_and_sets_of_single_types_002() runs on GeneralComp {
+    testcase TC_NegSem_060203_records_and_sets_of_single_types_002() runs on GeneralComp {
 
- var RecordOfInt v_rec := { 8, 1, 2, 3, 4, 5, 6, 7 };  // a record is longer than the restricted length
+        var RecordOfInt v_rec := { 8, 1, 2, 3, 4, 5, 6, 7 }; // a record is longer than the restricted length
 
-}
+    }
 
-control {
-    execute(TC_NegSem_060203_records_and_sets_of_single_types_002());
-}
+    control {
+        execute(TC_NegSem_060203_records_and_sets_of_single_types_002());
+    }
 
 }

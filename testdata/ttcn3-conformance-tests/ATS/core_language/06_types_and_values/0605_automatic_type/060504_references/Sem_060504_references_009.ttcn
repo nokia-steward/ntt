@@ -3,9 +3,9 @@
 // @verdict  pass accept
 module Sem_060504_references_009 {
 
-type component GeneralComp {
-	timer t;
-	var v := t;
-}
+    type component GeneralComp {
+        timer t;
+        var v := t;
+    }
 
 }

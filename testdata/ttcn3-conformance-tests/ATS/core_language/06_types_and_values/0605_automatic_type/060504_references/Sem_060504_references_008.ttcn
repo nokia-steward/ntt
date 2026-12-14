@@ -3,23 +3,23 @@
 // @verdict  pass accept, ttcn3verdict:pass
 module Sem_060504_references_008 {
 
-type component GeneralComp {
-	port Port p;
-}
+    type component GeneralComp {
+        port Port p;
+    }
 
-type port Port message { inout integer }
+    type port Port message { inout integer }
 
-function verifyType(inout Port p) {
-	setverdict(pass);
-}
+    function verifyType(inout Port p) {
+        setverdict(pass);
+    }
 
-testcase TC_Sem_060504_references_008() runs on GeneralComp {
-	var v := p;
-	verifyType(v);
-}
+    testcase TC_Sem_060504_references_008() runs on GeneralComp {
+        var v := p;
+        verifyType(v);
+    }
 
-control {
-	execute(TC_Sem_060504_references_008());
-}
+    control {
+        execute(TC_Sem_060504_references_008());
+    }
 
 }

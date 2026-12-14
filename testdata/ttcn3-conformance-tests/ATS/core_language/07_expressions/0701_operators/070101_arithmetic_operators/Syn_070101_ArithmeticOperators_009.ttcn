@@ -7,6 +7,6 @@
 
 module Syn_070101_ArithmeticOperators_009 {
 
-const float c_result := 10.2 - 0.4;
+    const float c_result := 10.2 - 0.4;
 
 }

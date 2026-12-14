@@ -6,32 +6,30 @@
  ***************************************************/
 module NegSem_1601_toplevel_007 {
 
-
-type component GeneralComp {
-}
-
-function f_test ( integer p_integer := 0 ) system GeneralComp return integer {
-
- return p_integer+1;
-}
-
-testcase TC_NegSem_1601_toplevel_007 () system GeneralComp {
-
- 	if(f_test(1)==2) {
-        setverdict(pass);
-    }
-    else {
-        setverdict(fail);
+    type component GeneralComp {
     }
 
-}
+    function f_test ( integer p_integer := 0 ) system GeneralComp return integer {
 
+        return p_integer+1;
+    }
 
-control{
+    testcase TC_NegSem_1601_toplevel_007 () system GeneralComp {
 
-	f_test(1);	//attempt to invoke a function with system clause
-    execute(TC_NegSem_1601_toplevel_007());
+        if(f_test(1)==2) {
+            setverdict(pass);
+        }
+        else {
+            setverdict(fail);
+        }
 
-}
+    }
+
+    control{
+
+        f_test(1); //attempt to invoke a function with system clause
+        execute(TC_NegSem_1601_toplevel_007());
+
+    }
 
 }

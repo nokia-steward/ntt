@@ -17,18 +17,18 @@ module NegSem_060204_enumerated_type_and_values_010 {
     import from NegSem_060204_enumerated_type_and_values_010_import all;
 
     type component GeneralComp {
-	}
+    }
 
     template EDays Monday := Tuesday;
 
     testcase TC_NegSem_060204_enumerated_type_and_values_010() runs on GeneralComp {
         log(Monday);
         setverdict(pass);
-	}
+    }
 
-	control {
-		execute(TC_NegSem_060204_enumerated_type_and_values_010());
-	}
+    control {
+        execute(TC_NegSem_060204_enumerated_type_and_values_010());
+    }
 }
 
 module NegSem_060204_enumerated_type_and_values_010_import {

@@ -7,32 +7,32 @@
 
 module Sem_1510_ValueOfOperation_001 {
 
-type component GeneralComp { }
+    type component GeneralComp { }
 
-type record ExampleType {
-	integer field1,
-	boolean field2
-}
+    type record ExampleType {
+        integer field1,
+        boolean field2
+    }
 
-template ExampleType m_template := {
-	field1 := 1,
-	field2 := true
-}
+    template ExampleType m_template := {
+        field1 := 1,
+        field2 := true
+    }
 
-testcase TC_Sem_1510_ValueOfOperation_001() runs on GeneralComp {
-	var ExampleType v_value := valueof(m_template);
+    testcase TC_Sem_1510_ValueOfOperation_001() runs on GeneralComp {
+        var ExampleType v_value := valueof(m_template);
 
-	if (match(v_value.field1, 1) and
-	    match(v_value.field2, true)
-	   ) {
-		setverdict(pass);
-	} else {
-		setverdict(fail);
-	}
-}
+        if (match(v_value.field1, 1) and
+                match(v_value.field2, true)
+        ) {
+            setverdict(pass);
+        } else {
+            setverdict(fail);
+        }
+    }
 
-control{
-    execute(TC_Sem_1510_ValueOfOperation_001());
-}
+    control{
+        execute(TC_Sem_1510_ValueOfOperation_001());
+    }
 
 }

@@ -13,10 +13,9 @@ module Pos_070209_record_of_set_of_and_arrays_001 {
 
     import from JSON all;
 
-
     type record of integer MyRecordofIntType with { encode "JSON" };
 
-    template MyRecordofIntType m_msg := {1,2,3,4,5,6,7,8,9}; // encoding record as JSON array
+    template MyRecordofIntType m_msg := {1, 2, 3, 4, 5, 6, 7, 8, 9}; // encoding record as JSON array
     /* {
      * "Pos_070209_record_of_set_of_and_arrays_001.MyRecordofIntType": [1,2,3,4,5,6,7,8,9]
      * }
@@ -61,7 +60,7 @@ module Pos_070209_record_of_set_of_and_arrays_001 {
 
         alt {
             // compare the encoded message with the reference JSON file
-            []  p.check(receive(Raw:?) -> value v_rcv) {
+            [] p.check(receive(Raw:?) -> value v_rcv) {
                 log("JSON message: ", v_rcv);
                 if (matchFile(v_rcv, "Pos_070209_record_of_set_of_and_arrays_001.json", v_matchError)) {
                     alt {

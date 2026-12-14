@@ -6,35 +6,33 @@
  ***************************************************/
 module NegSem_1601_toplevel_005 {
 
-
-type component GeneralComp {
-}
-
-function f_test (inout integer p_integer := 10 ) return integer {
-  if (p_integer > 5) {
-          p_integer := 5;
-          return p_integer;
-  }
- // there is no return value if comparison is false
-
-}
-
-testcase TC_NegSem_1601_toplevel_005 () runs on GeneralComp {
-
- 	if(f_test(2)==2) {
-        setverdict(pass);
-    }
-    else {
-        setverdict(fail);
+    type component GeneralComp {
     }
 
-}
+    function f_test (inout integer p_integer := 10 ) return integer {
+        if (p_integer > 5) {
+            p_integer := 5;
+            return p_integer;
+        }
+        // there is no return value if comparison is false
 
+    }
 
-control{
+    testcase TC_NegSem_1601_toplevel_005 () runs on GeneralComp {
 
-    execute(TC_NegSem_1601_toplevel_005());
+        if(f_test(2)==2) {
+            setverdict(pass);
+        }
+        else {
+            setverdict(fail);
+        }
 
-}
+    }
+
+    control{
+
+        execute(TC_NegSem_1601_toplevel_005());
+
+    }
 
 }

@@ -12,15 +12,15 @@
 
 module Sem_08020301_GeneralFormatOfImport_006 {
 
-type component GeneralComp {}
+    type component GeneralComp {}
 
-testcase TC_Sem_08020301_GeneralFormatOfImport_006() runs on GeneralComp {
-	var integer c_test := 5;
-	log(Sem_08020301_GeneralFormatOfImport_006.c_test);
-	setverdict(pass);
-}
+    testcase TC_Sem_08020301_GeneralFormatOfImport_006() runs on GeneralComp {
+        var integer c_test := 5;
+        log(Sem_08020301_GeneralFormatOfImport_006.c_test);
+        setverdict(pass);
+    }
 
-control{
-    execute(TC_Sem_08020301_GeneralFormatOfImport_006());
-}
+    control{
+        execute(TC_Sem_08020301_GeneralFormatOfImport_006());
+    }
 }

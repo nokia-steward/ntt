@@ -11,16 +11,16 @@ module NegSem_210306_running_operation_001 {
 
     type component GeneralComp {}
 
-	function f() runs on GeneralComp {
-		timer t := 100.0;
-		t.start;
-		t.timeout;
-	}
+    function f() runs on GeneralComp {
+        timer t := 100.0;
+        t.start;
+        t.timeout;
+    }
 
     testcase TC_NegSem_210306_running_operation_001() runs on GeneralComp system GeneralComp {
-		var boolean v_isRunning;
+        var boolean v_isRunning;
         var GeneralComp v_ptc := GeneralComp.create;
-		v_ptc.start(f());
+        v_ptc.start(f());
         v_isRunning := any from v_ptc.running;
         if(v_isRunning){
             setverdict(pass);

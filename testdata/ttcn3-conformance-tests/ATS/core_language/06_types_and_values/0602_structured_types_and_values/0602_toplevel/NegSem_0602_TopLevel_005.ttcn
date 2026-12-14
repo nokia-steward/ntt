@@ -6,10 +6,10 @@
  ***************************************************/
 
 // The following requirement is tested:
- /*
-  * In these notations this notation each assigned field or index shall not appear more
-  * than once and assignments to fields or indexes given in list notation are not allowed.
-  * */
+/*
+ * In these notations this notation each assigned field or index shall not appear more
+ * than once and assignments to fields or indexes given in list notation are not allowed.
+ * */
 
 module NegSem_0602_TopLevel_005 {
 
@@ -18,21 +18,21 @@ module NegSem_0602_TopLevel_005 {
         integer field2,
         integer field3
     }
-        type component GeneralComp {
+    type component GeneralComp {
     }
 
-testcase TC_NegSem_0602_TopLevel_005() runs on GeneralComp {
+    testcase TC_NegSem_0602_TopLevel_005() runs on GeneralComp {
 
-      var MyRecordType v_r := {1, 2, field1 := 3    // error, field1 is already given
-      };
+        var MyRecordType v_r := {1, 2, field1 := 3 // error, field1 is already given
+        };
 
-     if ( match(v_r, {1,2,3})) {
+        if ( match(v_r, {1, 2, 3})) {
             setverdict(pass);
         }
-    else{
-        setverdict(fail);
+        else{
+            setverdict(fail);
+        }
     }
-}
     control {
         execute(TC_NegSem_0602_TopLevel_005());
     }

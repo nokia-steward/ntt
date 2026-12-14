@@ -3,6 +3,6 @@
 // @verdict  pass reject
 module NegSem_050403_variadic_parameters_001 {
 
-function f(in integer i..., in integer max) {}
+    function f(in integer i..., in integer max) {}
 
 }

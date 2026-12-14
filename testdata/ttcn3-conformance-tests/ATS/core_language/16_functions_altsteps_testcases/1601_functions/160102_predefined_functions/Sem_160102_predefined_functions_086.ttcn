@@ -9,7 +9,6 @@
  * check that isvalue() predefined function works properly
  */
 
-
 module Sem_160102_predefined_functions_086 {
 
     type component GeneralComp {
@@ -17,20 +16,16 @@ module Sem_160102_predefined_functions_086 {
 
     testcase TC_Sem_160102_predefined_functions_086 () runs on GeneralComp {
 
-    var boolean v_res;
+        var boolean v_res;
 
-    var default MyDef := null;
+        var default MyDef := null;
 
+        v_res := isvalue(MyDef); //dafult, expected result: true
 
-
-    v_res := isvalue(MyDef);         //dafult, expected result: true
-
-
-    if ( match(v_res, true)) {setverdict(pass," isvalue(MyDef): ", v_res);}
-           else{setverdict(fail," isvalue(MyDef)):", v_res, " expected result: true");}
+        if ( match(v_res, true)) {setverdict(pass, " isvalue(MyDef): ", v_res);}
+        else{setverdict(fail, " isvalue(MyDef)):", v_res, " expected result: true");}
 
     }
-
 
     control{
         execute(TC_Sem_160102_predefined_functions_086());

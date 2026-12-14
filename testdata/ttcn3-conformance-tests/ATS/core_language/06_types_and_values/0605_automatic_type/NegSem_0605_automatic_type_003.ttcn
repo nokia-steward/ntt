@@ -3,6 +3,6 @@
 // @verdict  pass reject
 module NegSem_0605_automatic_type_003 {
 
-const X := null;
+    const X := null;
 
 }

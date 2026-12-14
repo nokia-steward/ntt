@@ -14,7 +14,7 @@ module NegSem_06010202_ListOfTypes_006 {
     testcase TC_NegSem_06010202_ListOfTypes_006() runs on GeneralComp {
         var Integer_1_2 v_b;
         v_b := 15; //invalid
-		setverdict(pass);
+        setverdict(pass);
     }
 
     control{

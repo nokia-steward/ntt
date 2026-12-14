@@ -7,30 +7,30 @@
 
 module Syn_20_TopLevel_004 {
 
-type port MyPort message {
-    inout charstring
-}
-
-type component GeneralComp {
-    port MyPort p;
-}
-
-template charstring m_testOne := "ping1";
-template charstring m_testTwo := "ping2";
-
-altstep a_catchError() runs on GeneralComp {
-    [] any port.receive {
+    type port MyPort message {
+        inout charstring
     }
-}
 
-testcase TC_Syn_20_TopLevel_004() runs on GeneralComp {
-    var default v_errorDefault := activate(a_catchError());
-    p.send(m_testOne);
-    alt {
-        [] p.receive(m_testOne) {
+    type component GeneralComp {
+        port MyPort p;
+    }
+
+    template charstring m_testOne := "ping1";
+    template charstring m_testTwo := "ping2";
+
+    altstep a_catchError() runs on GeneralComp {
+        [] any port.receive {
         }
     }
-    setverdict(pass);
-}
+
+    testcase TC_Syn_20_TopLevel_004() runs on GeneralComp {
+        var default v_errorDefault := activate(a_catchError());
+        p.send(m_testOne);
+        alt {
+            [] p.receive(m_testOne) {
+            }
+        }
+        setverdict(pass);
+    }
 
 }

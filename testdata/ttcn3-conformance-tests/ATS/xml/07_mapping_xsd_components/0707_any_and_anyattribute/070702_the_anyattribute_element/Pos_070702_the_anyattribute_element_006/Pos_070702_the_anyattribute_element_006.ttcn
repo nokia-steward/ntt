@@ -8,11 +8,9 @@
 
 module Pos_070702_the_anyattribute_element_006 {
 
-   import from schema_Pos_070702_the_anyattribute_element_006 language "XSD" all;
+    import from schema_Pos_070702_the_anyattribute_element_006 language "XSD" all;
 
-   template MyType m_msg := { attr := { {Bar := "bar"}, { Foo := "foo" } }, base := "Hello world!" };
-
-
+    template MyType m_msg := { attr := { {Bar := "bar"}, { Foo := "foo" } }, base := "Hello world!" };
 
     /**
      * @desc The timeout given in seconds after which the test case will be stopped.
@@ -37,7 +35,7 @@ module Pos_070702_the_anyattribute_element_006 {
         p.send(m_msg);
 
         alt {
-            []    p.check(receive(Raw:?) -> value v_rcv) {
+            [] p.check(receive(Raw:?) -> value v_rcv) {
                 log("XML message ", v_rcv);
                 alt {
                     // match decoded value to pass test
@@ -58,6 +56,5 @@ module Pos_070702_the_anyattribute_element_006 {
     control {
         execute(TC_Pos_070702_the_anyattribute_element_006(), PX_TC_EXECUTION_TIMEOUT);
     }
-
 
 }

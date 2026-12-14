@@ -15,19 +15,19 @@ module Sem_210307_done_operation_012 {
 
     type component GeneralComp {}
 
-	function f() runs on GeneralComp {
-		setverdict(pass);
-	}
+    function f() runs on GeneralComp {
+        setverdict(pass);
+    }
 
     testcase TC_Sem_210307_done_operation_012() runs on GeneralComp system GeneralComp {
         var GeneralComp v_ptc := GeneralComp.create;
         var verdicttype v_verdict;
         v_ptc.start(f());
-		alt {
-			[] v_ptc.done -> value v_verdict {
+        alt {
+            [] v_ptc.done -> value v_verdict {
                 if (v_verdict != pass) { setverdict(fail, "Invalid PTC verdict"); }
             }
-		}
+        }
     }
 
     control {

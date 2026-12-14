@@ -19,21 +19,21 @@ module NegSem_2002_TheAltStatement_068 {
     }
 
     type component GeneralComp {
-	    port MyPort p;
+        port MyPort p;
     }
 
     testcase TC_NegSem_2002_TheAltStatement_068() runs on GeneralComp system GeneralComp {
         template @fuzzy boolean mw_msg := mtc.alive;
         map(self:p, system: p);
-	    p.send(true);
-	    alt {
-		    [] p.receive(mw_msg) {
-			    setverdict(pass);
-		    }
-	    }
+        p.send(true);
+        alt {
+            [] p.receive(mw_msg) {
+                setverdict(pass);
+            }
+        }
     }
 
     control {
-	    execute(TC_NegSem_2002_TheAltStatement_068());
+        execute(TC_NegSem_2002_TheAltStatement_068());
     }
 }

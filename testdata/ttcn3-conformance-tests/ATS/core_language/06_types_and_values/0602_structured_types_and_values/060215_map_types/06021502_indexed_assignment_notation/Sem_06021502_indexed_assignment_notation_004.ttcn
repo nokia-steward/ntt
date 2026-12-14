@@ -11,19 +11,19 @@
 // or more indexed assignments.
 
 module Sem_06021502_indexed_assignment_notation_004 {
-	type map from charstring to charstring TMap;
-	type component C {}
+    type map from charstring to charstring TMap;
+    type component C {}
 
-	testcase TC_Sem_06021502_indexed_assignment_notation_004() runs on C {
-		var template TMap v_map := { *,
+    testcase TC_Sem_06021502_indexed_assignment_notation_004() runs on C {
+        var template TMap v_map := { *,
             ["first_name"] := "John",
             ["surname"] := "Doe"
         }
         log(v_map);
-		setverdict(pass);
-	}
+        setverdict(pass);
+    }
 
-	control {
-		execute(TC_Sem_06021502_indexed_assignment_notation_004());
-	}
+    control {
+        execute(TC_Sem_06021502_indexed_assignment_notation_004());
+    }
 }

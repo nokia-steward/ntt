@@ -10,7 +10,6 @@ module Neg_060504_date_003 {
 
     template E1 m_msg := "2014/04/02"; //wrong format - slash not alowed
 
-
     /**
      * @desc The timeout given in seconds after which the test case will be stopped.
      */

@@ -52,7 +52,7 @@ module Sem_05040104_parameters_of_kind_port_001 {
 
         timer t_check;
         t_check.start(5.0);
-        f_parametrizationCheck(ExpectedMatch, t_check, p_integer, p_boolean, p_address, p_enumerated, p_integerTemplate,generalPort);
+        f_parametrizationCheck(ExpectedMatch, t_check, p_integer, p_boolean, p_address, p_enumerated, p_integerTemplate, generalPort);
         alt {
             [] generalPort.receive {
                 setverdict(pass);
@@ -77,7 +77,7 @@ module Sem_05040104_parameters_of_kind_port_001 {
 
         timer t_check;
         t_check.start(1.0);
-        f_parametrizationCheck(ExpectedMatch, t_check, p_integer, p_boolean, p_address, p_enumerated, p_integerTemplate,otherPort);
+        f_parametrizationCheck(ExpectedMatch, t_check, p_integer, p_boolean, p_address, p_enumerated, p_integerTemplate, otherPort);
         alt {
             [] otherPort.receive {
                 setverdict(pass);
@@ -91,10 +91,9 @@ module Sem_05040104_parameters_of_kind_port_001 {
 
     }
 
-
     control{
 
-        var MyRecord ModifiedValues  := {
+        var MyRecord ModifiedValues := {
             field1 := 1,
             field2 := false,
             field3 := 1,
@@ -103,8 +102,8 @@ module Sem_05040104_parameters_of_kind_port_001 {
         }
 
         //the following testcases will call same function with different port parameter values
-        execute(TC_Sem_05040104_parameters_of_kind_port_001_a(ModifiedValues,1,false,1,e_white,1));
-        execute(TC_Sem_05040104_parameters_of_kind_port_001_b(ModifiedValues,1,false,1,e_white,1));
+        execute(TC_Sem_05040104_parameters_of_kind_port_001_a(ModifiedValues, 1, false, 1, e_white, 1));
+        execute(TC_Sem_05040104_parameters_of_kind_port_001_b(ModifiedValues, 1, false, 1, e_white, 1));
 
     }
 

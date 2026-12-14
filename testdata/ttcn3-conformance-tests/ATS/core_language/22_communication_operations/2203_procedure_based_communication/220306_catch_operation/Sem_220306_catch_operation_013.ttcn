@@ -14,20 +14,20 @@
 // side of the assignment.
 
 module Sem_220306_catch_operation_013 {
-	type record R {
+    type record R {
         integer id,
         universal charstring payload
     }
 
     signature S() exception (R);
 
-	type port P procedure {
-		inout S;
-	}
+    type port P procedure {
+        inout S;
+    }
 
     type component GeneralComp {
-		port P p;
-	}
+        port P p;
+    }
 
     function f_server() runs on GeneralComp {
         var integer v_src := 1953719668 with { encode "32bit" };

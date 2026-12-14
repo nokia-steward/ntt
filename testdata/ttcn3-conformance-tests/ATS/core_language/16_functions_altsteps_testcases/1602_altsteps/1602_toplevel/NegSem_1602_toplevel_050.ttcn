@@ -20,14 +20,14 @@ module NegSem_1602_toplevel_050 {
 
     type component GeneralComp {
         port P p;
-		var @fuzzy integer v_int := f_eval();
-	}
+        var @fuzzy integer v_int := f_eval();
+    }
 
-	altstep a_anyTimer() runs on GeneralComp {
-		[] any timer.timeout {}
-	}
+    altstep a_anyTimer() runs on GeneralComp {
+        [] any timer.timeout {}
+    }
 
-	external function @deterministic f_test(@fuzzy integer p_par) return boolean;
+    external function @deterministic f_test(@fuzzy integer p_par) return boolean;
 
     altstep a_rcv(@fuzzy boolean p_par := f_test(v_int)) runs on GeneralComp {
         [p_par] p.receive(integer:?) {}
@@ -40,14 +40,14 @@ module NegSem_1602_toplevel_050 {
     testcase TC_NegSem_1602_toplevel_050() runs on GeneralComp system GeneralComp {
         connect(mtc:p, mtc:p);
         p.send(1);
-		alt {
-	        [] a_rcv();
+        alt {
+            [] a_rcv();
             [] any timer.timeout {}
         }
-		setverdict(pass);
-	}
+        setverdict(pass);
+    }
 
-	control {
-		execute(TC_NegSem_1602_toplevel_050());
-	}
+    control {
+        execute(TC_NegSem_1602_toplevel_050());
+    }
 }

@@ -7,22 +7,22 @@
 
 module Sem_070101_ArithmeticOperators_011 {
 
-type component GeneralComp {
-}
+    type component GeneralComp {
+    }
 
-testcase TC_Sem_070101_ArithmeticOperators_011() runs on GeneralComp {
-	var integer v_i := 8;
-	var integer v_result := v_i mod 10;
+    testcase TC_Sem_070101_ArithmeticOperators_011() runs on GeneralComp {
+        var integer v_i := 8;
+        var integer v_result := v_i mod 10;
 
-	if (v_result == 8) {
-		setverdict(pass);
-	} else {
-		setverdict(fail);
-	}
-}
+        if (v_result == 8) {
+            setverdict(pass);
+        } else {
+            setverdict(fail);
+        }
+    }
 
-control{
-    execute(TC_Sem_070101_ArithmeticOperators_011());
-}
+    control{
+        execute(TC_Sem_070101_ArithmeticOperators_011());
+    }
 
 }

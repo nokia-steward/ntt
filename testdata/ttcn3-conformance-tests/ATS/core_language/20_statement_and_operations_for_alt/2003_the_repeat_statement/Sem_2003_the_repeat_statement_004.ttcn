@@ -19,7 +19,7 @@ module Sem_2003_the_repeat_statement_004 {
     }
 
     type component GeneralComp {
-	    port MyPort p;
+        port MyPort p;
     }
 
     altstep a_receiveAny() runs on GeneralComp {
@@ -40,6 +40,6 @@ module Sem_2003_the_repeat_statement_004 {
     }
 
     control {
-	    execute(TC_Sem_2003_the_repeat_statement_004());
+        execute(TC_Sem_2003_the_repeat_statement_004());
     }
 }

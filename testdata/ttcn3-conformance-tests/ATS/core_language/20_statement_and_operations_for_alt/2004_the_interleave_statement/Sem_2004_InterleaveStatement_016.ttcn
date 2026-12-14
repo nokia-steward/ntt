@@ -1,6 +1,7 @@
 /*****************************************************************
  ** @author   TTF T056
  ** @version  0.0.1
+ ** @status   unvalidated ai-generated
  ** @purpose  1:20.4, Verify textual branch priority on a shared snapshot and that a second reception in a branch is not enabled before the first reception matches.
  ** @verdict  pass accept, ttcn3verdict:pass
  *****************************************************************/

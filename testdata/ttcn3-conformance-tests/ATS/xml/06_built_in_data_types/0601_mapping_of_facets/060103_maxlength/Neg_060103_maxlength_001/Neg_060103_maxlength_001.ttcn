@@ -10,7 +10,6 @@ module Neg_060103_maxlength_001 {
 
     template Test m_msg := "abcd"; // maxLength is 3 -> the string "abcd" shall be rejected
 
-
     /**
      * @desc The timeout given in seconds after which the test case will be stopped.
      */

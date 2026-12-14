@@ -23,20 +23,20 @@ module NegSem_2004_InterleaveStatement_013 {
     }
 
     testcase TC_NegSem_2004_InterleaveStatement_013() runs on GeneralComp {
-		var boolean v_cond := true;
+        var boolean v_cond := true;
         p.send(charstring:"foo");
         p.send(charstring:"bar");
 
         interleave {
             [] p.receive(charstring:"bar") {
-				if (v_cond) {
-					goto L1;
-				}
+                if (v_cond) {
+                    goto L1;
+                }
             }
             [] p.receive(charstring:"foo") {
             }
         }
-		label L1;
+        label L1;
         setverdict(pass);
     }
 

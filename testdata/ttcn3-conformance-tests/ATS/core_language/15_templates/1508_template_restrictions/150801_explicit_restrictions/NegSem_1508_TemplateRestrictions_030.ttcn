@@ -5,35 +5,32 @@
  ** @verdict  pass reject
  *****************************************************************/
 
-
 module NegSem_1508_TemplateRestrictions_030 {
 
-    type record ExampleType {	// Exampletype record contains a charstring and a boolean
-       	charstring a optional,
-		boolean b
-       }
+    type record ExampleType { // Exampletype record contains a charstring and a boolean
+        charstring a optional,
+        boolean b
+    }
 
-	type component GeneralComp {
-	var template (omit) ExampleType v_omit;	//omit restricted template variable
-	}
+    type component GeneralComp {
+        var template (omit) ExampleType v_omit; //omit restricted template variable
+    }
 
+    template ExampleType MyintTemplate := { //actual template without restriction contains anyvalue (?)
+        a := ?,
+        b := false
+    }
 
-	template ExampleType MyintTemplate :={		//actual template without restriction contains anyvalue (?)
-	a := ?,
-	b := false
-	}
+    testcase TC_NegSem_1508_TemplateRestrictions_030() runs on GeneralComp {
 
+        v_omit := MyintTemplate; //error: v_omit is omit restricted, hence can not contain anyvalue(?)
 
-	testcase TC_NegSem_1508_TemplateRestrictions_030() runs on GeneralComp {
-
-	v_omit := MyintTemplate;	//error: v_omit is omit restricted, hence can not contain anyvalue(?)
-
-		if (valueof(v_omit.b) == false) {
-      		setverdict(pass);
-		} else {
+        if (valueof(v_omit.b) == false) {
+            setverdict(pass);
+        } else {
             setverdict(fail);
-       }
- }
+        }
+    }
 
     control{
         execute(TC_NegSem_1508_TemplateRestrictions_030());

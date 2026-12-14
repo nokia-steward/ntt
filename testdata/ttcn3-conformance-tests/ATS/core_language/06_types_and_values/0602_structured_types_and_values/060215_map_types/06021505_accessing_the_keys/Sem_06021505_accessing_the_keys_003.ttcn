@@ -10,22 +10,22 @@
 // will be unique. The length of the map value is equal to the length of the set of keys.
 
 module Sem_06021505_accessing_the_keys_003 {
-	type map from charstring to integer TMap1;
-	type component C {}
+    type map from charstring to integer TMap1;
+    type component C {}
 
-	testcase TC_Sem_06021505_accessing_the_keys_003() runs on C {
-		var TMap1 v_map;
-		v_map["test"] := 1;
-		v_map["xyz"] := 5;
-		v_map["test"] := 6;
-		if (match(v_map.from, { "test", "xyz" }) and lengthof(v_map.from) == 2) {
-			setverdict(pass);
-		} else {
-			setverdict(fail);
-		}
-	}
+    testcase TC_Sem_06021505_accessing_the_keys_003() runs on C {
+        var TMap1 v_map;
+        v_map["test"] := 1;
+        v_map["xyz"] := 5;
+        v_map["test"] := 6;
+        if (match(v_map.from, { "test", "xyz" }) and lengthof(v_map.from) == 2) {
+            setverdict(pass);
+        } else {
+            setverdict(fail);
+        }
+    }
 
-	control {
-		execute(TC_Sem_06021505_accessing_the_keys_003());
-	}
+    control {
+        execute(TC_Sem_06021505_accessing_the_keys_003());
+    }
 }

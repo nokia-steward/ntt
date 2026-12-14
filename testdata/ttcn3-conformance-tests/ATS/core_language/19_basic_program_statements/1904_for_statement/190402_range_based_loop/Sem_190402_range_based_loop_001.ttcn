@@ -6,29 +6,28 @@
  ***************************************************/
 module Sem_190402_range_based_loop_001 {
 
-type component GeneralComp {
-}
+    type component GeneralComp {
+    }
 
-testcase TC_Sem_190402_range_based_loop_001 () runs on GeneralComp system GeneralComp {
- var integer v_i, v_e := 0;
+    testcase TC_Sem_190402_range_based_loop_001 () runs on GeneralComp system GeneralComp {
+        var integer v_i, v_e := 0;
 
- for (v_i in {1, 2, 3}) {
- 	v_e := v_e + v_i;
- }
+        for (v_i in {1, 2, 3}) {
+            v_e := v_e + v_i;
+        }
 
- if ( v_e==6 ) {
-  setverdict(pass);
- }
- else {
-  setverdict(fail);
- }
-}
+        if ( v_e==6 ) {
+            setverdict(pass);
+        }
+        else {
+            setverdict(fail);
+        }
+    }
 
+    control{
 
-control{
+        execute(TC_Sem_190402_range_based_loop_001());
 
-    execute(TC_Sem_190402_range_based_loop_001());
-
-}
+    }
 
 }

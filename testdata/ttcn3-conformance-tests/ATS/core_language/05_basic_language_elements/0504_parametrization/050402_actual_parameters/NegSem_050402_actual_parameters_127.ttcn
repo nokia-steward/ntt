@@ -12,7 +12,7 @@
 module NegSem_050402_actual_parameters_127 {
 
     type component GeneralComp {
-	}
+    }
 
     function f_test (out integer p_val) {
         p_val := 10;
@@ -23,9 +23,9 @@ module NegSem_050402_actual_parameters_127 {
         f_test(v_val);
         if (v_val == 10) { setverdict(pass); }
         else { setverdict(fail); }
-	}
+    }
 
-	control {
-		execute(TC_NegSem_050402_actual_parameters_127());
-	}
+    control {
+        execute(TC_NegSem_050402_actual_parameters_127());
+    }
 }

@@ -13,7 +13,7 @@
 module Sem_050402_actual_parameters_152 {
 
     type component GeneralComp {
-	}
+    }
 
     type record R {
         integer field1,
@@ -36,9 +36,9 @@ module Sem_050402_actual_parameters_152 {
         if (match(valueof(v_rec.field2.subfield1), 10) and match(0, v_rec.field2.subfield2)) { setverdict(pass); }
         else { setverdict(fail); }
 
-	}
+    }
 
-	control {
-		execute(TC_Sem_050402_actual_parameters_152());
-	}
+    control {
+        execute(TC_Sem_050402_actual_parameters_152());
+    }
 }

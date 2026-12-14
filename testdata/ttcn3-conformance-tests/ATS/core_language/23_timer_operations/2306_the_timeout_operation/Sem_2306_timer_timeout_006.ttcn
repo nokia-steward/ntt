@@ -19,7 +19,7 @@ module Sem_2306_timer_timeout_006 {
     }
 
     type component PTC {
-    	port MyPort signalPort;
+        port MyPort signalPort;
     }
     function f_ptc1() runs on PTC
     {
@@ -54,8 +54,7 @@ module Sem_2306_timer_timeout_006 {
     }
     control{
 
-            execute(TC_Sem_2306_timer_timeout_006())
-
+        execute(TC_Sem_2306_timer_timeout_006())
 
     }
 }

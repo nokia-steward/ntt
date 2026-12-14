@@ -6,7 +6,6 @@
  ***************************************************/
 // #reqname  /Requirements/23 Timer operations/23.6 The Timeout operation/Timeout operational semantics/Timeout unstarted timer
 
-
 module Sem_2306_timer_timeout_001 {
     type component TComp{
         timer t_unstarted_timer;
@@ -26,8 +25,7 @@ module Sem_2306_timer_timeout_001 {
     }
     control{
 
-            execute(TC_Sem_2306_timer_timeout_001())
-
+        execute(TC_Sem_2306_timer_timeout_001())
 
     }
 }

@@ -20,7 +20,7 @@ module Sem_220301_CallOperation_022 {
         port P p;
     }
 
-	template S s_signature1 := { p_par := ? };
+    template S s_signature1 := { p_par := ? };
 
     testcase TC_Sem_220301_CallOperation_022() runs on GeneralComp system GeneralComp {
         var GeneralComp v_ptc := GeneralComp.create("PTC");

@@ -7,53 +7,51 @@
 
 module Sem_B010302_any_number_of_elements_or_none_001 {
 
-
-	type record MessageType {
-  	 charstring  	field1,
-  	 bitstring		field2,
-  	 hexstring		field3
-	}
+    type record MessageType {
+        charstring field1,
+        bitstring field2,
+        hexstring field3
+    }
 
     type port loopbackPort message {
-	  inout MessageType
-	}
-
-
-type component GeneralComp {
-	  port loopbackPort messagePort
-}
-
-testcase TC_Sem_B010302_any_number_of_elements_or_none_001() runs on GeneralComp {
-
-    var MessageType v_testMessage;
-
- template MessageType mw_matchingTemplate:=
- {
-  field1 := pattern "test s*g",
-  field2 := '10*'B,
-  field3 := '89*ABC'H
- }
-
- v_testMessage:=  {
-  field1 := "test string",
-  field2 := '10101'B,
-  field3 := '89ABC'H
- }
-
- messagePort.send(v_testMessage);
-
-    alt {
-     [] messagePort.receive(mw_matchingTemplate) {
-        setverdict(pass);
-     }
-     [] messagePort.receive {
-        setverdict(fail);
-     }
+        inout MessageType
     }
-}
 
-control{
-    execute(TC_Sem_B010302_any_number_of_elements_or_none_001());
-}
+    type component GeneralComp {
+        port loopbackPort messagePort
+    }
+
+    testcase TC_Sem_B010302_any_number_of_elements_or_none_001() runs on GeneralComp {
+
+        var MessageType v_testMessage;
+
+        template MessageType mw_matchingTemplate :=
+        {
+            field1 := pattern "test s*g",
+            field2 := '10*'B,
+            field3 := '89*ABC'H
+        }
+
+        v_testMessage := {
+            field1 := "test string",
+            field2 := '10101'B,
+            field3 := '89ABC'H
+        }
+
+        messagePort.send(v_testMessage);
+
+        alt {
+            [] messagePort.receive(mw_matchingTemplate) {
+                setverdict(pass);
+            }
+            [] messagePort.receive {
+                setverdict(fail);
+            }
+        }
+    }
+
+    control{
+        execute(TC_Sem_B010302_any_number_of_elements_or_none_001());
+    }
 
 }

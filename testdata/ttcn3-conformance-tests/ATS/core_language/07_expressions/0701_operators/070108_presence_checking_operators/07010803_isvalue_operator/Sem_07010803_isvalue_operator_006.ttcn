@@ -9,7 +9,6 @@
  * check that isvalue() predefined function works properly
  */
 
-
 module Sem_07010803_isvalue_operator_006 {
 
     type component GeneralComp {
@@ -17,21 +16,16 @@ module Sem_07010803_isvalue_operator_006 {
 
     testcase TC_Sem_07010803_isvalue_operator_006 () runs on GeneralComp {
 
-    var boolean v_res;
+        var boolean v_res;
 
-    template charstring Mytemaplate2 := pattern "A*Z";
+        template charstring Mytemaplate2 := pattern "A*Z";
 
+        v_res := isvalue(Mytemaplate2); //pattern, expected result: false
 
-
-    v_res := isvalue(Mytemaplate2);  //pattern, expected result: false
-
-
-   if ( match(v_res, false)) {setverdict(pass," isvalue(Mytemaplate2: ", v_res);}
-           else{setverdict(fail," isvalue(Mytemaplate2): ", v_res, " expected result: false");}
-
+        if ( match(v_res, false)) {setverdict(pass, " isvalue(Mytemaplate2: ", v_res);}
+        else{setverdict(fail, " isvalue(Mytemaplate2): ", v_res, " expected result: false");}
 
     }
-
 
     control{
         execute(TC_Sem_07010803_isvalue_operator_006());

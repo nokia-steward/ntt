@@ -15,14 +15,14 @@ module Sem_210306_running_operation_001 {
     testcase TC_Sem_210306_running_operation_001() runs on GeneralComp system GeneralComp {
         var GeneralComp ptc;
         var GeneralComp ptc2;
-        ptc:=GeneralComp.create alive;
-        ptc2:=GeneralComp.create alive;
+        ptc := GeneralComp.create alive;
+        ptc2 := GeneralComp.create alive;
 
         ptc.start(f1());
         ptc2.start(f1());
         ptc.stop;
 
-		// Check that ptc is not running, and ptc2 component is running
+        // Check that ptc is not running, and ptc2 component is running
         if (match(ptc.running, false) and match(ptc2.running, true)) {
             setverdict(pass);
         } else {

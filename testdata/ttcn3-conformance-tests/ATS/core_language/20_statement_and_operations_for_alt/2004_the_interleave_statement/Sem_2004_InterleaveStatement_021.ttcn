@@ -1,6 +1,7 @@
 /*****************************************************************
  ** @author   TTF T056
  ** @version  0.0.1
+ ** @status   unvalidated ai-generated
  ** @purpose  1:20.4, Verify that when an active default without repeat is invoked at a second reception statement inside an interleave branch, the entire interleave statement terminates immediately (CR6238).
  ** @verdict  pass accept, ttcn3verdict:pass
  *****************************************************************/

@@ -6,19 +6,19 @@
 
 module Sem_060505_field_assignment_lists_003 {
 
-//type component GeneralComp {}
+    //type component GeneralComp {}
 
-//function verifyType(inout record { integer x, integer y } r) {
-//	setverdict(pass);
-//}
+    //function verifyType(inout record { integer x, integer y } r) {
+    //	setverdict(pass);
+    //}
 
-//testcase TC_Sem_060505_field_assignment_lists_003() runs on GeneralComp {
-//	var v := { x := 1, y := 2 };
-//	verifyType(v);
-//}
+    //testcase TC_Sem_060505_field_assignment_lists_003() runs on GeneralComp {
+    //	var v := { x := 1, y := 2 };
+    //	verifyType(v);
+    //}
 
-//control {
-//	execute(TC_Sem_060505_field_assignment_lists_003());
-//}
+    //control {
+    //	execute(TC_Sem_060505_field_assignment_lists_003());
+    //}
 
 }

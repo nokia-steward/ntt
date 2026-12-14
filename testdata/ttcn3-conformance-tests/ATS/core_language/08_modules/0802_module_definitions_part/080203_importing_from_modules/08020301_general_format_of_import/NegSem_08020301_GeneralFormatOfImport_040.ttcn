@@ -14,24 +14,24 @@
 // statement.
 
 module NegSem_08020301_GeneralFormatOfImport_040 {
-import from NegSem_08020301_GeneralFormatOfImport_040_import language "TTCN-3:2012" all;
-	type component GeneralComp {}
+    import from NegSem_08020301_GeneralFormatOfImport_040_import language "TTCN-3:2012" all;
+    type component GeneralComp {}
 
-	testcase TC_Sem_08020301_GeneralFormatOfImport_040() runs on GeneralComp {
-		if (c_test == 0) { setverdict(pass); }
-		else { setverdict(fail); }
-	}
+    testcase TC_Sem_08020301_GeneralFormatOfImport_040() runs on GeneralComp {
+        if (c_test == 0) { setverdict(pass); }
+        else { setverdict(fail); }
+    }
 
-	control{
-		// testing if parameter names are imported
-	    execute(TC_Sem_08020301_GeneralFormatOfImport_040());
-	}
+    control{
+        // testing if parameter names are imported
+        execute(TC_Sem_08020301_GeneralFormatOfImport_040());
+    }
 }
 
 module NegSem_08020301_GeneralFormatOfImport_040_import {
-	type set of integer SoI;
-	template SoI m_src := {1, 2, 3};
-	// all from is a TTCN-3:2013 feature: it shall cause an import error
-	template integer m_test := ( 10, all from m_src );
-	const integer c_test := 0;
+    type set of integer SoI;
+    template SoI m_src := {1, 2, 3};
+    // all from is a TTCN-3:2013 feature: it shall cause an import error
+    template integer m_test := ( 10, all from m_src );
+    const integer c_test := 0;
 }

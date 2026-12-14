@@ -1,6 +1,7 @@
 /*****************************************************************
  ** @author   TTF T056
  ** @version  0.0.1
+ ** @status   unvalidated ai-generated
  ** @purpose  1:16.2, Verify that top alternatives of an interleave altstep obey the restrictions of the interleave statement in Clause 20.4 (no Boolean guards).
  ** @verdict  pass reject
  *****************************************************************/

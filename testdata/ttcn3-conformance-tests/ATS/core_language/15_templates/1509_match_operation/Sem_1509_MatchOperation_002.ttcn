@@ -7,22 +7,22 @@
 
 module Sem_1509_MatchOperation_002 {
 
-type component GeneralComp { }
+    type component GeneralComp { }
 
-template integer m_lessThan10 := (-infinity..9);
+    template integer m_lessThan10 := (-infinity..9);
 
-testcase TC_Sem_1509_MatchOperation_002() runs on GeneralComp {
-	var integer v_value := 20;
+    testcase TC_Sem_1509_MatchOperation_002() runs on GeneralComp {
+        var integer v_value := 20;
 
-	if (match(v_value, m_lessThan10)) {
-		setverdict(fail);
-	} else {
-		setverdict(pass);
-	}
-}
+        if (match(v_value, m_lessThan10)) {
+            setverdict(fail);
+        } else {
+            setverdict(pass);
+        }
+    }
 
-control{
-    execute(TC_Sem_1509_MatchOperation_002());
-}
+    control{
+        execute(TC_Sem_1509_MatchOperation_002());
+    }
 
 }

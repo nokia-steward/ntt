@@ -6,19 +6,19 @@
  *****************************************************************/
 
 module Syn_08020301_GeneralFormatOfImport_002 {
-	import from Syn_08020301_GeneralFormatOfImport_002_import {
-		type all;
-		template all;
-		const c_myconst;
-		testcase all;
-		altstep all;
-		function all;
-		signature all;
-		modulepar all;
-	};
+    import from Syn_08020301_GeneralFormatOfImport_002_import {
+        type all;
+        template all;
+        const c_myconst;
+        testcase all;
+        altstep all;
+        function all;
+        signature all;
+        modulepar all;
+    };
 
 }
 
 module Syn_08020301_GeneralFormatOfImport_002_import {
-	const integer c_myconst := 1;
+    const integer c_myconst := 1;
 }

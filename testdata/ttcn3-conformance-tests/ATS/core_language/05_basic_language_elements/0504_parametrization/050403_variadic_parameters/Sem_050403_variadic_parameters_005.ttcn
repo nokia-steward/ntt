@@ -3,6 +3,6 @@
 // @verdict  pass accept
 module Sem_050403_variadic_parameters_005 {
 
-function f(in integer i... := {1, 2, 3}) {}
+    function f(in integer i... := {1, 2, 3}) {}
 
 }

@@ -17,11 +17,9 @@
 
 module Pos_050101_namespaces_002 {
 
-   import from NoTargetNamespace_Pos_050101_namespaces_005_xsd language "XSD" all;
+    import from NoTargetNamespace_Pos_050101_namespaces_005_xsd language "XSD" all;
 
-   template MyType m_msg := 2;
-
-
+    template MyType m_msg := 2;
 
     /**
      * @desc The timeout given in seconds after which the test case will be stopped.
@@ -62,7 +60,7 @@ module Pos_050101_namespaces_002 {
 
         alt {
             // compare the encoded message with the reference XML file
-            []    p.check(receive(Raw:?) -> value v_rcv) {
+            [] p.check(receive(Raw:?) -> value v_rcv) {
                 log("XML message ", v_rcv);
                 if (matchFile(v_rcv, "Pos_050101_namespaces_005.xml", { "Pos_050101_namespaces_005.xsd" }, v_matchError)) {
                     alt {
@@ -87,6 +85,5 @@ module Pos_050101_namespaces_002 {
     control {
         execute(TC_Pos_050101_namespaces_005(), PX_TC_EXECUTION_TIMEOUT);
     }
-
 
 }

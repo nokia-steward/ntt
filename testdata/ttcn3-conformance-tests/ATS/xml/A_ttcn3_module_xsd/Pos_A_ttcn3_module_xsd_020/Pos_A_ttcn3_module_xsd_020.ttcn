@@ -6,11 +6,9 @@
  ***************************************************/
 module Pos_A_ttcn3_module_xsd_020 {
 
-	import from XSD all;
+    import from XSD all;
 
-	template NonNegativeInteger m_msg := 2;
-
-
+    template NonNegativeInteger m_msg := 2;
 
     /**
      * @desc The timeout given in seconds after which the test case will be stopped.

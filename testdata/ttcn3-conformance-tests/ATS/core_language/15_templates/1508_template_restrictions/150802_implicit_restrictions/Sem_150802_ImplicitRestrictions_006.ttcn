@@ -13,30 +13,29 @@
 
 module Sem_150802_ImplicitRestrictions_006 {
 
-type component GeneralComp { }
+    type component GeneralComp { }
 
-type record ExampleType {
-	integer a,
-	boolean b optional
-}
+    type record ExampleType {
+        integer a,
+        boolean b optional
+    }
 
-template(present) ExampleType examplePresent := {1, ?};
+    template(present) ExampleType examplePresent := {1, ?};
 
-testcase TC_Sem_150802_ImplicitRestrictions_006() runs on GeneralComp {
+    testcase TC_Sem_150802_ImplicitRestrictions_006() runs on GeneralComp {
 
-	var template boolean v_present_b :=  examplePresent.b;
+        var template boolean v_present_b := examplePresent.b;
 
-	if (ispresent(v_present_b) ) {
-		setverdict(pass);
-	} else {
-		setverdict(fail);
-	}
+        if (ispresent(v_present_b) ) {
+            setverdict(pass);
+        } else {
+            setverdict(fail);
+        }
 
-}
+    }
 
-control{
-	execute(TC_Sem_150802_ImplicitRestrictions_006());
-}
-
+    control{
+        execute(TC_Sem_150802_ImplicitRestrictions_006());
+    }
 
 }

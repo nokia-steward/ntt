@@ -3,7 +3,7 @@
 // @verdict  pass reject
 module NegSem_050403_variadic_parameters_003 {
 
-function f1(inout integer x...) {}
-function f2(out integer x...) {}
+    function f1(inout integer x...) {}
+    function f2(out integer x...) {}
 
 }

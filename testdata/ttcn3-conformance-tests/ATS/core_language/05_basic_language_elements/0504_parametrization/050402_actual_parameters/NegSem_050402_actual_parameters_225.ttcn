@@ -19,28 +19,28 @@ module NegSem_050402_actual_parameters_225 {
 
     type component GeneralComp {
         port P p;
-		var integer vc_int := 0;
-	}
+        var integer vc_int := 0;
+    }
 
-	function f_inout (inout integer p_inout) {
-		p_inout := 1;
-	}
+    function f_inout (inout integer p_inout) {
+        p_inout := 1;
+    }
 
-	function f_test() runs on GeneralComp return template integer {
-		f_inout(vc_int);
-		return ?;
-	}
+    function f_test() runs on GeneralComp return template integer {
+        f_inout(vc_int);
+        return ?;
+    }
 
-    function f_param(template @fuzzy @deterministic integer p_param) runs on GeneralComp  {
+    function f_param(template @fuzzy @deterministic integer p_param) runs on GeneralComp {
         log(p_param); // causes validation
     }
 
     testcase TC_NegSem_050402_actual_parameters_225() runs on GeneralComp system GeneralComp {
         f_param(f_test());
-		setverdict(pass);
-	}
+        setverdict(pass);
+    }
 
-	control {
-		execute(TC_NegSem_050402_actual_parameters_225());
-	}
+    control {
+        execute(TC_NegSem_050402_actual_parameters_225());
+    }
 }

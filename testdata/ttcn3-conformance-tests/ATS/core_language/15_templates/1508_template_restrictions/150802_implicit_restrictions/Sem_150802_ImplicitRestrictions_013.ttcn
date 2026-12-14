@@ -12,27 +12,26 @@
  */
 module Sem_150802_ImplicitRestrictions_013{
 
-type component GeneralComp { }
+    type component GeneralComp { }
 
-const integer c_length := 5;
-type integer ArrayOfInt[c_length];
+    const integer c_length := 5;
+    type integer ArrayOfInt[c_length];
 
-testcase TC_Sem_150802_ImplicitRestrictions_013() runs on GeneralComp {
+    testcase TC_Sem_150802_ImplicitRestrictions_013() runs on GeneralComp {
 
-	template ArrayOfInt m_example := {1, 2, 3, 4, 5};
+        template ArrayOfInt m_example := {1, 2, 3, 4, 5};
 
-	var template (present) integer  v_elem := m_example[4];
+        var template (present) integer v_elem := m_example[4];
 
-	if (ispresent(v_elem)) {
-		setverdict(pass);
-	} else {
-		setverdict(fail);
-	}
-}
+        if (ispresent(v_elem)) {
+            setverdict(pass);
+        } else {
+            setverdict(fail);
+        }
+    }
 
-control{
-	execute(TC_Sem_150802_ImplicitRestrictions_013());
-}
-
+    control{
+        execute(TC_Sem_150802_ImplicitRestrictions_013());
+    }
 
 }

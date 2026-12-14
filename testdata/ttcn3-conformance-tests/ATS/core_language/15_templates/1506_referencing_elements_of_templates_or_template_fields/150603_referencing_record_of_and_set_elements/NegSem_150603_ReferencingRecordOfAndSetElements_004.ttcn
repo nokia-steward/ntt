@@ -15,7 +15,7 @@ module NegSem_150603_ReferencingRecordOfAndSetElements_004 {
         var template RoI m_one;
         var integer v_test;
 
-        m_one := {0,complement(1,3,5),1,2};
+        m_one := {0, complement(1, 3, 5), 1, 2};
         v_test := valueof(m_one[1]); // shall cause an error as element one is a complement list
 
         setverdict(fail);

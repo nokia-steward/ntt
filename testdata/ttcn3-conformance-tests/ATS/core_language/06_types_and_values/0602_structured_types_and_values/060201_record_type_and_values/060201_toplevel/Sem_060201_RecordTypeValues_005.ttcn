@@ -10,30 +10,29 @@
 
 module Sem_060201_RecordTypeValues_005 {
 
-type component GeneralComp {
-}
+    type component GeneralComp {
+    }
 
- type record R {
-  integer f1,
-  U f2
- }
+    type record R {
+        integer f1,
+        U f2
+    }
 
- type union U {
-		@default integer option1,
-		charstring option2
- }
+    type union U {
+        @default integer option1,
+        charstring option2
+    }
 
+    testcase TC_Sem_060201_RecordTypeValues_005() runs on GeneralComp {
 
-testcase TC_Sem_060201_RecordTypeValues_005() runs on GeneralComp {
+        var R v_assigned := { 1, 2 }; // implicit usage of default modifier in f2
+        if (match(v_assigned.f1, 1) and match(v_assigned.f2, 2)) {
+            setverdict(pass);
+        } else { setverdict(fail); }
+    }
 
- var R v_assigned := { 1, 2 };	// implicit usage of default modifier in f2
- if (match(v_assigned.f1, 1) and match(v_assigned.f2, 2)) {
-		setverdict(pass);
-	} else { setverdict(fail); }
-}
-
-control {
-    execute(TC_Sem_060201_RecordTypeValues_005());
-}
+    control {
+        execute(TC_Sem_060201_RecordTypeValues_005());
+    }
 
 }

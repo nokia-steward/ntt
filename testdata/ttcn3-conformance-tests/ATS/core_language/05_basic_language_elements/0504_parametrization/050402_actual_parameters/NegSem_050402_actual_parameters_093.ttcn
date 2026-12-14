@@ -13,7 +13,7 @@
 module NegSem_050402_actual_parameters_093 {
 
     type component GeneralComp {
-	}
+    }
 
     type record R {
         integer field1,
@@ -34,9 +34,9 @@ module NegSem_050402_actual_parameters_093 {
             field2 := omit
         }
         f_test(v_rec.field2.subfield1); // tested parameter passing
-	}
+    }
 
-	control {
-		execute(TC_NegSem_050402_actual_parameters_093());
-	}
+    control {
+        execute(TC_NegSem_050402_actual_parameters_093());
+    }
 }

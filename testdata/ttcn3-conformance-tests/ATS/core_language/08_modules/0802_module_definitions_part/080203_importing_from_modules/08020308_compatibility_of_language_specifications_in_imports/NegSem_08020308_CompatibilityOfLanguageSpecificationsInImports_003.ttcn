@@ -13,21 +13,21 @@
 
 module NegSem_08020308_CompatibilityOfLanguageSpecificationsInImports_003 language "TTCN-3:2012" {
 
-import from NegSem_08020308_CompatibilityOfLanguageSpecificationsInImports_003_import all;
+    import from NegSem_08020308_CompatibilityOfLanguageSpecificationsInImports_003_import all;
 
-type component GeneralComp {}
+    type component GeneralComp {}
 
-testcase TC_NegSem_08020308_CompatibilityOfLanguageSpecificationsInImports_003() runs on GeneralComp {
-	if (c_test == 0) { setverdict(pass); }
-	else { setverdict(fail); }
-}
+    testcase TC_NegSem_08020308_CompatibilityOfLanguageSpecificationsInImports_003() runs on GeneralComp {
+        if (c_test == 0) { setverdict(pass); }
+        else { setverdict(fail); }
+    }
 
-control{
-	// testing if parameter names are imported
-    execute(TC_NegSem_08020308_CompatibilityOfLanguageSpecificationsInImports_003());
-}
+    control{
+        // testing if parameter names are imported
+        execute(TC_NegSem_08020308_CompatibilityOfLanguageSpecificationsInImports_003());
+    }
 }
 
 module NegSem_08020308_CompatibilityOfLanguageSpecificationsInImports_003_import language "TTCN-3:2013" {
-	const integer c_test := 0;
+    const integer c_test := 0;
 }

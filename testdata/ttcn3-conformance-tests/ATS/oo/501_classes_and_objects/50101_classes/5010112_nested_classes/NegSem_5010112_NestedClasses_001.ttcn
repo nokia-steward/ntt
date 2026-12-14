@@ -11,15 +11,15 @@ module NegSem_5010112_ConstructorInvocation_001 language "TTCN-3:2018 Object-Ori
 
     type class Parent {
 
-		type class Child {
-			//empty class
-		}
+        type class Child {
+            //empty class
+        }
     }
 
     testcase TC_NegSem_5010112_ConstructorInvocation_001 () runs on GeneralComp {
-    	var Parent.Child v_child := Child.create(); //not allowed
+        var Parent.Child v_child := Child.create(); //not allowed
 
-    	//empty test
+        //empty test
         setverdict(pass);
     }
 

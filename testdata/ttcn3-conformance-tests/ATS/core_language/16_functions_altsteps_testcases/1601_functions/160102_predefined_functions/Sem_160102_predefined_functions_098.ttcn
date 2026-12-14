@@ -9,21 +9,20 @@
 
 module Sem_160102_predefined_functions_098 {
 
-type component GeneralComp {
-}
+    type component GeneralComp {
+    }
 
- type integer I with { variant "32 bit"};
-
+    type integer I with { variant "32 bit"};
 
     testcase TC_Sem_160102_predefined_functions_098 () runs on GeneralComp {
         var template(value) I v_test := 0;
-		var bitstring v_enc := encvalue(v_test, "encoding_info_text");
+        var bitstring v_enc := encvalue(v_test, "encoding_info_text");
 
-       if (match(decvalue(v_enc,v_test,"decoding_info_text"), 0)){
-			setverdict(pass,v_enc);
-		} else {
-			setverdict(fail, "Invalid encoding length");
-		}
+        if (match(decvalue(v_enc, v_test, "decoding_info_text"), 0)){
+            setverdict(pass, v_enc);
+        } else {
+            setverdict(fail, "Invalid encoding length");
+        }
     }
 
     control{

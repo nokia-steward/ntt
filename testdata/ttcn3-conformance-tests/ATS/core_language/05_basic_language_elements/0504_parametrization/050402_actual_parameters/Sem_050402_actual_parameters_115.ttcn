@@ -20,19 +20,18 @@ module Sem_050402_actual_parameters_115 {
     }
 
     function f_caller(out template integer p_val) {
-        p_val := 4; // out parameter shall have a value before we can pass it to a function
+        p_val := 4;    // out parameter shall have a value before we can pass it to a function
         f_test(p_val); // tested parameter passing
         if (match(0, p_val)) { setverdict(pass); }
         else { setverdict(fail); }
     }
 
-
     testcase TC_Sem_050402_actual_parameters_115() runs on GeneralComp {
         var template integer v_val;
         f_caller(v_val); // this parameter passing is not a subject of the test
-	}
+    }
 
-	control {
-		execute(TC_Sem_050402_actual_parameters_115());
-	}
+    control {
+        execute(TC_Sem_050402_actual_parameters_115());
+    }
 }

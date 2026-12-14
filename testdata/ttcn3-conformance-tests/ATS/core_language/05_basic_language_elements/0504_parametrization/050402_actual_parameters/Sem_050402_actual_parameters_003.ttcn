@@ -14,7 +14,7 @@
 module Sem_050402_actual_parameters_003 {
 
     type component GeneralComp {
-	}
+    }
 
     function f_test(in integer p_val) {
         if (p_val == 1) { setverdict(pass); }
@@ -23,9 +23,9 @@ module Sem_050402_actual_parameters_003 {
 
     testcase TC_Sem_050402_actual_parameters_003() runs on GeneralComp {
         f_test(1); // tested parameter passing
-	}
+    }
 
-	control {
-		execute(TC_Sem_050402_actual_parameters_003());
-	}
+    control {
+        execute(TC_Sem_050402_actual_parameters_003());
+    }
 }

@@ -15,7 +15,7 @@ module Sem_050402_actual_parameters_169 {
 
     type component GeneralComp {
         var integer vc_index := 0;
-	}
+    }
 
     type record of integer RI;
 
@@ -29,9 +29,9 @@ module Sem_050402_actual_parameters_169 {
         f_test(v_ri[vc_index]); // tested parameter passing
         if (v_ri == { 10, 2 }) { setverdict(pass); }
         else { setverdict(fail); }
-	}
+    }
 
-	control {
-		execute(TC_Sem_050402_actual_parameters_169());
-	}
+    control {
+        execute(TC_Sem_050402_actual_parameters_169());
+    }
 }

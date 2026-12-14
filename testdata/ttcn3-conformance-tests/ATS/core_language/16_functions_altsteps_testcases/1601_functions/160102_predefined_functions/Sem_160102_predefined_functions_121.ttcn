@@ -12,21 +12,20 @@
 module NegSem_160102_predefined_functions_062 {
 
     type component GeneralComp {
-	}
-
+    }
 
     type record of integer MyROItype;
 
-    template MyROItype MyROI := {1,2,3};
+    template MyROItype MyROI := {1, 2, 3};
 
     testcase TC_NegSem_160102_predefined_functions_062() runs on GeneralComp {
-	var integer v_i;
+        var integer v_i;
 
- 	v_i:=sizeof(MyROI);		// deprecated feature (G.4): template is a record of integers
- 	setverdict(pass, v_i);
-	}
+        v_i := sizeof(MyROI); // deprecated feature (G.4): template is a record of integers
+        setverdict(pass, v_i);
+    }
 
-	control {
-		execute(TC_NegSem_160102_predefined_functions_062());
-	}
+    control {
+        execute(TC_NegSem_160102_predefined_functions_062());
+    }
 }

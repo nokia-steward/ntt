@@ -5,36 +5,34 @@
  ** @verdict  pass reject
  ***************************************************/
 
-
 module NegSem_190301_select_case_statement_002 {
 
-type component GeneralComp {
-}
+    type component GeneralComp {
+    }
 
-testcase TC_NegSem_190301_select_case_statement_002 () runs on GeneralComp{
- var integer v_i := 2;
+    testcase TC_NegSem_190301_select_case_statement_002 () runs on GeneralComp{
+        var integer v_i := 2;
 
- select (v_i) {
-  case(1) {
-   setverdict(fail);
-  }
-  case(0, 2) {
-   setverdict(pass);
-  }
-  case(4, 5, 2) {
-   setverdict(fail);
-  }
-  case else {
-   setverdict(fail);
-  }
- }
-}
+        select (v_i) {
+            case(1) {
+                setverdict(fail);
+            }
+            case(0, 2) {
+                setverdict(pass);
+            }
+            case(4, 5, 2) {
+                setverdict(fail);
+            }
+            case else {
+                setverdict(fail);
+            }
+        }
+    }
 
+    control{
 
-control{
+        execute(TC_NegSem_190301_select_case_statement_002());
 
-    execute(TC_NegSem_190301_select_case_statement_002());
-
-}
+    }
 
 }

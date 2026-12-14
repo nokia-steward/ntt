@@ -26,10 +26,10 @@ module Sem_B010402_ifPresent_indicator_004 {
         TMap b optional
     }
 
-	type component GeneralComp {
-	}
+    type component GeneralComp {
+    }
 
-	testcase TC_Sem_B010402_ifPresent_indicator_004() runs on GeneralComp {
+    testcase TC_Sem_B010402_ifPresent_indicator_004() runs on GeneralComp {
         var template TRec v_template := {
             a := ?,
             b := {
@@ -57,13 +57,13 @@ module Sem_B010402_ifPresent_indicator_004 {
         };
         if (not match(v_val, v_template)) { // a different producer in the value shall cause a mismatch
             setverdict(pass);
-         } else {
-             setverdict(fail);
-         }
-	}
+        } else {
+            setverdict(fail);
+        }
+    }
 
-	control{
-	    execute(TC_Sem_B010402_ifPresent_indicator_004());
-	}
+    control{
+        execute(TC_Sem_B010402_ifPresent_indicator_004());
+    }
 
 }

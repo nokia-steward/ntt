@@ -14,12 +14,12 @@ module NegSem_05040103_parameters_of_kind_timer_004 {
     type component C {
     }
 
-	template boolean m_msg (timer p_tmr) := p_tmr.running;
+    template boolean m_msg (timer p_tmr) := p_tmr.running;
 
     testcase TC_NegSem_05040103_parameters_of_kind_timer_004() runs on C system C {
-    	timer t_tmr := 0.1;
+        timer t_tmr := 0.1;
         t_tmr.start;
-		log(m_msg(t_tmr));
+        log(m_msg(t_tmr));
         setverdict(pass);
     }
 

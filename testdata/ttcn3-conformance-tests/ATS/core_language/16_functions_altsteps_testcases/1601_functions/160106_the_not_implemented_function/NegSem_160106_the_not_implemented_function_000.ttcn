@@ -3,14 +3,14 @@
 // @verdict  pass accept, ttcn3verdict:error
 module NegSem_160106_the_not_implemented_function_000 {
 
-type component GeneralComp {}
+    type component GeneralComp {}
 
-testcase TC_NegSem_160106_the_not_implemented_function_000() runs on GeneralComp {
-	???("Hello " & ???);
-}
+    testcase TC_NegSem_160106_the_not_implemented_function_000() runs on GeneralComp {
+        ???("Hello " & ???);
+    }
 
-control {
-	execute(TC_NegSem_160106_the_not_implemented_function_000());
-}
+    control {
+        execute(TC_NegSem_160106_the_not_implemented_function_000());
+    }
 
 }

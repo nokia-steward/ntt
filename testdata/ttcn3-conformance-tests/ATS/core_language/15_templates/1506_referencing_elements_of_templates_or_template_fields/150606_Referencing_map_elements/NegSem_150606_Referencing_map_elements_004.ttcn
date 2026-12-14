@@ -31,18 +31,18 @@ module NegSem_150606_Referencing_map_elements_004 {
         var template TRec v_template := {
             a := 1,
             b := complement ({
-                ["XS125"] := {
-                    producer := "Yoomstick Tec",
-                    model := ?,
-                    description := *
-                }
-            }, {
-                ["DZ506"] := {
-                    producer := "XanDonHua Mechanics",
-                    model := ?,
-                    description := *
-                }
-            })
+                    ["XS125"] := {
+                        producer := "Yoomstick Tec",
+                        model := ?,
+                        description := *
+                    }
+                }, {
+                    ["DZ506"] := {
+                        producer := "XanDonHua Mechanics",
+                        model := ?,
+                        description := *
+                    }
+                })
         };
         // expanding complemented list on the RHS
         var template ProductInfo v_productTemplate := v_template.b["XS125"]; // shall cause an error

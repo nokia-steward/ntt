@@ -10,7 +10,6 @@ module Neg_060502_date_and_time_002 {
 
     template E1 m_msg := "2014-04-1713:59"; //invalid value
 
-
     /**
      * @desc The timeout given in seconds after which the test case will be stopped.
      */

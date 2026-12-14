@@ -10,7 +10,7 @@ module NegSem_160103_external_functions_001 {
     type component GeneralComp {
     }
 
-    external function xf_NegSem_160103_external_functions_001() return template octetstring;	//external functions cannot return template
+    external function xf_NegSem_160103_external_functions_001() return template octetstring; //external functions cannot return template
 
     testcase TC_NegSem_160103_external_functions_001 () runs on GeneralComp {
         setverdict(pass);

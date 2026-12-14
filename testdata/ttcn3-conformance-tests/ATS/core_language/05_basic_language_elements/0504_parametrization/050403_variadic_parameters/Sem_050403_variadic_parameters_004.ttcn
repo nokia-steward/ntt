@@ -3,14 +3,14 @@
 // @verdict  pass accept, testverdict:pass
 module Sem_050403_variadic_parameters_004 {
 
-type component GeneralComp {}
+    type component GeneralComp {}
 
-testcase TC_Sem_050403_variadic_parameters_004(in verdicttype verdicts...) runs on GeneralComp {
-	setverdict(pass);
-}
+    testcase TC_Sem_050403_variadic_parameters_004(in verdicttype verdicts...) runs on GeneralComp {
+        setverdict(pass);
+    }
 
-control {
-	execute(TC_Sem_050403_variadic_parameters_004());
-}
+    control {
+        execute(TC_Sem_050403_variadic_parameters_004());
+    }
 
 }

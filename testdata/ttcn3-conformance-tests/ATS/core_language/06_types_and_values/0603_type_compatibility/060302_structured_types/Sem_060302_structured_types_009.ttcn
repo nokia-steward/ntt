@@ -7,25 +7,23 @@
 
 module Sem_060302_structured_types_009 {
 
-	type enumerated EnumeratedType {e_black, e_white};
-	type enumerated EnumeratedRedefinition {e_black, e_white};
+    type enumerated EnumeratedType {e_black, e_white};
+    type enumerated EnumeratedRedefinition {e_black, e_white};
 
+    type component GeneralComp {
+    }
 
+    testcase TC_Sem_060302_structured_types_009() runs on GeneralComp {
 
-type component GeneralComp {
-}
+        var EnumeratedType v_enum1 := e_black;
+        var EnumeratedRedefinition v_enum2;
 
-testcase TC_Sem_060302_structured_types_009() runs on GeneralComp {
+        v_enum2 := v_enum1; // not a synonym type
+        setverdict(pass);
+    }
 
-    var EnumeratedType v_enum1:=e_black;
-    var EnumeratedRedefinition v_enum2;
-
-    v_enum2:=v_enum1; // not a synonym type
-	setverdict(pass);
-}
-
-control{
-    execute(TC_Sem_060302_structured_types_009());
-}
+    control{
+        execute(TC_Sem_060302_structured_types_009());
+    }
 
 }

@@ -15,25 +15,25 @@
 
 module Sem_1508_TemplateRestrictions_050 {
 
-type component GeneralComp { }
+    type component GeneralComp { }
 
-type record R {
-	integer field1,
-	integer field2
-}
+    type record R {
+        integer field1,
+        integer field2
+    }
 
-testcase TC_Sem_1508_TemplateRestrictions_050() runs on GeneralComp {
-	var omit R v_test := omit;
-	v_test.field1 := 0; // As the result of expansion, v_test value is { field1 := -, field2 := - }
-                        // After the field assignment it changes to { field1 := 0, field2 := - }
-                        // In the older versions, the result was { field1 := 0, field2 := ? }
-                        // which violated the omit restriction
-    if (valueof(v_test.field1) == 0 and not isbound(v_test.field2)) { setverdict(pass); }
-    else { setverdict(fail); }
-}
+    testcase TC_Sem_1508_TemplateRestrictions_050() runs on GeneralComp {
+        var omit R v_test := omit;
+        v_test.field1 := 0; // As the result of expansion, v_test value is { field1 := -, field2 := - }
+        // After the field assignment it changes to { field1 := 0, field2 := - }
+        // In the older versions, the result was { field1 := 0, field2 := ? }
+        // which violated the omit restriction
+        if (valueof(v_test.field1) == 0 and not isbound(v_test.field2)) { setverdict(pass); }
+        else { setverdict(fail); }
+    }
 
-control{
-    execute(TC_Sem_1508_TemplateRestrictions_050());
-}
+    control{
+        execute(TC_Sem_1508_TemplateRestrictions_050());
+    }
 
 }

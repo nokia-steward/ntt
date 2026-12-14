@@ -7,32 +7,32 @@
 
 module Syn_1504_InlineTemplates_002 {
 
-type port MyMessagePortType message {
-	inout MyMessageType
-}
+    type port MyMessagePortType message {
+        inout MyMessageType
+    }
 
-type component GeneralComp {
-	port MyMessagePortType pt_myPort;
-}
+    type component GeneralComp {
+        port MyMessagePortType pt_myPort;
+    }
 
-type record MyMessageType {
-	integer field1,
-	charstring field2,
-	boolean field3
-}
+    type record MyMessageType {
+        integer field1,
+        charstring field2,
+        boolean field3
+    }
 
-template MyMessageType m_myTemplate(integer p_myFormalParam):= {
-	field1 := p_myFormalParam,
-	field2 := pattern "abc*xyz",
-	field3 := true
-}
+    template MyMessageType m_myTemplate(integer p_myFormalParam) := {
+        field1 := p_myFormalParam,
+        field2 := pattern "abc*xyz",
+        field3 := true
+    }
 
-testcase TC_Syn_1504_InlineTemplates_002() runs on GeneralComp {
-	pt_myPort.send(MyMessageType:modifies m_myTemplate(2) := {field2:="foobar"});
-	setverdict(pass);
-}
+    testcase TC_Syn_1504_InlineTemplates_002() runs on GeneralComp {
+        pt_myPort.send(MyMessageType:modifies m_myTemplate(2) := {field2 := "foobar"});
+        setverdict(pass);
+    }
 
-control{
-    execute(TC_Syn_1504_InlineTemplates_002());
-}
+    control{
+        execute(TC_Syn_1504_InlineTemplates_002());
+    }
 }

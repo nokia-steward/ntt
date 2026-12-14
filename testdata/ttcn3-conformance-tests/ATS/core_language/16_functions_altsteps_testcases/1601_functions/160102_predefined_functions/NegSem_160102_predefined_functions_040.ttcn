@@ -11,7 +11,7 @@
 module NegSem_160102_predefined_functions_040 {
 
     type component GeneralComp {
-	}
+    }
 
     type enumerated EDays {
         Monday(-1), Tuesday(1), Wednesday(2), Thursday(3), Friday(3..5) // error
@@ -19,16 +19,16 @@ module NegSem_160102_predefined_functions_040 {
 
     testcase TC_NegSem_160102_predefined_functions_040() runs on GeneralComp {
         var EDays v_enum := Wednesday;
-        int2enum(3,v_enum);  // value already occupied
+        int2enum(3, v_enum); // value already occupied
 
-        if (match(enum2int(v_enum),2)) {
-		    setverdict(pass);
+        if (match(enum2int(v_enum), 2)) {
+            setverdict(pass);
         } else {
             setverdict(fail);
         }
-	}
+    }
 
-	control {
-		execute(TC_NegSem_160102_predefined_functions_040());
-	}
+    control {
+        execute(TC_NegSem_160102_predefined_functions_040());
+    }
 }

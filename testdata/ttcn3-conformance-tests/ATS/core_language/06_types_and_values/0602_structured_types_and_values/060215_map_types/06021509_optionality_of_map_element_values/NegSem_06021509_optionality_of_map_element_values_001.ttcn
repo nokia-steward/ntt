@@ -10,20 +10,20 @@
 // symbol shall not be assigned to a map key or value field.
 
 module NegSem_06021509_optionality_of_map_element_values_001 {
-	type map from charstring to charstring TMap;
-	type component C {}
+    type map from charstring to charstring TMap;
+    type component C {}
 
-	testcase TC_NegSem_06021509_optionality_of_map_element_values_001() runs on C {
+    testcase TC_NegSem_06021509_optionality_of_map_element_values_001() runs on C {
         var TMap v_val := {
             ["first_name"] := "John",
             ["surname"] := "Doe",
-			["city"] := omit
+            ["city"] := omit
         }
-		log(v_val);
-		setverdict(pass);
-	}
+        log(v_val);
+        setverdict(pass);
+    }
 
-	control {
-		execute(TC_NegSem_06021509_optionality_of_map_element_values_001());
-	}
+    control {
+        execute(TC_NegSem_06021509_optionality_of_map_element_values_001());
+    }
 }

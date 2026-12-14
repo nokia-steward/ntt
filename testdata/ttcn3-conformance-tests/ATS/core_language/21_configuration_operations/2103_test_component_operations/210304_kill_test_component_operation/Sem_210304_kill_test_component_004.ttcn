@@ -9,23 +9,22 @@
 module Sem_210304_kill_test_component_004 {
 
     type component GeneralComp {
-    	timer t;
+        timer t;
     }
-	function f() runs on GeneralComp {
-	    self.kill;
-	    setverdict(fail);
-	}
-
+    function f() runs on GeneralComp {
+        self.kill;
+        setverdict(fail);
+    }
 
     testcase TC_Sem_210304_kill_test_component_004() runs on GeneralComp system GeneralComp {
         var GeneralComp ptc := GeneralComp.create;
 
-		ptc.start(f());
-		t.start(5.0);
-		alt {
+        ptc.start(f());
+        t.start(5.0);
+        alt {
             [] ptc.killed { setverdict(pass); }
             [] t.timeout { setverdict(fail); }
-		}
+        }
     }
 
     control {

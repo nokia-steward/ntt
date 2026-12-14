@@ -6,30 +6,30 @@
  *****************************************************************/
 module Sem_2204_the_check_operation_099 {
 
-	signature S();
-	type port P procedure {
-		inout S;
-	}
+    signature S();
+    type port P procedure {
+        inout S;
+    }
 
     type component GeneralComp {
-		port P p;
-	}
+        port P p;
+    }
 
-	function f() runs on GeneralComp {
-		p.getcall;
-		setverdict(pass, "Call received");
-		p.reply(S:{});
-	}
+    function f() runs on GeneralComp {
+        p.getcall;
+        setverdict(pass, "Call received");
+        p.reply(S:{});
+    }
 
-	testcase TC_Sem_2204_the_check_operation_099() runs on GeneralComp system GeneralComp{
-		var GeneralComp v_ptc := GeneralComp.create;
-		connect(self:p, v_ptc:p);
-		p.call(S:{}, nowait);
-		v_ptc.start(f());
+    testcase TC_Sem_2204_the_check_operation_099() runs on GeneralComp system GeneralComp{
+        var GeneralComp v_ptc := GeneralComp.create;
+        connect(self:p, v_ptc:p);
+        p.call(S:{}, nowait);
+        v_ptc.start(f());
         p.check;
-		setverdict(pass, "Check operation successful");
-		p.getreply;
-		setverdict(pass, "Reply still on the top of the queue");
+        setverdict(pass, "Check operation successful");
+        p.getreply;
+        setverdict(pass, "Reply still on the top of the queue");
     }
 
     control {

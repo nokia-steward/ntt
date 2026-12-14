@@ -6,32 +6,28 @@
  ***************************************************/
 module Sem_060206_anytype_013 {
 
+    type integer address; // definition of address type globally
 
-type integer address;		// definition of address type globally
+    type component GeneralComp {
 
+        var anytype x;
+    }
 
-type component GeneralComp {
+    testcase TC_Sem_060206_anytype_013() runs on GeneralComp {
 
-	var anytype x;
-}
+        x.address := 10; // anytype x now address type with value integer 10
 
+        if (x.address==10) {
+            setverdict(pass);
+        }
+        else {
+            setverdict(fail);
+        }
 
-testcase TC_Sem_060206_anytype_013() runs on GeneralComp {
+    }
 
-x.address:=10;	// anytype x now address type with value integer 10
-
-
-      if (x.address==10)  {
-	    setverdict(pass);
-      }
-      else {
-	    setverdict(fail);
-	  }
-
-}
-
-control {
-    execute(TC_Sem_060206_anytype_013());
-}
+    control {
+        execute(TC_Sem_060206_anytype_013());
+    }
 
 }

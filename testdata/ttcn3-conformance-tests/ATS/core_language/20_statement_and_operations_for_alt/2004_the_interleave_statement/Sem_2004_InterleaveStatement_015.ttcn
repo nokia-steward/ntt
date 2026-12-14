@@ -1,6 +1,7 @@
 /*****************************************************************
  ** @author   TTF T056
  ** @version  0.0.1
+ ** @status   unvalidated ai-generated
  ** @purpose  1:20.4, Verify multi-step interleave execution across all 6 valid interleavings of two 2-receive branches (Clause 20.4 Example).
  ** @verdict  pass accept, ttcn3verdict:pass
  *****************************************************************/

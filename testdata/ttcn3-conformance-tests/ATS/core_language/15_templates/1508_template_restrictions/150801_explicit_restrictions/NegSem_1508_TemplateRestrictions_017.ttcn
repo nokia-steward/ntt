@@ -7,11 +7,11 @@
 
 module NegSem_1508_TemplateRestrictions_017 {
 
-type record ExampleType {
-	integer a,
-	boolean b optional
-}
+    type record ExampleType {
+        integer a,
+        boolean b optional
+    }
 
-template(value) ExampleType exampleOmitAny := {(1..6), true};
+    template(value) ExampleType exampleOmitAny := {(1..6), true};
 
 }

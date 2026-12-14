@@ -11,8 +11,8 @@ module NegSem_06010204_StringLenghtRestrict_005 {
 
     testcase TC_NegSem_06010204_StringLenghtRestrict_005() runs on GeneralComp {
         var ocStrings1 v_b1;
-        v_b1 := 'FE8001'O;	//3 octets invalid length
-		setverdict(pass);
+        v_b1 := 'FE8001'O; //3 octets invalid length
+        setverdict(pass);
     }
 
     control{

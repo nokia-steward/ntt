@@ -17,12 +17,10 @@ module Pos_07060201_derived_by_extension_010 {
     import from schema_Pos_07060201_derived_by_extension_010 language "XSD" all;
 
     template Elem_complex_ext_complex m_msg := {
-      attr := 23,
-      int  := 1,
-      str  := "xyz"
+        attr := 23,
+        int := 1,
+        str := "xyz"
     }
-
-
 
     /**
      * @desc The timeout given in seconds after which the test case will be stopped.
@@ -63,7 +61,7 @@ module Pos_07060201_derived_by_extension_010 {
 
         alt {
             // compare the encoded message with the reference XML file
-            []    p.check(receive(Raw:?) -> value v_rcv) {
+            [] p.check(receive(Raw:?) -> value v_rcv) {
                 log("XML message ", v_rcv);
                 if (matchFile(v_rcv, "Pos_07060201_derived_by_extension_010.xml", { "Pos_07060201_derived_by_extension_010.xsd" }, v_matchError)) {
                     alt {

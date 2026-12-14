@@ -9,12 +9,12 @@
 
 module NegSem_2304_the_read_timer_operation_001 {
     type component TComp {
-	    timer t_tmr;
+        timer t_tmr;
     }
     testcase TC_NegSem_2304_the_read_timer_operation_001() runs on TComp {
         var float v_duration := 1.0;
         t_tmr.start(v_duration);
-		var float v_elapsed := v_duration.read;
+        var float v_elapsed := v_duration.read;
         setverdict(pass);
     }
     control {

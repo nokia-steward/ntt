@@ -5,32 +5,30 @@
  ** @verdict  pass reject
  ***************************************************/
 module NegSem_160102_predefined_functions_009 {
-	type enumerated MyEnumeratedType {e_black, e_white};
+    type enumerated MyEnumeratedType {e_black, e_white};
 
-	type record MyRecord {
-	 boolean field1,
-	 record of integer field2,
-	 integer field3,
-	 MyEnumeratedType field4 optional
-	}
+    type record MyRecord {
+        boolean field1,
+        record of integer field2,
+        integer field3,
+        MyEnumeratedType field4 optional
+    }
 
-type component GeneralComp {
-}
+    type component GeneralComp {
+    }
 
+    testcase TC_NegSem_160102_predefined_functions_009 () runs on GeneralComp {
+        template MyRecord template1 := { true, { permutation(2, 3) }, * }
+        var integer v_i;
 
-testcase TC_NegSem_160102_predefined_functions_009 () runs on GeneralComp {
-	template MyRecord template1 := { true, { permutation(2, 3) }, * }
-	var integer v_i;
+        v_i := sizeof(template1); //undetermined record length
 
- 	v_i:=sizeof(template1);		//undetermined record length
+    }
 
-}
+    control{
 
+        execute(TC_NegSem_160102_predefined_functions_009());
 
-control{
-
-    execute(TC_NegSem_160102_predefined_functions_009());
-
-}
+    }
 
 }

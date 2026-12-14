@@ -20,11 +20,11 @@ module NegSem_210101_connect_and_map_operations_019 {
 
     type port P message {
         inout integer
-	}
+    }
 
     type component GeneralComp {
-		port P p;
-	}
+        port P p;
+    }
 
     // MyTestSystemInterface is the test system interface
     testcase TC_NegSem_210101_connect_and_map_operations_019() runs on GeneralComp system GeneralComp {

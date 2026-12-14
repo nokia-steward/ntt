@@ -11,14 +11,13 @@ module NegSem_160104_invoking_functions_from_specific_places_001 {
         inout integer
     }
 
-
     type component GeneralComp {
         port loopbackPort messagePort
     }
 
-	/**
-	 * @return always true
-	 */
+    /**
+     * @return always true
+     */
     external function xf_NegSem_160104_invoking_functions_from_specific_places_001() return boolean;
 
     testcase TC_NegSem_160104_invoking_functions_from_specific_places_001 () runs on GeneralComp {
@@ -28,10 +27,10 @@ module NegSem_160104_invoking_functions_from_specific_places_001 {
         alt {
             //calling an external function in boolean guard
             [xf_NegSem_160104_invoking_functions_from_specific_places_001()] messagePort.receive {
-                v_i:=0;
+                v_i := 0;
                 setverdict(fail);
             }
-            [] messagePort.receive { v_i:=1; }
+            [] messagePort.receive { v_i := 1; }
         }
 
     }

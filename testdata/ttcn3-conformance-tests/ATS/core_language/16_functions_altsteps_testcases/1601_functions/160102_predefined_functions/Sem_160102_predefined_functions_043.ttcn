@@ -15,14 +15,13 @@ module Sem_160102_predefined_functions_043 {
     type component GeneralComp {
     }
 
-
     testcase TC_Sem_160102_predefined_functions_043 () runs on GeneralComp {
 
-         var integer v_1;    //uninitialized value
+        var integer v_1; //uninitialized value
 
         //uninitialized value
-        if( match(any2unistr(v_1),"UNINITIALIZED")) { setverdict(pass,"Result: ",any2unistr(v_1));}
-         else{setverdict(fail,"Result is: ",any2unistr(v_1), " Expected: UNINITIALIZED");}
+        if( match(any2unistr(v_1), "UNINITIALIZED")) { setverdict(pass, "Result: ", any2unistr(v_1));}
+        else{setverdict(fail, "Result is: ", any2unistr(v_1), " Expected: UNINITIALIZED");}
 
     }
 

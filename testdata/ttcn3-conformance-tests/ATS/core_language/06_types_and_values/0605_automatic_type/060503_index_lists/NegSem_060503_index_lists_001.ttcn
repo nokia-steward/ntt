@@ -3,14 +3,14 @@
 // @verdict  pass reject
 module NegSem_060503_index_lists_001 {
 
-type component GeneralComp {}
+    type component GeneralComp {}
 
-testcase TC_NegSem_060503_index_lists_001() runs on GeneralComp {
-	var v := { ["Hello"] := 1, [1] := 2 };
-}
+    testcase TC_NegSem_060503_index_lists_001() runs on GeneralComp {
+        var v := { ["Hello"] := 1, [1] := 2 };
+    }
 
-control {
-	execute(TC_NegSem_060503_index_lists_001());
-}
+    control {
+        execute(TC_NegSem_060503_index_lists_001());
+    }
 
 }

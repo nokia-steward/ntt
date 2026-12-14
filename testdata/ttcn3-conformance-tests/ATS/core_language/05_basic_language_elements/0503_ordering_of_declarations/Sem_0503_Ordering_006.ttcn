@@ -15,7 +15,7 @@ module NegSem_0503_Ordering_002 {
         var integer v_function := 0;
     }
 
-    testcase TC_NegSem_0503_Ordering_002() runs on GeneralComp  {
+    testcase TC_NegSem_0503_Ordering_002() runs on GeneralComp {
         if(true) {
             var integer v_int := 0;
             if (v_int == 0) {

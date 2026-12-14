@@ -3,8 +3,8 @@
 // @verdict  pass accept
 module Sem_050403_variadic_parameters_001 {
 
-type record of integer RoI;
+    type record of integer RoI;
 
-template Roi aRoi(in integer numbers...) := {}
+    template Roi aRoi(in integer numbers...) := {}
 
 }

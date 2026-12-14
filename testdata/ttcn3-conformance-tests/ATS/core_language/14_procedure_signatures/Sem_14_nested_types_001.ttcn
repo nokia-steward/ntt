@@ -3,18 +3,18 @@
 // @verdict  pass accept
 module Sem_14_nested_types_001 {
 
-type component GeneralComp {}
+    type component GeneralComp {}
 
-signature A() return record of integer;
-signature B(record of integer p);
-signature C() exception (record {});
+    signature A() return record of integer;
+    signature B(record of integer p);
+    signature C() exception (record {});
 
-testcase TC_Sem_14_nested_types_001() runs on GeneralComp {
-	setverdict(pass);
-}
+    testcase TC_Sem_14_nested_types_001() runs on GeneralComp {
+        setverdict(pass);
+    }
 
-control {
-	execute(TC_Sem_14_nested_types_001());
-}
+    control {
+        execute(TC_Sem_14_nested_types_001());
+    }
 
 }

@@ -7,12 +7,12 @@
 
 module Syn_1501_DeclaringMessageTemplates_003 {
 
-type record MyMessageType {
-	charstring field2
-}
+    type record MyMessageType {
+        charstring field2
+    }
 
-template MyMessageType m_myTemplate := {
-	field2 := pattern "abc*xyz"
-}
+    template MyMessageType m_myTemplate := {
+        field2 := pattern "abc*xyz"
+    }
 
 }

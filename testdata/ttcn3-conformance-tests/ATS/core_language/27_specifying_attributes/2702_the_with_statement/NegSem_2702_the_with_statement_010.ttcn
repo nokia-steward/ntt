@@ -10,25 +10,25 @@
 // Dot notation in the FreeText part is allowed for variant attributes only.
 
 module NegSem_2702_the_with_statement_010 {
-	type component GeneralComp {
-	}
+    type component GeneralComp {
+    }
 
-	type record R {
-		integer field1,
+    type record R {
+        integer field1,
         integer field2
-	}
+    }
 
     template R m_msg := {
     } with {
-		optional "implicit omit"."";
-	}
+        optional "implicit omit"."";
+    }
 
-	testcase TC_NegSem_2702_the_with_statement_010 () runs on GeneralComp {
-		var universal charstring v_opt := m_msg.optional;
-		setverdict(pass);
-	}
+    testcase TC_NegSem_2702_the_with_statement_010 () runs on GeneralComp {
+        var universal charstring v_opt := m_msg.optional;
+        setverdict(pass);
+    }
 
-	control{
-		execute(TC_NegSem_2702_the_with_statement_010());
-	}
+    control{
+        execute(TC_NegSem_2702_the_with_statement_010());
+    }
 }

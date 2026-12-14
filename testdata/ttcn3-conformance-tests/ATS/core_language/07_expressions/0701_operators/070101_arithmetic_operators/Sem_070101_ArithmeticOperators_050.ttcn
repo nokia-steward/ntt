@@ -9,22 +9,21 @@
 
 module Sem_070101_ArithmeticOperators_050 {
 
-type component GeneralComp {
-}
+    type component GeneralComp {
+    }
 
-testcase TC_Sem_070101_ArithmeticOperators_050() runs on GeneralComp {
-	var float v_i := not_a_number;
-	var float v_k := -infinity;
+    testcase TC_Sem_070101_ArithmeticOperators_050() runs on GeneralComp {
+        var float v_i := not_a_number;
+        var float v_k := -infinity;
 
-	var float v_result := v_i / v_k;	// -infinity special float as denominator and NaN special float as nominator
+        var float v_result := v_i / v_k; // -infinity special float as denominator and NaN special float as nominator
 
-	if (v_result == not_a_number) { setverdict(pass,"match") }
-	else { setverdict(fail,v_result) }
+        if (v_result == not_a_number) { setverdict(pass, "match") }
+        else { setverdict(fail, v_result) }
 
-
-}
-control{
-    execute(TC_Sem_070101_ArithmeticOperators_050());
-}
+    }
+    control{
+        execute(TC_Sem_070101_ArithmeticOperators_050());
+    }
 
 }

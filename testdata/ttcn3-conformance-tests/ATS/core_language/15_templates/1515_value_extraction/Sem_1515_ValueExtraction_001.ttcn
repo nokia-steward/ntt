@@ -7,26 +7,26 @@
 
 module Sem_1515_ValueExtaction_001 {
 
-	type component GeneralComp {}
+    type component GeneralComp {}
 
-	testcase TC_Sem_1515_ValueExtaction_001() runs on GeneralComp {
+    testcase TC_Sem_1515_ValueExtaction_001() runs on GeneralComp {
 
         var template charstring v_pattern := pattern "ab\?#(1,1)";
         if (v_pattern.value == "ab\?#(1,1)") {
             setverdict(pass);
         } else {
-			setverdict(fail);
-		}
+            setverdict(fail);
+        }
 
         var template charstring v_ifpresent := "abc" ifpresent;
         if (v_ifpresent.value == "abc") {
             setverdict(pass);
         } else {
-			setverdict(fail);
-		}
-	}
+            setverdict(fail);
+        }
+    }
 
-	control {
-		execute(TC_Sem_1515_ValueExtaction_001());
-	};
+    control {
+        execute(TC_Sem_1515_ValueExtaction_001());
+    };
 }

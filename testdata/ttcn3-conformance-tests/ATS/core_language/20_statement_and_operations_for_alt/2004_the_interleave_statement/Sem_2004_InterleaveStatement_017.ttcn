@@ -1,6 +1,7 @@
 /*****************************************************************
  ** @author   TTF T056
  ** @version  0.0.1
+ ** @status   unvalidated ai-generated
  ** @purpose  1:20.4, Verify that if-else statements containing reception statements inside an interleave branch interleave properly with other branches.
  ** @verdict  pass accept, ttcn3verdict:pass
  *****************************************************************/

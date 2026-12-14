@@ -9,13 +9,13 @@
 
 module NegSem_2305_the_running_timer_operation_001 {
     type component TComp{
-	    timer t_tmr;
+        timer t_tmr;
     }
     testcase TC_NegSem_2305_the_running_timer_operation_001() runs on TComp{
         var float v_duration := 1.0;
         t_tmr.start(v_duration);
-		var boolean v_running := v_duration.running;
-	    setverdict(pass);
+        var boolean v_running := v_duration.running;
+        setverdict(pass);
     }
     control {
         execute(TC_NegSem_2305_the_running_timer_operation_001())

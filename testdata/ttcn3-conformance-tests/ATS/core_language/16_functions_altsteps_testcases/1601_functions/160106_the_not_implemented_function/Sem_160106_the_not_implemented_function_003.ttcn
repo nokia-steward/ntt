@@ -3,18 +3,18 @@
 // @verdict  pass accept, ttcn3verdict:pass
 module Sem_160106_the_not_implemented_function_003 {
 
-type component GeneralComp {}
+    type component GeneralComp {}
 
-testcase TC_Sem_160106_the_not_implemented_function_003() runs on GeneralComp {
-	if (false) {
-		var universal charstring s := "abc";
-		???(s);
-	}
-	setverdict(pass);
-}
+    testcase TC_Sem_160106_the_not_implemented_function_003() runs on GeneralComp {
+        if (false) {
+            var universal charstring s := "abc";
+            ???(s);
+        }
+        setverdict(pass);
+    }
 
-control {
-	execute(TC_Sem_160106_the_not_implemented_function_003());
-}
+    control {
+        execute(TC_Sem_160106_the_not_implemented_function_003());
+    }
 
 }

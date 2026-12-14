@@ -12,17 +12,17 @@
 
 module Sem_060207_arrays_020 {
 
-	type component GeneralComp {
-	}
+    type component GeneralComp {
+    }
 
-	testcase TC_Sem_060207_arrays_020() runs on GeneralComp {
+    testcase TC_Sem_060207_arrays_020() runs on GeneralComp {
         var integer v_arr[2..5] := { 2, 3, 4, 5 };
         if (v_arr[2] == 2) { setverdict(pass); }
         else { setverdict(fail); }
-	}
+    }
 
-	control {
-		execute(TC_Sem_060207_arrays_020());
-	}
+    control {
+        execute(TC_Sem_060207_arrays_020());
+    }
 
 }

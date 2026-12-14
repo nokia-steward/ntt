@@ -13,18 +13,18 @@
 
 module NegSem_210310_call_test_component_operation_006 {
     type port P message {
-	    inout integer;
-	}
+        inout integer;
+    }
     type component GeneralComp {}
 
-	function f(P p_par) runs on GeneralComp {
-		setverdict(pass);
-	}
+    function f(P p_par) runs on GeneralComp {
+        setverdict(pass);
+    }
 
     testcase TC_NegSem_210310_call_test_component_operation_006() runs on GeneralComp system GeneralComp {
         var GeneralComp v_ptc := GeneralComp.create;
         v_ptc.call(f(null));
-		setverdict(pass);
+        setverdict(pass);
     }
 
     control {

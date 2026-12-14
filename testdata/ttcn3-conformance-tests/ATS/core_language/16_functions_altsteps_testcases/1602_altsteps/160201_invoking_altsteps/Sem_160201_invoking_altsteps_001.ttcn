@@ -6,53 +6,51 @@
  ***************************************************/
 module Sem_160201_invoking_altsteps_001 {
 
-	type record MessageType {
-  	 integer  		field1,
-  	 charstring  	field2
-	}
+    type record MessageType {
+        integer field1,
+        charstring field2
+    }
 
     type port loopbackPort message {
-	  inout MessageType
-	}
+        inout MessageType
+    }
 
-	type component GeneralComp {
-	  port loopbackPort messagePort
-	}
+    type component GeneralComp {
+        port loopbackPort messagePort
+    }
 
+    altstep AltSet1() runs on GeneralComp {
 
+        [] messagePort.receive {
+            setverdict(pass);
+        }
 
-altstep AltSet1() runs on GeneralComp {
+    }
 
-     [] messagePort.receive {
-        setverdict(pass);
-     }
+    testcase TC_Sem_160201_invoking_altsteps_001 () runs on GeneralComp {
+        var MessageType v_testMessage;
+        timer t_timer;
+        v_testMessage := {
+            field1 := 1,
+            field2 := "test string"
+        }
 
-}
+        messagePort.send(v_testMessage);
+        t_timer.start( 1.0 );
 
-testcase TC_Sem_160201_invoking_altsteps_001 () runs on GeneralComp {
- var MessageType v_testMessage;
- timer t_timer;
- v_testMessage:=  {
-  field1 := 1,
-  field2 := "test string"
- }
+        alt {
+            [] AltSet1();
+            [] t_timer.timeout {
+                setverdict(pass);
+            }
+        }
 
- messagePort.send(v_testMessage);
- t_timer.start( 1.0 );
+    }
 
- alt {
-  [] AltSet1();
-  [] t_timer.timeout {
-        setverdict(pass);
-     }
- }
+    control{
 
-}
+        execute(TC_Sem_160201_invoking_altsteps_001());
 
-control{
-
-    execute(TC_Sem_160201_invoking_altsteps_001());
-
-}
+    }
 
 }

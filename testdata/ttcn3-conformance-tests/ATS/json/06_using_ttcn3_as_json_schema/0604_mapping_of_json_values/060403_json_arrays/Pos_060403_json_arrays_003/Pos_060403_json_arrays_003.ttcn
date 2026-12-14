@@ -12,7 +12,7 @@ module Pos_060403_json_arrays_003{
 
     import from JSON all;
 
-    template NumArray m_msg := { 15.1, 15.2, 15.3};     // JSON:Number array
+    template NumArray m_msg := { 15.1, 15.2, 15.3}; // JSON:Number array
 
     /**
      * @desc The timeout given in seconds after which the test case will be stopped.
@@ -52,7 +52,7 @@ module Pos_060403_json_arrays_003{
 
         alt {
             // compare the encoded message with the reference JSON file
-            []  p.check(receive(Raw:?) -> value v_rcv) {
+            [] p.check(receive(Raw:?) -> value v_rcv) {
                 log("JSON message: ", v_rcv);
                 if (matchFile(v_rcv, "Pos_060403_json_arrays_003.json", v_matchError)) {
                     alt {

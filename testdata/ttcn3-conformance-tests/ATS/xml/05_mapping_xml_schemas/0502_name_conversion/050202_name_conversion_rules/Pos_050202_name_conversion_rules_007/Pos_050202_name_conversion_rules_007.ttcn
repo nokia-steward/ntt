@@ -11,15 +11,13 @@
 // (converted to lower-case);
 module Pos_050202_name_conversion_rules_007 {
 
-   import from schema_Pos_050202_name_conversion_rules_007 language "XSD" all;
+    import from schema_Pos_050202_name_conversion_rules_007 language "XSD" all;
 
-   template MyType m_msg :=
-	{
-		abc := 1,
-		def := 2
-	};
-
-
+    template MyType m_msg :=
+    {
+        abc := 1,
+        def := 2
+    };
 
     /**
      * @desc The timeout given in seconds after which the test case will be stopped.
@@ -60,7 +58,7 @@ module Pos_050202_name_conversion_rules_007 {
 
         alt {
             // compare the encoded message with the reference XML file
-            []    p.check(receive(Raw:?) -> value v_rcv) {
+            [] p.check(receive(Raw:?) -> value v_rcv) {
                 log("XML message ", v_rcv);
                 if (matchFile(v_rcv, "Pos_050202_name_conversion_rules_007.xml", { "Pos_050202_name_conversion_rules_007.xsd" }, v_matchError)) {
                     alt {
@@ -85,6 +83,5 @@ module Pos_050202_name_conversion_rules_007 {
     control {
         execute(TC_Pos_050202_name_conversion_rules_007(), PX_TC_EXECUTION_TIMEOUT);
     }
-
 
 }

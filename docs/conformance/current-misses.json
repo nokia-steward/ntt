@@ -1,15 +1,15 @@
 {
- "summary": "ran 5177 files: 5129 matched, 6 skipped (99.19% match rate)",
- "source": "etsi.json",
- "miss_count": 48,
+ "summary": "ran 5180 files: 5131 matched, 6 skipped (99.17% match rate)",
+ "source": "r1.json",
+ "miss_count": 49,
  "outcomes": {
   "reject->pass": 21,
   "reject->none": 11,
   "->": 6,
   "pass->error": 3,
+  "pass->semantic-error": 3,
   "pass->fail": 2,
   "pass->parse-error": 2,
-  "pass->semantic-error": 2,
   "pass->none": 1
  },
  "chapters": [
@@ -35,11 +35,12 @@
   },
   {
    "chapter": "core_language/15_templates",
-   "misses": 7,
+   "misses": 8,
    "outcomes": {
     "pass->fail": 1,
     "reject->none": 3,
-    "reject->pass": 3
+    "reject->pass": 3,
+    "pass->semantic-error": 1
    }
   },
   {
@@ -388,6 +389,14 @@
    "outcome": "reject->pass",
    "relpath": "core_language/15_templates/1506_referencing_elements_of_templates_or_template_fields/150606_Referencing_map_elements/NegSem_150606_Referencing_map_elements_005.ttcn",
    "message": ""
+  },
+  {
+   "chapter": "core_language/15_templates",
+   "expected": "pass",
+   "actual": "semantic-error",
+   "outcome": "pass->semantic-error",
+   "relpath": "core_language/15_templates/1508_template_restrictions/150802_implicit_restrictions/Sem_150802_ImplicitRestrictions_029.ttcn",
+   "message": "\"v_proc\" is assigned an unrestricted template, which template(present) does not accept (ETSI 15.8 table 13)"
   },
   {
    "chapter": "core_language/16_functions_altsteps_testcases",

@@ -5,12 +5,11 @@
  ** @verdict  pass reject
  *****************************************************************/
 
- //Restriction a) Omit: referencing an element within a record of, set of or array field to which omit is assigned shall follow the rules specified in clause 6.2.3.
+//Restriction a) Omit: referencing an element within a record of, set of or array field to which omit is assigned shall follow the rules specified in clause 6.2.3.
 
- /*Clause 6.2.3: If the value of the element indicated by the index at the right-hand of an assignment is undefined (uninitialized), this
+/*Clause 6.2.3: If the value of the element indicated by the index at the right-hand of an assignment is undefined (uninitialized), this
 shall cause a semantic or runtime error. Referencing an identified element of an uninitialized or omitted record of or set
 of field or value on the right hand side of an assignment shall cause an error.*/
-
 
 module NegSem_150603_ReferencingRecordOfAndSetElements_011 {
 
@@ -20,11 +19,11 @@ module NegSem_150603_ReferencingRecordOfAndSetElements_011 {
 
     testcase TC_NegSem_150603_ReferencingRecordOfAndSetElements_011() runs on GeneralComp {
 
-	var template RoI m_one;
-	var template RoI m_two;
+        var template RoI m_one;
+        var template RoI m_two;
 
-        m_one := {1,-};		// {1,-}
-        m_two := {m_one[1],4};	// {-,4} error not allowed referencing
+        m_one := {1, -};        // {1,-}
+        m_two := {m_one[1], 4}; // {-,4} error not allowed referencing
 
         if (not isvalue(m_two)) {
             setverdict(pass);
@@ -35,7 +34,5 @@ module NegSem_150603_ReferencingRecordOfAndSetElements_011 {
     control{
         execute(TC_NegSem_150603_ReferencingRecordOfAndSetElements_011());
     }
-
-
 
 }

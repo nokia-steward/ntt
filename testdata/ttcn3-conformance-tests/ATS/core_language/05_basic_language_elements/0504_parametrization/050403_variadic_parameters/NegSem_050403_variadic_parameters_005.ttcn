@@ -3,16 +3,16 @@
 // @verdict  pass reject
 module NegSem_050403_variadic_parameters_005 {
 
-type component GeneralComp {}
+    type component GeneralComp {}
 
-testcase TC_NegSem_050403_variadic_parameters_005() runs on GeneralComp {
-	f(args := {1, 2, 3}...);
-}
+    testcase TC_NegSem_050403_variadic_parameters_005() runs on GeneralComp {
+        f(args := {1, 2, 3}...);
+    }
 
-function f(in integer args...) {}
+    function f(in integer args...) {}
 
-control {
-	execute(TC_NegSem_050403_variadic_parameters_005());
-}
+    control {
+        execute(TC_NegSem_050403_variadic_parameters_005());
+    }
 
 }

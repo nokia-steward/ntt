@@ -3,19 +3,19 @@
 // @verdict  pass accept, ttcn3verdict:pass
 module Sem_060506_return_values_008 {
 
-type component GeneralComp {}
+    type component GeneralComp {}
 
-function verifyType(inout template charstring cs) {
-	setpass(pass)
-}
+    function verifyType(inout template charstring cs) {
+        setpass(pass)
+    }
 
-testcase TC_Sem_060506_return_values_008() runs on GeneralComp {
-	var v := pattern "a*";
-	verifyType(v)
-}
+    testcase TC_Sem_060506_return_values_008() runs on GeneralComp {
+        var v := pattern "a*";
+        verifyType(v)
+    }
 
-control {
-	execute(TC_Sem_060506_return_values_008());
-}
+    control {
+        execute(TC_Sem_060506_return_values_008());
+    }
 
 }

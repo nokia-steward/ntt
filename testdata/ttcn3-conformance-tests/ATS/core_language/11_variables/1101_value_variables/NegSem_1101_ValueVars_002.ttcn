@@ -7,27 +7,27 @@
 
 module NegSem_1101_ValueVars_002 {
 
-type component GeneralComp {
-}
+    type component GeneralComp {
+    }
 
- type set IntegerSet {
-  integer a1 optional,
-  integer a2 optional,
-  integer a3 optional
- };
+    type set IntegerSet {
+        integer a1 optional,
+        integer a2 optional,
+        integer a3 optional
+    };
 
-testcase TC_NegSem_1101_ValueVars_002() runs on GeneralComp {
-	var IntegerSet v_set := {a1:=1,a2:=omit};
+    testcase TC_NegSem_1101_ValueVars_002() runs on GeneralComp {
+        var IntegerSet v_set := {a1 := 1, a2 := omit};
 
-	if ( v_set == {a1:=1,a2:=omit,a3:=3} ) {	//attempted use of partially initialized variable
-		setverdict(pass);
-	} else {
-		setverdict(fail);
-	}
-}
+        if ( v_set == {a1 := 1, a2 := omit, a3 := 3} ) { //attempted use of partially initialized variable
+            setverdict(pass);
+        } else {
+            setverdict(fail);
+        }
+    }
 
-control{
-    execute(TC_NegSem_1101_ValueVars_002());
-}
+    control{
+        execute(TC_NegSem_1101_ValueVars_002());
+    }
 
 }

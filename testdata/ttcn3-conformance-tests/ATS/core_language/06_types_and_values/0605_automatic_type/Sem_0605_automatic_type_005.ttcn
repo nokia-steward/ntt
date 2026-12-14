@@ -3,6 +3,6 @@
 // @verdict  pass accept
 module Sem_0605_automatic_type_005 {
 
-modulepar mpar := 1;
+    modulepar mpar := 1;
 
 }

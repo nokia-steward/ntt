@@ -13,9 +13,9 @@ module Sem_0602_TopLevel_011 {
 
     testcase TC_Sem_0602_TopLevel_011() runs on GeneralComp {
 
-        var MyArray v_myArray := {1,2,3};
+        var MyArray v_myArray := {1, 2, 3};
 
-        if (v_myArray == {1,2,3}) {
+        if (v_myArray == {1, 2, 3}) {
             setverdict(pass);
         }
         else {

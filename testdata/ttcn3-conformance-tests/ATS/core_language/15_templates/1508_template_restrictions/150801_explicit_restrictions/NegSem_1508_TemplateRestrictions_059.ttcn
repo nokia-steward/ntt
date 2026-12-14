@@ -10,7 +10,7 @@
 
 module NegSem_1508_TemplateRestrictions_059 {
 
-	type component GeneralComp { }
+    type component GeneralComp { }
 
     type record ExampleType {
         integer a,
@@ -26,7 +26,7 @@ module NegSem_1508_TemplateRestrictions_059 {
         a := 21
     }
 
-	testcase TC_NegSem_1508_TemplateRestrictions_059() runs on GeneralComp {
+    testcase TC_NegSem_1508_TemplateRestrictions_059() runs on GeneralComp {
         if (match({ 21, true }, m_modifiedTemplate)) {
             setverdict(pass);
         } else {

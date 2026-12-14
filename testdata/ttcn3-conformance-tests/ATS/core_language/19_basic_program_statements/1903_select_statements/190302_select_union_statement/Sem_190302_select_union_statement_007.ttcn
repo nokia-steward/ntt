@@ -11,7 +11,7 @@
 module Sem_190302_select_union_statement_007 {
 
     type component GeneralComp {
-	}
+    }
 
     type union U {
         integer intOption,
@@ -21,7 +21,7 @@ module Sem_190302_select_union_statement_007 {
 
     testcase TC_Sem_190302_select_union_statement_007() runs on GeneralComp {
 
-        select union (var U v_un := { strOption := "abc" }; v_un) {  // use of init statement
+        select union (var U v_un := { strOption := "abc" }; v_un) { // use of init statement
             case (intOption) {
                 setverdict(fail);
             } case (strOption) {
@@ -30,10 +30,9 @@ module Sem_190302_select_union_statement_007 {
                 setverdict(fail);
             }
         }
-	}
+    }
 
-	control {
-		execute(TC_Sem_190302_select_union_statement_007());
-	}
+    control {
+        execute(TC_Sem_190302_select_union_statement_007());
+    }
 }
-

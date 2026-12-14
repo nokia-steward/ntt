@@ -12,23 +12,22 @@
  */
 module NegSem_150802_ImplicitRestrictions_026 {
 
-type component GeneralComp { }
+    type component GeneralComp { }
 
-type record of integer RecordOfInt;
+    type record of integer RecordOfInt;
 
-testcase TC_NegSem_150802_ImplicitRestrictions_026() runs on GeneralComp {
+    testcase TC_NegSem_150802_ImplicitRestrictions_026() runs on GeneralComp {
 
-	template RecordOfInt m_example := {1, 2, 3};
+        template RecordOfInt m_example := {1, 2, 3};
 
-	var template (omit) integer  v_omit := m_example[2]; // Not allowed
+        var template (omit) integer v_omit := m_example[2]; // Not allowed
 
-	setverdict(fail);
+        setverdict(fail);
 
-}
+    }
 
-control{
-	execute(TC_NegSem_150802_ImplicitRestrictions_026());
-}
-
+    control{
+        execute(TC_NegSem_150802_ImplicitRestrictions_026());
+    }
 
 }

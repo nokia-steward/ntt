@@ -9,19 +9,17 @@ module Sem_160102_predefined_functions_025 {
     type component GeneralComp {
     }
 
-
     testcase TC_Sem_160102_predefined_functions_025 () runs on GeneralComp {
-        var charstring v_example:="example text string";
+        var charstring v_example := "example text string";
         var charstring v_i;
 
-        v_i:=regexp(v_example,universal charstring: "?+(text)?+",0);	//works according to resolution of CR 6424
-		if(v_i=="text") {
-			setverdict(pass);
-		} else {
-			setverdict(fail, "Unexpected matching result");
-		}
+        v_i := regexp(v_example, universal charstring: "?+(text)?+", 0); //works according to resolution of CR 6424
+        if(v_i=="text") {
+            setverdict(pass);
+        } else {
+            setverdict(fail, "Unexpected matching result");
+        }
     }
-
 
     control{
 

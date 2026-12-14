@@ -1,6 +1,7 @@
 /*****************************************************************
  ** @author   TTF T056
  ** @version  0.0.1
+ ** @status   unvalidated ai-generated
  ** @purpose  1:20.4, Verify parallel activities across upper and lower interfaces where branches switch ports mid-branch and share a lower-interface port (Open Session Slide 22).
  ** @verdict  pass accept, ttcn3verdict:pass
  *****************************************************************/

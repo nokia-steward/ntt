@@ -11,29 +11,29 @@
  */
 
 module Sem_050202_Uniqueness_005 {
-	type component GeneralComp {
-	}
+    type component GeneralComp {
+    }
 
-	type enumerated MyFirstEnumType {MyInt,MySecondEnumValue};
+    type enumerated MyFirstEnumType {MyInt, MySecondEnumValue};
 
     type record MyRec {
-     integer Myint
+        integer Myint
     }
 
     testcase TC_Sem_050202_Uniqueness_005() runs on GeneralComp {
 
-        var MyFirstEnumType v_enum :=  MySecondEnumValue;
+        var MyFirstEnumType v_enum := MySecondEnumValue;
         var MyRec v_rec;
 
         v_rec.Myint := 1;
 
-        if (match(v_enum,MySecondEnumValue) and match(v_rec.Myint,1)) {
-			setverdict(pass);
-		} else {
-		    setverdict(fail);
-		}
-	}
-	control {
-		execute(TC_Sem_050202_Uniqueness_005());
-	}
+        if (match(v_enum, MySecondEnumValue) and match(v_rec.Myint, 1)) {
+            setverdict(pass);
+        } else {
+            setverdict(fail);
+        }
+    }
+    control {
+        execute(TC_Sem_050202_Uniqueness_005());
+    }
 }

@@ -3,16 +3,16 @@
 // @verdict  pass accept
 module Sem_080201_ModulParameters_004 {
 
-modulepar record of charstring IDs := {1, 2, 3};
+    modulepar record of charstring IDs := {1, 2, 3};
 
-type component GeneralComp {}
+    type component GeneralComp {}
 
-testcase TC_Sem_080201_ModulParameters_004() runs on GeneralComp {
-	setverdict(pass);
-}
+    testcase TC_Sem_080201_ModulParameters_004() runs on GeneralComp {
+        setverdict(pass);
+    }
 
-control {
-	execute(TC_Sem_080201_ModulParameters_004());
-}
+    control {
+        execute(TC_Sem_080201_ModulParameters_004());
+    }
 
 }

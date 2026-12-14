@@ -25,7 +25,7 @@ module Sem_1508_TemplateRestrictions_019 {
 
     testcase TC_Sem_1508_TemplateRestrictions_019() runs on GeneralComp {
         if (match(valueof(m_modifiedTemplate.a), 22) and
-            match(valueof(m_modifiedTemplate.b), true)
+                match(valueof(m_modifiedTemplate.b), true)
         ) {
             setverdict(pass);
         } else {
@@ -36,6 +36,5 @@ module Sem_1508_TemplateRestrictions_019 {
     control{
         execute(TC_Sem_1508_TemplateRestrictions_019());
     }
-
 
 }

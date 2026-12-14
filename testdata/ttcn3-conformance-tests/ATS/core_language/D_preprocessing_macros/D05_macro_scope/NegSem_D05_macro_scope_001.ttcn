@@ -9,19 +9,18 @@
 module NegSem_D05_macro_scope_001 {
 
     type component GeneralComp {
-		var charstring variable1:=__SCOPE__; //variable1=="GeneralComp"
+        var charstring variable1 := __SCOPE__; //variable1=="GeneralComp"
     }
 
-	type record MyRecord {
-		charstring variable0 ("1","2",__SCOPE__) // variable0=="MyRecord"
-	}
+    type record MyRecord {
+        charstring variable0 ("1", "2", __SCOPE__) // variable0=="MyRecord"
+    }
 
     testcase TC_NegSem_D05_macro_scope_001() runs on GeneralComp system GeneralComp {
 
-		template MyRecord Mytemplate:={
-			variable0:="__SCOPE__"  //Causes an error as __SCOPE__ is replaced with Mytemplate
-		}
-
+        template MyRecord Mytemplate := {
+            variable0 := "__SCOPE__" //Causes an error as __SCOPE__ is replaced with Mytemplate
+        }
 
     }
 

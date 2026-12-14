@@ -17,7 +17,7 @@ module NegSem_0503_Ordering_003 {
         var integer v_function_2 := 0; // declaration has to go before other statements
     }
 
-    testcase TC_NegSem_0503_Ordering_003() runs on GeneralComp  {
+    testcase TC_NegSem_0503_Ordering_003() runs on GeneralComp {
         if(true) {
             var integer v_statement := 0;
             if (v_statement == 0) {

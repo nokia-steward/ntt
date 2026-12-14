@@ -24,10 +24,10 @@ module Sem_B010302_any_number_of_elements_or_none_005 {
         TMap b optional
     }
 
-	type component GeneralComp {
-	}
+    type component GeneralComp {
+    }
 
-	testcase TC_Sem_B010302_any_number_of_elements_or_none_005() runs on GeneralComp {
+    testcase TC_Sem_B010302_any_number_of_elements_or_none_005() runs on GeneralComp {
         var template TRec v_template := {
             a := ?,
             b := {
@@ -63,13 +63,13 @@ module Sem_B010302_any_number_of_elements_or_none_005 {
         };
         if (match(v_val, v_template)) {
             setverdict(pass);
-         } else {
-             setverdict(fail);
-         }
-	}
+        } else {
+            setverdict(fail);
+        }
+    }
 
-	control{
-	    execute(TC_Sem_B010302_any_number_of_elements_or_none_005());
-	}
+    control{
+        execute(TC_Sem_B010302_any_number_of_elements_or_none_005());
+    }
 
 }

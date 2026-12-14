@@ -12,13 +12,13 @@
 // dimensions) of the array.
 
 module NegSem_220203_TriggerOperation_020 {
-	type port P message {
-		inout integer;
-	}
+    type port P message {
+        inout integer;
+    }
 
     type component GeneralComp {
-		port P p[3][2][3];
-	}
+        port P p[3][2][3];
+    }
 
     testcase TC_NegSem_220203_TriggerOperation_020() runs on GeneralComp {
         var integer v_indices[2];

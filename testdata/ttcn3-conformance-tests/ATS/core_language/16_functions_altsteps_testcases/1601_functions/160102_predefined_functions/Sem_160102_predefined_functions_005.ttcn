@@ -22,17 +22,17 @@ module Sem_160102_predefined_functions_005 {
 
     testcase TC_Sem_160102_predefined_functions_005 () runs on GeneralComp {
         var MyRecord v_record1 := {
-				field1 := {},
-				field2 := 2,
-				field3 := 3,
-				field4 := omit
-			};
+            field1 := {},
+            field2 := 2,
+            field3 := 3,
+            field4 := omit
+        };
         var bitstring v_encoded;
         var MyRecord v_decoded;
 
-        v_encoded:=encvalue(v_record1);
-        if( match(decvalue(v_encoded,v_decoded), 0) and
-            match(v_record1,v_decoded)
+        v_encoded := encvalue(v_record1);
+        if( match(decvalue(v_encoded, v_decoded), 0) and
+                match(v_record1, v_decoded)
         ) {
             setverdict(pass);
         }

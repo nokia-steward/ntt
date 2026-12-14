@@ -12,43 +12,43 @@
 
 module Sem_200500_general_001 {
 
-	type port P message {
-		inout integer;
-	}
+    type port P message {
+        inout integer;
+    }
 
-	type component GeneralComp {
-		port P p;
-	}
+    type component GeneralComp {
+        port P p;
+    }
 
-	altstep a() runs on GeneralComp {
-		[] p.receive(integer:?) {
-			log ("in altstep a");
+    altstep a() runs on GeneralComp {
+        [] p.receive(integer:?) {
+            log ("in altstep a");
             setverdict(pass);
-		}
-	}
+        }
+    }
 
     altstep b() runs on GeneralComp {
-		[] p.receive(integer:?) {
+        [] p.receive(integer:?) {
             log ("in altstep b");
-			setverdict(fail);
-		}
-	}
+            setverdict(fail);
+        }
+    }
 
-	testcase TC_Sem_200500_general_001() runs on GeneralComp system GeneralComp {
-		connect(self:p, self:p);
+    testcase TC_Sem_200500_general_001() runs on GeneralComp system GeneralComp {
+        connect(self:p, self:p);
         var default v_default := activate(b());
         activate(a());
-		p.send(integer:5);
+        p.send(integer:5);
         deactivate(v_default);
         activate(v_default);
-		alt {
-			[] p.receive(integer:0) { // not expected: leads to default invocation
-				setverdict(fail);
-			}
-		}
-	}
+        alt {
+            [] p.receive(integer:0) { // not expected: leads to default invocation
+                setverdict(fail);
+            }
+        }
+    }
 
-	control{
-		execute(TC_Sem_200500_general_001());
-	}
+    control{
+        execute(TC_Sem_200500_general_001());
+    }
 }

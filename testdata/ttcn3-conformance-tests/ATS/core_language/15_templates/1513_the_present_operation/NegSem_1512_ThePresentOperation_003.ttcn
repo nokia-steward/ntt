@@ -13,23 +13,23 @@
 
 module NegSem_1512_ThePresentOperation_003 {
 
-	type component GeneralComp {}
+    type component GeneralComp {}
 
-	type record ExampleType {
-		integer a,
-		boolean b optional
-	}
+    type record ExampleType {
+        integer a,
+        boolean b optional
+    }
 
-	testcase TC_NegSem_1512_ThePresentOperation_003()	runs on GeneralComp {
+    testcase TC_NegSem_1512_ThePresentOperation_003() runs on GeneralComp {
 
-		var template ExampleType m_originalAny := *;
+        var template ExampleType m_originalAny := *;
 
-		template(present) ExampleType m_targetAny := present(m_originalAny); // causes error
+        template(present) ExampleType m_targetAny := present(m_originalAny); // causes error
 
-		setverdict(pass);
-	}
+        setverdict(pass);
+    }
 
-	control {
-		execute(TC_NegSem_1512_ThePresentOperation_003());
-	};
+    control {
+        execute(TC_NegSem_1512_ThePresentOperation_003());
+    };
 }

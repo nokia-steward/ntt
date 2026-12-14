@@ -6,23 +6,22 @@
  ***************************************************/
 module NegSem_1904_for_statement_001 {
 
-type component GeneralComp {
-}
+    type component GeneralComp {
+    }
 
-testcase TC_NegSem_1904_for_statement_001 () runs on GeneralComp{
+    testcase TC_NegSem_1904_for_statement_001 () runs on GeneralComp{
 
- for(var integer v_i:=1; v_i<10; v_i:= j+1) {
- }
+        for(var integer v_i := 1; v_i<10; v_i := j+1) {
+        }
 
-  if(v_i==10) { setverdict(pass); }		//v_i is not accessible from outside the loop
+        if(v_i==10) { setverdict(pass); } //v_i is not accessible from outside the loop
 
-}
+    }
 
+    control{
 
-control{
+        execute(TC_NegSem_1904_for_statement_001());
 
-    execute(TC_NegSem_1904_for_statement_001());
-
-}
+    }
 
 }

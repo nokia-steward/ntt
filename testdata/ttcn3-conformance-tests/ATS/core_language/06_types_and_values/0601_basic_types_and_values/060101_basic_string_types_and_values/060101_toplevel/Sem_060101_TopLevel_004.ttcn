@@ -12,18 +12,18 @@ module Sem_060101_TopLevel_004 {
     type component GeneralComp {}
 
     testcase TC_Sem_611_TopLevel_004() runs on GeneralComp {
-    	if (c_s1 == "abcdef"){
-    		setverdict(pass);
-    	}
-    	else {
-    		setverdict(fail);
-    	}
-    	if (lengthof(c_s2) == 7){
-    		setverdict(pass);
-    	}
-    	else {
-    		setverdict(fail);
-    	}
+        if (c_s1 == "abcdef"){
+            setverdict(pass);
+        }
+        else {
+            setverdict(fail);
+        }
+        if (lengthof(c_s2) == 7){
+            setverdict(pass);
+        }
+        else {
+            setverdict(fail);
+        }
     }
 
     control{

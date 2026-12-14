@@ -3,21 +3,21 @@
 // @verdict  pass accept, ttcn3verdict:error
 module NegSem_160106_the_not_implemented_function_004 {
 
-type component GeneralComp {}
+    type component GeneralComp {}
 
-function isNeg(in integer i := ???) return boolean {
-	return i < 0;
-}
+    function isNeg(in integer i := ???) return boolean {
+        return i < 0;
+    }
 
-testcase TC_NegSem_160106_the_not_implemented_function_004() runs on GeneralComp {
-	// Will have error verdict, because default parameter of isNeg contains ???.
-	if (isNeg()) {
-		setverdict(pass);
-	}
-}
+    testcase TC_NegSem_160106_the_not_implemented_function_004() runs on GeneralComp {
+        // Will have error verdict, because default parameter of isNeg contains ???.
+        if (isNeg()) {
+            setverdict(pass);
+        }
+    }
 
-control {
-	execute(TC_NegSem_160106_the_not_implemented_function_004());
-}
+    control {
+        execute(TC_NegSem_160106_the_not_implemented_function_004());
+    }
 
 }

@@ -3,16 +3,16 @@
 // @verdict  pass accept
 module Sem_10_nested_types_001 {
 
-const record of integer c := { 1, 2, 3 };
+    const record of integer c := { 1, 2, 3 };
 
-type component GeneralComp {}
+    type component GeneralComp {}
 
-testcase TC_Sem_10_nested_types_001() runs on GeneralComp {
-	setverdict(pass);
-}
+    testcase TC_Sem_10_nested_types_001() runs on GeneralComp {
+        setverdict(pass);
+    }
 
-control {
-	execute(TC_Sem_10_nested_types_001());
-}
+    control {
+        execute(TC_Sem_10_nested_types_001());
+    }
 
 }

@@ -7,12 +7,11 @@
 
 module NegSem_1508_TemplateRestrictions_021 {
 
-type record ExampleType {
-	integer a,
-	charstring b
-}
+    type record ExampleType {
+        integer a,
+        charstring b
+    }
 
-template(value) ExampleType exampleOmitAny := {2, ?};
-
+    template(value) ExampleType exampleOmitAny := {2, ?};
 
 }

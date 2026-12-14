@@ -13,8 +13,8 @@ module Sem_160102_predefined_functions_062 {
     type record of integer MyRecofInt;
 
     testcase TC_Sem_160102_predefined_functions_062() runs on GeneralComp {
-        var template MyRecofInt v_1 := {1,2,3,4,5}; // specific value of integer type
-        var template bitstring enc := decmatch v_1;    //encoded template
+        var template MyRecofInt v_1 := {1, 2, 3, 4, 5}; // specific value of integer type
+        var template bitstring enc := decmatch v_1;     //encoded template
 
         if (match(istemplatekind(enc, "decmatch"), true)) {
             setverdict(pass, "decmatch: ", istemplatekind(enc, "decmatch"));

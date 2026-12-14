@@ -15,7 +15,7 @@
 module Sem_050402_actual_parameters_072 {
 
     type component GeneralComp {
-	}
+    }
 
     modulepar integer PX_VAL := 2;
 
@@ -27,9 +27,9 @@ module Sem_050402_actual_parameters_072 {
         } else {
             setverdict(fail);
         }
-	}
+    }
 
-	control {
-		execute(TC_Sem_050402_actual_parameters_072());
-	}
+    control {
+        execute(TC_Sem_050402_actual_parameters_072());
+    }
 }

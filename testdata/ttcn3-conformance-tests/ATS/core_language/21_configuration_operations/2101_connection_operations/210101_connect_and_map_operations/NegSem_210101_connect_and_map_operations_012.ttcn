@@ -13,13 +13,13 @@
 
 module NegSem_210101_connect_and_map_operations_012 {
 
-	type port P message {
-		inout integer;
-	}
+    type port P message {
+        inout integer;
+    }
 
-	type component GeneralComp {
-		port P p;
-	}
+    type component GeneralComp {
+        port P p;
+    }
 
     type component GeneralCompEx extends GeneralComp {
         port P p2;
@@ -27,16 +27,16 @@ module NegSem_210101_connect_and_map_operations_012 {
 
     function f_map() runs on GeneralCompEx mtc GeneralComp system GeneralComp {
         map(mtc:p2, system:p); // although the actual instance of MTC contains the p2 port,
-          // it cannot be referenced as the mtc clause of the f_connect function contains
-          // the GeneralComp type and not GeneralCompEx
+        // it cannot be referenced as the mtc clause of the f_connect function contains
+        // the GeneralComp type and not GeneralCompEx
     }
 
-	testcase TC_NegSem_210101_connect_and_map_operations_012() runs on GeneralCompEx system GeneralComp {
-		f_map();
-		setverdict(pass);
-	}
+    testcase TC_NegSem_210101_connect_and_map_operations_012() runs on GeneralCompEx system GeneralComp {
+        f_map();
+        setverdict(pass);
+    }
 
-	control{
-	    execute(TC_NegSem_210101_connect_and_map_operations_012());
-	}
+    control{
+        execute(TC_NegSem_210101_connect_and_map_operations_012());
+    }
 }

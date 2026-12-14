@@ -32,9 +32,9 @@ module Sem_050402_actual_parameters_123 {
         a_test(v_val.field1); // tested parameter passing
         if (match({ field1 := 5 }, v_val)) { setverdict(pass); }
         else { setverdict(fail); }
-	}
+    }
 
-	control {
-		execute(TC_Sem_050402_actual_parameters_123());
-	}
+    control {
+        execute(TC_Sem_050402_actual_parameters_123());
+    }
 }

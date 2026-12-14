@@ -18,35 +18,33 @@ module NegSem_060305_compatibility_of_anytype_types_001 {
 
     type integer I (0..9);
     type charstring C;
-    type anytype Btype ({float:=?},{integer:=?});
+    type anytype Btype ({float := ?}, {integer := ?});
 
     type component GeneralComp {
+    }
+
+    testcase TC_NegSem_060305_compatibility_of_anytype_types_001() runs on GeneralComp {
+
+        var NegSem_060305_compatibility_of_anytype_types_001_importB.Atype v_aa;
+        var Atype v_baI := { NegSem_060305_compatibility_of_anytype_types_001_importC.I := 1 };
+
+        v_aa := v_baI; // incorrect
+        setverdict(pass);
+    }
+
+    control {
+        execute(TC_NegSem_060305_compatibility_of_anytype_types_001());
+    }
+
 }
 
-
-testcase TC_NegSem_060305_compatibility_of_anytype_types_001() runs on GeneralComp {
-
-    var NegSem_060305_compatibility_of_anytype_types_001_importB.Atype v_aa;
-    var Atype v_baI := { NegSem_060305_compatibility_of_anytype_types_001_importC.I := 1 };
-
-    v_aa := v_baI;        // incorrect
-	      setverdict(pass);
+module NegSem_060305_compatibility_of_anytype_types_001_importB {
+    type integer I (0..2);
+    type anytype Atype ({I := ?}, {integer := ?}, {float := ?});
 }
 
-control {
-    execute(TC_NegSem_060305_compatibility_of_anytype_types_001());
+module NegSem_060305_compatibility_of_anytype_types_001_importC {
+    type integer I (0..2);
+    type float F;
+    type anytype Atype ({I := ?}, {F := ?}, {integer := ?});
 }
-
-}
-
-
-module NegSem_060305_compatibility_of_anytype_types_001_importB  {
-		type integer I (0..2);
-		type anytype Atype ({I:=?},{integer:=?},{float:=?});
-}
-
-module NegSem_060305_compatibility_of_anytype_types_001_importC  {
-	    type integer I (0..2);
-		type float F;
-		type anytype Atype ({I:=?},{F:=?},{integer:=?});
-	}

@@ -6,22 +6,20 @@
  ***************************************************/
 module NegSem_160102_predefined_functions_007 {
 
-type component GeneralComp {
-}
+    type component GeneralComp {
+    }
 
+    testcase TC_NegSem_160102_predefined_functions_007 () runs on GeneralComp {
+        var integer v_i;
 
-testcase TC_NegSem_160102_predefined_functions_007 () runs on GeneralComp {
-	var integer v_i;
+        v_i := lengthof('1'B length(3)); //undetermined string length
+        setverdict(pass);
+    }
 
- 	v_i:=lengthof('1'B length(3));		//undetermined string length
-  	setverdict(pass);
-}
+    control{
 
+        execute(TC_NegSem_160102_predefined_functions_007());
 
-control{
-
-    execute(TC_NegSem_160102_predefined_functions_007());
-
-}
+    }
 
 }

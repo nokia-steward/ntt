@@ -7,35 +7,35 @@
 
 module Sem_08020303_ImportingGroups_002 {
 
-import from Sem_08020303_ImportingGroups_002_import {
-	group CONST_GROUP except {
-		const c_myconst;
-	};
-	const all;
-	group CONST_INNER_GROUP except {
-		const c_myconst;
-	};
-}
+    import from Sem_08020303_ImportingGroups_002_import {
+        group CONST_GROUP except {
+            const c_myconst;
+        };
+        const all;
+        group CONST_INNER_GROUP except {
+            const c_myconst;
+        };
+    }
 
-type component GeneralComp {}
+    type component GeneralComp {}
 
-testcase TC_Sem_08020303_ImportingGroups_002() runs on GeneralComp {
-	if (c_myconst == 43532) { // c_myconst shall be imported from const all;, the exception must not removed it from the imports.
-		setverdict(pass);
-	} else {
-		setverdict(fail);
-	}
-}
+    testcase TC_Sem_08020303_ImportingGroups_002() runs on GeneralComp {
+        if (c_myconst == 43532) { // c_myconst shall be imported from const all;, the exception must not removed it from the imports.
+            setverdict(pass);
+        } else {
+            setverdict(fail);
+        }
+    }
 
-control{
-    execute(TC_Sem_08020303_ImportingGroups_002());
-}
+    control{
+        execute(TC_Sem_08020303_ImportingGroups_002());
+    }
 }
 
 module Sem_08020303_ImportingGroups_002_import {
-	group CONST_GROUP {
-		group CONST_INNER_GROUP {
-			const integer c_myconst := 43532;
-		}
-	}
+    group CONST_GROUP {
+        group CONST_INNER_GROUP {
+            const integer c_myconst := 43532;
+        }
+    }
 }

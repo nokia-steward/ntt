@@ -5,14 +5,13 @@
  ** @verdict  pass accept, noexecution
  *****************************************************************/
 
-
 module Syn_080202_GroupOfDefinitions_001 {
-	group TYPEDEF_GROUP {
-		group RECORDS_GROUP {
-			public type record MyRecord1 {
-				integer      field1,
-				charstring   field2
-			}
-		}
-	}
+    group TYPEDEF_GROUP {
+        group RECORDS_GROUP {
+            public type record MyRecord1 {
+                integer field1,
+                charstring field2
+            }
+        }
+    }
 }

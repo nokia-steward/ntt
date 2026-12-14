@@ -6,11 +6,9 @@
  ***************************************************/
 module Pos_A_ttcn3_module_xsd_011 {
 
-	import from XSD all;
+    import from XSD all;
 
-	template ENTITY m_msg := "MyEntity";
-
-
+    template ENTITY m_msg := "MyEntity";
 
     /**
      * @desc The timeout given in seconds after which the test case will be stopped.

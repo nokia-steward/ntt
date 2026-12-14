@@ -3,8 +3,8 @@
 // @verdict  pass accept
 module Sem_0605_automatic_type_004 {
 
-function f() {
-	var @fuzzy x := 1;
-}
+    function f() {
+        var @fuzzy x := 1;
+    }
 
 }

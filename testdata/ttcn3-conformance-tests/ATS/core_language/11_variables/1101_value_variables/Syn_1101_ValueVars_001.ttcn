@@ -10,19 +10,19 @@ module Syn_1101_ValueVars_001 {
     }
 
     altstep a_Syn_1101_ValueVars_001() runs on GeneralComp {
-      var integer v_j := 12;
-      [] any timer.timeout {
-          var integer v_k := 13;
-      }
+        var integer v_j := 12;
+        [] any timer.timeout {
+            var integer v_k := 13;
+        }
     }
 
-	function f_Syn_1101_ValueVars_001() runs on GeneralComp {
-  		var integer v_i := 2;
-	}
+    function f_Syn_1101_ValueVars_001() runs on GeneralComp {
+        var integer v_i := 2;
+    }
 
-	testcase TC_Syn_1101_ValueVars_001() runs on GeneralComp {
-  		var integer v_i := 3;
-	}
+    testcase TC_Syn_1101_ValueVars_001() runs on GeneralComp {
+        var integer v_i := 3;
+    }
 
     control {
         var integer v_i := 1;

@@ -7,12 +7,12 @@
 
 module Syn_15_TopLevel_001 {
 
-type record MyRecord {
-	charstring field1
-}
+    type record MyRecord {
+        charstring field1
+    }
 
-template MyRecord m_myTemplate := {
-	field1 := "Hello World!"
-}
+    template MyRecord m_myTemplate := {
+        field1 := "Hello World!"
+    }
 
 }

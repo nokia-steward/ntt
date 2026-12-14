@@ -36,9 +36,9 @@ module Sem_220303_ReplyOperation_003 {
         v_ptc.start(f_server());
         p.call(S:{}, nowait);
         alt {
-			[] p.getreply {}
-			[] v_ptc.done {}
-		}
+            [] p.getreply {}
+            [] v_ptc.done {}
+        }
         setverdict(pass);
     }
 

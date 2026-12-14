@@ -12,15 +12,15 @@
 module NegSem_050402_actual_parameters_051 {
 
     type component GeneralComp {
-	}
+    }
 
     testcase TC_NegSem_050402_actual_parameters_051(inout integer p_val) runs on GeneralComp {
         if (p_val == 2) { setverdict(pass); }
         else { setverdict(fail); }
-	}
+    }
 
-	control {
+    control {
         var template integer vm_msg := 2;
-		execute(TC_NegSem_050402_actual_parameters_051(vm_msg)); // tested parameter passing
-	}
+        execute(TC_NegSem_050402_actual_parameters_051(vm_msg)); // tested parameter passing
+    }
 }

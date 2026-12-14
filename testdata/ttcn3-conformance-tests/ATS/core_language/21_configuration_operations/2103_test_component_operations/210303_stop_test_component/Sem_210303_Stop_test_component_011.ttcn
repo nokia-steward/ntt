@@ -19,16 +19,16 @@ module Sem_210303_Stop_test_component_011 {
         port P p;
     }
 
-	function f() runs on GeneralComp {
+    function f() runs on GeneralComp {
         p.receive(integer:?); // infinite blocking
-	}
+    }
 
     testcase TC_Sem_210303_Stop_test_component_011() runs on GeneralComp system GeneralComp {
         var GeneralComp ptc1 := GeneralComp.create, ptc2 := GeneralComp.create;
-		ptc1.start(f());
+        ptc1.start(f());
         ptc2.start(f());
         all component.stop;
-		interleave {
+        interleave {
             [] ptc1.done {}
             [] ptc2.done {}
         }

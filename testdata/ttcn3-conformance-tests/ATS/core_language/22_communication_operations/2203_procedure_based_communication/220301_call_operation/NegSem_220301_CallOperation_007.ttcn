@@ -13,7 +13,7 @@
 module NegSem_220301_CallOperation_007 {
 
     signature S1() noblock;
-	signature S2() noblock;
+    signature S2() noblock;
 
     type port P procedure {
         inout S1;

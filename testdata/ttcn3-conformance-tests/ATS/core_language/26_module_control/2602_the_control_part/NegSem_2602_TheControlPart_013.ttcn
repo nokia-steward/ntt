@@ -20,14 +20,14 @@ module NegSem_2602_TheControlPart_013 {
     }
 
     function f_createComp() return MTCComp {
-        return  MTCComp.create;
+        return MTCComp.create;
     }
 
     control {
-        var MTCComp v_firstComp := f_createComp(); // assume create was accepted
+        var MTCComp v_firstComp := f_createComp();  // assume create was accepted
         var PTCComp v_secondComp := f_createComp(); // assume create was accepted
 
-        map(v_firstComp:p,v_firstComp:p);
+        map(v_firstComp:p, v_firstComp:p);
 
     }
 

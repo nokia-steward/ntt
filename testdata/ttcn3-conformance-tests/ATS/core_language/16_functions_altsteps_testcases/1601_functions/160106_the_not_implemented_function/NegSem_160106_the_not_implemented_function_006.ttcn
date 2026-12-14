@@ -3,15 +3,15 @@
 // @verdict  pass reject
 module NegSem_160106_the_not_implemented_function_006 {
 
-type component GeneralComp {}
+    type component GeneralComp {}
 
-testcase TC_NegSem_160106_the_not_implemented_function_006() runs on GeneralComp {
-	var integer i := 5;
-	???(i);
-}
+    testcase TC_NegSem_160106_the_not_implemented_function_006() runs on GeneralComp {
+        var integer i := 5;
+        ???(i);
+    }
 
-control {
-	execute(TC_NegSem_160106_the_not_implemented_function_006());
-}
+    control {
+        execute(TC_NegSem_160106_the_not_implemented_function_006());
+    }
 
 }

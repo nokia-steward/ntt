@@ -31,9 +31,9 @@ module Sem_150606_Referencing_map_elements_001 {
 
         if (valueof(v_msg) == { a := 1, b := { ["surname"] := "Doe" }}) {
             setverdict(pass);
-         } else {
-             setverdict(fail);
-         }
+        } else {
+            setverdict(fail);
+        }
     }
 
     control{

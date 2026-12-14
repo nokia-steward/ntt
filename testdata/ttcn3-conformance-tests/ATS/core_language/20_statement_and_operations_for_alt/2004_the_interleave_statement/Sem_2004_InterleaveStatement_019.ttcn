@@ -1,6 +1,7 @@
 /*****************************************************************
  ** @author   TTF T056
  ** @version  0.0.1
+ ** @status   unvalidated ai-generated
  ** @purpose  1:20.4, Verify that a nested interleave statement inside an interleave branch interleaves with outer branches and completes before following statements in its branch.
  ** @verdict  pass accept, ttcn3verdict:pass
  *****************************************************************/

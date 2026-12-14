@@ -11,7 +11,7 @@
 module NegSem_050402_actual_parameters_164 {
 
     type component GeneralComp {
-	}
+    }
 
     type record R1 {
         integer field1,
@@ -26,9 +26,9 @@ module NegSem_050402_actual_parameters_164 {
     testcase TC_NegSem_050402_actual_parameters_164() runs on GeneralComp {
         var template(value) R1 v_rec := { 1, 2 };
         f_test(v_rec);
-	}
+    }
 
-	control {
-		execute(TC_NegSem_050402_actual_parameters_164());
-	}
+    control {
+        execute(TC_NegSem_050402_actual_parameters_164());
+    }
 }

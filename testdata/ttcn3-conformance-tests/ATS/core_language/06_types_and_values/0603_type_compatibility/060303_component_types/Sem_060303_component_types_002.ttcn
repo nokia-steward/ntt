@@ -10,24 +10,24 @@ module Sem_060303_component_types_002 {
     type integer ConstrainedInteger(0..10);
 
     type component TestCaseComp {
-        const integer c_integer:=2;
-        const ConstrainedInteger c_constrained:=2;
+        const integer c_integer := 2;
+        const ConstrainedInteger c_constrained := 2;
     }
 
     type component FunctionComp {
-        const integer c_integer:=2;
+        const integer c_integer := 2;
     }
 
     function f_testFunction(integer p_arg) runs on FunctionComp return integer {
 
         var integer v_result;
-        v_result:=p_arg*c_integer;
+        v_result := p_arg*c_integer;
         return v_result;
     }
 
     testcase TC_Sem_060303_component_types_002() runs on TestCaseComp {
 
-        var integer v_int:=2;
+        var integer v_int := 2;
 
         if ( f_testFunction(v_int)==4 ) {
             setverdict(pass);

@@ -13,28 +13,26 @@
 
 module NegSem_160102_predefined_functions_038 {
 
-type component GeneralComp {
-}
+    type component GeneralComp {
+    }
 
-type integer MyArrayType1[3];
-type record of integer MyRecof;
+    type integer MyArrayType1[3];
+    type record of integer MyRecof;
 
-testcase TC_NegSem_160102_predefined_functions_038 () runs on GeneralComp {
+    testcase TC_NegSem_160102_predefined_functions_038 () runs on GeneralComp {
 
+        var template MyArrayType1 MyArray := { 7, 8, * };
 
-    var template MyArrayType1 MyArray :={ 7, 8, * };
+        var template MyRecof v_i;
 
-    var template MyRecof v_i;
+        v_i := substr(MyArray, 1, 2); //error: contains a matching mechanism *
 
- 	v_i:=substr(MyArray,1,2);		//error: contains a matching mechanism *
+    }
 
-}
+    control{
 
+        execute(TC_NegSem_160102_predefined_functions_038());
 
-control{
-
-    execute(TC_NegSem_160102_predefined_functions_038());
-
-}
+    }
 
 }

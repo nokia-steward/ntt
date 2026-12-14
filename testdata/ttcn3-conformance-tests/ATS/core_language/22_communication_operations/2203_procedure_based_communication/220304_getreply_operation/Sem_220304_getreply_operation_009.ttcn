@@ -14,15 +14,15 @@
 // side of the assignment.
 
 module Sem_220304_getreply_operation_009 {
-	signature S(out bitstring p_par);
+    signature S(out bitstring p_par);
 
-	type port P procedure {
-		inout S;
-	}
+    type port P procedure {
+        inout S;
+    }
 
     type component GeneralComp {
-		port P p;
-	}
+        port P p;
+    }
 
     function f_server() runs on GeneralComp {
         var charstring v_src := "abc";

@@ -7,23 +7,22 @@
 
 module Sem_1508_TemplateRestrictions_006 {
 
-type component GeneralComp { }
+    type component GeneralComp { }
 
-testcase TC_Sem_1508_TemplateRestrictions_006() runs on GeneralComp {
-	var template(present) integer v_present;
+    testcase TC_Sem_1508_TemplateRestrictions_006() runs on GeneralComp {
+        var template(present) integer v_present;
 
-	v_present := 20;
+        v_present := 20;
 
-	if (valueof(v_present) == 20) {
-		setverdict(pass);
-	} else {
-		setverdict(fail);
-	}
-}
+        if (valueof(v_present) == 20) {
+            setverdict(pass);
+        } else {
+            setverdict(fail);
+        }
+    }
 
-control{
-    execute(TC_Sem_1508_TemplateRestrictions_006());
-}
-
+    control{
+        execute(TC_Sem_1508_TemplateRestrictions_006());
+    }
 
 }
