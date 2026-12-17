@@ -1,6 +1,9 @@
 package semantic
 
 import (
+	"fmt"
+	"os"
+	"path/filepath"
 	"slices"
 	"testing"
 
@@ -132,5 +135,61 @@ func TestFieldNameInRedirectAccepted(t *testing.T) {
 	diags := NewAnalyzer(&ttcn3.DB{}).Analyze(tree)
 	if containsCode(diags, "field-name-outside-type") {
 		t.Fatalf("unexpected field-name-outside-type, got %v", codes(diags))
+	}
+}
+
+// A definition of a module in another file is visible only through an
+// import too (8.2.3.1), and a module's own definition hides a like-named
+// one of a module it does not import.
+func TestDefinitionOfAnotherFileNotImported(t *testing.T) {
+	dir := t.TempDir()
+	write := func(name, src string) string {
+		path := filepath.Join(dir, name)
+		if err := os.WriteFile(path, []byte(src), 0o644); err != nil {
+			t.Fatal(err)
+		}
+		return path
+	}
+	a := write("A.ttcn3", `module A {
+		const integer c_a := 1;
+		const integer c_x := 1;
+		type integer MyInt;
+	}`)
+	b := write("B.ttcn3", `module B {
+		import from A all;
+		type component C {}
+	}`)
+	cases := []struct {
+		name, defs string
+		want       bool
+	}{
+		{"constant", `testcase TC() runs on C { var integer v := c_a; }`, true},
+		{"type", `testcase TC() runs on C { var MyInt v := 1; }`, true},
+		{"imported through another module", `
+			import from B all;
+			testcase TC() runs on C { var integer v := c_a; }`, false},
+		{"imported", `
+			import from A { const c_a }
+			testcase TC() runs on C { var integer v := c_a; }`, false},
+		{"own like-named definition", `
+			const integer c_x := 2;
+			testcase TC() runs on C { var integer v := c_x; }`, false},
+		{"unknown name", `testcase TC() runs on C { var integer v := c_nowhere; }`, false},
+		{"import of a module not found", `
+			import from Missing all;
+			testcase TC() runs on C { var integer v := c_a; }`, false},
+	}
+	for i, c := range cases {
+		// The parser caches files by path.
+		m := write(fmt.Sprintf("M%d.ttcn3", i), `module M {
+			type component C {}
+			`+c.defs+`
+		}`)
+		db := &ttcn3.DB{}
+		db.Index(a, b, m)
+		got := codes(NewAnalyzer(db).Analyze(ttcn3.ParseFile(m)))
+		if has := slices.Contains(got, "definition-not-imported"); has != c.want {
+			t.Errorf("%s: definition-not-imported %v, want %v (%v)", c.name, has, c.want, got)
+		}
 	}
 }

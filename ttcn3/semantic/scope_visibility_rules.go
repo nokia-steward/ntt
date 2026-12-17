@@ -11,17 +11,20 @@
 // assignment notation or a select union case, refers to nothing.
 //
 // A module's definitions are visible in another module only through an
-// import statement, also when both are in the same file (8.2.3.1).
+// import statement, whether both are in the same file or not (8.2.3.1).
 //
 // The rule fires only for an identifier that resolves to no definition and
 // is the name of a local definition or of a field elsewhere in the module,
-// or of a definition of a module in the file that the module does not
+// or of a definition of a module of the suite that the module does not
 // import at all: an unknown name may be predefined, an operation keyword
 // or imported, and is left to other rules.
 package semantic
 
 import (
 	"fmt"
+	"path/filepath"
+	"slices"
+	"strings"
 
 	"github.com/nokia/ntt/ttcn3"
 	"github.com/nokia/ntt/ttcn3/syntax"
@@ -106,16 +109,39 @@ func (a *Analyzer) checkScopeVisibilityRules(tree *ttcn3.Tree, mod *syntax.Modul
 	for l := range labels {
 		delete(fields, l)
 	}
-	// The definitions of the file's other modules, by name, that the
+	// The definitions of the suite's other modules, by name, that the
 	// module imports nothing from, directly or through the imports of a
-	// module it imports (8.2.3.7).
+	// module it imports (8.2.3.7). The modules of the file are found in
+	// the tree, those of other files in the database.
 	modules := map[string]*syntax.Module{}
 	for _, mn := range tree.Modules() {
 		if m, ok := mn.Node.(*syntax.Module); ok {
 			modules[syntax.Name(m.Name)] = m
 		}
 	}
+	suite := a.db()
+	moduleNamed := func(name string) *syntax.Module {
+		if m, ok := modules[name]; ok {
+			return m
+		}
+		var found *syntax.Module
+		for file := range suite.Modules[name] {
+			if isASN1Source(file) {
+				// Not TTCN-3: its definitions are imported as such.
+				continue
+			}
+			for _, mn := range ttcn3.ParseFile(file).Modules() {
+				if m, ok := mn.Node.(*syntax.Module); ok && syntax.Name(m.Name) == name {
+					found = m
+				}
+			}
+		}
+		modules[name] = found
+		return found
+	}
 	imported := map[string]bool{}
+	// A module imported but not found may define any name.
+	unknownImport := false
 	for q := []*syntax.Module{mod}; len(q) > 0; q = q[1:] {
 		if imported[syntax.Name(q[0].Name)] {
 			continue
@@ -124,27 +150,56 @@ func (a *Analyzer) checkScopeVisibilityRules(tree *ttcn3.Tree, mod *syntax.Modul
 		q[0].Inspect(func(n syntax.Node) bool {
 			if imp, ok := n.(*syntax.ImportDecl); ok {
 				name := syntax.Name(imp.Module)
-				if m := modules[name]; m != nil {
+				m := moduleNamed(name)
+				if m != nil {
 					q = append(q, m)
 				}
-				imported[name] = imported[name] || modules[name] == nil
+				imported[name] = imported[name] || m == nil
+				unknownImport = unknownImport || m == nil
 				return false
 			}
 			return true
 		})
 	}
 	foreign := map[string]string{}
-	for name, m := range modules {
-		if !imported[name] {
-			for _, def := range moduleLevelNames(m.Defs) {
-				if !labels[def] {
-					foreign[def] = name
-				}
+	for _, mn := range tree.Modules() {
+		other, ok := mn.Node.(*syntax.Module)
+		if !ok || imported[syntax.Name(other.Name)] {
+			continue
+		}
+		for _, def := range moduleLevelNames(other.Defs) {
+			if !labels[def] {
+				foreign[def] = syntax.Name(other.Name)
 			}
 		}
 	}
-	if len(locals) == 0 && len(fields) == 0 && len(foreign) == 0 {
-		return nil
+	// foreignElsewhere returns the module of another file that defines
+	// name at module level and that the module does not import, or "".
+	elsewhere := map[string]string{}
+	foreignElsewhere := func(name string) string {
+		if unknownImport {
+			return ""
+		}
+		if from, ok := elsewhere[name]; ok {
+			return from
+		}
+		from := ""
+		for file := range suite.Names[name] {
+			if file == tree.Filename() || isASN1Source(file) {
+				continue
+			}
+			for _, mn := range ttcn3.ParseFile(file).Modules() {
+				other, ok := mn.Node.(*syntax.Module)
+				if !ok || imported[syntax.Name(other.Name)] {
+					continue
+				}
+				if slices.Contains(moduleLevelNames(other.Defs), name) && (from == "" || syntax.Name(other.Name) < from) {
+					from = syntax.Name(other.Name)
+				}
+			}
+		}
+		elsewhere[name] = from
+		return from
 	}
 	// Module-level names hide nothing here: a name also declared at
 	// module level resolves to that definition.
@@ -225,7 +280,20 @@ func (a *Analyzer) checkScopeVisibilityRules(tree *ttcn3.Tree, mod *syntax.Modul
 			return false
 		case *syntax.Ident:
 			name := x.String()
-			if skip[x] || !locals[name] && !fields[name] && foreign[name] == "" || len(m.tree.LookupWithDB(x, m.db)) > 0 {
+			if skip[x] {
+				return true
+			}
+			if !locals[name] && !fields[name] && foreign[name] == "" {
+				// A name of no definition of the file: is it one of a
+				// module in another file that the module does not import?
+				if labels[name] || imported[name] {
+					return true
+				}
+				if foreign[name] = foreignElsewhere(name); foreign[name] == "" {
+					return true
+				}
+			}
+			if len(m.tree.LookupWithDB(x, m.db)) > 0 {
 				return true
 			}
 			if from := foreign[name]; from != "" && !locals[name] {
@@ -262,6 +330,13 @@ func (a *Analyzer) checkScopeVisibilityRules(tree *ttcn3.Tree, mod *syntax.Modul
 		return true
 	})
 	return diags
+}
+
+// isASN1Source reports whether path is an ASN.1 file, which the database
+// indexes next to the TTCN-3 files.
+func isASN1Source(path string) bool {
+	ext := strings.ToLower(filepath.Ext(path))
+	return ext == ".asn" || ext == ".asn1"
 }
 
 // moduleLevelNames returns the names of the module-level definitions defs
