@@ -390,7 +390,11 @@ single functional test doubles as a performance probe. See
   does not contain, the check leaves the names it cannot resolve alone.
 - **`ntt run` (the T3XF backend) runs suites of several modules**: it
   compiles `import` statements, definitions with their module prefix
-  (`M.f()`, `M.c`), groups, and the files of imported modules first.
+  (`M.f()`, `M.c`), groups, and the files of imported modules first;
+  modules that import each other's types too. An import makes visible
+  what it names: definitions by kind and name, groups, less what it
+  excepts, never a private definition, and the imports of the module only
+  with `import all`; a module prefix needs the module imported.
   Module constants and variables of different modules no longer share
   their slots, which gave one module the values of another. An image is
   rebuilt when its list of sources or the ntt executable changes, not
