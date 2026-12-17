@@ -50,3 +50,34 @@ func initStage(t *testing.T) (string, string) {
 
 	return old, dir
 }
+
+// TestT3XFStaleImage: an image is rebuilt when the sources it is built from
+// change, even if none of them is newer than the image.
+func TestT3XFStaleImage(t *testing.T) {
+	_, dir := initStage(t)
+	a := filepath.Join(dir, "a.ttcn3")
+	b := filepath.Join(dir, "b.ttcn3")
+	for _, f := range []string{a, b} {
+		name := filepath.Base(f)[:1]
+		if err := os.WriteFile(f, []byte("module "+name+" { control { log(1) } }\n"), 0o644); err != nil {
+			t.Fatal(err)
+		}
+	}
+	build := func(srcs ...string) []byte {
+		if err := framework.NewT3XF(framework.DefaultEnv, "suite.t3xf", srcs)[0].Run(); err != nil {
+			t.Fatal(err)
+		}
+		img, err := os.ReadFile("suite.t3xf")
+		if err != nil {
+			t.Fatal(err)
+		}
+		return img
+	}
+	one := build(a)
+	if two := build(a, b); string(two) == string(one) {
+		t.Errorf("image not rebuilt for another source list")
+	}
+	if again := build(a); string(again) != string(one) {
+		t.Errorf("image not rebuilt for the first source list")
+	}
+}

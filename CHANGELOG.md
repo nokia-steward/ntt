@@ -384,6 +384,17 @@ single functional test doubles as a performance probe. See
 
 ### Fixed
 
+- **`ntt check` reports a definition of a module in another file that is
+  not imported** (8.2.3.1), as it did for modules in the same file; the
+  run resolved the name anyway. When a module imports a module the suite
+  does not contain, the check leaves the names it cannot resolve alone.
+- **`ntt run` (the T3XF backend) runs suites of several modules**: it
+  compiles `import` statements, definitions with their module prefix
+  (`M.f()`, `M.c`), groups, and the files of imported modules first.
+  Module constants and variables of different modules no longer share
+  their slots, which gave one module the values of another. An image is
+  rebuilt when its list of sources or the ntt executable changes, not
+  only when a source is newer.
 - **`ntt check` no longer takes a field named like a variable for that
   variable**: `r.line`, `{ line := x }`, `f(line := x)` and
   `-> value (v := line)` name a field or a parameter, so they are no longer

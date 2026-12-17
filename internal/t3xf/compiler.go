@@ -158,6 +158,11 @@ var portScope = &scope{
 type scope struct {
 	parent *scope
 	store  map[string]symbol
+
+	// The scope of a module sees the definitions of the modules it
+	// imports, by name, after its own and before those of its parent.
+	imports []string
+	modules map[string]*scope
 }
 
 func newScope(parent *scope) *scope {
@@ -167,6 +172,13 @@ func newScope(parent *scope) *scope {
 func (s *scope) lookup(name string) (symbol, bool) {
 	if obj, ok := s.store[name]; ok {
 		return obj, true
+	}
+	for _, m := range s.imports {
+		if ms := s.modules[m]; ms != nil {
+			if obj, ok := ms.store[name]; ok {
+				return obj, true
+			}
+		}
 	}
 	if s.parent != nil {
 		if obj, ok := s.parent.lookup(name); ok {
@@ -218,15 +230,21 @@ type Compiler struct {
 	module      string
 	name        string // enclosing definition, for __SCOPE__
 	temps       int
-	nparams     map[string]int                 // template parameter counts, for forward modifies
-	formals     map[string][]*syntax.FormalPar // the module's behaviours, for the types of their actuals
+	nparams     map[string]int                            // template parameter counts, for forward modifies
+	formals     map[string][]*syntax.FormalPar            // the module's behaviours, for the types of their actuals
+	modules     map[string]*scope                         // the scopes of the modules compiled, by name
+	allFormals  map[string]map[string][]*syntax.FormalPar // formals of each module compiled, by module
+	moduleRefs  map[string]Reference                      // the addresses of the modules compiled, by name
 }
 
 func NewCompiler() *Compiler {
 	return &Compiler{
-		e:      NewEncoder(),
-		fields: make(map[string]int),
-		scope:  newScope(universe),
+		e:          NewEncoder(),
+		fields:     make(map[string]int),
+		scope:      newScope(universe),
+		modules:    make(map[string]*scope),
+		allFormals: make(map[string]map[string][]*syntax.FormalPar),
+		moduleRefs: make(map[string]Reference),
 	}
 }
 
@@ -276,6 +294,7 @@ func (c *Compiler) applyPatches() {
 // CompileImage parses the given TTCN-3 files and returns one T3XF image.
 func CompileImage(files ...string) ([]byte, error) {
 	c := NewImageCompiler()
+	var roots []*syntax.Root
 	for _, file := range files {
 		src, err := os.ReadFile(file)
 		if err != nil {
@@ -285,11 +304,54 @@ func CompileImage(files ...string) ([]byte, error) {
 		if err := root.Err(); err != nil {
 			return nil, err
 		}
+		roots = append(roots, root)
+	}
+	for _, root := range importOrder(roots) {
 		if err := c.Compile(root); err != nil {
 			return nil, err
 		}
 	}
 	return c.Assemble()
+}
+
+// importOrder returns roots with the files of imported modules before the
+// files that import them, so that a module sees the types it imports with
+// their fields. Files in an import cycle keep their order.
+func importOrder(roots []*syntax.Root) []*syntax.Root {
+	fileOf := map[string]int{}
+	for i, root := range roots {
+		for _, n := range root.Nodes {
+			if m, ok := n.(*syntax.Module); ok && m.Name != nil {
+				fileOf[m.Name.String()] = i
+			}
+		}
+	}
+	var (
+		out   []*syntax.Root
+		state = make([]int, len(roots)) // 0 new, 1 visiting, 2 done
+		visit func(file int)
+	)
+	visit = func(file int) {
+		if state[file] != 0 {
+			return
+		}
+		state[file] = 1
+		for _, n := range roots[file].Nodes {
+			if m, ok := n.(*syntax.Module); ok {
+				for _, name := range importedModules(m) {
+					if other, ok := fileOf[name]; ok && other != file {
+						visit(other)
+					}
+				}
+			}
+		}
+		state[file] = 2
+		out = append(out, roots[file])
+	}
+	for i := range roots {
+		visit(i)
+	}
+	return out
 }
 
 // Compile given TTCN-3 syntax tree and append resulting bytecode to the
@@ -332,6 +394,9 @@ func (c *Compiler) compile(n syntax.Node) error {
 
 	case *syntax.Module:
 		c.scope = newScope(c.scope)
+		c.scope.imports, c.scope.modules = importedModules(n), c.modules
+		c.modules[n.Name.String()] = c.scope
+		defs := moduleDefs(n.Defs)
 		op := opcode.MODULE
 		if attrs := n.With; attrs != nil {
 			op = opcode.MODULEW
@@ -340,7 +405,8 @@ func (c *Compiler) compile(n syntax.Node) error {
 		c.module, c.name = n.Name.String(), n.Name.String()
 		c.nparams = map[string]int{}
 		c.formals = map[string][]*syntax.FormalPar{}
-		for _, child := range n.Defs {
+		c.allFormals[n.Name.String()] = c.formals
+		for _, child := range defs {
 			if fd, ok := child.Def.(*syntax.FuncDecl); ok && fd.Name != nil && fd.Params != nil {
 				c.formals[fd.Name.String()] = fd.Params.List
 			}
@@ -358,13 +424,13 @@ func (c *Compiler) compile(n syntax.Node) error {
 		// Types go first so that behaviour declared before a type sees its fields.
 		// The module-wide address type applies to every port regardless of
 		// declaration order, so make it available before other types.
-		for _, child := range n.Defs {
+		for _, child := range defs {
 			if isAddressTypeDecl(child.Def) {
 				c.compile(child.Def)
 			}
 		}
 		for _, types := range []bool{true, false} {
-			for _, child := range n.Defs {
+			for _, child := range defs {
 				if isAddressTypeDecl(child.Def) {
 					continue
 				}
@@ -379,9 +445,14 @@ func (c *Compiler) compile(n syntax.Node) error {
 		addr := c.emit(op, 0)
 		c.scope = c.scope.parent
 		c.scope.define(n.Name.String(), symbol{op: opcode.REF, arg: Reference(addr)})
+		c.moduleRefs[n.Name.String()] = Reference(addr)
 
 	case *syntax.ModuleDef:
 		c.compile(n.Def)
+
+	case *syntax.ImportDecl, *syntax.FriendDecl:
+		// Imports are part of the module's scope; the image has no
+		// friends.
 
 	case *syntax.FuncDecl:
 		switch k := n.KindTok.Kind(); {
@@ -656,6 +727,10 @@ func (c *Compiler) compile(n syntax.Node) error {
 		}
 		sym, ok := c.resolve(n.Fun)
 		sel, isSel := n.Fun.(*syntax.SelectorExpr)
+		if isSel && c.qualifyingModule(sel) != nil {
+			// A behaviour with its module prefix, not a method.
+			sel, isSel = nil, false
+		}
 		if isSel && (!ok || sym.callOp == 0 || len(args) != 1) {
 			c.errorf("unsupported call %T", n.Fun)
 			return nil
@@ -669,8 +744,8 @@ func (c *Compiler) compile(n syntax.Node) error {
 			// A compound actual parameter takes its fields from the type of
 			// its formal parameter.
 			var formals []*syntax.FormalPar
-			if id, isIdent := n.Fun.(*syntax.Ident); isIdent && (!ok || sym.op == opcode.REF) {
-				formals = c.formals[id.String()]
+			if !ok || sym.op == opcode.REF {
+				formals = c.formalsOf(n.Fun)
 			}
 			for i, arg := range args {
 				var sc *scope
@@ -1344,6 +1419,10 @@ func (c *Compiler) resolve(n syntax.Node) (symbol, bool) {
 		if !ok {
 			return symbol{}, false
 		}
+		if ms := c.qualifyingModule(n); ms != nil {
+			sym, ok := ms.store[sel.String()]
+			return c.typed(sym), ok
+		}
 		recv, _ := c.resolve(n.X)
 		sc := recv.scope
 		if sc == nil {
@@ -1372,6 +1451,15 @@ func (c *Compiler) typed(sym symbol) symbol {
 
 func (c *Compiler) compileSelector(n *syntax.SelectorExpr, def bool) {
 	c.cur = n
+	if c.qualifyingModule(n) != nil {
+		// A definition with its module prefix (8.2.3.1).
+		if sym, ok := c.resolve(n); ok {
+			c.emit(sym.op, sym.arg)
+		} else {
+			c.errorf("%q undefined", syntax.Name(n))
+		}
+		return
+	}
 	sym, ok := c.resolve(n)
 	if !ok || sym.op == 0 && sym.arg == nil {
 		c.errorf("unsupported selector %s", n.Sel)
@@ -2684,6 +2772,73 @@ func (c *Compiler) compileCases(n *syntax.SelectStmt, clauses []*syntax.CaseClau
 		c.emit(opcode.BLOCK, 0)
 		c.emit(opcode.IFELSE, 0)
 	}
+}
+
+// qualifyingModule returns the scope of the module that n's prefix names,
+// as in `M.f`, unless the name is hidden by another definition.
+func (c *Compiler) qualifyingModule(n *syntax.SelectorExpr) *scope {
+	prefix, ok := n.X.(*syntax.Ident)
+	if !ok {
+		return nil
+	}
+	name := prefix.String()
+	modScope := c.modules[name]
+	if modScope == nil {
+		return nil
+	}
+	if sym, ok := c.scope.lookup(name); ok && sym.arg != c.moduleRefs[name] {
+		return nil
+	}
+	return modScope
+}
+
+// formalsOf returns the formal parameters of the behaviour fun names: one
+// of the module, of a module it imports, or one with its module prefix.
+func (c *Compiler) formalsOf(fun syntax.Expr) []*syntax.FormalPar {
+	switch fun := fun.(type) {
+	case *syntax.Ident:
+		name := fun.String()
+		if f, ok := c.formals[name]; ok {
+			return f
+		}
+		if ms := c.modules[c.module]; ms != nil {
+			for _, m := range ms.imports {
+				if f, ok := c.allFormals[m][name]; ok {
+					return f
+				}
+			}
+		}
+	case *syntax.SelectorExpr:
+		if c.qualifyingModule(fun) != nil {
+			return c.allFormals[syntax.Name(fun.X)][syntax.Name(fun.Sel)]
+		}
+	}
+	return nil
+}
+
+// moduleDefs returns the module definitions of defs, those of groups
+// included, in order.
+func moduleDefs(defs []*syntax.ModuleDef) []*syntax.ModuleDef {
+	var out []*syntax.ModuleDef
+	for _, d := range defs {
+		if g, ok := d.Def.(*syntax.GroupDecl); ok {
+			out = append(out, moduleDefs(g.Defs)...)
+			continue
+		}
+		out = append(out, d)
+	}
+	return out
+}
+
+// importedModules returns the names of the modules m imports from.
+func importedModules(m *syntax.Module) []string {
+	var names []string
+	for _, d := range moduleDefs(m.Defs) {
+		if imp, ok := d.Def.(*syntax.ImportDecl); ok && imp.Module != nil {
+			names = append(names, imp.Module.String())
+		}
+	}
+	return names
 }
 
 func isTypeDecl(n syntax.Node) bool {

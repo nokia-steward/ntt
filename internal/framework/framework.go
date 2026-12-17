@@ -7,6 +7,7 @@ import (
 	"bytes"
 	"context"
 	"crypto/sha256"
+	"encoding/hex"
 	"errors"
 	"fmt"
 	"io"
@@ -567,8 +568,13 @@ func (t *T3XF) Run() error {
 	if err != nil {
 		return err
 	}
+	stamp := t.stamp()
 	if !older {
-		return nil
+		// An image is also stale when it was built from other sources or
+		// by another compiler.
+		if b, err := os.ReadFile(t.target + ".stamp"); err == nil && string(b) == stamp {
+			return nil
+		}
 	}
 	if err := os.Remove(t.target); err != nil && !errors.Is(err, os.ErrNotExist) {
 		return err
@@ -583,7 +589,31 @@ func (t *T3XF) Run() error {
 			return err
 		}
 	}
-	return os.WriteFile(t.target, b, 0o644)
+	if err := os.WriteFile(t.target, b, imagePerm); err != nil {
+		return fmt.Errorf("t3xf: %w", err)
+	}
+	if err := os.WriteFile(t.target+".stamp", []byte(stamp), imagePerm); err != nil {
+		return fmt.Errorf("t3xf: %w", err)
+	}
+	return nil
+}
+
+// imagePerm is the permission of an image and its stamp.
+const imagePerm = 0o600
+
+// stamp identifies what an image is built from: its sources, in order, and
+// the executable that compiles them.
+func (t *T3XF) stamp() string {
+	hash := sha256.New()
+	if exe, err := os.Executable(); err == nil {
+		if fi, err := os.Stat(exe); err == nil {
+			fmt.Fprintf(hash, "%s %d %d\n", exe, fi.Size(), fi.ModTime().UnixNano())
+		}
+	}
+	for _, src := range t.srcs {
+		fmt.Fprintf(hash, "%s\n", src)
+	}
+	return hex.EncodeToString(hash.Sum(nil))
 }
 
 // NewT3XF returns the task that builds a T3XF image from TTCN-3 sources.
