@@ -17,17 +17,17 @@ module Sem_060204_enumerated_type_and_values_006 {
     import from Sem_060204_enumerated_type_and_values_006_import all;
 
     type component GeneralComp {
-	}
+    }
 
     template EDays Monday(EDays p_par1) := ( Friday, p_par1 );
 
     testcase TC_Sem_060204_enumerated_type_and_values_006() runs on GeneralComp {
         setverdict(pass);
-	}
+    }
 
-	control {
-		execute(TC_Sem_060204_enumerated_type_and_values_006());
-	}
+    control {
+        execute(TC_Sem_060204_enumerated_type_and_values_006());
+    }
 }
 
 module Sem_060204_enumerated_type_and_values_006_import {

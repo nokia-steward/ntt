@@ -11,34 +11,32 @@ by the receive keyword, shall be of a port type.
 
 module NegSem_220202_ReceiveOperation_027 {
 
-
     type port loopbackPort message {
-	  inout anytype
-	}
-
-
-type component GeneralComp {
-	  port loopbackPort messagePort
-}
-
-testcase TC_NegSem_220202_ReceiveOperation_027() runs on GeneralComp system GeneralComp {
-    var anytype Myint;
-    Myint.integer := 2;
-    messagePort.send(Myint);
-
-    var GeneralComp ptc;
-	ptc:=GeneralComp.create alive;
-
-    alt {
-     [] messagePort.receive(ptc) {   // error: it should be TemplateInstance not component
-         setverdict(pass);
-     }
-
+        inout anytype
     }
-}
 
-control{
- execute(TC_NegSem_220202_ReceiveOperation_027());
-}
+    type component GeneralComp {
+        port loopbackPort messagePort
+    }
+
+    testcase TC_NegSem_220202_ReceiveOperation_027() runs on GeneralComp system GeneralComp {
+        var anytype Myint;
+        Myint.integer := 2;
+        messagePort.send(Myint);
+
+        var GeneralComp ptc;
+        ptc := GeneralComp.create alive;
+
+        alt {
+            [] messagePort.receive(ptc) { // error: it should be TemplateInstance not component
+                setverdict(pass);
+            }
+
+        }
+    }
+
+    control{
+        execute(TC_NegSem_220202_ReceiveOperation_027());
+    }
 
 }

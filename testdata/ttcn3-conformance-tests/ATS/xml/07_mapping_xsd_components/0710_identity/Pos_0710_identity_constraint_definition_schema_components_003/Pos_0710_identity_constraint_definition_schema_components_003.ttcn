@@ -13,30 +13,28 @@
 
 module Pos_0710_identity_constraint_definition_schema_components_003 {
 
-   import from schema_Pos_0710_identity_constraint_definition_schema_components_003 language "XSD" all;
+    import from schema_Pos_0710_identity_constraint_definition_schema_components_003 language "XSD" all;
 
-   template MyType m_msg := {
-       unitInventory_list := {
-           {
-               item_list := { { 1004 }, { 1005 }, { 6028 }, { 7450 } },
-               unitRef := 24
-           }, {
-               item_list := { { 1011 }, { 1042 }, { 5301 }, { 6001 } },
-               unitRef := 30
-           }
-       },
-       unitDesc_list := {
-           {
-               unitId := 24,
-               desc := "crucial unit"
-           }, {
-               unitId := 30,
-               desc := "very important unit"
-           }
-       }
-   };
-
-
+    template MyType m_msg := {
+        unitInventory_list := {
+            {
+                item_list := { { 1004 }, { 1005 }, { 6028 }, { 7450 } },
+                unitRef := 24
+            }, {
+                item_list := { { 1011 }, { 1042 }, { 5301 }, { 6001 } },
+                unitRef := 30
+            }
+        },
+        unitDesc_list := {
+            {
+                unitId := 24,
+                desc := "crucial unit"
+            }, {
+                unitId := 30,
+                desc := "very important unit"
+            }
+        }
+    };
 
     /**
      * @desc The timeout given in seconds after which the test case will be stopped.
@@ -77,7 +75,7 @@ module Pos_0710_identity_constraint_definition_schema_components_003 {
 
         alt {
             // compare the encoded message with the reference XML file
-            []    p.check(receive(Raw:?) -> value v_rcv) {
+            [] p.check(receive(Raw:?) -> value v_rcv) {
                 log("XML message ", v_rcv);
                 if (matchFile(v_rcv, "Pos_0710_identity_constraint_definition_schema_components_003.xml", { "Pos_0710_identity_constraint_definition_schema_components_003.xsd" }, v_matchError)) {
                     alt {
@@ -102,6 +100,5 @@ module Pos_0710_identity_constraint_definition_schema_components_003 {
     control {
         execute(TC_Pos_0710_identity_constraint_definition_schema_components_003(), PX_TC_EXECUTION_TIMEOUT);
     }
-
 
 }

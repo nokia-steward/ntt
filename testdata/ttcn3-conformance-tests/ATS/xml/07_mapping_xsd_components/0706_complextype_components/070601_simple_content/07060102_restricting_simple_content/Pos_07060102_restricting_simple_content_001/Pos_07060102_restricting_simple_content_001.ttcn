@@ -16,8 +16,6 @@ module Pos_07060102_restricting_simple_content_001 {
 
     template E1 m_msg := {bar := 1, foo := 2.0, base := "some"}
 
-
-
     /**
      * @desc The timeout given in seconds after which the test case will be stopped.
      */
@@ -57,7 +55,7 @@ module Pos_07060102_restricting_simple_content_001 {
 
         alt {
             // compare the encoded message with the reference XML file
-            []    p.check(receive(Raw:?) -> value v_rcv) {
+            [] p.check(receive(Raw:?) -> value v_rcv) {
                 log("XML message ", v_rcv);
                 if (matchFile(v_rcv, "Pos_07060102_restricting_simple_content_001.xml", { "Pos_07060102_restricting_simple_content_001.xsd" }, v_matchError)) {
                     alt {

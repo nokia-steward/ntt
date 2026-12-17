@@ -24,6 +24,16 @@ func TestTokenize(t *testing.T) {
 			`COMMENT "//"`,
 			`EOF`,
 		}},
+		// VT, FF and CR end a line comment, as LF does (A.1.5.1).
+		{"// a\vb // c\fd // e\rf", []string{
+			`COMMENT "// a"`,
+			`IDENT "b"`,
+			`COMMENT "// c"`,
+			`IDENT "d"`,
+			`COMMENT "// e"`,
+			`IDENT "f"`,
+			`EOF`,
+		}},
 		{`"str"
 				`, []string{
 			`STRING "\"str\""`,

@@ -29,9 +29,9 @@ module NegSem_050402_actual_parameters_147 {
         var integer v_val := 5;
         f_test(10 + f_ret() - v_val);
         setverdict(pass);
-	}
+    }
 
-	control {
-		execute(TC_NegSem_050402_actual_parameters_147());
-	}
+    control {
+        execute(TC_NegSem_050402_actual_parameters_147());
+    }
 }

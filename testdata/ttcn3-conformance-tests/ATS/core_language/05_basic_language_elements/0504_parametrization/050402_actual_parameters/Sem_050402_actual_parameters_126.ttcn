@@ -18,13 +18,13 @@ module Sem_050402_actual_parameters_126 {
     testcase TC_Sem_050402_actual_parameters_126(out template integer p_val) runs on GeneralComp {
         p_val := ?;
         setverdict(pass);
-	}
+    }
 
     function f_caller(in template integer p_val) {
         execute(TC_Sem_050402_actual_parameters_126(p_val)); // tested parameter passing
     }
 
-	control {
-		f_caller(3); // this parameter passing is not a subject of the test
-	}
+    control {
+        f_caller(3); // this parameter passing is not a subject of the test
+    }
 }

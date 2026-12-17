@@ -37,7 +37,6 @@ module Sem_150602_ReferencingRecordAndSetFields_001 {
         // match against ?
         var boolean v_matchRes1 := match(5, m_R2.g1);
 
-
         if (v_matchRes1) {
             setverdict(pass);
         } else {
@@ -49,6 +48,5 @@ module Sem_150602_ReferencingRecordAndSetFields_001 {
     control{
         execute(TC_Sem_150602_ReferencingRecordAndSetFields_001());
     }
-
 
 }

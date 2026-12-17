@@ -6,28 +6,28 @@
  *****************************************************************/
 module Sem_2204_the_check_operation_022 {
 
-	type integer address;
+    type integer address;
 
-	type port P message {
-		inout integer;
-	}
+    type port P message {
+        inout integer;
+    }
 
     type component GeneralComp {
-		port P p1, p2;
-	}
+        port P p1, p2;
+    }
 
-	testcase TC_Sem_2204_the_check_operation_022() runs on GeneralComp {
-		var integer v_val, v_addr;
-		p2.send(integer:1) to 80;
+    testcase TC_Sem_2204_the_check_operation_022() runs on GeneralComp {
+        var integer v_val, v_addr;
+        p2.send(integer:1) to 80;
         alt
-		{
-        	[] any port.check(receive(integer:(0..10)) from address:(10..100) -> value v_val sender v_addr) {
-				if (match(v_val, 1) and match(v_addr, 80)) { setverdict(pass, "Check operation successful"); }
-				else { setverdict(fail, "Incorrect message value or address"); }
-			}
-		}
-		any port.receive(integer:?);
-		setverdict(pass, "Message still on the top of the queue");
+        {
+            [] any port.check(receive(integer:(0..10)) from address:(10..100) -> value v_val sender v_addr) {
+                if (match(v_val, 1) and match(v_addr, 80)) { setverdict(pass, "Check operation successful"); }
+                else { setverdict(fail, "Incorrect message value or address"); }
+            }
+        }
+        any port.receive(integer:?);
+        setverdict(pass, "Message still on the top of the queue");
     }
 
     control {

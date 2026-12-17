@@ -16,29 +16,29 @@
 module Sem_2705_variant_attributes_003 {
 
     type component GeneralComp {
-	}
+    }
 
-	type charstring Multi with {
-		encode "Codec1"; variant "Codec1"."Rule1";
-		encode "Codec2"; variant "Codec2"."Rule3";
-	}; // multiple encodings ("Codec1", "Codec2"), the variant "Rule1" is valid
-	// for the "Codec1" encoding only, while the variant "Rule3" applies only
-	// for the "Codec2" encoding
+    type charstring Multi with {
+        encode "Codec1"; variant "Codec1"."Rule1";
+        encode "Codec2"; variant "Codec2"."Rule3";
+    }; // multiple encodings ("Codec1", "Codec2"), the variant "Rule1" is valid
+    // for the "Codec1" encoding only, while the variant "Rule3" applies only
+    // for the "Codec2" encoding
 
-	type record of universal charstring RoUC;
+    type record of universal charstring RoUC;
 
-	testcase TC_Sem_2705_variant_attributes_003 () runs on GeneralComp {
-		var RoUC v_variant1 := Multi.variant("Codec1"),
+    testcase TC_Sem_2705_variant_attributes_003 () runs on GeneralComp {
+        var RoUC v_variant1 := Multi.variant("Codec1"),
             v_variant2 := Multi.variant("Codec2");
-		if(v_variant1 == { "Rule1" } and v_variant2 == { "Rule3" }) {
-			setverdict(pass);
-		} else {
-			setverdict(fail);
-		}
-	}
+        if(v_variant1 == { "Rule1" } and v_variant2 == { "Rule3" }) {
+            setverdict(pass);
+        } else {
+            setverdict(fail);
+        }
+    }
 
-	control{
-		execute(TC_Sem_2705_variant_attributes_003());
-	}
+    control{
+        execute(TC_Sem_2705_variant_attributes_003());
+    }
 
 }

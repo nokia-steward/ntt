@@ -12,26 +12,26 @@
 
 module Sem_060203_records_and_sets_of_single_types_036 {
 
-	type component GeneralComp {
-	}
+    type component GeneralComp {
+    }
 
     type record length(2) of integer Indexer;
-	type set of set of integer SoSoI;
+    type set of set of integer SoSoI;
 
-	testcase TC_Sem_060203_records_and_sets_of_single_types_036() runs on GeneralComp {
+    testcase TC_Sem_060203_records_and_sets_of_single_types_036() runs on GeneralComp {
 
-		var SoSoI v_set := {{0, 1}, {2, 3}};
+        var SoSoI v_set := {{0, 1}, {2, 3}};
         var Indexer v_index := { 1, 0 }
         v_set[v_index] := 10;
-		if (v_set == {{0, 1}, {10, 3}}) {
-			setverdict(pass);
-		} else {
-			setverdict(fail);
-		}
-	}
+        if (v_set == {{0, 1}, {10, 3}}) {
+            setverdict(pass);
+        } else {
+            setverdict(fail);
+        }
+    }
 
-	control {
-		execute(TC_Sem_060203_records_and_sets_of_single_types_036());
-	}
+    control {
+        execute(TC_Sem_060203_records_and_sets_of_single_types_036());
+    }
 
 }

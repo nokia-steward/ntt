@@ -6,7 +6,6 @@
  ***************************************************/
 // #reqname  /Requirements/23 Timer operations/23.3 The Stop timer operation/Stopping inactive timer is ok, but unobservable
 
-
 module Sem_2303_timer_stop_004 {
     type component TComp{
         timer t_timer := 1.0;
@@ -23,8 +22,7 @@ module Sem_2303_timer_stop_004 {
     }
     control{
 
-            execute(TC_Sem_2303_timer_stop_004())
-
+        execute(TC_Sem_2303_timer_stop_004())
 
     }
 }

@@ -14,14 +14,14 @@
 
 module Sem_220203_TriggerOperation_022 {
 
-	type port P message {
-		inout integer;
-	}
+    type port P message {
+        inout integer;
+    }
 
     type component GeneralComp
-	{
-		port P p1, p2;
-	}
+    {
+        port P p1, p2;
+    }
 
     altstep a() runs on GeneralComp {
         [] p2.receive(integer:?) { setverdict(pass); }
@@ -32,7 +32,7 @@ module Sem_220203_TriggerOperation_022 {
         p1.send(1);
         p2.send(2);
         p1.trigger(integer:(10..20)); // no match here, but because the statement is actually an alt statement,
-                      // the default shall be automatically exectuted and accept the message
+        // the default shall be automatically exectuted and accept the message
     }
 
     control {

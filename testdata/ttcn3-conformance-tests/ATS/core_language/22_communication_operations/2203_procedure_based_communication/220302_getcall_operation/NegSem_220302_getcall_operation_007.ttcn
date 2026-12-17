@@ -12,46 +12,45 @@
 // dimensions) of the array.
 module NegSem_220302_getcall_operation_007 {
 
-	signature S(integer p_par);
+    signature S(integer p_par);
 
-	type port P procedure {
-		inout S;
-	}
+    type port P procedure {
+        inout S;
+    }
 
-	const integer c_portCount := 3;
+    const integer c_portCount := 3;
     type component GeneralComp
-	{
-		port P p[c_portCount][c_portCount];
-	}
+    {
+        port P p[c_portCount][c_portCount];
+    }
 
-	function f() runs on GeneralComp
-	{
-		var integer v_index[1], v_parValue;
-		var GeneralComp v_src;
+    function f() runs on GeneralComp
+    {
+        var integer v_index[1], v_parValue;
+        var GeneralComp v_src;
         alt
-		{
-        	[] any from p.getcall(S:{p_par := (0..c_portCount)}) -> sender v_src @index value v_index {
-				if(v_index[0] == 1 and v_index[1] == 2 and v_parValue == v_index[0] + 1){
-		            setverdict(pass);
-		        } else {
-		            setverdict(fail, "Indices or parameter value incorrectly assigned");
-		        }
-			}
-			[else] { setverdict(fail, "The any from getcall operation didn't match for some reason");  }
-		}
-	}
-
+        {
+            [] any from p.getcall(S:{p_par := (0..c_portCount)}) -> sender v_src @index value v_index {
+                if(v_index[0] == 1 and v_index[1] == 2 and v_parValue == v_index[0] + 1){
+                    setverdict(pass);
+                } else {
+                    setverdict(fail, "Indices or parameter value incorrectly assigned");
+                }
+            }
+            [else] { setverdict(fail, "The any from getcall operation didn't match for some reason"); }
+        }
+    }
 
     testcase TC_NegSem_220302_getcall_operation_007() runs on GeneralComp system GeneralComp {
-		var GeneralComp v_ptc := GeneralComp.create;
-		for(var integer i := 0; i < c_portCount; i := i + 1) {
-			for(var integer j := 0; j < c_portCount; j := j + 1) {
-				connect(self:p[i][j], v_ptc:p[i][j]);
-				if (i == 1 and j == 2 or i == 2 and j == 1) { p[i][j].call(S:{ p_par := i + 1 }, nowait); }
-			}
-		}
-		v_ptc.start(f());
-		v_ptc.done;
+        var GeneralComp v_ptc := GeneralComp.create;
+        for(var integer i := 0; i < c_portCount; i := i + 1) {
+            for(var integer j := 0; j < c_portCount; j := j + 1) {
+                connect(self:p[i][j], v_ptc:p[i][j]);
+                if (i == 1 and j == 2 or i == 2 and j == 1) { p[i][j].call(S:{ p_par := i + 1 }, nowait); }
+            }
+        }
+        v_ptc.start(f());
+        v_ptc.done;
     }
 
     control {

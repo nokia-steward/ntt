@@ -8,13 +8,13 @@
 module NegSem_210302_Start_test_component_002 {
 
     type component GeneralComp { }
-	type  record Rectype{}
-	function f() runs on GeneralComp {}
+    type record Rectype{}
+    function f() runs on GeneralComp {}
     testcase TC_NegSem_210302_Start_test_component_002() runs on GeneralComp system GeneralComp {
         var Rectype ptc;
-		ptc:=GeneralComp.create; // VariableRef (being a component type variable, a component type parameter
+        ptc := GeneralComp.create; // VariableRef (being a component type variable, a component type parameter
 
-		ptc.start(f());
+        ptc.start(f());
 
         setverdict(pass);
     }

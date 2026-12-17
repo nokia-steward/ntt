@@ -9,7 +9,6 @@
 // When defining the message in-line, the optional type part shall be used if there is
 // ambiguity of the type of the message being sent.
 
-
 module NegSem_220201_SendOperation_007 {
 
     type record R1
@@ -20,14 +19,14 @@ module NegSem_220201_SendOperation_007 {
 
     type record of integer RoI;
 
-	type port P message {
-		inout R1, RoI;
-	}
+    type port P message {
+        inout R1, RoI;
+    }
 
     type component GeneralComp
-	{
-		port P p;
-	}
+    {
+        port P p;
+    }
 
     testcase TC_NegSem_220201_SendOperation_007() runs on GeneralComp {
         p.send({1, 2});

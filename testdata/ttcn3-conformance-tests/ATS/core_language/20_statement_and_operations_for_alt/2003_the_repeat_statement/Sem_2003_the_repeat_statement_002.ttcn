@@ -19,7 +19,7 @@ module Sem_2003_the_repeat_statement_002 {
     }
 
     type component GeneralComp {
-	    port MyPort p;
+        port MyPort p;
     }
 
     function f_mirror() runs on GeneralComp {
@@ -35,16 +35,16 @@ module Sem_2003_the_repeat_statement_002 {
             connect(self:p, v_ptc[i]:p);
             v_ptc[i].start(f_mirror());
         }
-	    p.call(S:{}) to all component { // broadcast call (several replies expected)
+        p.call(S:{}) to all component { // broadcast call (several replies expected)
             [] p.getreply(S:?) {
                 v_counter := v_counter + 1;
                 if (v_counter < lengthof(v_ptc)) { repeat; } // tested repeat
                 else { setverdict(pass); }
             }
-	    }
+        }
     }
 
     control {
-	    execute(TC_Sem_2003_the_repeat_statement_002());
+        execute(TC_Sem_2003_the_repeat_statement_002());
     }
 }

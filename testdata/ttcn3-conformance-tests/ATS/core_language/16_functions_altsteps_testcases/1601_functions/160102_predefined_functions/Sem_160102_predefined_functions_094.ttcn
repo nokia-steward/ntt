@@ -11,7 +11,7 @@
 module Sem_160102_predefined_functions_094 {
 
     type component GeneralComp {
-	}
+    }
 
     type enumerated EDays {
         Monday, Tuesday, Wednesday, Thursday, Friday(3..5)
@@ -21,14 +21,14 @@ module Sem_160102_predefined_functions_094 {
         var EDays v_enum := Friday(3);
         var integer v_day := enum2int(v_enum);
 
-        if (match(v_day,3)) {
-		    setverdict(pass);
+        if (match(v_day, 3)) {
+            setverdict(pass);
         } else {
             setverdict(fail);
         }
-	}
+    }
 
-	control {
-		execute(TC_Sem_160102_predefined_functions_094 ());
-	}
+    control {
+        execute(TC_Sem_160102_predefined_functions_094 ());
+    }
 }

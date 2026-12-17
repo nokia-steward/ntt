@@ -18,24 +18,23 @@ module NegSem_0602_TopLevel_010 {
         integer field2,
         integer field3
     }
-        type component GeneralComp {
+    type component GeneralComp {
     }
 
     type component GeneralComp {
     }
 
-testcase TC_NegSem_0602_TopLevel_010() runs on GeneralComp {
+    testcase TC_NegSem_0602_TopLevel_010() runs on GeneralComp {
 
-    var MyRecordType v_r := {1, field3 := 3 , 2  };  // error: assignment notation after list notification,
+        var MyRecordType v_r := {1, field3 := 3 , 2 }; // error: assignment notation after list notification,
 
-
-     if ( match(v_r, {1,2,3})) {
+        if ( match(v_r, {1, 2, 3})) {
             setverdict(pass);
         }
-    else{
-        setverdict(fail);
+        else{
+            setverdict(fail);
+        }
     }
-}
     control {
         execute(TC_NegSem_0602_TopLevel_010());
     }

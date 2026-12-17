@@ -7,27 +7,25 @@
 //Test the two output port cannot connect
 module NegSem_210101_connect_and_map_operations_015{
 
-	type port myport message {
-	  out integer
-	}
+    type port myport message {
+        out integer
+    }
 
+    type component Mysystem
+    {
+        port myport messagePort;
+    }
 
-type component Mysystem
-	{
- 	port myport messagePort;
-	}
+    testcase TC_NegSem_210101_connect_and_map_operations_015() runs on Mysystem system Mysystem {
+        var Mysystem MyCompA;
+        var Mysystem MyCompB;
 
-testcase TC_NegSem_210101_connect_and_map_operations_015() runs on Mysystem system Mysystem {
-   var Mysystem MyCompA;
-   var Mysystem MyCompB;
+        MyCompA := Mysystem.create;
+        MyCompB := Mysystem.create;
+        connect(MyCompA:messagePort, MyCompB:messagePort); //not allowed messageports are output
 
-MyCompA:=Mysystem.create;
-MyCompB:=Mysystem.create;
-connect(MyCompA:messagePort,MyCompB:messagePort); //not allowed messageports are output
-
+    }
+    control{
+        execute(TC_NegSem_210101_connect_and_map_operations_015());
+    }
 }
-control{
-    execute(TC_NegSem_210101_connect_and_map_operations_015());
-}
-}
-

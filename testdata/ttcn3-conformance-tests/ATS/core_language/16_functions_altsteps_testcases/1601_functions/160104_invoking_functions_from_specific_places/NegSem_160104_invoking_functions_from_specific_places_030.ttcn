@@ -22,23 +22,23 @@ module NegSem_160104_invoking_functions_from_specific_places_030 {
 
     type component GeneralComp {
         port P p;
-	}
+    }
 
-	function f_test() runs on GeneralComp system GeneralComp return template integer {
-		map(mtc:p, system:p);
+    function f_test() runs on GeneralComp system GeneralComp return template integer {
+        map(mtc:p, system:p);
         return ?;
-	}
+    }
 
     testcase TC_NegSem_160104_invoking_functions_from_specific_places_030() runs on GeneralComp system GeneralComp {
         template @fuzzy integer mw_test := f_test();
         connect(mtc:p, mtc:p);
         p.send(1);
-		disconnect(mtc:p, mtc:p);
-		p.receive(mw_test);
-		setverdict(pass);
-	}
+        disconnect(mtc:p, mtc:p);
+        p.receive(mw_test);
+        setverdict(pass);
+    }
 
-	control {
-		execute(TC_NegSem_160104_invoking_functions_from_specific_places_030());
-	}
+    control {
+        execute(TC_NegSem_160104_invoking_functions_from_specific_places_030());
+    }
 }

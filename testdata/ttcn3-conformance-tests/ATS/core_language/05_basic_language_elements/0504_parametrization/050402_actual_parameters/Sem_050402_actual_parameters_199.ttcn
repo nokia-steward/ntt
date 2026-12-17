@@ -13,7 +13,7 @@ module Sem_050402_actual_parameters_199 {
 
     type component GeneralComp {
         port P MyPCO;
-	}
+    }
 
     // Given the message definition
     type record MyMessageType
@@ -35,9 +35,9 @@ module Sem_050402_actual_parameters_199 {
         MyPCO.send(MyMessageType:{7, "abcdefxyz", true });
         MyPCO.receive(RxMsg);
         setverdict(pass);
-	}
+    }
 
-	control {
-		execute(TC_Sem_050402_actual_parameters_199(MyTemplate(7)));
-	}
+    control {
+        execute(TC_Sem_050402_actual_parameters_199(MyTemplate(7)));
+    }
 }

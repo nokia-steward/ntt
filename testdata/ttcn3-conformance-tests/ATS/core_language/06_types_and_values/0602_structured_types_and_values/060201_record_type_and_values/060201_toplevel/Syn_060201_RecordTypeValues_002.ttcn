@@ -6,5 +6,5 @@
  ***************************************************/
 module Syn_060201_RecordTypeValues_002 {
     type record MyRecordType {
-	}
+    }
 }

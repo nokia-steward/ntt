@@ -13,11 +13,11 @@ module Pos_070206_enumerated_001 {
     import from JSON all;
 
     type enumerated MyEnumType {
-		firstItem(0),
-		secondItem(1),
-		thirdItem(3),
-		etc(2, 4..255)
-	} with { encode "JSON" };
+        firstItem(0),
+        secondItem(1),
+        thirdItem(3),
+        etc(2, 4..255)
+    } with { encode "JSON" };
 
     const MyEnumType m_msg := firstItem; // encoding enum as JSON.String
     /* { "Pos_070206_enumerated_001.MyEnumType": "firstItem" } */
@@ -61,7 +61,7 @@ module Pos_070206_enumerated_001 {
 
         alt {
             // compare the encoded message with the reference JSON file
-            []  p.check(receive(Raw:?) -> value v_rcv) {
+            [] p.check(receive(Raw:?) -> value v_rcv) {
                 log("JSON message: ", v_rcv);
                 if (matchFile(v_rcv, "Pos_070206_enumerated_001.json", v_matchError)) {
                     alt {

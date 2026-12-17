@@ -17,11 +17,11 @@ module NegSem_0602_TopLevel_009 {
     type component GeneralComp {
     }
 
-testcase TC_NegSem_0602_TopLevel_009() runs on GeneralComp {
+    testcase TC_NegSem_0602_TopLevel_009() runs on GeneralComp {
 
-     var MyArrayType v_myArray := { 1, [0] := 3, [2] := 3, [1] := 2};    // error: index 0 is already given
+        var MyArrayType v_myArray := { 1, [0] := 3, [2] := 3, [1] := 2}; // error: index 0 is already given
 
-}
+    }
     control {
         execute(TC_NegSem_0602_TopLevel_009());
     }

@@ -47,7 +47,7 @@ module Pos_0702010_union_and_anytype_002 {
         var MyAnyType m_msg;
         m_msg.integer := 10;
 
-         /* { "Pos_0702010_union_and_anytype_002.MyAnyType": { "integer" : 10 } } */
+        /* { "Pos_0702010_union_and_anytype_002.MyAnyType": { "integer" : 10 } } */
 
         var Raw v_rcv;
         var universal charstring v_matchError;
@@ -59,7 +59,7 @@ module Pos_0702010_union_and_anytype_002 {
 
         alt {
             // compare the encoded message with the reference JSON file
-            []  p.check(receive(Raw:?) -> value v_rcv) {
+            [] p.check(receive(Raw:?) -> value v_rcv) {
                 log("JSON message: ", v_rcv);
                 if (matchFile(v_rcv, "Pos_0702010_union_and_anytype_002.json", v_matchError)) {
                     alt {

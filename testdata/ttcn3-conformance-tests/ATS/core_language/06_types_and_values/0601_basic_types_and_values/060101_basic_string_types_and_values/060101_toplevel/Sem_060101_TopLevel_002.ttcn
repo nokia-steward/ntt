@@ -11,12 +11,12 @@ module Sem_060101_TopLevel_002 {
     type component GeneralComp {}
 
     testcase TC_Sem_611_TopLevel_002() runs on GeneralComp {
-    	if (c_h == 'e1f0a'H){
-    		setverdict(pass);
-    	}
-    	else {
-    		setverdict(fail);
-    	}
+        if (c_h == 'e1f0a'H){
+            setverdict(pass);
+        }
+        else {
+            setverdict(fail);
+        }
     }
 
     control{

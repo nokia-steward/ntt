@@ -12,7 +12,7 @@
 module NegSem_160102_predefined_functions_059 {
 
     type component GeneralComp {
-	}
+    }
 
     type enumerated EDays {
         Monday(0), Tuesday(1), Wednesday(2), Thursday(3), Friday(4)
@@ -21,13 +21,13 @@ module NegSem_160102_predefined_functions_059 {
     template EDays MyEnum := Monday;
 
     testcase TC_NegSem_160102_predefined_functions_059() runs on GeneralComp {
-	var integer v_i;
+        var integer v_i;
 
- 	v_i:=sizeof(MyEnum);		// error: template is an enum
- 	setverdict(pass);
-	}
+        v_i := sizeof(MyEnum); // error: template is an enum
+        setverdict(pass);
+    }
 
-	control {
-		execute(TC_NegSem_160102_predefined_functions_059());
-	}
+    control {
+        execute(TC_NegSem_160102_predefined_functions_059());
+    }
 }

@@ -17,12 +17,12 @@ module NegSem_2002_TheAltStatement_055 {
 
     type component GeneralComp {
         port P p;
-	}
+    }
 
-	function f_test() runs on GeneralComp return boolean {
-		setverdict(pass);
-		return true;
-	}
+    function f_test() runs on GeneralComp return boolean {
+        setverdict(pass);
+        return true;
+    }
 
     altstep a_rcv(boolean p_par) runs on GeneralComp {
         [] p.receive(integer:?) {}
@@ -31,14 +31,14 @@ module NegSem_2002_TheAltStatement_055 {
     testcase TC_NegSem_2002_TheAltStatement_055() runs on GeneralComp system GeneralComp {
         connect(mtc:p, mtc:p);
         p.send(1);
-		alt {
-	        [] a_rcv(f_test());
+        alt {
+            [] a_rcv(f_test());
             [] any timer.timeout {}
         }
-		setverdict(pass);
-	}
+        setverdict(pass);
+    }
 
-	control {
-		execute(TC_NegSem_2002_TheAltStatement_055());
-	}
+    control {
+        execute(TC_NegSem_2002_TheAltStatement_055());
+    }
 }

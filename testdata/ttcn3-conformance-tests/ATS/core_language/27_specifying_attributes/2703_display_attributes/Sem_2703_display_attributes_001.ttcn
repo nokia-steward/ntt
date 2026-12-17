@@ -12,24 +12,24 @@
 module Sem_2703_display_attributes_001 {
 
     type component GeneralComp {
-	}
+    }
 
-	type record MyService {
-		integer i,
-		float f
-	} with { display "ServiceCall" } // MyRecord will be displayed as a ServiceCall
+    type record MyService {
+        integer i,
+        float f
+    } with { display "ServiceCall" } // MyRecord will be displayed as a ServiceCall
 
-	testcase TC_Sem_2703_display_attributes_001 () runs on GeneralComp {
-		var universal charstring v_display := MyService.display;
-		if(v_display == "ServiceCall") {
-			setverdict(pass);
-		} else {
-			setverdict(fail);
-		}
-	}
+    testcase TC_Sem_2703_display_attributes_001 () runs on GeneralComp {
+        var universal charstring v_display := MyService.display;
+        if(v_display == "ServiceCall") {
+            setverdict(pass);
+        } else {
+            setverdict(fail);
+        }
+    }
 
-	control{
-		execute(TC_Sem_2703_display_attributes_001());
-	}
+    control{
+        execute(TC_Sem_2703_display_attributes_001());
+    }
 
 }

@@ -11,25 +11,25 @@ module Sem_210307_done_operation_005 {
 
     type component GeneralComp {}
 
-	function f() runs on GeneralComp {
-		timer t := 100.0;
-		t.start;
-		t.timeout;
-	}
+    function f() runs on GeneralComp {
+        timer t := 100.0;
+        t.start;
+        t.timeout;
+    }
 
     testcase TC_Sem_210307_done_operation_005() runs on GeneralComp system GeneralComp {
-		const integer c_size := 4;
+        const integer c_size := 4;
         var GeneralComp v_ptc[c_size];
-		var integer v_index := 99;
-		for (var integer i := 0; i < c_size; i := i + 1) {
-			v_ptc[i] := GeneralComp.create;
-			v_ptc[i].start(f());
-		}
+        var integer v_index := 99;
+        for (var integer i := 0; i < c_size; i := i + 1) {
+            v_ptc[i] := GeneralComp.create;
+            v_ptc[i].start(f());
+        }
         alt
-		{
-        	[] any from v_ptc.done -> @index value v_index { setverdict(fail, "The any from done operation didn't found stopped or killed component"); }
-			[else] { setverdict(pass); }
-		}
+        {
+            [] any from v_ptc.done -> @index value v_index { setverdict(fail, "The any from done operation didn't found stopped or killed component"); }
+            [else] { setverdict(pass); }
+        }
         if(v_index == 99){
             setverdict(pass);
         } else {

@@ -11,7 +11,7 @@ module NegSem_06010201_ListOfValues_002 {
 
     testcase TC_NegSem_06010201_ListOfValues_002() runs on GeneralComp {
         var MyListOfHexStrings v_h := '00'H; // value is not defined by the type
-		setverdict(pass);
+        setverdict(pass);
     }
 
     control{

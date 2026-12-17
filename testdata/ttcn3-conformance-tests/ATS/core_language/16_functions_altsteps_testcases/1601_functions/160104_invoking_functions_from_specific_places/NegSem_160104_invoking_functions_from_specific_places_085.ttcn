@@ -15,36 +15,36 @@
 // i) Activation and deactivation of defaults, i.e. the activate and deactivate statements (see notes 5 and 6).
 
 module NegSem_160104_invoking_functions_from_specific_places_085 {
-	type record R {
-		integer field1
-	}
+    type record R {
+        integer field1
+    }
 
-	type port P message {
+    type port P message {
         inout R;
     }
 
     type component GeneralComp {
         port P p;
-	}
+    }
 
-	altstep a_anyTimer() runs on GeneralComp {
-		[] any timer.timeout {}
-	}
+    altstep a_anyTimer() runs on GeneralComp {
+        [] any timer.timeout {}
+    }
 
-	function f_test() runs on GeneralComp return template integer {
-		activate(a_anyTimer());
-		return ?;
-	}
+    function f_test() runs on GeneralComp return template integer {
+        activate(a_anyTimer());
+        return ?;
+    }
 
     testcase TC_NegSem_160104_invoking_functions_from_specific_places_085() runs on GeneralComp system GeneralComp {
         template @fuzzy R mw_test := { field1 := f_test() };
         connect(mtc:p, mtc:p);
         p.send(R:{ field1 := 1 });
-		p.receive(mw_test);
-		setverdict(pass);
-	}
+        p.receive(mw_test);
+        setverdict(pass);
+    }
 
-	control {
-		execute(TC_NegSem_160104_invoking_functions_from_specific_places_085());
-	}
+    control {
+        execute(TC_NegSem_160104_invoking_functions_from_specific_places_085());
+    }
 }

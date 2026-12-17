@@ -7,8 +7,8 @@
 module Sem_1602_toplevel_004 {
 
     type record MessageType {
-        integer  		field1,
-        charstring  	field2
+        integer field1,
+        charstring field2
     }
 
     type port loopbackPort message {
@@ -39,12 +39,12 @@ module Sem_1602_toplevel_004 {
     }
 
     testcase TC_Sem_1602_toplevel_004 () runs on GeneralComp {
-        var MessageType v_testMessage1:=  {
+        var MessageType v_testMessage1 := {
             field1 := 1,
             field2 := "test string"
         }
 
-        var MessageType v_testMessage2:=  {
+        var MessageType v_testMessage2 := {
             field1 := 2,
             field2 := "test string"
         }

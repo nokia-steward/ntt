@@ -17,20 +17,20 @@ module NegSem_2002_TheAltStatement_080 {
     }
 
     type component GeneralComp {
-	    port MyPort p;
+        port MyPort p;
     }
 
     altstep a_rcv() runs on GeneralComp {
         var boolean v_bool := GeneralComp.create != null;
         [v_bool] p.receive(boolean:?){
-		}
+        }
     }
 
     testcase TC_NegSem_2002_TheAltStatement_080() runs on GeneralComp system GeneralComp {
         map(self:p, system: p);
-	    p.send(true);
-	    alt {
-		    [] a_rcv();
+        p.send(true);
+        alt {
+            [] a_rcv();
             [] any timer.timeout {
             }
         }
@@ -38,6 +38,6 @@ module NegSem_2002_TheAltStatement_080 {
     }
 
     control {
-	    execute(TC_NegSem_2002_TheAltStatement_080());
+        execute(TC_NegSem_2002_TheAltStatement_080());
     }
 }

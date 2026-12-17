@@ -18,10 +18,10 @@ module Sem_160102_predefined_functions_014 {
         const EnumeratedTypeWithLabels1 c_enum1_black := e_black;
         const EnumeratedTypeWithLabels1 c_enum1_white := e_white;
 
-        int2enum(1,vl_enum1_black);
-        int2enum(0,vl_enum1_white);
+        int2enum(1, vl_enum1_black);
+        int2enum(0, vl_enum1_white);
         if( match(vl_enum1_black, c_enum1_black) and
-            match(vl_enum1_white, c_enum1_white)
+                match(vl_enum1_white, c_enum1_white)
         ) {
             setverdict(pass);
         }

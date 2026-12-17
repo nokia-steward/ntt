@@ -43,8 +43,8 @@ module NegSem_220302_GetcallOperation_002 {
     }
 
     function f_ClientQuery() runs on GeneralComp {
-	  var integer v_zero:=0;
-	  var integer v_one:=1;
+        var integer v_zero := 0;
+        var integer v_one := 1;
 
         PCO.call(p_NegSem_220302_GetcallOperation_002:s_callTemplate, 5.0) {
 
@@ -54,7 +54,7 @@ module NegSem_220302_GetcallOperation_002 {
             [] PCO.getreply(p_NegSem_220302_GetcallOperation_002:s_returnTemplate value 2) {
                 setverdict(fail);
             }
-            [v_one>v_zero] PCO.getreply(p_NegSem_220302_GetcallOperation_002:s_returnTemplate value 1) {		//check that boolean guard is correctly evaluated
+            [v_one>v_zero] PCO.getreply(p_NegSem_220302_GetcallOperation_002:s_returnTemplate value 1) { //check that boolean guard is correctly evaluated
                 setverdict(pass);
             }
             [] PCO.catch (timeout) {
@@ -65,56 +65,54 @@ module NegSem_220302_GetcallOperation_002 {
 
     function f_ServerResponses() runs on GeneralComp {
 
-	var integer v_par1;
-	var integer v_par3;
-	var integer v_return;
-	timer t_timeout:=30.0;
+        var integer v_par1;
+        var integer v_par3;
+        var integer v_return;
+        timer t_timeout := 30.0;
 
- 	template p_NegSem_220302_GetcallOperation_002 s_acceptTemplate := {
-        p_par1 := ?,
-        p_par2 := ?,
-        p_par3 := ?
-    };
+        template p_NegSem_220302_GetcallOperation_002 s_acceptTemplate := {
+            p_par1 := ?,
+            p_par2 := ?,
+            p_par3 := ?
+        };
 
+        t_timeout.start;
 
-	t_timeout.start;
-
-	 alt {
-      [] PCO.getcall(p_NegSem_220302_GetcallOperation_001:s_acceptTemplate) -> value v_return { //not allowed assignment
-      }
-      [] t_timeout.timeout {
-      }
-	 }
+        alt {
+            [] PCO.getcall(p_NegSem_220302_GetcallOperation_001:s_acceptTemplate) -> value v_return { //not allowed assignment
+            }
+            [] t_timeout.timeout {
+            }
+        }
 
     }
 
+    testcase TC_NegSem_220302_GetcallOperation_002() runs on GeneralComp system GeneralComp {
+        var GeneralComp server := GeneralComp.create("RemoteProcedure Service");
+        var GeneralComp client := GeneralComp.create("RemoteProcedure Client");
+        timer t_wait := 1.0;
 
-	testcase TC_NegSem_220302_GetcallOperation_002() runs on GeneralComp system GeneralComp {
-       var GeneralComp server := GeneralComp.create("RemoteProcedure Service");
-       var GeneralComp client := GeneralComp.create("RemoteProcedure Client");
-       	timer t_wait:=1.0;
+        // map the PTCs to the system port
+        connect(server:PCO, client:PCO);
 
-       // map the PTCs to the system port
-       connect(server:PCO, client:PCO);
+        server.start(f_ServerResponses());
+        client.start(f_ClientQuery());
 
-       server.start(f_ServerResponses());
-       client.start(f_ClientQuery());
+        alt {
+            [] client.done {
+                t_wait.start;
+                while(t_wait.running) { //this gives a chance for server to still test for second getcall match
+                }
+                server.stop;
+            }
+        }
 
-       alt {
-           [] client.done {
-             t_wait.start;
-             while(t_wait.running) {	//this gives a chance for server to still test for second getcall match
-             }
-               server.stop;
-           }
-       }
+        alt {
+            [] all component.done {}
+        }
 
-       alt {
-           [] all component.done {}
-       }
-
-       disconnect(server:PCO);
-   }
+        disconnect(server:PCO);
+    }
 
     control{
         execute(TC_NegSem_220302_GetcallOperation_002());

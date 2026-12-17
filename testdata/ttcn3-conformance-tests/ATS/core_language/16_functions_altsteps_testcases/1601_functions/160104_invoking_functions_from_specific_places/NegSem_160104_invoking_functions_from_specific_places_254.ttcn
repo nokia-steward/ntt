@@ -21,26 +21,26 @@ module NegSem_160104_invoking_functions_from_specific_places_254 {
 
     type component GeneralComp {
         port P p;
-	}
+    }
 
-	function f_test(inout integer p_par) runs on GeneralComp return boolean {
-		p_par := 1;
-		return true;
-	}
+    function f_test(inout integer p_par) runs on GeneralComp return boolean {
+        p_par := 1;
+        return true;
+    }
 
     altstep a_rcv() runs on GeneralComp {
-		var integer v_int := 0;
+        var integer v_int := 0;
         [f_test(v_int)] p.receive(integer:?) {}
     }
 
     testcase TC_NegSem_160104_invoking_functions_from_specific_places_254() runs on GeneralComp system GeneralComp {
         connect(mtc:p, mtc:p);
         p.send(1);
-		a_rcv();
-		setverdict(pass);
-	}
+        a_rcv();
+        setverdict(pass);
+    }
 
-	control {
-		execute(TC_NegSem_160104_invoking_functions_from_specific_places_254());
-	}
+    control {
+        execute(TC_NegSem_160104_invoking_functions_from_specific_places_254());
+    }
 }

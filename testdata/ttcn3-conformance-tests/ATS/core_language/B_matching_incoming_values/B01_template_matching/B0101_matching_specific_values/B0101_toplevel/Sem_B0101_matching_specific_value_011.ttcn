@@ -10,15 +10,15 @@ module Sem_B0101_matching_specific_value_011 {
     type enumerated EnumeratedType {e_black, e_white};
 
     type record RecordType {
-     integer  a optional,
-     integer  b optional,
-     boolean  c
+        integer a optional,
+        integer b optional,
+        boolean c
     }
 
     type set SetType {
-     integer  a optional,
-     integer  b optional,
-     boolean  c
+        integer a optional,
+        integer b optional,
+        boolean c
     }
 
     type record length (1..2) of integer IntegerList;
@@ -26,78 +26,77 @@ module Sem_B0101_matching_specific_value_011 {
     type set length (1..2) of integer IntegerUList;
 
     type union UnionType {
-     integer  a,
-     EnumeratedType  b,
-     boolean  c
+        integer a,
+        EnumeratedType b,
+        boolean c
     }
 
     type record MessageType {
-     integer  		field1,
-     charstring  	field2,
-     boolean  		field3,
-     integer  		field4[4],
-     EnumeratedType field5,
-     RecordType		field6,
-     SetType		field7,
-     UnionType		field8,
-     IntegerList	field9,
-     IntegerUList	field10
+        integer field1,
+        charstring field2,
+        boolean field3,
+        integer field4[4],
+        EnumeratedType field5,
+        RecordType field6,
+        SetType field7,
+        UnionType field8,
+        IntegerList field9,
+        IntegerUList field10
     }
 
     type port loopbackPort message {
-      inout MessageType
+        inout MessageType
     }
 
-
-type component GeneralComp {
-      port loopbackPort messagePort
-}
-
-testcase TC_Sem_B0111_matching_specific_value_011() runs on GeneralComp {
-
-    var MessageType v_testMessage;
-
- template MessageType mw_matchingTemplate:=
- {
-  field1 := 1,
-  field2 := "test string",
-  field3 := true,
-  field4 := {1,2,3,4},
-  field5 := e_black,
-  field6 := {a:=1,b:=2,c:=true},
-  field7 := {a:=1,b:=2,c:=true},
-  field8 := {a:=1},
-  field9 := {1},
-  field10 := {2,1} //different order
- }
-
- v_testMessage:=  {
-  field1 := 1,
-  field2 := "test string",
-  field3 := true,
-  field4 := {1,2,3,4},
-  field5 := e_black,
-  field6 := {a:=1,b:=2,c:=true},
-  field7 := {a:=1,b:=2,c:=true},
-  field8 := {a:=1},
-  field9 := {1},
-  field10 := {1,2}
- }
-
- messagePort.send(v_testMessage);
-
-    alt {
-     [] messagePort.receive(mw_matchingTemplate) {
-        setverdict(pass);
-     }
-     [] messagePort.receive {
-        setverdict(fail);
-     }
+    type component GeneralComp {
+        port loopbackPort messagePort
     }
-}
 
-control{
-    execute(TC_Sem_B0111_matching_specific_value_011());
-}
+    testcase TC_Sem_B0111_matching_specific_value_011() runs on GeneralComp {
+
+        var MessageType v_testMessage;
+
+        template MessageType mw_matchingTemplate :=
+        {
+            field1 := 1,
+            field2 := "test string",
+            field3 := true,
+            field4 := {1, 2, 3, 4},
+            field5 := e_black,
+            field6 := {a := 1, b := 2, c := true},
+            field7 := {a := 1, b := 2, c := true},
+            field8 := {a := 1},
+            field9 := {1},
+            field10 := {2, 1} //different order
+        }
+
+        v_testMessage := {
+            field1 := 1,
+            field2 := "test string",
+            field3 := true,
+            field4 := {1, 2, 3, 4},
+            field5 := e_black,
+            field6 := {a := 1, b := 2, c := true},
+            field7 := {a := 1, b := 2, c := true},
+            field8 := {a := 1},
+            field9 := {1},
+            field10 := {1, 2}
+        }
+
+        messagePort.send(v_testMessage);
+
+        alt {
+            [] messagePort.receive(mw_matchingTemplate) {
+                setverdict(pass);
+            }
+            [] messagePort.receive {
+                setverdict(fail);
+            }
+        }
+    }
+
+    control{
+        execute(TC_Sem_B0111_matching_specific_value_011());
+    }
 
 }

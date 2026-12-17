@@ -12,33 +12,33 @@ current module) also may be used for prefixing the identifier of the definition.
 
 module Sem_08020301_GeneralFormatOfImport_020 {
 
-	import from Sem_08020301_GeneralFormatOfImport_020_import {type My_type};
+    import from Sem_08020301_GeneralFormatOfImport_020_import {type My_type};
 
-	type float My_type;	//float type
+    type float My_type; //float type
 
-	type component GeneralComp {}
+    type component GeneralComp {}
 
-testcase TC_Sem_08020301_GeneralFormatOfImport_020() runs on GeneralComp {
+    testcase TC_Sem_08020301_GeneralFormatOfImport_020() runs on GeneralComp {
 
-	var My_type v_1 := 2.5;		//prefixed type
-	var Sem_08020301_GeneralFormatOfImport_020_import.My_type v_2 := 1;    //prefix and the identifier
+        var My_type v_1 := 2.5;                                             //prefixed type
+        var Sem_08020301_GeneralFormatOfImport_020_import.My_type v_2 := 1; //prefix and the identifier
 
-	if( (match(v_1,2.5)) and (match(v_2,1)))
-	{
-		setverdict(pass);
-	} else {
-		setverdict(fail);
-	}
+        if( (match(v_1, 2.5)) and (match(v_2, 1)))
+        {
+            setverdict(pass);
+        } else {
+            setverdict(fail);
+        }
 
-}
+    }
 
-control{
-	// testing if parameter names are imported
-    execute(TC_Sem_08020301_GeneralFormatOfImport_020());
-}
+    control{
+        // testing if parameter names are imported
+        execute(TC_Sem_08020301_GeneralFormatOfImport_020());
+    }
 }
 
 module Sem_08020301_GeneralFormatOfImport_020_import {
- 	type integer My_type;		//integer type
+    type integer My_type; //integer type
 
 }

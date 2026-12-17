@@ -19,8 +19,6 @@ module Pos_07060101_extending_simple_content_002 {
 
     template Elem_complex_ext_simple m_msg := 1;
 
-
-
     /**
      * @desc The timeout given in seconds after which the test case will be stopped.
      */
@@ -60,7 +58,7 @@ module Pos_07060101_extending_simple_content_002 {
 
         alt {
             // compare the encoded message with the reference XML file
-            []    p.check(receive(Raw:?) -> value v_rcv) {
+            [] p.check(receive(Raw:?) -> value v_rcv) {
                 log("XML message ", v_rcv);
                 if (matchFile(v_rcv, "Pos_07060101_extending_simple_content_002.xml", { "Pos_07060101_extending_simple_content_002.xsd" }, v_matchError)) {
                     alt {
@@ -86,6 +84,4 @@ module Pos_07060101_extending_simple_content_002 {
         execute(TC_Pos_07060101_extending_simple_content_002(), PX_TC_EXECUTION_TIMEOUT);
     }
 
-
 }
-

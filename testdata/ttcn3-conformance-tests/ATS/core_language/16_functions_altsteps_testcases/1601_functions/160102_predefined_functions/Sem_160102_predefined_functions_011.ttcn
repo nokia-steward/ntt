@@ -33,10 +33,10 @@ module Sem_160102_predefined_functions_011 {
         const EnumeratedTypeWithLabels3 c_enum3_black := e_black;
         const EnumeratedTypeWithLabels3 c_enum3_white := e_white;
 
-        int2enum(0,vl_enum_black);
-        int2enum(1,vl_enum_white);
+        int2enum(0, vl_enum_black);
+        int2enum(1, vl_enum_white);
         if( match(vl_enum_black, c_enum_black) and
-            match(vl_enum_white, c_enum_white)
+                match(vl_enum_white, c_enum_white)
         ) {
             setverdict(pass);
         }
@@ -44,10 +44,10 @@ module Sem_160102_predefined_functions_011 {
             setverdict(fail, "fail 0");
         }
 
-        int2enum(1,vl_enum1_black);
-        int2enum(0,vl_enum1_white);
+        int2enum(1, vl_enum1_black);
+        int2enum(0, vl_enum1_white);
         if( match(vl_enum1_black, c_enum1_black) and
-            match(vl_enum1_white, c_enum1_white)
+                match(vl_enum1_white, c_enum1_white)
         ) {
             setverdict(pass);
         }
@@ -55,10 +55,10 @@ module Sem_160102_predefined_functions_011 {
             setverdict(fail, "fail 1");
         }
 
-        int2enum(-1,vl_enum2_black);
-        int2enum(0,vl_enum2_white);
+        int2enum(-1, vl_enum2_black);
+        int2enum(0, vl_enum2_white);
         if( match(vl_enum2_black, c_enum2_black) and
-            match(vl_enum2_white, c_enum2_white)
+                match(vl_enum2_white, c_enum2_white)
         ) {
             setverdict(pass);
         }
@@ -66,10 +66,10 @@ module Sem_160102_predefined_functions_011 {
             setverdict(fail, "fail 2");
         }
 
-        int2enum(-1,vl_enum3_black);
-        int2enum(1,vl_enum3_white);
+        int2enum(-1, vl_enum3_black);
+        int2enum(1, vl_enum3_white);
         if( match(vl_enum3_black, c_enum3_black) and
-            match(vl_enum3_white, c_enum3_white)
+                match(vl_enum3_white, c_enum3_white)
         ) {
             setverdict(pass);
         }

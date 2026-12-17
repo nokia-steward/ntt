@@ -16,15 +16,15 @@
 module NegSem_220304_getreply_operation_008 {
     type record of integer RoI (0..255);
 
-	signature S(out RoI p_par);
+    signature S(out RoI p_par);
 
-	type port P procedure {
-		inout S;
-	}
+    type port P procedure {
+        inout S;
+    }
 
     type component GeneralComp {
-		port P p;
-	}
+        port P p;
+    }
 
     function f_server() runs on GeneralComp {
         p.getcall(S:?);

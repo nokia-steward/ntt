@@ -9,16 +9,15 @@
  * check that isvalue() predefined function works properly
  */
 
-
 module Sem_07010803_isvalue_operator_008 {
 
     type record MyRec{
-    integer field1,
-    integer field2 optional}
+        integer field1,
+        integer field2 optional}
 
     type record MyRec2 {
-     MyRec field1,
-     integer field2
+        MyRec field1,
+        integer field2
     }
 
     type component GeneralComp {
@@ -26,20 +25,16 @@ module Sem_07010803_isvalue_operator_008 {
 
     testcase TC_Sem_07010803_isvalue_operator_008() runs on GeneralComp {
 
-    var boolean v_res;
+        var boolean v_res;
 
-    var MyRec2 MyRecValue := {{1,-},1};
+        var MyRec2 MyRecValue := {{1, -}, 1};
 
+        v_res := isvalue(MyRecValue.field1.field2); //nested omit, expected result: false
 
-
-    v_res := isvalue(MyRecValue.field1.field2);  //nested omit, expected result: false
-
-
-     if ( match(v_res, false)) {setverdict(pass," isvalue(MyRecValue.field1.field2): ", v_res);}
-           else{setverdict(fail," isvalue(MyRecValue.field1.field2):", v_res, " expected result: true");}
+        if ( match(v_res, false)) {setverdict(pass, " isvalue(MyRecValue.field1.field2): ", v_res);}
+        else{setverdict(fail, " isvalue(MyRecValue.field1.field2):", v_res, " expected result: true");}
 
     }
-
 
     control{
         execute(TC_Sem_07010803_isvalue_operator_008());

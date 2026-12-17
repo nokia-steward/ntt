@@ -10,19 +10,19 @@
 
 module NegSem_200502_the_activate_operation_004 {
 
-	type component GeneralComp {
-	}
+    type component GeneralComp {
+    }
 
-	altstep a(inout integer p_val) runs on GeneralComp {
-		[] any port.receive {}
-	}
+    altstep a(inout integer p_val) runs on GeneralComp {
+        [] any port.receive {}
+    }
 
-	testcase TC_NegSem_200502_the_activate_operation_004() runs on GeneralComp {
-		var integer v_val := 1;
-		activate(a(v_val));
-	}
+    testcase TC_NegSem_200502_the_activate_operation_004() runs on GeneralComp {
+        var integer v_val := 1;
+        activate(a(v_val));
+    }
 
-	control{
-		execute(TC_NegSem_200502_the_activate_operation_004());
-	}
+    control{
+        execute(TC_NegSem_200502_the_activate_operation_004());
+    }
 }

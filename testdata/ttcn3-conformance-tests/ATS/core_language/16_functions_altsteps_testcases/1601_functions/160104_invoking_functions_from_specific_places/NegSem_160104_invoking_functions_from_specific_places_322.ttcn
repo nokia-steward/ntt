@@ -22,21 +22,21 @@ module NegSem_160104_invoking_functions_from_specific_places_322 {
     type component GeneralComp {
         port P p;
         var @fuzzy integer v_int := f_eval();
-	}
+    }
 
-	function f_test(@fuzzy integer p_par) return boolean {
-		if (p_par > 0) {
-			return true;
-		} else {
-			return false;
-		}
-	}
+    function f_test(@fuzzy integer p_par) return boolean {
+        if (p_par > 0) {
+            return true;
+        } else {
+            return false;
+        }
+    }
 
     function f_eval() return integer {
         return 10;
     }
 
-	altstep a_rcv() runs on GeneralComp {
+    altstep a_rcv() runs on GeneralComp {
         var boolean v_guard := f_test(v_int);
         [v_guard] p.receive(integer:?) {}
     }
@@ -44,11 +44,11 @@ module NegSem_160104_invoking_functions_from_specific_places_322 {
     testcase TC_NegSem_160104_invoking_functions_from_specific_places_322() runs on GeneralComp system GeneralComp {
         connect(mtc:p, mtc:p);
         p.send(1);
-		a_rcv();
-		setverdict(pass);
-	}
+        a_rcv();
+        setverdict(pass);
+    }
 
-	control {
-		execute(TC_NegSem_160104_invoking_functions_from_specific_places_322());
-	}
+    control {
+        execute(TC_NegSem_160104_invoking_functions_from_specific_places_322());
+    }
 }

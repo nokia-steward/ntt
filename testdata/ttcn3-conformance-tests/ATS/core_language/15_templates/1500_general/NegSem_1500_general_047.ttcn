@@ -18,21 +18,21 @@ module NegSem_1500_general_047 {
 
     type component GeneralComp {
         port P p;
-	}
+    }
 
-	external function @deterministic f_test(@fuzzy integer p_par) return template integer;
+    external function @deterministic f_test(@fuzzy integer p_par) return template integer;
 
-	function f_eval() return integer {
+    function f_eval() return integer {
         return 10;
     }
 
     testcase TC_NegSem_1500_general_047() runs on GeneralComp system GeneralComp {
         template @fuzzy @deterministic integer mw_test := f_test(1);
         log(mw_test); // causes evaluation
-		setverdict(pass);
-	}
+        setverdict(pass);
+    }
 
-	control {
-		execute(TC_NegSem_1500_general_047());
-	}
+    control {
+        execute(TC_NegSem_1500_general_047());
+    }
 }

@@ -6,10 +6,10 @@
  ***************************************************/
 
 //The following requirement is tested:
- /*
-  * Values of these types (record, set, record of , set of, array) may be given using an explicit assignment notation or a
-  * short-hand value list notation or in a mixed list and assignment notation.
- */
+/*
+ * Values of these types (record, set, record of , set of, array) may be given using an explicit assignment notation or a
+ * short-hand value list notation or in a mixed list and assignment notation.
+*/
 
 module Sem_0602_TopLevel_20
 {
@@ -24,7 +24,7 @@ module Sem_0602_TopLevel_20
 
     testcase TC_Sem_0602_TopLevel_020() runs on GeneralComp {
 
-		var MyRecord v_myRecord := {5, field3 := 3.14, field2 := "ABCD"};    // mixed notation (assignment + list)
+        var MyRecord v_myRecord := {5, field3 := 3.14, field2 := "ABCD"}; // mixed notation (assignment + list)
 
         if (match(v_myRecord, {5, "ABCD", 3.14})) {
             setverdict(pass);

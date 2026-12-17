@@ -7,34 +7,34 @@
  ***************************************************/
 module Sem_060201_RecordTypeValues_002 {
 
-type component GeneralComp {
-}
+    type component GeneralComp {
+    }
 
- type record R {
-  integer f1,
-  integer f2 optional,
-  integer f3,
-  integer f4 optional,
-  integer f5 optional
- }
+    type record R {
+        integer f1,
+        integer f2 optional,
+        integer f3,
+        integer f4 optional,
+        integer f5 optional
+    }
 
- const R c_assigned := { 1, -, 2 } with { optional "implicit omit" }
+    const R c_assigned := { 1, -, 2 } with { optional "implicit omit" }
 
-testcase TC_Sem_060201_RecordTypeValues_002() runs on GeneralComp {
+    testcase TC_Sem_060201_RecordTypeValues_002() runs on GeneralComp {
 
- template R m_check := { 1, omit, 2, omit, omit }
+        template R m_check := { 1, omit, 2, omit, omit }
 
-      if (match(c_assigned,m_check)) {
-	    setverdict(pass);
-      }
-      else {
-	    setverdict(fail);
-	  }
+        if (match(c_assigned, m_check)) {
+            setverdict(pass);
+        }
+        else {
+            setverdict(fail);
+        }
 
-}
+    }
 
-control {
-    execute(TC_Sem_060201_RecordTypeValues_002());
-}
+    control {
+        execute(TC_Sem_060201_RecordTypeValues_002());
+    }
 
 }

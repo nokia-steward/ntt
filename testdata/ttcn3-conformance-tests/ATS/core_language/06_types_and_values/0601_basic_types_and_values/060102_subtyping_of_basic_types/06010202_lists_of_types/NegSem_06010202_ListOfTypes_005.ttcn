@@ -5,15 +5,15 @@
  ** @verdict  pass reject
  ***************************************************/
 module NegSem_06010202_ListOfTypes_005 {
-  type universal charstring unicharString1 ("0" .. "9","A".."Z"); // charstring between "0" and "9" and "A".."Z"
-  type universal charstring unicharString2 ("a".."z"); // charstring between "a" to "z"
-  type universal charstring unicharStrings_1_2 (unicharString1, unicharString2);
+    type universal charstring unicharString1 ("0" .. "9", "A".."Z"); // charstring between "0" and "9" and "A".."Z"
+    type universal charstring unicharString2 ("a".."z");             // charstring between "a" to "z"
+    type universal charstring unicharStrings_1_2 (unicharString1, unicharString2);
     type component GeneralComp {}
 
     testcase TC_NegSem_06010202_ListOfTypes_005() runs on GeneralComp {
         var unicharStrings_1_2 v_b;
-        v_b:="?"; // invalid
-      	setverdict(pass);
+        v_b := "?"; // invalid
+        setverdict(pass);
     }
 
     control{

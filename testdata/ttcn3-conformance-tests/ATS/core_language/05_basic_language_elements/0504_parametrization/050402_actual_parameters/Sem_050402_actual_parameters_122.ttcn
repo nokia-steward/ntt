@@ -28,14 +28,13 @@ module Sem_050402_actual_parameters_122 {
         else { setverdict(fail); }
     }
 
-
     testcase TC_Sem_050402_actual_parameters_122() runs on GeneralComp {
         var template integer v_val := 5;
         t.start;
         f_caller(v_val); // this parameter passing is not a subject of the test
-	}
+    }
 
-	control {
-		execute(TC_Sem_050402_actual_parameters_122());
-	}
+    control {
+        execute(TC_Sem_050402_actual_parameters_122());
+    }
 }

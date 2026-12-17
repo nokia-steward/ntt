@@ -19,28 +19,28 @@ module NegSem_1500_general_010 {
 
     type component GeneralComp {
         port P p;
-	}
+    }
 
     function f_ptcBehaviour() runs on GeneralComp {
         timer t_tmr := 10.0;
-		t_tmr.start;
-		t_tmr.timeout;
+        t_tmr.start;
+        t_tmr.timeout;
     }
 
-	function f_test(GeneralComp p_ptc) return template integer {
-		if (p_ptc.alive) { return ?; }
-		else { return 1; }
-	}
+    function f_test(GeneralComp p_ptc) return template integer {
+        if (p_ptc.alive) { return ?; }
+        else { return 1; }
+    }
 
     testcase TC_NegSem_1500_general_010() runs on GeneralComp system GeneralComp {
         var GeneralComp v_ptc := GeneralComp.create;
         template @fuzzy @deterministic integer mw_test := f_test(v_ptc);
-		v_ptc.start(f_ptcBehaviour());
-		log(mw_test); // causes evaluation
-		setverdict(pass);
-	}
+        v_ptc.start(f_ptcBehaviour());
+        log(mw_test); // causes evaluation
+        setverdict(pass);
+    }
 
-	control {
-		execute(TC_NegSem_1500_general_010());
-	}
+    control {
+        execute(TC_NegSem_1500_general_010());
+    }
 }

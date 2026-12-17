@@ -6,5 +6,5 @@
  *****************************************************************/
 
 module Syn_080201_ModuleParameters_002 {
-	modulepar integer MY_INTEGER_MODULE_PARAMETER := 2;
+    modulepar integer MY_INTEGER_MODULE_PARAMETER := 2;
 }

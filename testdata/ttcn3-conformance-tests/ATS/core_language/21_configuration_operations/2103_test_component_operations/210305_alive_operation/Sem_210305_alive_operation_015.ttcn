@@ -12,12 +12,12 @@ module Sem_210305_alive_operation_015 {
 
     testcase TC_Sem_210305_alive_operation_015() runs on GeneralComp system GeneralComp {
 
-		if (mtc.alive) {
-        setverdict(pass);
+        if (mtc.alive) {
+            setverdict(pass);
         }
         else
         {
-        setverdict(fail);
+            setverdict(fail);
         }
 
     }

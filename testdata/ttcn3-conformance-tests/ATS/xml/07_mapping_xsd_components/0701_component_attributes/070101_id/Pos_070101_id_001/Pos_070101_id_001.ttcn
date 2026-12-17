@@ -12,12 +12,10 @@
 
 module Pos_070101_id_001 {
 
-   import from schema_Pos_070101_id_001 language "XSD" all;
+    import from schema_Pos_070101_id_001 language "XSD" all;
 
-   template ProductType m_base := {name := "Moby Dick", price := "$12.4"};
-   template MyType m_msg := m_base;
-
-
+    template ProductType m_base := {name := "Moby Dick", price := "$12.4"};
+    template MyType m_msg := m_base;
 
     /**
      * @desc The timeout given in seconds after which the test case will be stopped.
@@ -58,7 +56,7 @@ module Pos_070101_id_001 {
 
         alt {
             // compare the encoded message with the reference XML file
-            []    p.check(receive(Raw:?) -> value v_rcv) {
+            [] p.check(receive(Raw:?) -> value v_rcv) {
                 log("XML message ", v_rcv);
                 if (matchFile(v_rcv, "Pos_070101_id_001.xml", { "Pos_070101_id_001.xsd" }, v_matchError)) {
                     alt {

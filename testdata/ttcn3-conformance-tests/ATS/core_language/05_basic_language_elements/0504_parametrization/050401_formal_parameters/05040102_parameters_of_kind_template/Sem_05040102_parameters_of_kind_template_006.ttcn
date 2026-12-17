@@ -17,20 +17,20 @@
 
 module Sem_05040102_parameters_of_kind_template_006 {
 
-	type component GeneralComp {
-	}
+    type component GeneralComp {
+    }
 
     altstep a(template integer p_int1, in template integer p_int2, out template integer p_int3, inout template integer p_int4) {
         [] any timer.timeout { setverdict(fail); }
         [else] { setverdict(pass); }
     }
 
-	testcase TC_Sem_05040102_parameters_of_kind_template_006() runs on GeneralComp {
+    testcase TC_Sem_05040102_parameters_of_kind_template_006() runs on GeneralComp {
         var template integer v_int1, v_int2 := ?;
         a((1..3), 2, v_int1, v_int2);
-	}
+    }
 
-	control{
-		execute(TC_Sem_05040102_parameters_of_kind_template_006());
-	}
+    control{
+        execute(TC_Sem_05040102_parameters_of_kind_template_006());
+    }
 }

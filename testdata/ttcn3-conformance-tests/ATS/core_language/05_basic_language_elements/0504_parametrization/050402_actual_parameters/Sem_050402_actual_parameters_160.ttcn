@@ -17,7 +17,7 @@ module Sem_050402_actual_parameters_160 {
 
     type component GeneralComp {
         port IntPort p;
-	}
+    }
 
     function f_test(IntPort p_port) {
         p_port.stop;
@@ -27,9 +27,9 @@ module Sem_050402_actual_parameters_160 {
         f_test(p); // tested parameter passing
         if (p.checkstate("Stopped")) { setverdict(pass); }
         else { setverdict(fail); }
-	}
+    }
 
-	control {
-		execute(TC_Sem_050402_actual_parameters_160());
-	}
+    control {
+        execute(TC_Sem_050402_actual_parameters_160());
+    }
 }

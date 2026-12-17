@@ -19,20 +19,19 @@ module NegSem_210102_disconnect_and_unmap_operations_003 {
         port P p;
     }
 
-	function f() runs on GeneralComp {
-		unmap(all component:all port); // error: allowed in PTC only
-		setverdict(pass);
-	}
+    function f() runs on GeneralComp {
+        unmap(all component:all port); // error: allowed in PTC only
+        setverdict(pass);
+    }
 
     testcase TC_NegSem_210102_disconnect_and_unmap_operations_003() runs on GeneralComp system GeneralComp {
         var GeneralComp v_ptc := GeneralComp.create;
         map(self:p, system:p);
-		map(v_ptc:p, system:p);
+        map(v_ptc:p, system:p);
         v_ptc.start(f());
-		v_ptc.done; // wait for the PTC to finish
+        v_ptc.done; // wait for the PTC to finish
     }
     control{
         execute(TC_NegSem_210102_disconnect_and_unmap_operations_003());
     }
 }
-

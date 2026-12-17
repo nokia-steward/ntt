@@ -7,19 +7,19 @@
 
 module NegSem_15_TopLevel_002 {
 
-type port MyPort message {inout integer};
+    type port MyPort message {inout integer};
 
-type record MyRecord {
-	MyPort myPort1
-}
+    type record MyRecord {
+        MyPort myPort1
+    }
 
-type union MyUnion {
-	integer choice1,
-	MyRecord choice2
-}
+    type union MyUnion {
+        integer choice1,
+        MyRecord choice2
+    }
 
-template MyUnion m_integerChosen := {
-	choice1 := 5
-}
+    template MyUnion m_integerChosen := {
+        choice1 := 5
+    }
 
 }

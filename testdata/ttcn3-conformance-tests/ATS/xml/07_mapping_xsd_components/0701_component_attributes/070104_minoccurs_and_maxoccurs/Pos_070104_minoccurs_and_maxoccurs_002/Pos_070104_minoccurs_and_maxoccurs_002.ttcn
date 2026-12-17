@@ -10,8 +10,6 @@ module Pos_070104_minoccurs_and_maxoccurs_002 {
 
     template ElemE15a m_msg := {foo := 5, bar := 2.0}
 
-
-
     /**
      * @desc The timeout given in seconds after which the test case will be stopped.
      */
@@ -51,7 +49,7 @@ module Pos_070104_minoccurs_and_maxoccurs_002 {
 
         alt {
             // compare the encoded message with the reference XML file
-            []    p.check(receive(Raw:?) -> value v_rcv) {
+            [] p.check(receive(Raw:?) -> value v_rcv) {
                 log("XML message ", v_rcv);
                 if (matchFile(v_rcv, "Pos_070104_minoccurs_and_maxoccurs_002.xml", { "Pos_070104_minoccurs_and_maxoccurs_002.xsd" }, v_matchError)) {
                     alt {

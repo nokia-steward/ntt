@@ -9,26 +9,26 @@
 // The index of the first element shall be zero.
 module Sem_060203_records_and_sets_of_single_types_017 {
 
-	type component GeneralComp {
-	}
+    type component GeneralComp {
+    }
 
-	type set of integer SoI;
+    type set of integer SoI;
 
-	testcase TC_Sem_060203_records_and_sets_of_single_types_017() runs on GeneralComp {
+    testcase TC_Sem_060203_records_and_sets_of_single_types_017() runs on GeneralComp {
 
-		var SoI v_set := { 0, 1, 2 };
-		v_set[0] := 10; // first index on the left hand side
-		v_set[1] := v_set[0]; // first index on the right hand side
-		if (v_set == { 10, 10, 2} ) {
-			setverdict(pass);
-		}
-		else {
-			setverdict(fail);
-		}
-	}
+        var SoI v_set := { 0, 1, 2 };
+        v_set[0] := 10;       // first index on the left hand side
+        v_set[1] := v_set[0]; // first index on the right hand side
+        if (v_set == { 10, 10, 2} ) {
+            setverdict(pass);
+        }
+        else {
+            setverdict(fail);
+        }
+    }
 
-	control {
-		execute(TC_Sem_060203_records_and_sets_of_single_types_017());
-	}
+    control {
+        execute(TC_Sem_060203_records_and_sets_of_single_types_017());
+    }
 
 }

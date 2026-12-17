@@ -7,22 +7,22 @@
 
 module Syn_0501_Identifier_001 {
 
-type component IdComp {
-    const integer cl_int := 0;
-}
-
-testcase TC_Syn_0501_Identifier_001() runs on IdComp {
-    const integer cl_iNT := 1;
-    if ( match(cl_int, 0) ){
-        setverdict(pass);
+    type component IdComp {
+        const integer cl_int := 0;
     }
-    else {
-        setverdict(fail);
-    }
-}
 
-control{
-    execute(TC_Syn_0501_Identifier_001(), 1.0);
-}
+    testcase TC_Syn_0501_Identifier_001() runs on IdComp {
+        const integer cl_iNT := 1;
+        if ( match(cl_int, 0) ){
+            setverdict(pass);
+        }
+        else {
+            setverdict(fail);
+        }
+    }
+
+    control{
+        execute(TC_Syn_0501_Identifier_001(), 1.0);
+    }
 
 }

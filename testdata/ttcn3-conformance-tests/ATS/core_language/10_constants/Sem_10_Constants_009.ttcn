@@ -19,18 +19,18 @@ module Sem_10_Constants_009 {
 
     testcase TC_Sem_10_Constants_009() runs on GeneralComp {
         const MySetType c_mST3 := {field1 := '1010'B,
-                                   field2 := -,
-                                   field3 := -};
+            field2 := -,
+            field3 := -};
 
         if (not isbound(c_mST3.field2) and
-            not isbound(c_mST3.field3) and
-            match(c_mST3.field1, '1010'B))
-            {
-                setverdict(pass);
-            }
-            else {
-                setverdict(fail);
-            }
+                not isbound(c_mST3.field3) and
+                match(c_mST3.field1, '1010'B))
+        {
+            setverdict(pass);
+        }
+        else {
+            setverdict(fail);
+        }
     }
 
     control{

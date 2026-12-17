@@ -14,13 +14,13 @@
 // Possible referenced definitions for a function: component types (runs on)
 
 module NegSem_08020301_GeneralFormatOfImport_030 {
-import from NegSem_08020301_GeneralFormatOfImport_030_import { function f_test };
-	// C should be undefined, because it is not automatically imported
-	testcase TC_01() runs on C { }
+    import from NegSem_08020301_GeneralFormatOfImport_030_import { function f_test };
+    // C should be undefined, because it is not automatically imported
+    testcase TC_01() runs on C { }
 }
 
 module NegSem_08020301_GeneralFormatOfImport_030_import {
-	type component C {};
-	function f_test() runs on C {
-	}
+    type component C {};
+    function f_test() runs on C {
+    }
 }

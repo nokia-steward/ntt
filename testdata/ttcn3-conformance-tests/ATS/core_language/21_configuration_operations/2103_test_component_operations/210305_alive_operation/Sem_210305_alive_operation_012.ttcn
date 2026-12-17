@@ -12,14 +12,14 @@ module Sem_210305_alive_operation_012 {
     type component GeneralComp {}
 
     testcase TC_Sem_210305_alive_operation_012() runs on GeneralComp system GeneralComp {
-		var boolean v_isAlive;
-		const integer c_size := 4;
+        var boolean v_isAlive;
+        const integer c_size := 4;
         var GeneralComp v_ptc[c_size];
-		var integer v_index := 99;
-		for (var integer i := 0; i < c_size; i := i + 1) {
-			v_ptc[i] := GeneralComp.create;
-			v_ptc[i].kill;
-		}
+        var integer v_index := 99;
+        for (var integer i := 0; i < c_size; i := i + 1) {
+            v_ptc[i] := GeneralComp.create;
+            v_ptc[i].kill;
+        }
         v_isAlive := any from v_ptc.alive -> @index value v_index;
         if(v_index == 99){
             setverdict(pass);

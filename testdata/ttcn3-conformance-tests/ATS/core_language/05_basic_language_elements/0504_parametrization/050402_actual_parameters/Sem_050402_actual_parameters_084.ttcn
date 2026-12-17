@@ -27,13 +27,12 @@ module Sem_050402_actual_parameters_084 {
         }
     }
 
-
     testcase TC_Sem_050402_actual_parameters_084() runs on GeneralComp {
         var template integer v_val := 5;
         f_caller(v_val); // this parameter passing is not a subject of the test
-	}
+    }
 
-	control {
-		execute(TC_Sem_050402_actual_parameters_084());
-	}
+    control {
+        execute(TC_Sem_050402_actual_parameters_084());
+    }
 }

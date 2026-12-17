@@ -5,23 +5,23 @@
  ** @verdict  pass accept, ttcn3verdict:pass
  ***************************************************/
 module Sem_050202_Uniqueness_003 {
-	type component GeneralComp {
-	}
+    type component GeneralComp {
+    }
 
-	function f_funcScope() {
-		const integer cl_int := 0;
-	}
+    function f_funcScope() {
+        const integer cl_int := 0;
+    }
 
-	testcase TC_Sem_050202_Uniqueness_003() runs on GeneralComp {
-		const integer cl_int := 1;
-		f_funcScope();
-		if (cl_int == 1) { // local value
-			setverdict(pass);
-		} else {
-		    setverdict(fail);
-		}
-	}
-	control {
-		execute(TC_Sem_050202_Uniqueness_003());
-	}
+    testcase TC_Sem_050202_Uniqueness_003() runs on GeneralComp {
+        const integer cl_int := 1;
+        f_funcScope();
+        if (cl_int == 1) { // local value
+            setverdict(pass);
+        } else {
+            setverdict(fail);
+        }
+    }
+    control {
+        execute(TC_Sem_050202_Uniqueness_003());
+    }
 }

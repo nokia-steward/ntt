@@ -15,7 +15,7 @@ module NegSem_150603_ReferencingRecordOfAndSetElements_009 {
         var template RoI m_one;
         var integer v_test;
 
-        m_one := {1 ifpresent,2,?};
+        m_one := {1 ifpresent, 2, ?};
         v_test := valueof(m_one[0]); // shall cause an error due to the presence of ifpresent
 
         setverdict(fail);

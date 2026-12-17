@@ -52,7 +52,7 @@ module Pos_B305_number_of_fraction_digits_002 {
 
         alt {
             // compare the encoded message with the reference JSON file
-            []  p.check(receive(Raw:?) -> value v_rcv) {
+            [] p.check(receive(Raw:?) -> value v_rcv) {
                 log("JSON message: ", v_rcv);
                 if (matchFile(v_rcv, "Pos_B305_number_of_fraction_digits_002.json", v_matchError)) {
                     alt {

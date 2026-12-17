@@ -14,12 +14,12 @@
 // Possible referenced definitions for a data template: constants
 
 module NegSem_08020301_GeneralFormatOfImport_021 {
-import from NegSem_08020301_GeneralFormatOfImport_021_import { template m_test };
-	// c_test should be undefined, because it is not automatically imported
-	const integer c_test2 := c_test;
+    import from NegSem_08020301_GeneralFormatOfImport_021_import { template m_test };
+    // c_test should be undefined, because it is not automatically imported
+    const integer c_test2 := c_test;
 }
 
 module NegSem_08020301_GeneralFormatOfImport_021_import {
-	const integer c_test := 1;
-	template integer m_test := c_test;
+    const integer c_test := 1;
+    template integer m_test := c_test;
 }

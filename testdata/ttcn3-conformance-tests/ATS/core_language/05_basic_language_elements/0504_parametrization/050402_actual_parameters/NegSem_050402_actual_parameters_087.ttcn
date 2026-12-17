@@ -14,14 +14,14 @@
 module NegSem_050402_actual_parameters_087 {
 
     type component GeneralComp {
-	}
+    }
 
     testcase TC_NegSem_050402_actual_parameters_087(inout template integer p_val) runs on GeneralComp {
         if (match(1, p_val)) { setverdict(pass); }
         else { setverdict(fail); }
-	}
+    }
 
-	control {
-		execute(TC_NegSem_050402_actual_parameters_087(1)); // tested parameter passing
-	}
+    control {
+        execute(TC_NegSem_050402_actual_parameters_087(1)); // tested parameter passing
+    }
 }

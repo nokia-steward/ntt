@@ -21,17 +21,17 @@
 
 module NegSem_210101_connect_and_map_operations_017 {
 
-	type port myport message {
-	  in integer
-	}
+    type port myport message {
+        in integer
+    }
 
-    type component Mysystem	{
- 	    port myport messagePort;
-	}
+    type component Mysystem {
+        port myport messagePort;
+    }
 
     testcase TC_NegSem_210101_connect_and_map_operations_017() runs on Mysystem system Mysystem {
         var Mysystem MyCompA := Mysystem.create,
-        MyCompB := Mysystem.create;
+            MyCompB := Mysystem.create;
         connect(MyCompA:messagePort, MyCompB:messagePort);
         setverdict(pass);
     }
@@ -40,4 +40,3 @@ module NegSem_210101_connect_and_map_operations_017 {
         execute(TC_NegSem_210101_connect_and_map_operations_017(), 5.0);
     }
 }
-

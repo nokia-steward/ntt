@@ -16,7 +16,7 @@ module Pos_0600401_json_numbers_002 {
 
     import from JSON all;
 
-    template Integer m_msg := 10;    // integer
+    template Integer m_msg := 10; // integer
 
     /**
      * @desc The timeout given in seconds after which the test case will be stopped.
@@ -35,14 +35,14 @@ module Pos_0600401_json_numbers_002 {
         port P p;
     }
 
-     /**
-     * @desc lexical compare the charstring p_textToMatch with the contents of the reference JSON file and returns true if they represent the same JSON structure
-     * @param p_textToMatch text to be compared with the UTF-8 contents of the JSON data
-     * @param p_referenceJsonFile the JSON data
-     * @param p_matchError the error result in case it did not match
-     * @param p_referenceTTCN3File the file of the TTCN-3 test module. This path is used to find the reference JSON file relative to this path, by keeping the TTCN-3 code file system independent.
-     * @return true if p_textToMatch and the contents of p_referenceJsonFile represent the same JSON data
-     */
+    /**
+    * @desc lexical compare the charstring p_textToMatch with the contents of the reference JSON file and returns true if they represent the same JSON structure
+    * @param p_textToMatch text to be compared with the UTF-8 contents of the JSON data
+    * @param p_referenceJsonFile the JSON data
+    * @param p_matchError the error result in case it did not match
+    * @param p_referenceTTCN3File the file of the TTCN-3 test module. This path is used to find the reference JSON file relative to this path, by keeping the TTCN-3 code file system independent.
+    * @return true if p_textToMatch and the contents of p_referenceJsonFile represent the same JSON data
+    */
     external function matchFile(Raw p_textToMatch, File p_referenceJsonFile, out universal charstring p_matchError, File p_referenceTTCN3File := __FILE__) return boolean;
 
     testcase TC_Pos_0600401_json_numbers_002() runs on C system C {
@@ -56,7 +56,7 @@ module Pos_0600401_json_numbers_002 {
 
         alt {
             // compare the encoded message with the reference JSON file
-            []  p.check(receive(Raw:?) -> value v_rcv) {
+            [] p.check(receive(Raw:?) -> value v_rcv) {
                 log("JSON message: ", v_rcv);
                 if (matchFile(v_rcv, "Pos_0600401_json_numbers_002.json", v_matchError)) {
                     alt {

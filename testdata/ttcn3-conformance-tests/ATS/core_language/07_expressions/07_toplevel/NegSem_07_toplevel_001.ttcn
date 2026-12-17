@@ -11,7 +11,7 @@
 module NegSem_07_toplevel_001
 {
     type component GeneralComp {
-	}
+    }
 
     function f()
     {
@@ -21,9 +21,9 @@ module NegSem_07_toplevel_001
     testcase TC_NegSem_07_toplevel_001() runs on GeneralComp {
         var integer v_num := 3 * f();
         setverdict(pass);
-	}
+    }
 
-	control {
-		execute(TC_NegSem_07_toplevel_001());
-	}
+    control {
+        execute(TC_NegSem_07_toplevel_001());
+    }
 }

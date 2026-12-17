@@ -14,7 +14,7 @@
 module NegSem_050402_actual_parameters_075 {
 
     type component GeneralComp {
-	}
+    }
 
     function f_test(inout template integer p_val) {
         if (match(1, p_val)) { setverdict(pass); }
@@ -23,9 +23,9 @@ module NegSem_050402_actual_parameters_075 {
 
     testcase TC_NegSem_050402_actual_parameters_075() runs on GeneralComp {
         f_test(1); // tested parameter passing
-	}
+    }
 
-	control {
-		execute(TC_NegSem_050402_actual_parameters_075());
-	}
+    control {
+        execute(TC_NegSem_050402_actual_parameters_075());
+    }
 }

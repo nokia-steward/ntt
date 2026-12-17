@@ -11,15 +11,14 @@
  * #reqname  /Requirements/24 Test verdict operations/24.2 The Setverdict operation/The value of the local verdict is changed with the setverdict operation.
  **/
 
-
 module Sem_2401_LocalVerdict_009 {
-	type component GeneralComp {}
+    type component GeneralComp {}
 
     testcase TC_Sem_2401_LocalVerdict_009() runs on GeneralComp {
-		setverdict(inconc);
-		setverdict(fail);
+        setverdict(inconc);
+        setverdict(fail);
 
-		// The verdict is evaluated by the validation tool according to @verdict header
+        // The verdict is evaluated by the validation tool according to @verdict header
     }
 
     control{

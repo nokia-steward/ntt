@@ -22,16 +22,16 @@ module NegSem_050402_actual_parameters_183 {
         } else {
             setverdict(fail);
         }
-	}
+    }
 
     testcase TC_NegSem_050402_actual_parameters_183() runs on GeneralComp {
         var integer v := 0;
-		f_mixed(-, 5, p_par3 := v, p_par2 := 2);
+        f_mixed(-, 5, p_par3 := v, p_par2 := 2);
 
         setverdict(pass);
-	}
+    }
 
-	control {
-		execute(TC_NegSem_050402_actual_parameters_183());
-	}
+    control {
+        execute(TC_NegSem_050402_actual_parameters_183());
+    }
 }

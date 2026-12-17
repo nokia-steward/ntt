@@ -7,26 +7,26 @@
 
 module Sem_070103_RelationalOperators_021 {
 
-type component GeneralComp {
-}
+    type component GeneralComp {
+    }
 
-type enumerated MyEnumType {
-	e_monday, e_tuesday, e_wednesday, e_thursday, e_friday
-};
+    type enumerated MyEnumType {
+        e_monday, e_tuesday, e_wednesday, e_thursday, e_friday
+    };
 
-testcase TC_Sem_070103_RelationalOperators_021() runs on GeneralComp {
-	var MyEnumType v_first := e_monday;
-	var MyEnumType v_second := e_monday;
+    testcase TC_Sem_070103_RelationalOperators_021() runs on GeneralComp {
+        var MyEnumType v_first := e_monday;
+        var MyEnumType v_second := e_monday;
 
-	if (v_first >= v_second) {
-		setverdict(pass);
-	} else {
-		setverdict(fail);
-	}
-}
+        if (v_first >= v_second) {
+            setverdict(pass);
+        } else {
+            setverdict(fail);
+        }
+    }
 
-control{
-    execute(TC_Sem_070103_RelationalOperators_021());
-}
+    control{
+        execute(TC_Sem_070103_RelationalOperators_021());
+    }
 
 }

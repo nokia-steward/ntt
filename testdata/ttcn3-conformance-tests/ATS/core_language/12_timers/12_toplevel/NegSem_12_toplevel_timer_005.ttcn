@@ -8,7 +8,6 @@
  * #reqname  /Requirements/12 Declaring timers/Timer declaration syntax
  **/
 
-
 module NegSem_12_toplevel_timer_005 {
     type component TComp{
         timer t_timer[2];
@@ -18,8 +17,7 @@ module NegSem_12_toplevel_timer_005 {
     }
     control{
 
-            execute(TC_NegSem_12_toplevel_timer_005())
-
+        execute(TC_NegSem_12_toplevel_timer_005())
 
     }
 }

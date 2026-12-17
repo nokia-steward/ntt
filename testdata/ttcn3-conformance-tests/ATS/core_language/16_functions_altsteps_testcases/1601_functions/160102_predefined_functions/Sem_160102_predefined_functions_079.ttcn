@@ -10,8 +10,6 @@
 
  * this test focuses on the predefined functions decvalue_unichar (utf-32 big endian)*/
 
-
-
 module Sem_160102_predefined_functions_079 {
 
     type component GeneralComp {
@@ -27,7 +25,7 @@ module Sem_160102_predefined_functions_079 {
 
         //decode:
         var Int v_test_dec;
-        var integer v_res:= decvalue_unichar(v_enc,v_test_dec, "UTF-32BE"); //decode (UTF-32 big endian)
+        var integer v_res := decvalue_unichar(v_enc, v_test_dec, "UTF-32BE"); //decode (UTF-32 big endian)
 
         if (v_res == 0) {
             setverdict(pass, "Decoded ", v_enc , " with result ", v_res);
@@ -35,7 +33,7 @@ module Sem_160102_predefined_functions_079 {
             setverdict(fail, "Unexpected decoding result: Decoded ", v_enc , " with result ", v_res);
         }
 
-   }
+    }
 
     control{
 

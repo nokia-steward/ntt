@@ -16,7 +16,6 @@ module Sem_220302_GetcallOperation_003 {
     */
     signature p_Sem_220302_GetcallOperation_003(in integer p_par1, out integer p_par2, inout integer p_par3) return integer;
 
-
     template p_Sem_220302_GetcallOperation_003 s_returnTemplate1 := {
         p_par1 := -,
         p_par2 := 4,
@@ -51,15 +50,15 @@ module Sem_220302_GetcallOperation_003 {
     }
 
     function f_ClientQuery(in integer p_i) runs on GeneralComp {
-        var boolean first:=true;
+        var boolean first := true;
 
         PCO.call(p_Sem_220302_GetcallOperation_003:s_callTemplate(p_i), 5.0) {
 
             [first] PCO.getreply(s_returnTemplate1) {
-                first:=false;
+                first := false;
             }
             [first] PCO.getreply(s_returnTemplate2) {
-                first:=false;
+                first := false;
             }
             [] PCO.catch (timeout) {
                 // done
@@ -70,7 +69,7 @@ module Sem_220302_GetcallOperation_003 {
     function f_ServerResponses(in GeneralComp p_client) runs on GeneralComp {
         var integer v_par1;
         var integer v_par3;
-        timer t_timeout:=30.0;
+        timer t_timeout := 30.0;
         var boolean client1_received := false;
         var boolean client2_received := false;
 
@@ -80,29 +79,27 @@ module Sem_220302_GetcallOperation_003 {
             p_par3 := ?
         };
 
-
         t_timeout.start;
-
 
         alt {
             [not client1_received] PCO.getcall(p_Sem_220302_GetcallOperation_003:s_acceptTemplate) from p_client -> param(v_par1, - , v_par3) sender v_clientAddress {
-                PCO.reply(p_Sem_220302_GetcallOperation_003:{p_par1 := -, p_par2 := v_par1+v_par3, p_par3 := v_par1+v_par3+1} value v_par1) to v_clientAddress;  	//procedure return values are sent
+                PCO.reply(p_Sem_220302_GetcallOperation_003:{p_par1 := -, p_par2 := v_par1+v_par3, p_par3 := v_par1+v_par3+1} value v_par1) to v_clientAddress; //procedure return values are sent
                 setverdict(pass, "p_client got a message");
                 client1_received := true;
                 if (not client2_received) {
-	                repeat;
+                    repeat;
                 }
             }
             [not client2_received] PCO.getcall(p_Sem_220302_GetcallOperation_003:s_acceptTemplate) -> param(v_par1, - , v_par3) sender v_clientAddress {
-                PCO.reply(p_Sem_220302_GetcallOperation_003:{p_par1 := -, p_par2 := v_par1+v_par3, p_par3 := v_par1+v_par3+1} value v_par1) to v_clientAddress;  	//procedure return values are sent
+                PCO.reply(p_Sem_220302_GetcallOperation_003:{p_par1 := -, p_par2 := v_par1+v_par3, p_par3 := v_par1+v_par3+1} value v_par1) to v_clientAddress; //procedure return values are sent
                 // response for other clients
                 client2_received := true;
                 if (not client1_received) {
-	                repeat;
+                    repeat;
                 }
             }
             [] t_timeout.timeout {
-                setverdict(fail, "server received not enough messages: client 1 message received ",client1_received, " client 2 message received ",client2_received);
+                setverdict(fail, "server received not enough messages: client 1 message received ", client1_received, " client 2 message received ", client2_received);
             }
         }
 

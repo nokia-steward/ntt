@@ -11,28 +11,28 @@
 
 module Sem_060207_arrays_003 {
 
-	type component GeneralComp {
-	}
+    type component GeneralComp {
+    }
 
     type integer MyArrayType1[3] (1 .. 10);
 
-	testcase TC_Sem_060207_arrays_003() runs on GeneralComp {
+    testcase TC_Sem_060207_arrays_003() runs on GeneralComp {
 
-		var MyArrayType1 v_array1 := {
-			[1] := 1
-		};
+        var MyArrayType1 v_array1 := {
+            [1] := 1
+        };
 
-		if (not isbound(v_array1[0]) and match(v_array1[1], 1)) {
-			setverdict(pass);
-		}
-		else {
-			setverdict(fail);
-		}
+        if (not isbound(v_array1[0]) and match(v_array1[1], 1)) {
+            setverdict(pass);
+        }
+        else {
+            setverdict(fail);
+        }
 
-	}
+    }
 
-	control {
-		execute(TC_Sem_060207_arrays_003());
-	}
+    control {
+        execute(TC_Sem_060207_arrays_003());
+    }
 
 }

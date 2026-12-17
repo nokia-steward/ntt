@@ -7,26 +7,24 @@
 
 module NegSem_060302_structured_types_007 {
 
+    type set of integer IntegerUnorderedList(0..10);
+    type set of integer ModifiedUnorderedList;
 
-	type set of integer IntegerUnorderedList(0..10);
-	type set of integer ModifiedUnorderedList;
+    type component GeneralComp {
+    }
 
+    testcase TC_NegSem_060302_structured_types_007() runs on GeneralComp {
 
-type component GeneralComp {
-}
+        var ModifiedUnorderedList v_ulist1 := {2, 14, 8};
+        var IntegerUnorderedList v_ulist2;
 
-testcase TC_NegSem_060302_structured_types_007() runs on GeneralComp {
+        v_ulist2 := v_ulist1;
+        setverdict(pass);
 
- 	var ModifiedUnorderedList v_ulist1:={2,14,8};
-	var IntegerUnorderedList v_ulist2;
+    }
 
-    v_ulist2:=v_ulist1;
-	setverdict(pass);
-
-}
-
-control{
-    execute(TC_NegSem_060302_structured_types_007());
-}
+    control{
+        execute(TC_NegSem_060302_structured_types_007());
+    }
 
 }

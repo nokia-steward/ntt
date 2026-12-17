@@ -15,7 +15,7 @@ module Sem_210302_Start_test_component_012 {
 
     type component GeneralCompSystem { }
     type component GeneralComp {
-    port myPortType myPort;
+        port myPortType myPort;
     }
 
     altstep a_myBehaviour() runs on GeneralComp {
@@ -23,19 +23,18 @@ module Sem_210302_Start_test_component_012 {
         [] any port.receive {
             setverdict(pass);
         }
-	}
-
+    }
 
     testcase TC_Sem_210302_Start_test_component_012() runs on GeneralComp system GeneralCompSystem {
         var GeneralComp ptc;
 
-		ptc:=GeneralComp.create alive;
+        ptc := GeneralComp.create alive;
 
         connect(mtc:myPort, ptc:myPort);
         myPort.send(1);
 
-		ptc.start(a_myBehaviour());
-		ptc.done;
+        ptc.start(a_myBehaviour());
+        ptc.done;
 
         setverdict(pass);
     }

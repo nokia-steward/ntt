@@ -21,8 +21,6 @@ module Pos_070607_attribute_definitions_attribute_and_attributegroup_references_
         elem := "text1234"
     }
 
-
-
     /**
      * @desc The timeout given in seconds after which the test case will be stopped.
      */
@@ -62,7 +60,7 @@ module Pos_070607_attribute_definitions_attribute_and_attributegroup_references_
 
         alt {
             // compare the encoded message with the reference XML file
-            []    p.check(receive(Raw:?) -> value v_rcv) {
+            [] p.check(receive(Raw:?) -> value v_rcv) {
                 log("XML message ", v_rcv);
                 if (matchFile(v_rcv, "Pos_070607_attribute_definitions_attribute_and_attributegroup_references_003.xml", { "Pos_070607_attribute_definitions_attribute_and_attributegroup_references_003.xsd" }, v_matchError)) {
                     alt {

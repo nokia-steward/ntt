@@ -15,7 +15,7 @@ module Sem_050402_actual_parameters_022 {
 
     type component GeneralComp {
         timer t := 0.0;
-	}
+    }
 
     modulepar integer PX_VAL := 2;
 
@@ -29,9 +29,9 @@ module Sem_050402_actual_parameters_022 {
     testcase TC_Sem_050402_actual_parameters_022() runs on GeneralComp {
         t.start;
         a_test(PX_VAL); // tested parameter passing
-	}
+    }
 
-	control {
-		execute(TC_Sem_050402_actual_parameters_022());
-	}
+    control {
+        execute(TC_Sem_050402_actual_parameters_022());
+    }
 }

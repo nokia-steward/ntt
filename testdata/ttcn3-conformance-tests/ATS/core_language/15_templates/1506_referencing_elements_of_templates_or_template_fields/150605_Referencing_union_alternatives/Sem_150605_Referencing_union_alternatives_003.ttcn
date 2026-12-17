@@ -12,46 +12,43 @@ assigned, at the right hand side of an assignment, AnyValue shall be returned.*/
 module Sem_150605_Referencing_union_alternatives_003 {
 
     type union My_Union {
-        integer   u1,
-        float     u2
+        integer u1,
+        float u2
     }
 
-    type record ExampleType {	// Exampletype record with union
-	    integer a,
-	    My_Union b
-       }
+    type record ExampleType { // Exampletype record with union
+        integer a,
+        My_Union b
+    }
 
     type port loopbackPort message{inout ExampleType};
 
-
     type component GeneralComp {
-	  port loopbackPort messagePort
+        port loopbackPort messagePort
     }
-
 
     testcase TC_Sem_150605_Referencing_union_alternatives_003() runs on GeneralComp {
 
-    var template ExampleType m_template;
-    var template ExampleType m_template_2;
+        var template ExampleType m_template;
+        var template ExampleType m_template_2;
 
-    //assign values to template:
+        //assign values to template:
 
-		m_template.a:=10;
-		m_template.b := ?;
+        m_template.a := 10;
+        m_template.b := ?;
 
-		m_template_2 := m_template;
+        m_template_2 := m_template;
 
-		m_template_2.b.u1:=1;
+        m_template_2.b.u1 := 1;
 
+        if (match(valueof(m_template_2), {a := 10, b := {u1 := 1}}))
+        {
+            setverdict(pass, m_template_2);
+        } else {
+            setverdict(fail, m_template_2);
+        }
 
-      if (match(valueof(m_template_2),{a := 10,b :={u1 := 1}}))
-	    {
-		setverdict(pass,m_template_2);
-	} else {
-		setverdict(fail,m_template_2);
-	}
-
- }
+    }
 
     control{
         execute(TC_Sem_150605_Referencing_union_alternatives_003());

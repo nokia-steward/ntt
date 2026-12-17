@@ -7,11 +7,11 @@
 
 module Sem_D02_macro_file_001 {
 
-    type component GeneralComp {	}
+    type component GeneralComp { }
 
     testcase TC_Sem_D02_macro_file_001() runs on GeneralComp system GeneralComp {
 
-        const charstring MyConst:= __FILE__;
+        const charstring MyConst := __FILE__;
         // will match file paths of the form .../Sem_D02_macro_file_001.ttcn or ...\Sem_D02_macro_file_001.ttcn
         template charstring namePattern := pattern "*[\\/]Sem_D02_macro_file_001.ttcn";
 

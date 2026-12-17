@@ -21,20 +21,19 @@ module Sem_1503_GlobalAndLocalTemplates_006 {
         MyMessageType field3 optional
     }
 
-    template MyMessageType m_myOtherTemplate(template MyMessageType p_myTemplate):= {
+    template MyMessageType m_myOtherTemplate(template MyMessageType p_myTemplate) := {
         field1 := 2,
         field2 := "abcxyz",
         field3 := p_myTemplate
     }
 
     testcase TC_Sem_1503_GlobalAndLocalTemplates_006() runs on GeneralComp {
-        pt_myPort.send(m_myOtherTemplate(MyMessageType:{2,"foobar",omit}));
+        pt_myPort.send(m_myOtherTemplate(MyMessageType:{2, "foobar", omit}));
         setverdict(pass);
     }
 
     control{
         execute(TC_Sem_1503_GlobalAndLocalTemplates_006());
     }
-
 
 }

@@ -12,8 +12,8 @@
 
 module NegSem_060207_arrays_014 {
 
-	type component GeneralComp {
-	}
+    type component GeneralComp {
+    }
 
     function f() return integer {
         if (rnd() < 0.5) { return 5; }
@@ -22,14 +22,14 @@ module NegSem_060207_arrays_014 {
 
     modulepar integer PX_DIMENSION := 5;
 
-	testcase TC_NegSem_060207_arrays_014() runs on GeneralComp {
+    testcase TC_NegSem_060207_arrays_014() runs on GeneralComp {
         var integer v_arr[PX_DIMENSION];
         v_arr[0] := 1;
-		setverdict(pass);
-	}
+        setverdict(pass);
+    }
 
-	control {
-		execute(TC_NegSem_060207_arrays_014());
-	}
+    control {
+        execute(TC_NegSem_060207_arrays_014());
+    }
 
 }

@@ -15,10 +15,10 @@ module NegSem_0503_Ordering_001 {
         var integer v_function := 0;
     }
 
-    testcase TC_NegSem_0503_Ordering_001() runs on GeneralComp  {
+    testcase TC_NegSem_0503_Ordering_001() runs on GeneralComp {
         if(true) {
             var integer v_statement := 0;
-            if (v_nested_statement == 0) {		// attempt to access a variable defined in the next scope
+            if (v_nested_statement == 0) { // attempt to access a variable defined in the next scope
                 var integer v_nested_statement := 0;
             }
 

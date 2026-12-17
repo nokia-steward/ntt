@@ -10,32 +10,31 @@
 
 module NegSem_220302_getcall_operation_020 {
 
-	signature S();
+    signature S();
 
     type port P procedure {
-		inout S;
-	}
+        inout S;
+    }
 
     type component GeneralComp {
-		var anytype p;
-	}
+        var anytype p;
+    }
 
     function f() runs on GeneralComp
-	{
+    {
         alt
-		{
-        	[] any from p.getcall { // error: not port type
+        {
+            [] any from p.getcall { // error: not port type
 
-             }
-			[else] { setverdict(pass); }
-		}
-	}
-
+            }
+            [else] { setverdict(pass); }
+        }
+    }
 
     testcase TC_NegSem_220302_getcall_operation_020() runs on GeneralComp system GeneralComp {
         var GeneralComp v_ptc := GeneralComp.create;
-		v_ptc.start(f());
-		v_ptc.done;
+        v_ptc.start(f());
+        v_ptc.done;
     }
 
     control {

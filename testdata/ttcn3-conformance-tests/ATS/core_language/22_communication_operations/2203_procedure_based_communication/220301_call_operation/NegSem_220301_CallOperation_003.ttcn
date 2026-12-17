@@ -21,7 +21,6 @@ module NegSem_220301_CallOperation_003 {
         port P p;
     }
 
-
     testcase TC_NegSem_220301_CallOperation_003() runs on GeneralComp system GeneralComp {
         var GeneralComp v_ptc := GeneralComp.create("PTC"), v_compRef := null;
         connect(self:p, v_ptc:p);

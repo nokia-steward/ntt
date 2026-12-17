@@ -14,14 +14,14 @@
 // Possible referenced definitions for a function: return type
 
 module NegSem_08020301_GeneralFormatOfImport_029 {
-import from NegSem_08020301_GeneralFormatOfImport_029_import { function f_test };
-	// MyType should be undefined, because it is not automatically imported
-	const MyType c_test := f_test();
+    import from NegSem_08020301_GeneralFormatOfImport_029_import { function f_test };
+    // MyType should be undefined, because it is not automatically imported
+    const MyType c_test := f_test();
 }
 
 module NegSem_08020301_GeneralFormatOfImport_029_import {
-	type integer MyType;
-	function f_test() return MyType {
-		return 1;
-	}
+    type integer MyType;
+    function f_test() return MyType {
+        return 1;
+    }
 }

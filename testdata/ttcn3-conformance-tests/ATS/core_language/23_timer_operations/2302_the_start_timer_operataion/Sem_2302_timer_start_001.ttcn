@@ -19,22 +19,22 @@ module Sem_2302_timer_start_001 {
         t_timer.start(1.0);
         t_short.start(0.5);
 
-		while (t_short.running) {
-			v_elapsed := t_timer.read;
-			log("t_timer.read = ", v_elapsed);
-			if (v_elapsed<0.0 or v_elapsed < v_last){
-				setverdict(fail)
-			}
-			v_last := v_elapsed;
-		}
-		while (t_timer.running) {
-			v_elapsed := t_long.read;
-			log("t_long.read = ", v_elapsed);
-			if (v_elapsed < v_last){
-				setverdict(fail)
-			}
-			v_last := v_elapsed;
-		}
+        while (t_short.running) {
+            v_elapsed := t_timer.read;
+            log("t_timer.read = ", v_elapsed);
+            if (v_elapsed<0.0 or v_elapsed < v_last){
+                setverdict(fail)
+            }
+            v_last := v_elapsed;
+        }
+        while (t_timer.running) {
+            v_elapsed := t_long.read;
+            log("t_long.read = ", v_elapsed);
+            if (v_elapsed < v_last){
+                setverdict(fail)
+            }
+            v_last := v_elapsed;
+        }
         setverdict(pass);
 
     }

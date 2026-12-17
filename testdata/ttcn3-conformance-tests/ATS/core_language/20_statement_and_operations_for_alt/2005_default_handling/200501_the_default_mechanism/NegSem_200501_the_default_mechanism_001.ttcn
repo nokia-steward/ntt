@@ -26,38 +26,38 @@
 
 module NegSem_200501_the_default_mechanism_001 {
 
-	type port P message {
-		inout integer;
-	}
+    type port P message {
+        inout integer;
+    }
 
-	type component GeneralComp {
-		port P p;
-	}
+    type component GeneralComp {
+        port P p;
+    }
 
-	altstep a1() runs on GeneralComp {
-		[] p.receive(integer:2) { // no match
-			setverdict(pass, "First default");
-		}
-	}
+    altstep a1() runs on GeneralComp {
+        [] p.receive(integer:2) { // no match
+            setverdict(pass, "First default");
+        }
+    }
 
-	altstep a2() runs on GeneralComp {
-		[] p.receive(integer:1) { // no match
-			setverdict(fail, "Last default");
-		}
-	}
+    altstep a2() runs on GeneralComp {
+        [] p.receive(integer:1) { // no match
+            setverdict(fail, "Last default");
+        }
+    }
 
-	testcase TC_NegSem_200501_the_default_mechanism_001() runs on GeneralComp {
-		activate(a1());
-		activate(a2());
-		p.send(integer:5);
-		alt {
-			[] p.receive(integer:0) { // not expected: leads to default invocation
-				setverdict(fail);
-			}
-		} // defaults are terminated unsuccessfully -> dynamic test case error
-	}
+    testcase TC_NegSem_200501_the_default_mechanism_001() runs on GeneralComp {
+        activate(a1());
+        activate(a2());
+        p.send(integer:5);
+        alt {
+            [] p.receive(integer:0) { // not expected: leads to default invocation
+                setverdict(fail);
+            }
+        } // defaults are terminated unsuccessfully -> dynamic test case error
+    }
 
-	control{
-		execute(TC_NegSem_200501_the_default_mechanism_001(), 1.0);
-	}
+    control{
+        execute(TC_NegSem_200501_the_default_mechanism_001(), 1.0);
+    }
 }

@@ -8,7 +8,6 @@
  * #reqname  /Requirements/12 Declaring timers/Timer value is non-neg float
  **/
 
-
 module NegSem_12_toplevel_timer_001 {
     type component TComp{
         timer t_timer := -1.0; // not allowed
@@ -18,8 +17,7 @@ module NegSem_12_toplevel_timer_001 {
     }
     control{
 
-            execute(TC_NegSem_12_toplevel_timer_001())
-
+        execute(TC_NegSem_12_toplevel_timer_001())
 
     }
 }

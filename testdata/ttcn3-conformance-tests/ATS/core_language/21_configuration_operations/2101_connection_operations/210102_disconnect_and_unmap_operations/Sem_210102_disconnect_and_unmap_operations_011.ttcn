@@ -29,7 +29,7 @@ module Sem_210102_disconnect_and_unmap_operations_011 {
     const MyMessageType1 c_myTemplate1 := {
         h1 := false,
         h2 := {
-            h1:= true,
+            h1 := true,
             h2 := omit
         }
     }

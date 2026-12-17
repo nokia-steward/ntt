@@ -9,42 +9,30 @@
 /*Special value null: referencing an alternative of an address type, which actual value is null shall cause
 an error.*/
 
-
 module NegSem_150605_Referencing_union_alternatives_006 {
 
-      type integer address;
-
+    type integer address;
 
     type union My_Union {
-        integer   u1,
-        address   u2
+        integer u1,
+        address u2
     }
 
-
-
-
-    type component GeneralComp {  }
-
-
+    type component GeneralComp { }
 
     testcase TC_NegSem_150605_Referencing_union_alternatives_006() runs on GeneralComp {
 
-     var template integer m_template;
+        var template integer m_template;
 
+        var template My_Union My_Template;
+        My_Template.u1 := 1;
+        My_Template.u2 := null;
 
+        m_template := My_Template.u2; //error: null
 
-     var template My_Union My_Template;
-     My_Template.u1 := 1;
-     My_Template.u2 := null;
+        setverdict(pass);
 
-
-
-		m_template := My_Template.u2;	//error: null
-
-		setverdict(pass);
-
-
- }
+    }
 
     control{
         execute(TC_NegSem_150605_Referencing_union_alternatives_006());

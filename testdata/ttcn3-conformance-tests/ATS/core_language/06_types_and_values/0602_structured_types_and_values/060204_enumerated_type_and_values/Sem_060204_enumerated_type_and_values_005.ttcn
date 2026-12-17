@@ -12,7 +12,7 @@
 module Sem_060204_enumerated_type_and_values_005 {
 
     type component GeneralComp {
-	}
+    }
 
     type enumerated EDays {
         Monday, Tuesday, Wednesday, Thursday, Friday
@@ -21,13 +21,13 @@ module Sem_060204_enumerated_type_and_values_005 {
     testcase TC_Sem_060204_enumerated_type_and_values_005() runs on GeneralComp {
         var EDays v_day := Monday;
         if (v_day == Monday) { //the type of variable v_day identifies the type context of EDays for the equality operator
-		    setverdict(pass);
+            setverdict(pass);
         } else {
             setverdict(fail);
         }
-	}
+    }
 
-	control {
-		execute(TC_Sem_060204_enumerated_type_and_values_005());
-	}
+    control {
+        execute(TC_Sem_060204_enumerated_type_and_values_005());
+    }
 }

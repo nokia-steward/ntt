@@ -14,12 +14,12 @@
 // Possible referenced definitions for a signature: return type
 
 module NegSem_08020301_GeneralFormatOfImport_017 {
-import from NegSem_08020301_GeneralFormatOfImport_017_import { signature S };
-	// MyType should be undefined, because it is not automatically imported
-	const MyType c_test := 1;
+    import from NegSem_08020301_GeneralFormatOfImport_017_import { signature S };
+    // MyType should be undefined, because it is not automatically imported
+    const MyType c_test := 1;
 }
 
 module NegSem_08020301_GeneralFormatOfImport_017_import {
-	type integer MyType;
-	signature S() return MyType;
+    type integer MyType;
+    signature S() return MyType;
 }

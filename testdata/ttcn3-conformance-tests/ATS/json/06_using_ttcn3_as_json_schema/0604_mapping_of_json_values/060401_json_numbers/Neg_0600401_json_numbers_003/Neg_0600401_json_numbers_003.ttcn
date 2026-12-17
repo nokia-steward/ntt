@@ -13,6 +13,6 @@ module Neg_0600401_json_numbers_003 {
 
     import from JSON all;
 
-    template JSON.Number m_msg := -infinity;    // error: -infinity is not alloewed.
+    template JSON.Number m_msg := -infinity; // error: -infinity is not alloewed.
 
 }

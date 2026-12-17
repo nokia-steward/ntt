@@ -7,53 +7,52 @@
 
 module NegSem_B010101_omitting_values_001 {
 
-	type record RecordType {
- 	 integer  a optional,
- 	 integer  b optional,
- 	 boolean  c
-	}
+    type record RecordType {
+        integer a optional,
+        integer b optional,
+        boolean c
+    }
 
-	type set SetType {
- 	 integer  a optional,
- 	 integer  b optional,
- 	 boolean  c
-	}
+    type set SetType {
+        integer a optional,
+        integer b optional,
+        boolean c
+    }
 
-	type record MessageType {
-  	 RecordType		field1,
-  	 SetType		field2
-	}
+    type record MessageType {
+        RecordType field1,
+        SetType field2
+    }
 
     type port loopbackPort message {
-	  inout MessageType
-	}
+        inout MessageType
+    }
 
+    type component GeneralComp {
+        port loopbackPort messagePort
+    }
 
-type component GeneralComp {
-	  port loopbackPort messagePort
-}
+    testcase TC_NegSem_B010101_omitting_values_001() runs on GeneralComp {
 
-testcase TC_NegSem_B010101_omitting_values_001() runs on GeneralComp {
+        var MessageType v_testMessage;
 
-    var MessageType v_testMessage;
+        template MessageType mw_matchingTemplate :=
+        {
+            field1 := {a := 1, b := omit, c := omit}, //omitting a mandatory field
+            field2 := {a := 1, b := omit, c := omit}
+        }
 
- template MessageType mw_matchingTemplate:=
- {
-  field1 := {a:=1,b:=omit,c:=omit},		//omitting a mandatory field
-  field2 := {a:=1,b:=omit,c:=omit}
- }
+        v_testMessage := {
+            field1 := {a := 1, b := omit, c := true},
+            field2 := {a := 1, b := omit, c := true}
+        }
 
- v_testMessage:=  {
-  field1 := {a:=1,b:=omit,c:=true},
-  field2 := {a:=1,b:=omit,c:=true}
- }
+        messagePort.send(v_testMessage);
 
- messagePort.send(v_testMessage);
+    }
 
-}
-
-control{
-    execute(TC_NegSem_B010101_omitting_values_001());
-}
+    control{
+        execute(TC_NegSem_B010101_omitting_values_001());
+    }
 
 }

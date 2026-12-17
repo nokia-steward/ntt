@@ -13,31 +13,29 @@
 module Sem_060305_compatibility_of_anytype_types_001 {
     type integer I (0..9);
     type charstring C;
-    type anytype Atype ({I:=?},{C:=?},{integer:=?});
-    type anytype Btype ({float:=?},{I:=?});
+    type anytype Atype ({I := ?}, {C := ?}, {integer := ?});
+    type anytype Btype ({float := ?}, {I := ?});
 
     type component GeneralComp {
-}
+    }
 
+    testcase TC_Sem_060305_compatibility_of_anytype_types_001() runs on GeneralComp {
+        var Atype v_x;
+        var Btype v_y;
+        v_x.I := 8;
+        v_y.I := 8;
 
-testcase TC_Sem_060305_compatibility_of_anytype_types_001() runs on GeneralComp {
-    var Atype v_x;
-    var Btype v_y;
-    v_x.I := 8;
-    v_y.I := 8;
+        if (match(v_x, v_y)) {
+            setverdict(pass);
+        }
+        else {
+            setverdict(fail, v_x, v_y);
+        }
 
+    }
 
-      if (match(v_x,v_y)) {
-	    setverdict(pass);
-      }
-      else {
-	    setverdict(fail,v_x,v_y);
-	  }
-
-}
-
-control {
-    execute(TC_Sem_060305_compatibility_of_anytype_types_001());
-}
+    control {
+        execute(TC_Sem_060305_compatibility_of_anytype_types_001());
+    }
 
 }

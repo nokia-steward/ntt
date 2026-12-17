@@ -12,13 +12,13 @@
 // lead to repeated invocation of the trigger operation.
 
 module Sem_220203_TriggerOperation_025 {
-	type port P message {
-		inout integer;
-	}
+    type port P message {
+        inout integer;
+    }
 
     type component GeneralComp {
-		port P p[2];
-	}
+        port P p[2];
+    }
 
     testcase TC_Sem_220203_TriggerOperation_025() runs on GeneralComp {
         var @lazy integer v_int;

@@ -11,7 +11,7 @@ module NegSem_06010204_StringLenghtRestrict_002 {
 
     testcase TC_NegSem_06010204_StringLenghtRestrict_002() runs on GeneralComp {
         var BitStrings v_b := '111'B; // value length 3 != type length is 2
-		setverdict(pass);
+        setverdict(pass);
     }
 
     control{

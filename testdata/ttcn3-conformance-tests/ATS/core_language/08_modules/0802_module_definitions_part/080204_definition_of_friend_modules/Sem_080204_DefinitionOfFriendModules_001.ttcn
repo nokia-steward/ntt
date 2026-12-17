@@ -7,25 +7,25 @@
 
 module Sem_080204_DefinitionOfFriendModules_001 {
 
-import from Sem_080204_DefinitionOfFriendModules_001_import all;
+    import from Sem_080204_DefinitionOfFriendModules_001_import all;
 
-type component GeneralComp {}
+    type component GeneralComp {}
 
-testcase TC_Sem_080204_DefinitionOfFriendModules_001() runs on GeneralComp {
-	if (c_myconst == 32532) {
-		setverdict(pass);
-	} else {
-		setverdict(fail);
-	}
-}
+    testcase TC_Sem_080204_DefinitionOfFriendModules_001() runs on GeneralComp {
+        if (c_myconst == 32532) {
+            setverdict(pass);
+        } else {
+            setverdict(fail);
+        }
+    }
 
-control{
-    execute(TC_Sem_080204_DefinitionOfFriendModules_001());
-}
+    control{
+        execute(TC_Sem_080204_DefinitionOfFriendModules_001());
+    }
 }
 
 module Sem_080204_DefinitionOfFriendModules_001_import {
-	friend module Sem_080204_DefinitionOfFriendModules_001;
+    friend module Sem_080204_DefinitionOfFriendModules_001;
 
-	friend const integer c_myconst := 32532;
+    friend const integer c_myconst := 32532;
 }

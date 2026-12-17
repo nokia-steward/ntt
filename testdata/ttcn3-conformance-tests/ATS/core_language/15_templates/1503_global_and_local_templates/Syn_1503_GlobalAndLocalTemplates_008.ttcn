@@ -24,10 +24,10 @@ module Syn_1503_GlobalAndLocalTemplates_008 {
     }
 
     function f_testTemplate() {
-        template @abstract MyMessageType m_myTemplate(integer p_myFormalParam):= {
+        template @abstract MyMessageType m_myTemplate(integer p_myFormalParam) := {
             field1 := p_myFormalParam,
             field2 := pattern "abc*xyz"
-        }    // not fully initialized template with @abstract modifier
+        } // not fully initialized template with @abstract modifier
     }
 
 }

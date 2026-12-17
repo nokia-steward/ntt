@@ -22,9 +22,9 @@ module NegSem_210303_Stop_test_component_004 {
 
     type GeneralComp CompArray[2];
 
-	function f_behaviour() runs on GeneralComp {
+    function f_behaviour() runs on GeneralComp {
         p.receive(integer:?); // infinite blocking
-	}
+    }
 
     function f_createComponents() return CompArray {
         var CompArray v_ptc;

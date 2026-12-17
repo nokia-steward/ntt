@@ -18,46 +18,46 @@ module NegSem_1602_toplevel_027 {
         inout integer;
     }
 
-	signature S();
+    signature S();
 
-	type port PSig procedure {
+    type port PSig procedure {
         inout S;
     }
 
     type component GeneralComp {
         port P p;
-		port PSig psig;
-	}
+        port PSig psig;
+    }
 
-	function f_ptcBehaviour() runs on GeneralComp {
-		psig.getcall(S:?);
-		psig.reply(S:{});
-	}
+    function f_ptcBehaviour() runs on GeneralComp {
+        psig.getcall(S:?);
+        psig.reply(S:{});
+    }
 
-	function f_test() runs on GeneralComp return boolean {
-		psig.getreply(S:?);
+    function f_test() runs on GeneralComp return boolean {
+        psig.getreply(S:?);
         return true;
-	}
+    }
 
     altstep a_rcv(boolean p_par := f_test()) runs on GeneralComp {
         [] p.receive(integer:?) {}
     }
 
     testcase TC_NegSem_1602_toplevel_027() runs on GeneralComp system GeneralComp {
-		var GeneralComp v_ptc := GeneralComp.create;
+        var GeneralComp v_ptc := GeneralComp.create;
         connect(mtc:p, mtc:p);
-		connect(mtc:psig, v_ptc:psig);
-		v_ptc.start(f_ptcBehaviour());
-		psig.call(S:{}, nowait);
+        connect(mtc:psig, v_ptc:psig);
+        v_ptc.start(f_ptcBehaviour());
+        psig.call(S:{}, nowait);
         p.send(1);
         alt {
-	        [] a_rcv();
+            [] a_rcv();
             [] any timer.timeout {}
         }
-		setverdict(pass);
-	}
+        setverdict(pass);
+    }
 
-	control {
-		execute(TC_NegSem_1602_toplevel_027());
-	}
+    control {
+        execute(TC_NegSem_1602_toplevel_027());
+    }
 }

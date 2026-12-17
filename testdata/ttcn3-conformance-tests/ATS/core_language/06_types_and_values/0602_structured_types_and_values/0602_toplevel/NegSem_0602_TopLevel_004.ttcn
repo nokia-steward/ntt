@@ -21,8 +21,8 @@ module NegSem_0602_TopLevel_004 {
             field1 := 5
         };
 
-        var integer Integer1 :=3;
-        v_myUnion[0] := Integer1;//not possible to use index notation on a union type
+        var integer Integer1 := 3;
+        v_myUnion[0] := Integer1; //not possible to use index notation on a union type
 
     }
 

@@ -15,8 +15,8 @@
 
 module Sem_05040101_parameters_of_kind_value_006 {
 
-	type component GeneralComp {
-	}
+    type component GeneralComp {
+    }
 
     type record R
     {
@@ -24,16 +24,16 @@ module Sem_05040101_parameters_of_kind_value_006 {
         integer field2
     }
 
-	testcase TC_Sem_05040101_parameters_of_kind_value_006() runs on GeneralComp {
+    testcase TC_Sem_05040101_parameters_of_kind_value_006() runs on GeneralComp {
         template R m_t(integer p_int1, in integer p_int2) := {
             field1 := p_int1,
             field2 := p_int2
         }
-        log(m_t(3,4));
+        log(m_t(3, 4));
         setverdict(pass);
-	}
+    }
 
-	control{
-		execute(TC_Sem_05040101_parameters_of_kind_value_006());
-	}
+    control{
+        execute(TC_Sem_05040101_parameters_of_kind_value_006());
+    }
 }

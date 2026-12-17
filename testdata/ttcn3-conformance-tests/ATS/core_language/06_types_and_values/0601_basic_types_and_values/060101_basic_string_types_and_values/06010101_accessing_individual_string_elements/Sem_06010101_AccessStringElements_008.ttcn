@@ -11,12 +11,12 @@ module Sem_06010101_AccessStringElements_008 {
     testcase TC_Sem_06010101_AccessStringElements_008() runs on GeneralComp {
         var universal charstring v_b := char (0, 0, 40, 20);
         v_b[0] := "d";
-    	if (v_b[0] == "d"){
-    		setverdict(pass);
-    	}
-    	else {
-    		setverdict(fail);
-    	}
+        if (v_b[0] == "d"){
+            setverdict(pass);
+        }
+        else {
+            setverdict(fail);
+        }
     }
 
     control{

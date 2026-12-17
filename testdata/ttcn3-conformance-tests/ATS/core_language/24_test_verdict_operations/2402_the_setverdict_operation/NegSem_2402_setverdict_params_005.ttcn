@@ -12,7 +12,7 @@ module NegSem_2402_setverdict_params_005 {
     type component TComp {}
 
     testcase TC_NegSem_2402_setverdict_params_005() runs on TComp {
-        var  anytype v_var := { integer := 1 };
+        var anytype v_var := { integer := 1 };
         setverdict(v_var.verdicttype);
     }
 

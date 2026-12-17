@@ -8,20 +8,19 @@
 module NegSem_060301_non_structured_types_007 {
     type integer ConstrainedInt[1];
 
-type component GeneralComp {
-}
+    type component GeneralComp {
+    }
 
-testcase TC_NegSem_060301_non_structured_types_007() runs on GeneralComp {
+    testcase TC_NegSem_060301_non_structured_types_007() runs on GeneralComp {
 
-    var integer v_int[2]:={5,4};
-    var ConstrainedInt v_constrainedInt;
+        var integer v_int[2] := {5, 4};
+        var ConstrainedInt v_constrainedInt;
 
+        v_constrainedInt := v_int; // length 2 array assigned to length 1 array type
+    }
 
-    v_constrainedInt:=v_int; // length 2 array assigned to length 1 array type
-}
-
-control{
-    execute(TC_NegSem_060301_non_structured_types_007());
-}
+    control{
+        execute(TC_NegSem_060301_non_structured_types_007());
+    }
 
 }

@@ -12,34 +12,34 @@
 
 module NegSem_220306_catch_operation_013 {
 
-	signature S() exception (charstring);
+    signature S() exception (charstring);
 
-	type port P procedure {
-		inout S;
-	}
+    type port P procedure {
+        inout S;
+    }
 
     type component GeneralComp {
         var integer vc_int;
-		port P p;
-	}
+        port P p;
+    }
 
     type component AltComp {
-		var charstring vc_str;
+        var charstring vc_str;
         port P px;
-	}
+    }
 
-	function f() runs on GeneralComp {
+    function f() runs on GeneralComp {
         p.getcall(S:?);
         p.raise(S, "exc");
-	}
+    }
 
     testcase TC_NegSem_220306_catch_operation_013() runs on GeneralComp system GeneralComp {
         var GeneralComp v_compRef := null;
         var GeneralComp v_ptc := GeneralComp.create;
-		connect(self:p, v_ptc:p);
+        connect(self:p, v_ptc:p);
         v_ptc.start(f());
-		p.call(S:{}) {
-	        [] p.catch(S, charstring:?) from AltComp:? -> sender v_compRef { } // error expected
+        p.call(S:{}) {
+            [] p.catch(S, charstring:?) from AltComp:? -> sender v_compRef { } // error expected
             [] p.catch { }
         }
         setverdict(pass);

@@ -17,20 +17,20 @@ module NegSem_05040102_parameters_of_kind_template_020 {
 
     type component GeneralComp {
         port P p;
-	}
+    }
 
-	function f_test(template @lazy integer p_param1) runs on GeneralComp {
-		p.send(1);
-		p.receive(p_param1);
-	}
+    function f_test(template @lazy integer p_param1) runs on GeneralComp {
+        p.send(1);
+        p.receive(p_param1);
+    }
 
     testcase TC_NegSem_05040102_parameters_of_kind_template_020() runs on GeneralComp system GeneralComp {
         connect(mtc:p, mtc:p);
-		f_test(?);
-		setverdict(pass);
-	}
+        f_test(?);
+        setverdict(pass);
+    }
 
-	control {
-		execute(TC_NegSem_05040102_parameters_of_kind_template_020());
-	}
+    control {
+        execute(TC_NegSem_05040102_parameters_of_kind_template_020());
+    }
 }

@@ -12,7 +12,7 @@ module Sem_D04_macro_line_001 {
 
     testcase TC_Sem_D04_macro_line_001() runs on GeneralComp system GeneralComp {
 
-        const integer MyConst:= __LINE__; // line 15
+        const integer MyConst := __LINE__; // line 15
 
         if (match(MyConst, 15)) {
             setverdict(pass);

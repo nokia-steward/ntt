@@ -15,13 +15,13 @@ module Sem_210305_alive_operation_006 {
     type component GeneralComp {}
 
     testcase TC_Sem_210305_alive_operation_006() runs on GeneralComp system GeneralComp {
-		var boolean v_isAlive;
-		const integer c_size := 4;
+        var boolean v_isAlive;
+        const integer c_size := 4;
         var GeneralComp v_ptc[c_size];
-		for (var integer i := 0; i < c_size; i := i + 1) {
-			v_ptc[i] := GeneralComp.create; // created components are inactive
-			if (i mod 2 == 0) { v_ptc[i].kill; } // kill components on even indices
-		}
+        for (var integer i := 0; i < c_size; i := i + 1) {
+            v_ptc[i] := GeneralComp.create;      // created components are inactive
+            if (i mod 2 == 0) { v_ptc[i].kill; } // kill components on even indices
+        }
         v_isAlive := any from v_ptc.alive;
         if(v_isAlive){
             setverdict(pass);

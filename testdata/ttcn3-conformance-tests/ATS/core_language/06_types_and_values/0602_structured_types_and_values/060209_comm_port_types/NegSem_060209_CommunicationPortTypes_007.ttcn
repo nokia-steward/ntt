@@ -16,24 +16,24 @@ module NegSem_060209_CommunicationPortTypes_007 {
         charstring f2
     }
 
-	type record MyType2 {
-	    integer g1,
-	    charstring g2
-	}
+    type record MyType2 {
+        integer g1,
+        charstring g2
+    }
 
-	type record MyType3 {
-	    boolean h1,
+    type record MyType3 {
+        boolean h1,
         MyType3 h2 optional
-	}
+    }
 
-	signature S() return integer;
+    signature S() return integer;
 
     type port MyMessagePortTypeOne procedure {
         address MyType1;
         in S;
         map param (in integer p1, inout MyType2 p2);
         unmap param (in MyType3 p1, out integer p2);
-		map param (in integer p1, inout MyType2 p2); // more than 1 map clause
+        map param (in integer p1, inout MyType2 p2); // more than 1 map clause
     }
 
     type component GeneralComp {

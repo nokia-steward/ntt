@@ -12,7 +12,7 @@
 module NegSem_220303_ReplyOperation_005 {
 
     signature S();
-	signature SNotListed();
+    signature SNotListed();
 
     type port P procedure {
         inout S;
@@ -32,10 +32,10 @@ module NegSem_220303_ReplyOperation_005 {
         connect(self:p, v_ptc:p);
         v_ptc.start(f_server());
         p.call(S:{}, nowait);
-		alt {
-			[] p.getreply {}
-			[] v_ptc.done {}
-		}
+        alt {
+            [] p.getreply {}
+            [] v_ptc.done {}
+        }
         setverdict(pass);
     }
 

@@ -12,32 +12,31 @@
 module Sem_27010201_rules_for_variant_attributes_001 {
 
     type component GeneralComp {
-	}
+    }
 
-	type record MyRecordA {
-	} with { variant "VariantA" }
+    type record MyRecordA {
+    } with { variant "VariantA" }
 
-	type record MyRecordB
-	{
-		MyRecordA field
-	} with { variant "VariantB" }
+    type record MyRecordB
+    {
+        MyRecordA field
+    } with { variant "VariantB" }
 
-	type record of universal charstring RoUC;
+    type record of universal charstring RoUC;
 
-	testcase TC_Sem_27010201_rules_for_variant_attributes_001 () runs on GeneralComp {
-		var RoUC v_var1 := MyRecordB.variant,
-		  v_var2 := MyRecordB.field.variant;
-		if(v_var1[0] == "VariantB" and
-			v_var2[0] == "VariantA") {
-			setverdict(pass);
-		} else {
-			setverdict(fail);
-		}
-	}
+    testcase TC_Sem_27010201_rules_for_variant_attributes_001 () runs on GeneralComp {
+        var RoUC v_var1 := MyRecordB.variant,
+            v_var2 := MyRecordB.field.variant;
+        if(v_var1[0] == "VariantB" and
+                v_var2[0] == "VariantA") {
+            setverdict(pass);
+        } else {
+            setverdict(fail);
+        }
+    }
 
-
-	control{
-		execute(TC_Sem_27010201_rules_for_variant_attributes_001());
-	}
+    control{
+        execute(TC_Sem_27010201_rules_for_variant_attributes_001());
+    }
 
 } with { encode "GeneralRule" }

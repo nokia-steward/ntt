@@ -14,7 +14,7 @@
 module Sem_050402_actual_parameters_190 {
 
     type component GeneralComp {
-	}
+    }
 
     altstep a_test () {
         [] any timer.timeout { setverdict(pass); }
@@ -24,9 +24,9 @@ module Sem_050402_actual_parameters_190 {
         timer t_instant := 0.0;
         t_instant.start;
         a_test();
-	}
+    }
 
-	control {
-		execute(TC_Sem_050402_actual_parameters_190());
-	}
+    control {
+        execute(TC_Sem_050402_actual_parameters_190());
+    }
 }

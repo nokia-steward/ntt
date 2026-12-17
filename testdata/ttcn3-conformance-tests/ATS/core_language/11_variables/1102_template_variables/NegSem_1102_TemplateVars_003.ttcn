@@ -10,7 +10,6 @@ Restriction k.: Using the dot notation and index notation for referencing a fiel
 error.
 */
 
-
 module NegSem_1102_TemplateVars_003 {
 
     type integer address;
@@ -21,35 +20,33 @@ module NegSem_1102_TemplateVars_003 {
     };
 
     type port loopbackPort message {
-	  inout integer, address
-	}
+        inout integer, address
+    }
 
     type component GeneralComp {
-	  port loopbackPort messagePort
+        port loopbackPort messagePort
     }
 
+    testcase TC_NegSem_1102_TemplateVars_003() runs on GeneralComp {
 
+        var MyRecordType R1 := {field1 := null,
+            field2 := -};
 
-testcase TC_NegSem_1102_TemplateVars_003() runs on GeneralComp {
+        var template integer v_set := R1.field1; //error
 
-   var MyRecordType R1:= {field1 := null,
-                          field2 := -};
+        messagePort.send(R1.field1);
 
-    var template integer v_set := R1.field1; //error
-
- messagePort.send(R1.field1);
-
-    alt {
-     [] messagePort.receive(v_set) {
-        setverdict(pass,v_set);
-     }
-     [] messagePort.receive {
-        setverdict(fail,v_set);
-     }
+        alt {
+            [] messagePort.receive(v_set) {
+                setverdict(pass, v_set);
+            }
+            [] messagePort.receive {
+                setverdict(fail, v_set);
+            }
+        }
     }
-}
-control{
-    execute(TC_NegSem_1102_TemplateVars_003());
-}
+    control{
+        execute(TC_NegSem_1102_TemplateVars_003());
+    }
 
 }

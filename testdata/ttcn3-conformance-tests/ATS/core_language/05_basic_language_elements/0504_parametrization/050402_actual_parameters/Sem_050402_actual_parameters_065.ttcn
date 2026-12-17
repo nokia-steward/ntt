@@ -29,9 +29,9 @@ module Sem_050402_actual_parameters_065 {
     testcase TC_Sem_050402_actual_parameters_065() runs on GeneralComp {
         var integer v_val := 5;
         f_test(10 + f_ret() - v_val); // tested parameter passing
-	}
+    }
 
-	control {
-		execute(TC_Sem_050402_actual_parameters_065());
-	}
+    control {
+        execute(TC_Sem_050402_actual_parameters_065());
+    }
 }

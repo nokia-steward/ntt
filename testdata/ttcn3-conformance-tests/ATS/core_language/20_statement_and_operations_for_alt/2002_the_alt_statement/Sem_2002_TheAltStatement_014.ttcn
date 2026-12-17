@@ -16,30 +16,30 @@ module Sem_2002_TheAltStatement_014 {
     }
 
     type component GeneralComp {
-	    port MyPort p;
+        port MyPort p;
     }
 
     altstep a_receive() runs on GeneralComp {
         [] p.receive {
-			setverdict(fail);
-		}
+            setverdict(fail);
+        }
     }
 
     testcase TC_Sem_2002_TheAltStatement_014() runs on GeneralComp system GeneralComp {
         map(self:p, system: p);
-	    p.send(charstring:"abc");
+        p.send(charstring:"abc");
         activate(a_receive());
-	    alt {
-		    [] p.receive(charstring:"def") {
+        alt {
+            [] p.receive(charstring:"def") {
                 setverdict(fail);
             }
             [else] {
                 setverdict(pass);
             }
-	    }
+        }
     }
 
     control {
-	    execute(TC_Sem_2002_TheAltStatement_014());
+        execute(TC_Sem_2002_TheAltStatement_014());
     }
 }

@@ -12,17 +12,17 @@
 
 module NegSem_060207_arrays_022 {
 
-	type component GeneralComp {
-	}
+    type component GeneralComp {
+    }
 
-	testcase TC_NegSem_060207_arrays_022() runs on GeneralComp {
+    testcase TC_NegSem_060207_arrays_022() runs on GeneralComp {
         var integer v_arr[2..5] := { 2, 3, 4, 5 };
         var boolean v_bool := v_arr[0] == 0;
         setverdict(pass);
-	}
+    }
 
-	control {
-		execute(TC_NegSem_060207_arrays_022());
-	}
+    control {
+        execute(TC_NegSem_060207_arrays_022());
+    }
 
 }

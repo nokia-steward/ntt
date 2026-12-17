@@ -14,14 +14,14 @@
 // Possible referenced definitions for a component type: variable types
 
 module NegSem_08020301_GeneralFormatOfImport_014 {
-import from NegSem_08020301_GeneralFormatOfImport_014_import { type C };
-	// MyType should be undefined, because it is not automatically imported
-	template MyType s_test := 1;
+    import from NegSem_08020301_GeneralFormatOfImport_014_import { type C };
+    // MyType should be undefined, because it is not automatically imported
+    template MyType s_test := 1;
 }
 
 module NegSem_08020301_GeneralFormatOfImport_014_import {
-	type integer MyType;
-	type component C {
-		var MyType vc_test := 0;
-	}
+    type integer MyType;
+    type component C {
+        var MyType vc_test := 0;
+    }
 }

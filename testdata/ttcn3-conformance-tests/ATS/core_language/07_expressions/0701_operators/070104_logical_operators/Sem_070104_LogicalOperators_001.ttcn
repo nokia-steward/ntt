@@ -7,22 +7,22 @@
 
 module Sem_070104_LogicalOperators_001 {
 
-type component GeneralComp {
-}
+    type component GeneralComp {
+    }
 
-testcase TC_Sem_070104_LogicalOperators_001() runs on GeneralComp {
-	var boolean v_test := true;
-	v_test := not v_test;
+    testcase TC_Sem_070104_LogicalOperators_001() runs on GeneralComp {
+        var boolean v_test := true;
+        v_test := not v_test;
 
-	if (v_test == false) {
-		setverdict(pass);
-	} else {
-		setverdict(fail);
-	}
-}
+        if (v_test == false) {
+            setverdict(pass);
+        } else {
+            setverdict(fail);
+        }
+    }
 
-control{
-    execute(TC_Sem_070104_LogicalOperators_001());
-}
+    control{
+        execute(TC_Sem_070104_LogicalOperators_001());
+    }
 
 }

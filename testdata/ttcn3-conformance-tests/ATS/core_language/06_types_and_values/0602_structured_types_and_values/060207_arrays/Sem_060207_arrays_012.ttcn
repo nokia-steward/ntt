@@ -13,18 +13,18 @@
 
 module Sem_060207_arrays_012 {
 
-	type component GeneralComp {
-	}
+    type component GeneralComp {
+    }
 
     type integer MyArrayType1[3] (1 .. 10);
 
-	testcase TC_Sem_060207_arrays_012() runs on GeneralComp {
+    testcase TC_Sem_060207_arrays_012() runs on GeneralComp {
 
         var MyArrayType1 v_array1;
         v_array1[2] := 2; // {-, -, 2}
         if (not isbound(v_array1[0]) and
-            not isbound(v_array1[1]) and
-            match(v_array1[2], 2)) {
+                not isbound(v_array1[1]) and
+                match(v_array1[2], 2)) {
             setverdict(pass);
         }
         else {
@@ -32,8 +32,8 @@ module Sem_060207_arrays_012 {
         }
     }
 
-	control {
-		execute(TC_Sem_060207_arrays_012());
-	}
+    control {
+        execute(TC_Sem_060207_arrays_012());
+    }
 
 }

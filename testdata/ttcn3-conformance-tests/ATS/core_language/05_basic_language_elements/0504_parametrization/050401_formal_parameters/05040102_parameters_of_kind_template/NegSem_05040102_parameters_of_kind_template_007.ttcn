@@ -10,18 +10,18 @@
 // The default template instance has to be compatible with the type of the parameter.
 
 module NegSem_05040102_parameters_of_kind_template_007 {
-	type component GeneralComp {
-	}
+    type component GeneralComp {
+    }
 
     function f(in template integer p_int := (-infinity..5.0)) {
     }
 
-	testcase TC_NegSem_05040102_parameters_of_kind_template_007() runs on GeneralComp {
+    testcase TC_NegSem_05040102_parameters_of_kind_template_007() runs on GeneralComp {
         f();
         setverdict(pass);
-	}
+    }
 
-	control{
-		execute(TC_NegSem_05040102_parameters_of_kind_template_007());
-	}
+    control{
+        execute(TC_NegSem_05040102_parameters_of_kind_template_007());
+    }
 }

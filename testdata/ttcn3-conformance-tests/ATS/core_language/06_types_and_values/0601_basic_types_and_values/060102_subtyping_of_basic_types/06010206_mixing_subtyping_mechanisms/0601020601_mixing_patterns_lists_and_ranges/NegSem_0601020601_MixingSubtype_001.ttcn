@@ -11,7 +11,7 @@ module NegSem_0601020601_MixingSubtype_001 {
 
     testcase TC_NegSem_0601020601_MixingSubtype_001() runs on GeneralComp {
         var lessThanPiAndNaN v_f := 4.0; // value out of range
-		setverdict(pass);
+        setverdict(pass);
     }
 
     control{

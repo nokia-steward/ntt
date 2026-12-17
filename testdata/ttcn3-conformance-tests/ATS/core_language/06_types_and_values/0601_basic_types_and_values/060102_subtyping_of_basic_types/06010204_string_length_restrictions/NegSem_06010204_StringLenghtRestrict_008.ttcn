@@ -11,8 +11,8 @@ module NegSem_06010204_StringLenghtRestrict_008{
 
     testcase TC_NegSem_06010204_StringLenghtRestrict_008() runs on GeneralComp {
         var myStrings1 v_b1;
-        v_b1 := "abc";	//2 characters length req.
-		setverdict(pass);
+        v_b1 := "abc"; //2 characters length req.
+        setverdict(pass);
     }
 
     control{

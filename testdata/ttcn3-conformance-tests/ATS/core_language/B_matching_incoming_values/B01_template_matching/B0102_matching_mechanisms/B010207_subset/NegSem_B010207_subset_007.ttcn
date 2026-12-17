@@ -13,41 +13,40 @@ the template in the all from clause shall not resolve to AnyElementsOrNone or pe
 
 module NegSem_B010207_subset_007 {
 
-  	type set of integer SoI;
+    type set of integer SoI;
 
     type port loopbackPort message {
-	  inout SoI
-	}
-
-
-type component GeneralComp {
-	  port loopbackPort messagePort
-}
-
-testcase TC_NegSem_B010207_subset_007() runs on GeneralComp {
-
-    var SoI v_testMessage;
-
- template SoI Template:= {*};
-
- template SoI mw_matchingTemplate:= subset(all from Template);    //error: forbidden matching mechanism.
-
- v_testMessage:={2};
-
- messagePort.send(v_testMessage);
-
-    alt {
-     [] messagePort.receive(mw_matchingTemplate) {
-        setverdict(pass);
-     }
-     [] messagePort.receive {
-        setverdict(fail);
-     }
+        inout SoI
     }
-}
 
-control{
-    execute(TC_NegSem_B010207_subset_007());
-}
+    type component GeneralComp {
+        port loopbackPort messagePort
+    }
+
+    testcase TC_NegSem_B010207_subset_007() runs on GeneralComp {
+
+        var SoI v_testMessage;
+
+        template SoI Template := {*};
+
+        template SoI mw_matchingTemplate := subset(all from Template); //error: forbidden matching mechanism.
+
+        v_testMessage := {2};
+
+        messagePort.send(v_testMessage);
+
+        alt {
+            [] messagePort.receive(mw_matchingTemplate) {
+                setverdict(pass);
+            }
+            [] messagePort.receive {
+                setverdict(fail);
+            }
+        }
+    }
+
+    control{
+        execute(TC_NegSem_B010207_subset_007());
+    }
 
 }

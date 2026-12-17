@@ -11,18 +11,18 @@
 
 module NegSem_060306_compatibility_of_port_types_001 {
     type port P message {
-		inout integer
-	}
+        inout integer
+    }
 
     type component GeneralComp {
-	}
+    }
 
-	testcase TC_NegSem_060306_compatibility_of_port_types_001() runs on GeneralComp {
+    testcase TC_NegSem_060306_compatibility_of_port_types_001() runs on GeneralComp {
         var P v_port := self;
-	    setverdict(pass);
-	}
+        setverdict(pass);
+    }
 
     control {
-         execute(TC_NegSem_060306_compatibility_of_port_types_001());
+        execute(TC_NegSem_060306_compatibility_of_port_types_001());
     }
 }

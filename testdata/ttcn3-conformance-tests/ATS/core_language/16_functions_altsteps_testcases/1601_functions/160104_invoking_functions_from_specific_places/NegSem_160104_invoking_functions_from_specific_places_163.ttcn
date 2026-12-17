@@ -18,9 +18,9 @@
 // inout parameters (see notes 4 and 6).
 
 module NegSem_160104_invoking_functions_from_specific_places_163 {
-	type record R {
-		integer field1
-	}
+    type record R {
+        integer field1
+    }
 
     type port P message {
         inout R;
@@ -28,30 +28,30 @@ module NegSem_160104_invoking_functions_from_specific_places_163 {
 
     type component GeneralComp {
         port P p;
-	}
+    }
 
-	/**
-	 * @return always true
-	 */
+    /**
+     * @return always true
+     */
     external function xf_NegSem_160104_invoking_functions_from_specific_places_001() return boolean;
 
-	function f_test() runs on GeneralComp return template integer {
-		if (xf_NegSem_160104_invoking_functions_from_specific_places_001()) { return ?; }
-		else { return 1; }
-	}
+    function f_test() runs on GeneralComp return template integer {
+        if (xf_NegSem_160104_invoking_functions_from_specific_places_001()) { return ?; }
+        else { return 1; }
+    }
 
-	template R m_msg (template integer p_par) := {
-		field1 := p_par
-	}
+    template R m_msg (template integer p_par) := {
+        field1 := p_par
+    }
 
     testcase TC_NegSem_160104_invoking_functions_from_specific_places_163() runs on GeneralComp system GeneralComp {
         connect(mtc:p, mtc:p);
         p.send(R:{ field1 := 1 });
-		p.receive(m_msg(f_test()));
-		setverdict(pass);
-	}
+        p.receive(m_msg(f_test()));
+        setverdict(pass);
+    }
 
-	control {
-		execute(TC_NegSem_160104_invoking_functions_from_specific_places_163());
-	}
+    control {
+        execute(TC_NegSem_160104_invoking_functions_from_specific_places_163());
+    }
 }

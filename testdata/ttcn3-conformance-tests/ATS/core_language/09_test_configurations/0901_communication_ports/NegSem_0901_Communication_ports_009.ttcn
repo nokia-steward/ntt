@@ -20,12 +20,11 @@ module NegSem_0901_Communication_ports_008 {
     }
 
     testcase TC_NegSem_0901_Communication_ports_008() runs on GeneralComp system GeneralComp {
-		map(system:p1, system:p1); // mapping system port to itself: error expected
-		setverdict(pass);
+        map(system:p1, system:p1); // mapping system port to itself: error expected
+        setverdict(pass);
     }
 
     control{
         execute(TC_NegSem_0901_Communication_ports_008());
     }
 }
-

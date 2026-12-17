@@ -13,19 +13,19 @@ module Syn_10_Constants_004 {
     const integer c_i1 := 5;
 
     altstep a_Syn_10_Constants_004() runs on GeneralComp {
-      const integer cl_j := 12;
-      [] t.timeout {
-          const integer cl_k := 13;
-      }
+        const integer cl_j := 12;
+        [] t.timeout {
+            const integer cl_k := 13;
+        }
     }
 
-	function f_Syn_10_Constants_004() runs on GeneralComp {
-  		const integer cl_i := 2;
-	}
+    function f_Syn_10_Constants_004() runs on GeneralComp {
+        const integer cl_i := 2;
+    }
 
-	testcase TC_Syn_10_Constants_004() runs on GeneralComp {
-  		const integer cl_i := 3;
-	}
+    testcase TC_Syn_10_Constants_004() runs on GeneralComp {
+        const integer cl_i := 3;
+    }
 
     control {
         const integer cl_i := 1;

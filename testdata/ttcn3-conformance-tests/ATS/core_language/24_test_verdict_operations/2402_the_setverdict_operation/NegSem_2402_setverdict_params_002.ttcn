@@ -8,7 +8,6 @@
  * #reqname  /Requirements/24 Test verdict operations/24.2 The Setverdict operation/Setverdict allowed verdict values
  **/
 
-
 module NegSem_2402_setverdict_params_002 {
     type component TComp {}
     type record TRec { verdicttype field1 }

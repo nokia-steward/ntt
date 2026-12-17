@@ -9,13 +9,11 @@ module NegSem_1910_return_statement_001 {
     type component GeneralComp {
     }
 
-
     testcase TC_NegSem_1910_return_statement_001 () runs on GeneralComp{
         setverdict(pass);
-        return 0;	//testcase cannot have a return statement
+        return 0; //testcase cannot have a return statement
 
     }
-
 
     control{
 

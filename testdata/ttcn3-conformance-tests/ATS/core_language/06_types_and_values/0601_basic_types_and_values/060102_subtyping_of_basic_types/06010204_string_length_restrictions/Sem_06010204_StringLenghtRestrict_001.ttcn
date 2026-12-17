@@ -19,7 +19,7 @@ module Sem_06010204_StringLenghtRestrict_001 {
         v_b1 := '1'B;
         v_b2 := '10000'B;
         v_b3 := '111111'B;
-		setverdict(pass);
+        setverdict(pass);
     }
 
     control{

@@ -17,14 +17,12 @@
 
 module Pos_070608_mixed_content_005 {
 
-   import from schema_Pos_070608_mixed_content_005 language "XSD" all;
+    import from schema_Pos_070608_mixed_content_005 language "XSD" all;
 
-   template MyComplexElem_14 m_msg := {
-       embed_values:= {"Arrival status", "Wait for further information."},
-       choice := { b:= false }
-   };
-
-
+    template MyComplexElem_14 m_msg := {
+        embed_values := {"Arrival status", "Wait for further information."},
+        choice := { b := false }
+    };
 
     /**
      * @desc The timeout given in seconds after which the test case will be stopped.
@@ -65,7 +63,7 @@ module Pos_070608_mixed_content_005 {
 
         alt {
             // compare the encoded message with the reference XML file
-            []    p.check(receive(Raw:?) -> value v_rcv) {
+            [] p.check(receive(Raw:?) -> value v_rcv) {
                 log("XML message ", v_rcv);
                 if (matchFile(v_rcv, "Pos_070608_mixed_content_005.xml", { "Pos_070608_mixed_content_005.xsd" }, v_matchError)) {
                     alt {
@@ -90,6 +88,5 @@ module Pos_070608_mixed_content_005 {
     control {
         execute(TC_Pos_070608_mixed_content_005(), PX_TC_EXECUTION_TIMEOUT);
     }
-
 
 }

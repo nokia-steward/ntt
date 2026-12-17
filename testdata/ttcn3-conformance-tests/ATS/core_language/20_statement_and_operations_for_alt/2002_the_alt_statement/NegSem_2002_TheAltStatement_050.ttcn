@@ -18,17 +18,17 @@ module NegSem_2002_TheAltStatement_050 {
 
     type component GeneralComp {
         port P p;
-	}
+    }
 
-	/**
-	 * @return always true
-	 */
+    /**
+     * @return always true
+     */
     external function xf_NegSem_2002_TheAltStatement_001() return boolean;
 
-	function f_test() runs on GeneralComp return boolean {
-		if (xf_NegSem_2002_TheAltStatement_001()) { return true; }
-		else { return true; }
-	}
+    function f_test() runs on GeneralComp return boolean {
+        if (xf_NegSem_2002_TheAltStatement_001()) { return true; }
+        else { return true; }
+    }
 
     altstep a_rcv(boolean p_par) runs on GeneralComp {
         [] p.receive(integer:?) {}
@@ -38,13 +38,13 @@ module NegSem_2002_TheAltStatement_050 {
         connect(mtc:p, mtc:p);
         p.send(1);
         alt {
-	        [] a_rcv(f_test());
+            [] a_rcv(f_test());
             [] any timer.timeout {}
         }
-		setverdict(pass);
-	}
+        setverdict(pass);
+    }
 
-	control {
-		execute(TC_NegSem_2002_TheAltStatement_050());
-	}
+    control {
+        execute(TC_NegSem_2002_TheAltStatement_050());
+    }
 }

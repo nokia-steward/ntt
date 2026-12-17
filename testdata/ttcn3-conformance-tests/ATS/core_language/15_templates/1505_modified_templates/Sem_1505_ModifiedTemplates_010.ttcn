@@ -12,26 +12,25 @@ records and sets apply with the following deviations:
 from the parent (i.e. the list is truncated at the last element of the list notation in the modified template)*/
 module Sem_1505_ModifiedTemplates_010 {
 
-type component GeneralComp { }
+    type component GeneralComp { }
 
-type set of integer MyMessageType;
+    type set of integer MyMessageType;
 
-template MyMessageType m_templateOne := {1,2,3,4,5,6,7,8,9,10};
+    template MyMessageType m_templateOne := {1, 2, 3, 4, 5, 6, 7, 8, 9, 10};
 
+    template MyMessageType m_templateTwo modifies m_templateOne := {2, 2, 3} //after 3rd element no more elements are inherited from the parent + modification on the first element
 
-template MyMessageType m_templateTwo modifies m_templateOne := {2,2,3}	//after 3rd element no more elements are inherited from the parent + modification on the first element
+    testcase TC_Sem_1505_ModifiedTemplates_010() runs on GeneralComp {
+        if (match(valueof(m_templateTwo), {2, 2, 3}))
+        {
+            setverdict(pass, m_templateTwo);
+        } else {
+            setverdict(fail, m_templateTwo);
+        }
+    }
 
-testcase TC_Sem_1505_ModifiedTemplates_010() runs on GeneralComp {
-	if (match(valueof(m_templateTwo),{2,2,3}))
-    {
-		setverdict(pass,m_templateTwo);
-	} else {
-		setverdict(fail,m_templateTwo);
-	}
-}
-
-control{
-    execute(TC_Sem_1505_ModifiedTemplates_010());
-}
+    control{
+        execute(TC_Sem_1505_ModifiedTemplates_010());
+    }
 
 }

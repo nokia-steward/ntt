@@ -12,16 +12,16 @@
 
 module NegSem_060207_arrays_016 {
 
-	type component GeneralComp {
-	}
+    type component GeneralComp {
+    }
 
-	testcase TC_NegSem_060207_arrays_016() runs on GeneralComp {
+    testcase TC_NegSem_060207_arrays_016() runs on GeneralComp {
         var integer v_arr[3][-1];
-		setverdict(pass);
-	}
+        setverdict(pass);
+    }
 
-	control {
-		execute(TC_NegSem_060207_arrays_016());
-	}
+    control {
+        execute(TC_NegSem_060207_arrays_016());
+    }
 
 }

@@ -10,5 +10,5 @@
 // the to keyword is the type of the values of the map type.
 
 module Sem_06021501_map_type_definition_001 {
-	type map from charstring to integer TMap1;
+    type map from charstring to integer TMap1;
 }

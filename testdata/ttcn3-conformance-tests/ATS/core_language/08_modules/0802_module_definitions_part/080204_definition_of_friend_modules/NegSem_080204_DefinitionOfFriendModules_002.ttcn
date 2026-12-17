@@ -7,25 +7,25 @@
 
 module NegSem_080204_DefinitionOfFriendModules_002 {
 
-import from NegSem_080204_DefinitionOfFriendModules_002_import all;
+    import from NegSem_080204_DefinitionOfFriendModules_002_import all;
 
-type component GeneralComp {}
+    type component GeneralComp {}
 
-testcase TC_NegSem_080204_DefinitionOfFriendModules_002() runs on GeneralComp {
-	if (c_myconst == 32532) { // c_myconst shall not be visible. The definition is private even though the module is a friend.
-		setverdict(fail);
-	} else {
-		setverdict(pass);
-	}
-}
+    testcase TC_NegSem_080204_DefinitionOfFriendModules_002() runs on GeneralComp {
+        if (c_myconst == 32532) { // c_myconst shall not be visible. The definition is private even though the module is a friend.
+            setverdict(fail);
+        } else {
+            setverdict(pass);
+        }
+    }
 
-control{
-    execute(TC_NegSem_080204_DefinitionOfFriendModules_002());
-}
+    control{
+        execute(TC_NegSem_080204_DefinitionOfFriendModules_002());
+    }
 }
 
 module NegSem_080204_DefinitionOfFriendModules_002_import {
-	friend module NegSem_080204_DefinitionOfFriendModules_001;
+    friend module NegSem_080204_DefinitionOfFriendModules_001;
 
-	private const integer c_myconst := 32532;
+    private const integer c_myconst := 32532;
 }

@@ -6,9 +6,9 @@
  ***************************************************/
 
 // The following requirements are tested:
- /*
- * create operation -> actual state and the component instance name, The actual state is always set to Inactive.
- * */
+/*
+* create operation -> actual state and the component instance name, The actual state is always set to Inactive.
+* */
 module Sem_1911_log_statement_006 {
 
     type component GeneralComp {
@@ -17,21 +17,20 @@ module Sem_1911_log_statement_006 {
     }
     type component NewComp { }
 
-testcase TC_Sem_1911_log_statement_006 () runs on GeneralComp system GeneralComp{
+    testcase TC_Sem_1911_log_statement_006 () runs on GeneralComp system GeneralComp{
 
-    var GeneralComp ptc := GeneralComp.create;
+        var GeneralComp ptc := GeneralComp.create;
 
-    log("Actual state and the component instance name : ", ptc);
+        log("Actual state and the component instance name : ", ptc);
 
-    setverdict(pass);
+        setverdict(pass);
 
-}
+    }
 
+    control{
 
-control{
+        execute(TC_Sem_1911_log_statement_006());
 
-    execute(TC_Sem_1911_log_statement_006());
-
-}
+    }
 
 }

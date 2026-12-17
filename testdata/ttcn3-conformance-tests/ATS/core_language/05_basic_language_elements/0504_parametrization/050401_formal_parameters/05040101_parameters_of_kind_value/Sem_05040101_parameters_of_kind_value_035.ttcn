@@ -11,24 +11,24 @@
 
 module Sem_05040101_parameters_of_kind_value_035 {
 
-	type port P message {
-		inout integer;
-	}
+    type port P message {
+        inout integer;
+    }
 
-	type component GeneralComp {
-		port P p;
-	}
+    type component GeneralComp {
+        port P p;
+    }
 
     function f(P p_def := null) {
         log(p_def);
     }
 
-	testcase TC_Sem_05040101_parameters_of_kind_value_035() runs on GeneralComp {
+    testcase TC_Sem_05040101_parameters_of_kind_value_035() runs on GeneralComp {
         f();
         setverdict(pass);
-	}
+    }
 
-	control{
-		execute(TC_Sem_05040101_parameters_of_kind_value_035());
-	}
+    control{
+        execute(TC_Sem_05040101_parameters_of_kind_value_035());
+    }
 }

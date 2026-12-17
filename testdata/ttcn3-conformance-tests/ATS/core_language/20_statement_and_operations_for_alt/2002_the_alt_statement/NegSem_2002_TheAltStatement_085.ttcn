@@ -17,22 +17,22 @@ module NegSem_2002_TheAltStatement_085 {
     }
 
     type component GeneralComp {
-	    port MyPort p;
+        port MyPort p;
         timer t_tmr := 1.0;
     }
 
     altstep a_rcv() runs on GeneralComp {
         var boolean v_bool := t_tmr.read > 0.0;
         [v_bool] p.receive(boolean:?){
-		}
+        }
     }
 
     testcase TC_NegSem_2002_TheAltStatement_085() runs on GeneralComp system GeneralComp {
         map(self:p, system: p);
         t_tmr.start;
-	    p.send(true);
-	    alt {
-		    [] a_rcv();
+        p.send(true);
+        alt {
+            [] a_rcv();
             [] any timer.timeout {
             }
         }
@@ -40,6 +40,6 @@ module NegSem_2002_TheAltStatement_085 {
     }
 
     control {
-	    execute(TC_NegSem_2002_TheAltStatement_085());
+        execute(TC_NegSem_2002_TheAltStatement_085());
     }
 }

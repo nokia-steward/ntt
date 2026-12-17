@@ -21,35 +21,35 @@
 
 module Sem_200501_the_default_mechanism_002 {
 
-	type port P message {
-		inout integer;
-	}
+    type port P message {
+        inout integer;
+    }
 
-	type component GeneralComp {
-		port P p;
-	}
+    type component GeneralComp {
+        port P p;
+    }
 
-	altstep a() runs on GeneralComp {
-		[] p.receive(integer:?) {
-			setverdict(pass);
-		}
-	}
+    altstep a() runs on GeneralComp {
+        [] p.receive(integer:?) {
+            setverdict(pass);
+        }
+    }
 
-	testcase TC_Sem_200501_the_default_mechanism_002() runs on GeneralComp {
-		activate(a());
-		p.send(integer:1);
-		p.send(integer:2);
-		interleave {
-			[] p.receive(integer:5) { // not expected: leads to default invocation
-				setverdict(fail);
-			}
-			[] p.receive(integer:2) { // not expected: the first default causes exit from interleave
-				setverdict(fail);
-			}
-		}
-	}
+    testcase TC_Sem_200501_the_default_mechanism_002() runs on GeneralComp {
+        activate(a());
+        p.send(integer:1);
+        p.send(integer:2);
+        interleave {
+            [] p.receive(integer:5) { // not expected: leads to default invocation
+                setverdict(fail);
+            }
+            [] p.receive(integer:2) { // not expected: the first default causes exit from interleave
+                setverdict(fail);
+            }
+        }
+    }
 
-	control{
-		execute(TC_Sem_200501_the_default_mechanism_002());
-	}
+    control{
+        execute(TC_Sem_200501_the_default_mechanism_002());
+    }
 }

@@ -12,20 +12,20 @@ module NegSem_210307_done_operation_010 {
 
     type component GeneralComp {}
 
-	function f() runs on GeneralComp {
-		setverdict(pass);
-	}
+    function f() runs on GeneralComp {
+        setverdict(pass);
+    }
 
     testcase TC_NegSem_210307_done_operation_010() runs on GeneralComp system GeneralComp {
         var GeneralComp v_ptcs[2];
         var verdicttype v_verdict;
         v_ptcs[0] := GeneralComp.create;
         v_ptcs[0].start(f());
-		alt {
-			[] any from v_ptcs.done {
+        alt {
+            [] any from v_ptcs.done {
                 setverdict(pass);
             }
-		}
+        }
     }
 
     control {

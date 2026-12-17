@@ -11,15 +11,15 @@
 
 module Sem_220202_ReceiveOperation_018 {
 
-	type port P message {
-		inout integer;
+    type port P message {
+        inout integer;
         address integer;
-	}
+    }
 
     type component GeneralComp
-	{
-		port P p;
-	}
+    {
+        port P p;
+    }
 
     testcase TC_Sem_220202_ReceiveOperation_018() runs on GeneralComp {
         var P.address v_addr := null;

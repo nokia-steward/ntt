@@ -12,13 +12,13 @@
 // lead to repeated invocation of the receive operation.
 
 module Sem_220202_ReceiveOperation_027 {
-	type port P message {
-		inout integer;
-	}
+    type port P message {
+        inout integer;
+    }
 
     type component GeneralComp {
-		port P p;
-	}
+        port P p;
+    }
 
     testcase TC_Sem_220202_ReceiveOperation_027() runs on GeneralComp {
         var @fuzzy integer v_int;

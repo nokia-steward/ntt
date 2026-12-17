@@ -15,16 +15,14 @@
 
 module Neg_070608_mixed_content_001 {
 
-   import from schema_Neg_070608_mixed_content_001 language "XSD" all;
+    import from schema_Neg_070608_mixed_content_001 language "XSD" all;
 
-   template MyType m_msg := {
-       embed_values:= { "Arrival status. ", "Wait for further information." },
-       order := {},
-       a:= omit,
-       b:= omit
-   };
-
-
+    template MyType m_msg := {
+        embed_values := { "Arrival status. ", "Wait for further information." },
+        order := {},
+        a := omit,
+        b := omit
+    };
 
     /**
      * @desc The timeout given in seconds after which the test case will be stopped.
@@ -65,7 +63,7 @@ module Neg_070608_mixed_content_001 {
 
         alt {
             // compare the encoded message with the reference XML file
-            []    p.check(receive(Raw:?) -> value v_rcv) {
+            [] p.check(receive(Raw:?) -> value v_rcv) {
                 log("XML message ", v_rcv);
                 if (matchFile(v_rcv, "Neg_070608_mixed_content_001.xml", { "Neg_070608_mixed_content_001.xsd" }, v_matchError)) {
                     alt {
@@ -90,6 +88,5 @@ module Neg_070608_mixed_content_001 {
     control {
         execute(TC_Neg_070608_mixed_content_001(), PX_TC_EXECUTION_TIMEOUT);
     }
-
 
 }

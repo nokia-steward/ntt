@@ -13,7 +13,7 @@ module Pos_070202_binary_strings_004 {
     import from JSON all;
 
     type bitstring MyBitstring;
-    const MyBitstring m_msg := '01011010'B with { encode "JSON" };  // encoding bitstring as JSON.String
+    const MyBitstring m_msg := '01011010'B with { encode "JSON" }; // encoding bitstring as JSON.String
     /*
      * { "Pos_070202_binary_strings_004.MyBitstring" : "01011010"}
      */
@@ -57,7 +57,7 @@ module Pos_070202_binary_strings_004 {
 
         alt {
             // compare the encoded message with the reference JSON file
-            []  p.check(receive(Raw:?) -> value v_rcv) {
+            [] p.check(receive(Raw:?) -> value v_rcv) {
                 log("JSON message: ", v_rcv);
                 if (matchFile(v_rcv, "Pos_070202_binary_strings_004.json", v_matchError)) {
                     alt {

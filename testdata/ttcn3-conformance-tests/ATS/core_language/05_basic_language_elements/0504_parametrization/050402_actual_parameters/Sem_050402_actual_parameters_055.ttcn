@@ -22,10 +22,10 @@ module Sem_050402_actual_parameters_055 {
     testcase TC_Sem_050402_actual_parameters_055(inout integer p_val) runs on GeneralComp {
         if (p_val == 10) { setverdict(pass); }
         else { setverdict(fail); }
-	}
+    }
 
-	control {
+    control {
         var R v_val := { field1 := 10 };
-		execute(TC_Sem_050402_actual_parameters_055(v_val.field1)); // tested parameter passing
-	}
+        execute(TC_Sem_050402_actual_parameters_055(v_val.field1)); // tested parameter passing
+    }
 }

@@ -16,15 +16,15 @@ module Pos_B312_use_order_001 {
         record of JSON.String order,
         charstring MyCharString,
         integer firstint,
-	    integer zeroint
+        integer zeroint
     } with { encode "JSON"; variant "useOrder"};
 
     template MyRecordType m_msg := {
         order := {"zeroint", "firstint", "MyCharString"},
-        MyCharString:= "abcdef",
-        zeroint:= 5,
-        firstint:=6
-        }
+        MyCharString := "abcdef",
+        zeroint := 5,
+        firstint := 6
+    }
 
     /**
      * @desc The timeout given in seconds after which the test case will be stopped.
@@ -64,10 +64,10 @@ module Pos_B312_use_order_001 {
 
         alt {
             // compare the encoded message with the reference JSON file
-            []  p.check(receive(Raw:?) -> value v_rcv) {
+            [] p.check(receive(Raw:?) -> value v_rcv) {
                 log("JSON message: ", v_rcv);
                 if (matchFile(v_rcv, "Pos_B312_use_order_001.json", v_matchError)) {
-                       setverdict(pass, "Decoded value matches encoded template and reference JSON");
+                    setverdict(pass, "Decoded value matches encoded template and reference JSON");
                 } else {
                     setverdict(fail, v_matchError);
                 }

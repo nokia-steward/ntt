@@ -5,30 +5,29 @@
  ** @verdict  pass accept, ttcn3verdict:pass
  *****************************************************************/
 
-
 module Sem_08020303_ImportingGroups_001 {
 
-import from Sem_08020303_ImportingGroups_001_import {
-	group CONST_GROUP;
-};
+    import from Sem_08020303_ImportingGroups_001_import {
+        group CONST_GROUP;
+    };
 
-type component GeneralComp {}
+    type component GeneralComp {}
 
-testcase TC_Sem_08020303_ImportingGroups_001() runs on GeneralComp {
-	if (c_myconst == 43532) {
-		setverdict(pass);
-	} else {
-		setverdict(fail);
-	}
-}
+    testcase TC_Sem_08020303_ImportingGroups_001() runs on GeneralComp {
+        if (c_myconst == 43532) {
+            setverdict(pass);
+        } else {
+            setverdict(fail);
+        }
+    }
 
-control{
-    execute(TC_Sem_08020303_ImportingGroups_001());
-}
+    control{
+        execute(TC_Sem_08020303_ImportingGroups_001());
+    }
 }
 
 module Sem_08020303_ImportingGroups_001_import {
-	group CONST_GROUP {
-		const integer c_myconst := 43532;
-	}
+    group CONST_GROUP {
+        const integer c_myconst := 43532;
+    }
 }

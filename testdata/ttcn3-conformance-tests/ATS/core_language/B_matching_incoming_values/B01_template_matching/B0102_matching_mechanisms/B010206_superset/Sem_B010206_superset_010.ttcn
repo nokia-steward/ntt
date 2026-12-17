@@ -5,44 +5,42 @@
  ** @verdict  pass accept, ttcn3verdict:pass
  ***************************************************/
 
- //Restriction g) Templates in SuperSet's argument shall obey the present template restriction
+//Restriction g) Templates in SuperSet's argument shall obey the present template restriction
 
 module Sem_B010206_superset_010 {
 
-  	type set of charstring SoI;
+    type set of charstring SoI;
 
     type port loopbackPort message {
-	  inout SoI
-	}
-
-
-type component GeneralComp {
-	  port loopbackPort messagePort
-}
-
-testcase TC_Sem_B010206_superset_010() runs on GeneralComp {
-
- var SoI v_testMessage;
-
- template SoI mw_matchingTemplate:= superset(pattern "[^a-z]", pattern "[^A-Z]");    //template is a set of charstrings
-
-
- v_testMessage:={"1","2"};
-
- messagePort.send(v_testMessage);
-
-    alt {
-     [] messagePort.receive(mw_matchingTemplate) {
-        setverdict(pass);
-     }
-     [] messagePort.receive {
-        setverdict(fail);
-     }
+        inout SoI
     }
-}
 
-control{
-    execute(TC_Sem_B010206_superset_010());
-}
+    type component GeneralComp {
+        port loopbackPort messagePort
+    }
+
+    testcase TC_Sem_B010206_superset_010() runs on GeneralComp {
+
+        var SoI v_testMessage;
+
+        template SoI mw_matchingTemplate := superset(pattern "[^a-z]", pattern "[^A-Z]"); //template is a set of charstrings
+
+        v_testMessage := {"1", "2"};
+
+        messagePort.send(v_testMessage);
+
+        alt {
+            [] messagePort.receive(mw_matchingTemplate) {
+                setverdict(pass);
+            }
+            [] messagePort.receive {
+                setverdict(fail);
+            }
+        }
+    }
+
+    control{
+        execute(TC_Sem_B010206_superset_010());
+    }
 
 }

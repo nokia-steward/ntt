@@ -14,11 +14,11 @@
 // Possible referenced definitions for a module parameter: module parameter type
 
 module NegSem_08020301_GeneralFormatOfImport_008 {
-import from NegSem_08020301_GeneralFormatOfImport_008_import { modulepar PX_TEST };
-	const MyType c_test := 1; // MyType should be undefined, because it is not automatically imported
+    import from NegSem_08020301_GeneralFormatOfImport_008_import { modulepar PX_TEST };
+    const MyType c_test := 1; // MyType should be undefined, because it is not automatically imported
 }
 
 module NegSem_08020301_GeneralFormatOfImport_008_import {
-	type integer MyType;
-	modulepar MyType PX_TEST;
+    type integer MyType;
+    modulepar MyType PX_TEST;
 }

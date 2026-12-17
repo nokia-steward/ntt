@@ -11,31 +11,31 @@
 // type of "B" is compatible with the totype of "A".
 
 module Sem_060308_compatibility_of_map_types_001 {
-	type record R1 {
-		integer field1,
-		integer field2
-	}
-	type record R2 {
-		integer element1,
-		integer element2
-	}
-	type map from charstring to R1 TMap1;
-	type map from charstring to R2 TMap2;
-	type component C {}
+    type record R1 {
+        integer field1,
+        integer field2
+    }
+    type record R2 {
+        integer element1,
+        integer element2
+    }
+    type map from charstring to R1 TMap1;
+    type map from charstring to R2 TMap2;
+    type component C {}
 
-	testcase TC_Sem_060308_compatibility_of_map_types_001() runs on C {
-		var TMap1 v_map;
-		v_map["test"] := { 1, 2 };
-		v_map["xyz"] := { 5, 10};
-		var TMap2 v_map2 := v_map;
-		if (v_map2["test"] == { 1, 2 }) {
-			setverdict(pass);
-		} else {
-			setverdict(fail);
-		}
-	}
+    testcase TC_Sem_060308_compatibility_of_map_types_001() runs on C {
+        var TMap1 v_map;
+        v_map["test"] := { 1, 2 };
+        v_map["xyz"] := { 5, 10};
+        var TMap2 v_map2 := v_map;
+        if (v_map2["test"] == { 1, 2 }) {
+            setverdict(pass);
+        } else {
+            setverdict(fail);
+        }
+    }
 
-	control {
-		execute(TC_Sem_060308_compatibility_of_map_types_001());
-	}
+    control {
+        execute(TC_Sem_060308_compatibility_of_map_types_001());
+    }
 }

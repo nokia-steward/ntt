@@ -13,23 +13,23 @@
 
 module NegSem_060207_arrays_026 {
 
-	type component GeneralComp {
-	}
+    type component GeneralComp {
+    }
 
     type record R {
         integer field1[3],
         boolean field2
     }
 
-	testcase TC_NegSem_060207_arrays_026() runs on GeneralComp {
+    testcase TC_NegSem_060207_arrays_026() runs on GeneralComp {
         var integer v_arr[3], v_int;
         v_arr[2] := 1;
         v_int := v_arr[0];
         setverdict(pass);
-	}
+    }
 
-	control {
-		execute(TC_NegSem_060207_arrays_026());
-	}
+    control {
+        execute(TC_NegSem_060207_arrays_026());
+    }
 
 }

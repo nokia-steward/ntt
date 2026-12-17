@@ -30,7 +30,6 @@ module Sem_1909_stop_statement_003 {
         v_ptc.done;
     }
 
-
     control {
         execute(TC_Sem_1909_stop_statement_003());
     }

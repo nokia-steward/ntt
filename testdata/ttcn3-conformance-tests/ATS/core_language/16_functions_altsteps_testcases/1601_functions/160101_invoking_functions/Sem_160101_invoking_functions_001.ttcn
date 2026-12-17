@@ -6,37 +6,35 @@
  ***************************************************/
 module Sem_160101_invoking_functions_001 {
 
-
-type component GeneralComp {
- var integer v_gc:=0;
-}
-
-function f_test ( integer p_integer := 0 ) runs on GeneralComp return integer {
-
- v_gc:=v_gc+p_integer;
- return v_gc;
-}
-
-testcase TC_Sem_160101_invoking_functions_001 () runs on GeneralComp {
-	var integer v_result:=0;
-
-	f_test();
-	f_test(1);
-	v_result:=f_test(1);
- 	if( match(v_result, 2) and match(f_test(), 2) ) {
-        setverdict(pass);
-    }
-    else {
-        setverdict(fail);
+    type component GeneralComp {
+        var integer v_gc := 0;
     }
 
-}
+    function f_test ( integer p_integer := 0 ) runs on GeneralComp return integer {
 
+        v_gc := v_gc+p_integer;
+        return v_gc;
+    }
 
-control{
+    testcase TC_Sem_160101_invoking_functions_001 () runs on GeneralComp {
+        var integer v_result := 0;
 
-    execute(TC_Sem_160101_invoking_functions_001());
+        f_test();
+        f_test(1);
+        v_result := f_test(1);
+        if( match(v_result, 2) and match(f_test(), 2) ) {
+            setverdict(pass);
+        }
+        else {
+            setverdict(fail);
+        }
 
-}
+    }
+
+    control{
+
+        execute(TC_Sem_160101_invoking_functions_001());
+
+    }
 
 }

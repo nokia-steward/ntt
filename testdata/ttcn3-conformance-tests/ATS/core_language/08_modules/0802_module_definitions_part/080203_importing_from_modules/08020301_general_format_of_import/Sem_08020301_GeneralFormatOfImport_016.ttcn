@@ -15,24 +15,24 @@
 
 module Sem_08020301_GeneralFormatOfImport_016 {
 
-import from Sem_08020301_GeneralFormatOfImport_016_import { const c_test };
+    import from Sem_08020301_GeneralFormatOfImport_016_import { const c_test };
 
-type component GeneralComp {}
+    type component GeneralComp {}
 
-testcase TC_Sem_08020301_GeneralFormatOfImport_016() runs on GeneralComp {
-	// type compatibility is checked during assignment: for this check, the type information for c_test
-	// should be available at this point to compile the script correctly
-	var integer v_test := c_test;
-	if (v_test == 0) { setverdict(pass); }
-	else { setverdict(fail); }
-}
+    testcase TC_Sem_08020301_GeneralFormatOfImport_016() runs on GeneralComp {
+        // type compatibility is checked during assignment: for this check, the type information for c_test
+        // should be available at this point to compile the script correctly
+        var integer v_test := c_test;
+        if (v_test == 0) { setverdict(pass); }
+        else { setverdict(fail); }
+    }
 
-control{
-	// testing if parameter names are imported
-    execute(TC_Sem_08020301_GeneralFormatOfImport_016());
-}
+    control{
+        // testing if parameter names are imported
+        execute(TC_Sem_08020301_GeneralFormatOfImport_016());
+    }
 }
 
 module Sem_08020301_GeneralFormatOfImport_016_import {
-	const integer c_test := 0;
+    const integer c_test := 0;
 }

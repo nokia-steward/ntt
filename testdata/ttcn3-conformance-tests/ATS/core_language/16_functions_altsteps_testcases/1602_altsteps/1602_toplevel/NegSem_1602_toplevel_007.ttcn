@@ -18,7 +18,7 @@ module NegSem_1602_toplevel_007 {
 
     type component GeneralComp {
         port P p;
-	}
+    }
 
     altstep a_test() {
         [] any port.receive {
@@ -32,9 +32,9 @@ module NegSem_1602_toplevel_007 {
         p.send(1);
         v_ptc.start(a_test());
         v_ptc.done;
-	}
+    }
 
-	control {
-		execute(TC_NegSem_1602_toplevel_007());
-	}
+    control {
+        execute(TC_NegSem_1602_toplevel_007());
+    }
 }

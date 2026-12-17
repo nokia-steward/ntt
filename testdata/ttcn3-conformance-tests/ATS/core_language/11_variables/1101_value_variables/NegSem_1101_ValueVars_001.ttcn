@@ -7,10 +7,10 @@
 module NegSem_1101_ValueVars_001 {
     type component GeneralComp {}
 
-	testcase TC_NegSem_1101_ValueVars_001() runs on GeneralComp {
-  		var integer v_i := ?; // ? is not a value
+    testcase TC_NegSem_1101_ValueVars_001() runs on GeneralComp {
+        var integer v_i := ?; // ? is not a value
         setverdict(pass);
-	}
+    }
 
     control {
         execute(TC_NegSem_1101_ValueVars_001());

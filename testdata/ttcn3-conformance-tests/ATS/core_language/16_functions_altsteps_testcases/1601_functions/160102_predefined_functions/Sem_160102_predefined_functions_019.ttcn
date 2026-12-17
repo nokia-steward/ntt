@@ -22,17 +22,17 @@ module Sem_160102_predefined_functions_019 {
 
     testcase TC_Sem_160102_predefined_functions_019 () runs on GeneralComp {
         var bitstring v_test := int2bit(0, 32);
-		var E v_decoded;
-		var integer v_res := decvalue(v_test, v_decoded);
-		// expected result:
-		// v_res: 1 (failure, unspecified) -> no named value corresponding to ordinal number 0
-		// v_decoded: uninitialized
-		// v_test: original 32-bit value
-		if (match(v_res, 1) and not isbound(v_decoded) and match(lengthof(v_test), 32)) {
-			setverdict(pass);
-		} else {
-			setverdict(fail, "Unexpected decoding result");
-		}
+        var E v_decoded;
+        var integer v_res := decvalue(v_test, v_decoded);
+        // expected result:
+        // v_res: 1 (failure, unspecified) -> no named value corresponding to ordinal number 0
+        // v_decoded: uninitialized
+        // v_test: original 32-bit value
+        if (match(v_res, 1) and not isbound(v_decoded) and match(lengthof(v_test), 32)) {
+            setverdict(pass);
+        } else {
+            setverdict(fail, "Unexpected decoding result");
+        }
     }
 
     control{

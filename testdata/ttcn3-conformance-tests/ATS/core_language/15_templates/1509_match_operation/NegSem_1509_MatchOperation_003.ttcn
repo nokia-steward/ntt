@@ -7,25 +7,24 @@
 
 module NegSem_1509_MatchOperation_003 {
 
-type component GeneralComp { }
+    type component GeneralComp { }
 
-type enumerated A_enum { A, B, C, D, E };
-type enumerated B_enum { A, F, G };
+    type enumerated A_enum { A, B, C, D, E };
+    type enumerated B_enum { A, F, G };
 
-testcase TC_NegSem_1509_MatchOperation_003() runs on GeneralComp {
+    testcase TC_NegSem_1509_MatchOperation_003() runs on GeneralComp {
 
-    	var A_enum v_value := A;
+        var A_enum v_value := A;
 
+        if (match(v_value, G)) { // error: different enum type
+            setverdict(pass);
+        } else {
+            setverdict(fail);
+        }
+    }
 
-	if (match(v_value, G)) { // error: different enum type
-		setverdict(pass);
-	} else {
-		setverdict(fail);
-	}
-}
-
-control{
-    execute(TC_NegSem_1509_MatchOperation_003());
-}
+    control{
+        execute(TC_NegSem_1509_MatchOperation_003());
+    }
 
 }

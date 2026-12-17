@@ -10,25 +10,23 @@
  * are allowed in inpar and the function shall return the character representation of the matching mechanisms.
  * */
 
-
-module Sem_160102_predefined_functions_114 {
+module Sem_160102_predefined_functions_114 language "TTCN-3:2021" {
 
     type component GeneralComp {}
 
     type universal charstring MyCharStringType;
 
-
     testcase TC_Sem_160102_predefined_functions_114 () runs on GeneralComp {
 
-    template MyCharStringType v_template := pattern "c*";
-    var MyCharStringType v_res;
-    v_res := substr(v_template,1,1);        //expected result: "*"
+        template MyCharStringType v_template := pattern "c*";
+        var MyCharStringType v_res;
+        v_res := substr(v_template, 1, 1); //expected result: "*"
 
-        if( match(v_res,"*") ) {
-                    setverdict(pass,v_res);
-       } else {
-                    setverdict(fail,"The value of v_res:",v_res);
-              }
+        if( match(v_res, "*") ) {
+            setverdict(pass, v_res);
+        } else {
+            setverdict(fail, "The value of v_res:", v_res);
+        }
     }
 
     control{

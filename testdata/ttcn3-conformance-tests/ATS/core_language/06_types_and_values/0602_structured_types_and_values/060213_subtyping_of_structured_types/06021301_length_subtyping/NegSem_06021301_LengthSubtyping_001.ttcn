@@ -5,9 +5,9 @@
  ** @verdict  pass reject
  ***************************************************/
 module NegSem_06021301_LengthSubtyping_001 {
-   type record length(0..10) of integer RecordOfLengthLessThan10;
+    type record length(0..10) of integer RecordOfLengthLessThan10;
 
-   type RecordOfLengthLessThan10 RecordOfLength4To5 length(4..5);
-   type RecordOfLength4To5 RecordOfLength6 length(6);				//length out of parent type range
+    type RecordOfLengthLessThan10 RecordOfLength4To5 length(4..5);
+    type RecordOfLength4To5 RecordOfLength6 length(6); //length out of parent type range
 
 }

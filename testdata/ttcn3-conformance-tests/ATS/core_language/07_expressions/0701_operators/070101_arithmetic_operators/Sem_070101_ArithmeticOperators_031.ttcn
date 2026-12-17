@@ -7,22 +7,21 @@
 
 module Sem_070101_ArithmeticOperators_031 {
 
-type component GeneralComp {
-}
+    type component GeneralComp {
+    }
 
-testcase TC_Sem_070101_ArithmeticOperators_031() runs on GeneralComp {
-	var float v_i := -infinity;
-	var float v_k :=2.0E0;
+    testcase TC_Sem_070101_ArithmeticOperators_031() runs on GeneralComp {
+        var float v_i := -infinity;
+        var float v_k := 2.0E0;
 
-	var float v_result := v_i + v_k;	// "+" arithmetic operator with -infinity
+        var float v_result := v_i + v_k; // "+" arithmetic operator with -infinity
 
-	if (v_result == -infinity) { setverdict(pass,"match") }
-	else { setverdict(fail,v_result) }
+        if (v_result == -infinity) { setverdict(pass, "match") }
+        else { setverdict(fail, v_result) }
 
-
-}
-control{
-    execute(TC_Sem_070101_ArithmeticOperators_031());
-}
+    }
+    control{
+        execute(TC_Sem_070101_ArithmeticOperators_031());
+    }
 
 }

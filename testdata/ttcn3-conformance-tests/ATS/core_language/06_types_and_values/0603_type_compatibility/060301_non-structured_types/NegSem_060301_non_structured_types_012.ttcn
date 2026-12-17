@@ -8,19 +8,19 @@
 module NegSem_060301_non_structured_types_012 {
     type hexstring ConstrainedHexString length (1);
 
-type component GeneralComp {
-}
+    type component GeneralComp {
+    }
 
-testcase TC_NegSem_060301_non_structured_types_012() runs on GeneralComp {
+    testcase TC_NegSem_060301_non_structured_types_012() runs on GeneralComp {
 
-    var hexstring v_hexstr := '1B'H;
-    var ConstrainedHexString v_constrainedHexstr;
+        var hexstring v_hexstr := '1B'H;
+        var ConstrainedHexString v_constrainedHexstr;
 
-    v_constrainedHexstr:=v_hexstr; // length 2 string assigned to length 1 type
-}
+        v_constrainedHexstr := v_hexstr; // length 2 string assigned to length 1 type
+    }
 
-control{
-    execute(TC_NegSem_060301_non_structured_types_012());
-}
+    control{
+        execute(TC_NegSem_060301_non_structured_types_012());
+    }
 
 }

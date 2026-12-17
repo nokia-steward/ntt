@@ -10,7 +10,7 @@ module Sem_160103_external_functions_005 {
     type component GeneralComp {
     }
 
-    external function xf_Sem_160103_external_functions_005() return template octetstring;	// external functions can return templates (in older TTCN-3 versions, it was not possible)
+    external function xf_Sem_160103_external_functions_005() return template octetstring; // external functions can return templates (in older TTCN-3 versions, it was not possible)
 
     testcase TC_Sem_160103_external_functions_005 () runs on GeneralComp {
         setverdict(pass);

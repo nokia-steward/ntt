@@ -7,21 +7,21 @@
 
 module Sem_080201_ModuleParameters_001 {
 
-modulepar integer MY_INTEGER_MODULE_PARAMETER := 2;
+    modulepar integer MY_INTEGER_MODULE_PARAMETER := 2;
 
-type component GeneralComp {
-}
+    type component GeneralComp {
+    }
 
-testcase TC_Sem_080201_ModuleParameters_001() runs on GeneralComp {
-	if (MY_INTEGER_MODULE_PARAMETER == 2) {
-		setverdict(pass);
-	} else {
-		setverdict(fail);
-	}
-}
+    testcase TC_Sem_080201_ModuleParameters_001() runs on GeneralComp {
+        if (MY_INTEGER_MODULE_PARAMETER == 2) {
+            setverdict(pass);
+        } else {
+            setverdict(fail);
+        }
+    }
 
-control{
-    execute(TC_Sem_080201_ModuleParameters_001());
-}
+    control{
+        execute(TC_Sem_080201_ModuleParameters_001());
+    }
 
 }

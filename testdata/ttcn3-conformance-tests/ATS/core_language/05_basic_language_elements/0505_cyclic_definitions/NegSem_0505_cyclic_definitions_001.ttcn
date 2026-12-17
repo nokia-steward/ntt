@@ -15,8 +15,8 @@
 // The test is a copy of example 1 from the chapter 5.5
 module NegSem_0505_cyclic_definitions_001 {
 
-	type record ARecordType { integer a, integer b };
-	const ARecordType c_test1 := { 1 , c_test2.b}; // c_test1 refers to c_test2
-	const ARecordType c_test2 := { 1 , c_test1.b}; // c_test2 refers to c_test1
+    type record ARecordType { integer a, integer b };
+    const ARecordType c_test1 := { 1 , c_test2.b}; // c_test1 refers to c_test2
+    const ARecordType c_test2 := { 1 , c_test1.b}; // c_test2 refers to c_test1
 
 }
