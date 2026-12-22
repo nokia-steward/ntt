@@ -17,16 +17,16 @@ module NegSem_2002_TheAltStatement_018 {
 
     type component GeneralComp {
         port P p;
-	}
+    }
 
     function f_ptcBehaviour() runs on GeneralComp {
         log("PTC running");
     }
 
-	function f_test(GeneralComp p_ptc) return boolean {
+    function f_test(GeneralComp p_ptc) return boolean {
         p_ptc.start(f_ptcBehaviour());
         return true;
-	}
+    }
 
     altstep a_rcv(boolean p_par) runs on GeneralComp {
         [] p.receive(integer:?) {}
@@ -37,13 +37,13 @@ module NegSem_2002_TheAltStatement_018 {
         connect(mtc:p, mtc:p);
         p.send(1);
         alt {
-	        [] a_rcv(f_test(v_ptc));
+            [] a_rcv(f_test(v_ptc));
             [] any timer.timeout {}
         }
-		setverdict(pass);
-	}
+        setverdict(pass);
+    }
 
-	control {
-		execute(TC_NegSem_2002_TheAltStatement_018());
-	}
+    control {
+        execute(TC_NegSem_2002_TheAltStatement_018());
+    }
 }

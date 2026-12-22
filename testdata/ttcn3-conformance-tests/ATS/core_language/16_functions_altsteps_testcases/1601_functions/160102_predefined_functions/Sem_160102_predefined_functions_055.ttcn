@@ -10,17 +10,16 @@
 
 module Sem_160102_predefined_functions_055 {
 
-
     type component GeneralComp {
     }
     type set of integer MySet(0 .. 10);
 
     testcase TC_Sem_160102_predefined_functions_055 () runs on GeneralComp {
 
-    var template MySet v_8 := subset (1, 2, 3); //subset
+        var template MySet v_8 := subset (1, 2, 3); //subset
 
-     if ( match(istemplatekind(v_8, "subset"), true)) {setverdict(pass," superset: ", istemplatekind(v_8, "subset"));}
-           else{setverdict(fail," subset:",istemplatekind(v_8, "subset"), " expected result: true");}
+        if ( match(istemplatekind(v_8, "subset"), true)) {setverdict(pass, " superset: ", istemplatekind(v_8, "subset"));}
+        else{setverdict(fail, " subset:", istemplatekind(v_8, "subset"), " expected result: true");}
     }
     control{
 

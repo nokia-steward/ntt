@@ -13,7 +13,7 @@
 module NegSem_07_toplevel_004
 {
     type component GeneralComp {
-	}
+    }
 
     type record R {
         integer field1,
@@ -25,9 +25,9 @@ module NegSem_07_toplevel_004
         v_rec.field1 := 1;
         if (not match(v_rec, { 20, 6 })) { setverdict(pass); }
         else { setverdict(fail); }
-	}
+    }
 
-	control {
-		execute(TC_NegSem_07_toplevel_004());
-	}
+    control {
+        execute(TC_NegSem_07_toplevel_004());
+    }
 }

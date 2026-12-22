@@ -14,14 +14,14 @@
 // Possible referenced definitions for a test case: component types (system)
 
 module NegSem_08020301_GeneralFormatOfImport_037 {
-import from NegSem_08020301_GeneralFormatOfImport_037_import { testcase TC_01 };
-	// C2 should be undefined, because it is not automatically imported
-	testcase TC_02() runs on C2 { }
+    import from NegSem_08020301_GeneralFormatOfImport_037_import { testcase TC_01 };
+    // C2 should be undefined, because it is not automatically imported
+    testcase TC_02() runs on C2 { }
 }
 
 module NegSem_08020301_GeneralFormatOfImport_037_import {
-	type component C1 {};
-	type component C2 {};
-	testcase TC_01() runs on C1 system C2 {
-	}
+    type component C1 {};
+    type component C2 {};
+    testcase TC_01() runs on C1 system C2 {
+    }
 }

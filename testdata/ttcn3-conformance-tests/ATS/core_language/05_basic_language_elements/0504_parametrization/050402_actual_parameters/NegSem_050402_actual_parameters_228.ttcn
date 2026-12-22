@@ -18,29 +18,29 @@ module NegSem_050402_actual_parameters_228 {
 
     type component GeneralComp {
         port P p;
-	}
+    }
 
-	altstep a_anyTimer() runs on GeneralComp {
-		[] any timer.timeout {}
-	}
+    altstep a_anyTimer() runs on GeneralComp {
+        [] any timer.timeout {}
+    }
 
-	function f_test() runs on GeneralComp return template integer {
-		deactivate;
-		return ?;
-	}
+    function f_test() runs on GeneralComp return template integer {
+        deactivate;
+        return ?;
+    }
 
-    function f_param(template @fuzzy @deterministic integer p_param) runs on GeneralComp  {
+    function f_param(template @fuzzy @deterministic integer p_param) runs on GeneralComp {
         log(p_param); // causes validation
     }
 
     testcase TC_NegSem_050402_actual_parameters_228() runs on GeneralComp system GeneralComp {
         activate(a_anyTimer());
         connect(mtc:p, mtc:p);
-		f_param(f_test());
-		setverdict(pass);
-	}
+        f_param(f_test());
+        setverdict(pass);
+    }
 
-	control {
-		execute(TC_NegSem_050402_actual_parameters_228());
-	}
+    control {
+        execute(TC_NegSem_050402_actual_parameters_228());
+    }
 }

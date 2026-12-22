@@ -14,7 +14,7 @@
 module NegSem_050402_actual_parameters_007 {
 
     type component GeneralComp {
-	}
+    }
 
     template integer m_test(in integer p_val) := 5 + p_val;
 
@@ -25,9 +25,9 @@ module NegSem_050402_actual_parameters_007 {
         } else {
             setverdict(fail);
         }
-	}
+    }
 
-	control {
-		execute(TC_NegSem_050402_actual_parameters_007());
-	}
+    control {
+        execute(TC_NegSem_050402_actual_parameters_007());
+    }
 }

@@ -14,24 +14,24 @@
 module NegSem_080201_ModuleParameters_009 {
 
     function f_test() return integer {
-	    if (rnd() > 0.5) {
-		    return 1;
-		} else {
-		    return 0;
-		}
-	}
+        if (rnd() > 0.5) {
+            return 1;
+        } else {
+            return 0;
+        }
+    }
 
     modulepar integer PX_INT := f_test();
 
     type component GeneralComp {
-	}
+    }
 
-	testcase TC_NegSem_080201_ModuleParameters_009() runs on GeneralComp {
-		log(PX_INT);
-	    setverdict(pass);
-	}
+    testcase TC_NegSem_080201_ModuleParameters_009() runs on GeneralComp {
+        log(PX_INT);
+        setverdict(pass);
+    }
 
     control {
-         execute(TC_NegSem_080201_ModuleParameters_009());
+        execute(TC_NegSem_080201_ModuleParameters_009());
     }
 }

@@ -5,29 +5,28 @@
  ** @verdict  pass accept, ttcn3verdict:pass
  *****************************************************************/
 
-
 module Sem_08020304_ImportingDefinitionsOfTheSameKind_003 {
 
-import from Sem_08020304_ImportingDefinitionsOfTheSameKind_003_import all;
-import from Sem_08020304_ImportingDefinitionsOfTheSameKind_003_import {
-	const all except c_myconst;
-};
+    import from Sem_08020304_ImportingDefinitionsOfTheSameKind_003_import all;
+    import from Sem_08020304_ImportingDefinitionsOfTheSameKind_003_import {
+        const all except c_myconst;
+    };
 
-type component GeneralComp {}
+    type component GeneralComp {}
 
-testcase TC_Sem_08020304_ImportingDefinitionsOfTheSameKind_003() runs on GeneralComp {
-	if (c_myconst == 43532) {
-		setverdict(pass);
-	} else {
-		setverdict(fail);
-	}
-}
+    testcase TC_Sem_08020304_ImportingDefinitionsOfTheSameKind_003() runs on GeneralComp {
+        if (c_myconst == 43532) {
+            setverdict(pass);
+        } else {
+            setverdict(fail);
+        }
+    }
 
-control{
-    execute(TC_Sem_08020304_ImportingDefinitionsOfTheSameKind_003());
-}
+    control{
+        execute(TC_Sem_08020304_ImportingDefinitionsOfTheSameKind_003());
+    }
 }
 
 module Sem_08020304_ImportingDefinitionsOfTheSameKind_003_import {
-	const integer c_myconst := 43532;
+    const integer c_myconst := 43532;
 }

@@ -6,11 +6,9 @@
  ***************************************************/
 module Pos_A_ttcn3_module_xsd_042 {
 
-	import from XSD all;
+    import from XSD all;
 
-	template IDREFS m_msg := {"123"}
-
-
+    template IDREFS m_msg := {"123"}
 
     /**
      * @desc The timeout given in seconds after which the test case will be stopped.

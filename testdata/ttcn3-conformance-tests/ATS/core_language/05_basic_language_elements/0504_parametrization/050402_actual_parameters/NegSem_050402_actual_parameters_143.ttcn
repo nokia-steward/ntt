@@ -16,7 +16,7 @@
 module NegSem_050402_actual_parameters_143 {
 
     type component GeneralComp {
-	}
+    }
 
     type union U {
         integer option1,
@@ -30,9 +30,9 @@ module NegSem_050402_actual_parameters_143 {
     testcase TC_NegSem_050402_actual_parameters_143() runs on GeneralComp {
         var U v_val := { option1 := 1 };
         f_test(v_val.option1, v_val.option2);
-	}
+    }
 
-	control {
-		execute(TC_NegSem_050402_actual_parameters_143());
-	}
+    control {
+        execute(TC_NegSem_050402_actual_parameters_143());
+    }
 }

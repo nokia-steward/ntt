@@ -19,13 +19,13 @@ module Sem_1505_ModifiedTemplates_017 {
     }
 
     testcase TC_Sem_1505_ModifiedTemplates_017() runs on GeneralComp {
-		template MyRecordType m_msg modifies ? := {
-			field2 := "A modified string" // field1, field3 are assigned according to expansion rules
-		}
+        template MyRecordType m_msg modifies ? := {
+            field2 := "A modified string" // field1, field3 are assigned according to expansion rules
+        }
 
         if(istemplatekind(m_msg.field1, "?") and
-		   valueof(m_msg.field2) == "A modified string" and
-		   istemplatekind(m_msg.field3, "*")) {
+                valueof(m_msg.field2) == "A modified string" and
+                istemplatekind(m_msg.field3, "*")) {
             setverdict(pass);
         } else{
             setverdict(fail);

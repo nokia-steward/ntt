@@ -15,17 +15,17 @@
 
 module Sem_060207_arrays_022 {
 
-	type component GeneralComp {
-	}
+    type component GeneralComp {
+    }
 
-	testcase TC_Sem_060207_arrays_022() runs on GeneralComp {
-        var integer v_arr[2][2][3] := { { { 1, 2, 3 }, { 4, 5, 6 } },  { { 7, 8, 9 }, { 10, 11, 12 } } };
+    testcase TC_Sem_060207_arrays_022() runs on GeneralComp {
+        var integer v_arr[2][2][3] := { { { 1, 2, 3 }, { 4, 5, 6 } }, { { 7, 8, 9 }, { 10, 11, 12 } } };
         if (v_arr[0][1] == { 4, 5, 6 }) { setverdict(pass); }
         else { setverdict(fail); }
-	}
+    }
 
-	control {
-		execute(TC_Sem_060207_arrays_022());
-	}
+    control {
+        execute(TC_Sem_060207_arrays_022());
+    }
 
 }

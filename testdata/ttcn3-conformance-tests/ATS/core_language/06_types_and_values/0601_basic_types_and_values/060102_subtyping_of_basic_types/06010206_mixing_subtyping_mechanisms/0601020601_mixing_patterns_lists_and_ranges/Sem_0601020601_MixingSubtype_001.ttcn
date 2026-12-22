@@ -15,7 +15,7 @@ module Sem_0601020601_MixingSubtype_001 {
         v_f := 0.0;
         v_f := -4E40;
         v_f := not_a_number;
-		setverdict(pass);
+        setverdict(pass);
     }
 
     control{

@@ -43,12 +43,11 @@ module Sem_2306_timer_timeout_003 {
                 setverdict(pass);
             }
         }
-		t_long.timeout;
+        t_long.timeout;
     }
     control{
 
-            execute(TC_Sem_2306_timer_timeout_003())
-
+        execute(TC_Sem_2306_timer_timeout_003())
 
     }
 }

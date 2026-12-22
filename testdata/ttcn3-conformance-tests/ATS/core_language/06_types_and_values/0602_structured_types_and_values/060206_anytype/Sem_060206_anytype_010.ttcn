@@ -5,31 +5,31 @@
  ** @verdict  pass accept, ttcn3verdict:pass
  ***************************************************/
 module Sem_060206_anytype_010 {
- type component GeneralComp {
-}
+    type component GeneralComp {
+    }
 
-type enumerated Myenum
-{
-FirstElement,
-SecondElement
-}
+    type enumerated Myenum
+    {
+        FirstElement,
+        SecondElement
+    }
 
-testcase TC_Sem_060206_anytype_010() runs on GeneralComp {
+    testcase TC_Sem_060206_anytype_010() runs on GeneralComp {
 
-var anytype c;
-c.Myenum:= FirstElement;	// anytype c follows the type Myenum and the value of c should be FirstElement
+        var anytype c;
+        c.Myenum := FirstElement; // anytype c follows the type Myenum and the value of c should be FirstElement
 
-      if (c.Myenum ==FirstElement) {
-	    setverdict(pass);
-      }
-      else {
-	    setverdict(fail);
-	  }
+        if (c.Myenum ==FirstElement) {
+            setverdict(pass);
+        }
+        else {
+            setverdict(fail);
+        }
 
-}
+    }
 
-control {
-    execute(TC_Sem_060206_anytype_010());
-}
+    control {
+        execute(TC_Sem_060206_anytype_010());
+    }
 
 }

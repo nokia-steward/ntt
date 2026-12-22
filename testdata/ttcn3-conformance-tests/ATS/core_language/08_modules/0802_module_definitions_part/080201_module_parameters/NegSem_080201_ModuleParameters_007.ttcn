@@ -13,18 +13,18 @@ module NegSem_080201_ModuleParameters_007 {
     modulepar integer PX_INT;
 
     function f_test(out integer p_par) {
-	    p_par := 1;
-	}
+        p_par := 1;
+    }
 
     type component GeneralComp {
-	}
+    }
 
-	testcase TC_NegSem_080201_ModuleParameters_007() runs on GeneralComp {
-		f_test(PX_INT);
-	    setverdict(pass);
-	}
+    testcase TC_NegSem_080201_ModuleParameters_007() runs on GeneralComp {
+        f_test(PX_INT);
+        setverdict(pass);
+    }
 
     control {
-         execute(TC_NegSem_080201_ModuleParameters_007());
+        execute(TC_NegSem_080201_ModuleParameters_007());
     }
 }

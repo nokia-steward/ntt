@@ -15,20 +15,20 @@
 // side of the assignment.
 
 module Sem_220203_TriggerOperation_014 {
-	type record R
+    type record R
     {
         integer id,
         charstring payload
     }
 
-	type port P message {
-		inout R;
-	}
+    type port P message {
+        inout R;
+    }
 
     type component GeneralComp
-	{
-		port P p;
-	}
+    {
+        port P p;
+    }
 
     testcase TC_Sem_220203_TriggerOperation_014() runs on GeneralComp {
         var integer v_src := 1953719668, v_res with { encode "32bit" };

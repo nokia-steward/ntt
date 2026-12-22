@@ -12,22 +12,22 @@
 module NegSem_160102_predefined_functions_060 {
 
     type component GeneralComp {
-	}
+    }
 
     type union unionType {
-    charstring chocie1,
-    integer choice2};
+        charstring chocie1,
+        integer choice2};
 
     template unionType MyUnion := {chocie1 := "111"};
 
     testcase TC_NegSem_160102_predefined_functions_060() runs on GeneralComp {
-	var integer v_i;
+        var integer v_i;
 
- 	v_i:=sizeof(MyUnion);		// error: template is an union
- 	setverdict(pass);
-	}
+        v_i := sizeof(MyUnion); // error: template is an union
+        setverdict(pass);
+    }
 
-	control {
-		execute(TC_NegSem_160102_predefined_functions_060());
-	}
+    control {
+        execute(TC_NegSem_160102_predefined_functions_060());
+    }
 }

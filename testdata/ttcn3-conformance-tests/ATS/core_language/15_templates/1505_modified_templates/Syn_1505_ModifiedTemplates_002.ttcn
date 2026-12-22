@@ -7,26 +7,25 @@
 
 module Syn_1505_ModifiedTemplates_002 {
 
-type record MyMessageType {
-	integer field1,
-	charstring field2,
-	boolean field3
-}
+    type record MyMessageType {
+        integer field1,
+        charstring field2,
+        boolean field3
+    }
 
-template MyMessageType m_templateOne(integer p_value) := {
-	field1 := p_value,
-	field2 := "Hello World",
-	field3 := true
-}
+    template MyMessageType m_templateOne(integer p_value) := {
+        field1 := p_value,
+        field2 := "Hello World",
+        field3 := true
+    }
 
-template MyMessageType m_templateTwo(integer p_value, boolean p_boolValue) modifies m_templateOne := {
-	field1 := p_value,
-	field3 := p_boolValue
-}
+    template MyMessageType m_templateTwo(integer p_value, boolean p_boolValue) modifies m_templateOne := {
+        field1 := p_value,
+        field3 := p_boolValue
+    }
 
-template MyMessageType m_templateThree(integer p_value, boolean p_boolValue) modifies m_templateTwo := {
-	field2 := "foobar"
-}
-
+    template MyMessageType m_templateThree(integer p_value, boolean p_boolValue) modifies m_templateTwo := {
+        field2 := "foobar"
+    }
 
 }

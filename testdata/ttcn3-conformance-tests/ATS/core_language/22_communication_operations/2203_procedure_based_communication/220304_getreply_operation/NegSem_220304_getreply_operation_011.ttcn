@@ -9,15 +9,15 @@
 // Any other value shall cause an error.
 
 module NegSem_220304_getreply_operation_011 {
-	signature S(out universal charstring p_par);
+    signature S(out universal charstring p_par);
 
-	type port P procedure {
-		inout S;
-	}
+    type port P procedure {
+        inout S;
+    }
 
     type component GeneralComp {
-		port P p;
-	}
+        port P p;
+    }
 
     function f_server() runs on GeneralComp {
         var integer v_src := 1953719668 with { encode "32bit" };

@@ -11,20 +11,20 @@
 
 module NegSem_060205_top_level_001 {
     type component GeneralComp {
-	}
+    }
 
     type union U {
-		integer option1,
-		charstring option2
-	}
+        integer option1,
+        charstring option2
+    }
 
     testcase TC_NegSem_060205_top_level_001() runs on GeneralComp {
-		var U v_choice := { option1 := 1, option2 := "abc" };
+        var U v_choice := { option1 := 1, option2 := "abc" };
         if (ischosen(v_choice.option1) or ischosen(v_choice.option2)) { setverdict(pass); }
         else { setverdict(fail); }
-	}
+    }
 
-	control{
-		execute(TC_NegSem_060205_top_level_001());
-	}
+    control{
+        execute(TC_NegSem_060205_top_level_001());
+    }
 }

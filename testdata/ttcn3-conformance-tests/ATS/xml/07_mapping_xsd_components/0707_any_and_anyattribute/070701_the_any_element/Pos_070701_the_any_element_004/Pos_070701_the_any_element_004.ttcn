@@ -16,13 +16,11 @@
 
 module Pos_070701_the_any_element_004 {
 
-   import from schema_Pos_070701_the_any_element_004 language "XSD" all;
+    import from schema_Pos_070701_the_any_element_004 language "XSD" all;
 
-   template MyType m_msg := {
-       elem := "<test xmlns=""schema:Pos_070701_the_any_element_004_1"">Hello world</test>"
-   };
-
-
+    template MyType m_msg := {
+        elem := "<test xmlns=""schema:Pos_070701_the_any_element_004_1"">Hello world</test>"
+    };
 
     /**
      * @desc The timeout given in seconds after which the test case will be stopped.
@@ -63,7 +61,7 @@ module Pos_070701_the_any_element_004 {
 
         alt {
             // compare the encoded message with the reference XML file
-            []    p.check(receive(Raw:?) -> value v_rcv) {
+            [] p.check(receive(Raw:?) -> value v_rcv) {
                 log("XML message ", v_rcv);
                 if (matchFile(v_rcv, "Pos_070701_the_any_element_004.xml", { "Pos_070701_the_any_element_004.xsd", "Pos_070701_the_any_element_004_1.xsd" }, v_matchError)) {
                     alt {
@@ -88,6 +86,5 @@ module Pos_070701_the_any_element_004 {
     control {
         execute(TC_Pos_070701_the_any_element_004(), PX_TC_EXECUTION_TIMEOUT);
     }
-
 
 }

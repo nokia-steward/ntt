@@ -5,11 +5,11 @@
  ** @verdict  pass accept, ttcn3verdict:pass
  ***************************************************/
 
- /* The following requirement is tested: range with all negative integer numbers */
+/* The following requirement is tested: range with all negative integer numbers */
 
 module Sem_06010203_Ranges_009 {
 
-	type integer MyIntegerRange (-infinity .. -1);
+    type integer MyIntegerRange (-infinity .. -1);
 
     type component GeneralComp {}
 

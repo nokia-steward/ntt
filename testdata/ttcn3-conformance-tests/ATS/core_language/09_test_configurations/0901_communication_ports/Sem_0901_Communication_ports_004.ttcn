@@ -9,33 +9,30 @@
 // GeneralComp has two ports. mess.portA sends a message to messageportB.
 module Sem_0901_Communication_ports_004{
 
-
     type port IntegerPortType message {
-	  inout integer
-	}
-
-
-type component GeneralComp {
-	  port IntegerPortType messagePortA,messagePortB
-}
-
-testcase TC_Sem_0901_Communication_ports_004() runs on GeneralComp {
-
-
- messagePortA.send(2);  //can send also in-line template
-
-    alt {
-     [] messagePortB.receive(2) {
-        setverdict(pass);
-     }
-     [] messagePortB.receive {
-        setverdict(fail);
-     }
+        inout integer
     }
-}
 
-control{
-    execute(TC_Sem_0901_Communication_ports_004());
-}
+    type component GeneralComp {
+        port IntegerPortType messagePortA, messagePortB
+    }
+
+    testcase TC_Sem_0901_Communication_ports_004() runs on GeneralComp {
+
+        messagePortA.send(2); //can send also in-line template
+
+        alt {
+            [] messagePortB.receive(2) {
+                setverdict(pass);
+            }
+            [] messagePortB.receive {
+                setverdict(fail);
+            }
+        }
+    }
+
+    control{
+        execute(TC_Sem_0901_Communication_ports_004());
+    }
 
 }

@@ -7,69 +7,68 @@
 
 module Sem_B010205_value_range_008 {
 
-	type enumerated EnumeratedType {e_black, e_white, e_green};
+    type enumerated EnumeratedType {e_black, e_white, e_green};
 
-	type record RecordType {
- 	 integer  a optional,
- 	 integer  b optional,
- 	 boolean  c
-	}
+    type record RecordType {
+        integer a optional,
+        integer b optional,
+        boolean c
+    }
 
-	type union UnionType {
- 	 integer  a,
- 	 EnumeratedType  b,
- 	 boolean  c
-	}
+    type union UnionType {
+        integer a,
+        EnumeratedType b,
+        boolean c
+    }
 
-	type record MessageType {
-  	 integer  		field1,
-  	 charstring  	field2,
-  	 RecordType		field3,
-  	 UnionType		field4
-	}
+    type record MessageType {
+        integer field1,
+        charstring field2,
+        RecordType field3,
+        UnionType field4
+    }
 
     type port loopbackPort message {
-	  inout MessageType
-	}
-
-
-type component GeneralComp {
-	  port loopbackPort messagePort
-}
-
-testcase TC_Sem_B010205_value_range_008() runs on GeneralComp {
-
-    var MessageType v_testMessage;
-
- template MessageType mw_matchingTemplate:=
- {
-  field1 := (!0..2),			//value is out of range because of exclusive lower boundary
-  field2 := ("a".."f") length (3),
-  field3 := {a:=1,b:=(0..2),c:=true},
-  field4 := {a:=(0..2)}
- }
-
- v_testMessage:=  {
-  field1 := 0,
-  field2 := "abc",
-  field3 := {a:=1,b:=2,c:=true},
-  field4 := {a:=1}
- }
-
- messagePort.send(v_testMessage);
-
-    alt {
-     [] messagePort.receive(mw_matchingTemplate) {
-        setverdict(fail);
-     }
-     [] messagePort.receive {
-        setverdict(pass);
-     }
+        inout MessageType
     }
-}
 
-control{
-    execute(TC_Sem_B010205_value_range_008());
-}
+    type component GeneralComp {
+        port loopbackPort messagePort
+    }
+
+    testcase TC_Sem_B010205_value_range_008() runs on GeneralComp {
+
+        var MessageType v_testMessage;
+
+        template MessageType mw_matchingTemplate :=
+        {
+            field1 := (!0..2), //value is out of range because of exclusive lower boundary
+            field2 := ("a".."f") length (3),
+            field3 := {a := 1, b := (0..2), c := true},
+            field4 := {a := (0..2)}
+        }
+
+        v_testMessage := {
+            field1 := 0,
+            field2 := "abc",
+            field3 := {a := 1, b := 2, c := true},
+            field4 := {a := 1}
+        }
+
+        messagePort.send(v_testMessage);
+
+        alt {
+            [] messagePort.receive(mw_matchingTemplate) {
+                setverdict(fail);
+            }
+            [] messagePort.receive {
+                setverdict(pass);
+            }
+        }
+    }
+
+    control{
+        execute(TC_Sem_B010205_value_range_008());
+    }
 
 }

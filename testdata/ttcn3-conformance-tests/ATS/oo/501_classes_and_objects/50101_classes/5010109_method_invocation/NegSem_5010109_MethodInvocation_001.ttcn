@@ -9,7 +9,7 @@ module NegSem_5010109_MethodInvocation_001 language "TTCN-3:2018 Object-Oriented
     type component GeneralComp {
     }
 
-	type class MySuperClass {
+    type class MySuperClass {
         private const charstring cons_name := "MySuperClass";
 
         create() {}
@@ -25,7 +25,7 @@ module NegSem_5010109_MethodInvocation_001 language "TTCN-3:2018 Object-Oriented
 
     testcase TC_NegSem_5010109_MethodInvocation_001() runs on GeneralComp {
         var MySubClass v_sub := MySubClass.create();
-        if (v_sub.super.f_super() == "MySuperClass") {  //not allowed
+        if (v_sub.super.f_super() == "MySuperClass") { //not allowed
             setverdict(pass);
         } else {
             setverdict(fail);

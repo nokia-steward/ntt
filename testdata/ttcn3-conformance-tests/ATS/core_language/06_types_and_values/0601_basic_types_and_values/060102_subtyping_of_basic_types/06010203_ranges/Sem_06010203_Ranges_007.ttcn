@@ -12,7 +12,7 @@ module Sem_06010203_Ranges_007 {
     testcase TC_Sem_06010203_Ranges_007() runs on GeneralComp {
         var MyUCharString v_uc1;
         v_uc1 := char(0, 0, 1, 111);
-		setverdict(pass);
+        setverdict(pass);
     }
 
     control{

@@ -14,14 +14,14 @@
 // Possible referenced definitions for a test case: parameter types
 
 module NegSem_08020301_GeneralFormatOfImport_035 {
-	import from NegSem_08020301_GeneralFormatOfImport_035_import { testcase TC_01 };
-	// MyType should be undefined, because it is not automatically imported
-	const MyType c_test := 1;
+    import from NegSem_08020301_GeneralFormatOfImport_035_import { testcase TC_01 };
+    // MyType should be undefined, because it is not automatically imported
+    const MyType c_test := 1;
 }
 
 module NegSem_08020301_GeneralFormatOfImport_035_import {
-	type integer MyType;
-	type component C {};
-	testcase TC_01(MyType p) runs on C {
-	}
+    type integer MyType;
+    type component C {};
+    testcase TC_01(MyType p) runs on C {
+    }
 }

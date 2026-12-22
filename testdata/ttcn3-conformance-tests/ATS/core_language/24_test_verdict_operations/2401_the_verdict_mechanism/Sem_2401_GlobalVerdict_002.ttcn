@@ -8,27 +8,26 @@
  * #reqname  /Requirements/24 Test verdict operations/24.1 The Verdict mechanism/Overwriting rules for setverdict
  **/
 
-
 module Sem_2401_GlobalVerdict_002 {
-	type component GeneralComp {}
+    type component GeneralComp {}
 
-	function set_PTC_verdict_none() runs on GeneralComp {
-		setverdict(none);
-	}
+    function set_PTC_verdict_none() runs on GeneralComp {
+        setverdict(none);
+    }
 
-	function set_PTC_verdict_inconc() runs on GeneralComp {
-		setverdict(inconc);
-	}
+    function set_PTC_verdict_inconc() runs on GeneralComp {
+        setverdict(inconc);
+    }
 
     testcase TC_Sem_2401_GlobalVerdict_002() runs on GeneralComp system GeneralComp {
-    	var GeneralComp PTC1, PTC2;
+        var GeneralComp PTC1, PTC2;
 
-    	PTC1 :=  GeneralComp.create;
-    	PTC2 :=  GeneralComp.create;
-    	PTC1.start(set_PTC_verdict_none());
-    	PTC2.start(set_PTC_verdict_inconc());
-    	all component.done;
-    	// Verdict inconc can overwrite none
+        PTC1 := GeneralComp.create;
+        PTC2 := GeneralComp.create;
+        PTC1.start(set_PTC_verdict_none());
+        PTC2.start(set_PTC_verdict_inconc());
+        all component.done;
+        // Verdict inconc can overwrite none
     }
 
     control{

@@ -6,11 +6,9 @@
 ***************************************************/
 module Pos_070502_derivation_by_list_005 {
 
-   import from schema_Pos_070502_derivation_by_list_005 language "XSD" all;
+    import from schema_Pos_070502_derivation_by_list_005 language "XSD" all;
 
-   template MyType m_msg := { { alt_ := true }, { alt_1 := 2.0 }, { alt_ := false } };
-
-
+    template MyType m_msg := { { alt_ := true }, { alt_1 := 2.0 }, { alt_ := false } };
 
     /**
      * @desc The timeout given in seconds after which the test case will be stopped.
@@ -51,7 +49,7 @@ module Pos_070502_derivation_by_list_005 {
 
         alt {
             // compare the encoded message with the reference XML file
-            []    p.check(receive(Raw:?) -> value v_rcv) {
+            [] p.check(receive(Raw:?) -> value v_rcv) {
                 log("XML message ", v_rcv);
                 if (matchFile(v_rcv, "Pos_070502_derivation_by_list_005.xml", { "Pos_070502_derivation_by_list_005.xsd" }, v_matchError)) {
                     alt {
@@ -76,6 +74,5 @@ module Pos_070502_derivation_by_list_005 {
     control {
         execute(TC_Pos_070502_derivation_by_list_005(), PX_TC_EXECUTION_TIMEOUT);
     }
-
 
 }

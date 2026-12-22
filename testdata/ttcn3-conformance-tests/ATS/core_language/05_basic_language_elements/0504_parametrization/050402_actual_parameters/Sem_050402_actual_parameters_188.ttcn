@@ -12,11 +12,11 @@
 module Sem_050402_actual_parameters_188 {
 
     type component GeneralComp {
-	}
+    }
 
     type record R {
         integer field1,
-        integer field2
+        integer field2 optional
     }
 
     template integer mw_int (integer p_upper) := (0..p_upper);
@@ -33,9 +33,9 @@ module Sem_050402_actual_parameters_188 {
 
     testcase TC_Sem_050402_actual_parameters_188() runs on GeneralComp {
         f_test(mw_rec(mw_int(10)));
-	}
+    }
 
-	control {
-		execute(TC_Sem_050402_actual_parameters_188());
-	}
+    control {
+        execute(TC_Sem_050402_actual_parameters_188());
+    }
 }

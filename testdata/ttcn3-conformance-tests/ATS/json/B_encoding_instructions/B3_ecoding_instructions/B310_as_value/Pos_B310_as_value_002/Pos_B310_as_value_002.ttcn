@@ -17,17 +17,17 @@ module Pos_B310_as_value_002 {
         charstring MyCharString
     }
 
-   type record of MyUnion RoU1;
+    type record of MyUnion RoU1;
 
-   template RoU1 m_msg := {{ MyCharString := "Hello World!" }, {int := 42},{int := 24} } with { encode "JSON"; variant "as value"};
+    template RoU1 m_msg := {{ MyCharString := "Hello World!" }, {int := 42}, {int := 24} } with { encode "JSON"; variant "as value"};
 
     /**
      * the json is: [{"MyCharString" : "Hello World!"},{"int" : 42},{"int" : 24}]
      **/
 
-     /**
-     * @desc The timeout given in seconds after which the test case will be stopped.
-     */
+    /**
+    * @desc The timeout given in seconds after which the test case will be stopped.
+    */
     modulepar float PX_TC_EXECUTION_TIMEOUT := 5.0;
 
     type universal charstring Raw with { encode "Text"};
@@ -63,7 +63,7 @@ module Pos_B310_as_value_002 {
 
         alt {
             // compare the encoded message with the reference JSON file
-            []  p.check(receive(Raw:?) -> value v_rcv) {
+            [] p.check(receive(Raw:?) -> value v_rcv) {
                 log("JSON message: ", v_rcv);
                 if (matchFile(v_rcv, "Pos_B310_as_value_002.json", v_matchError)) {
                     alt {

@@ -6,11 +6,11 @@
  *****************************************************************/
 
 module Sem_08020306_ImportingDefinitionsFromOtherT3EditionsAndFromNonT3Modules_001 language "TTCN-3:2010" {
-	import from Sem_08020306_ImportingDefinitionsFromOtherT3EditionsAndFromNonT3Modules_001_import language "TTCN-3:2003" {
-		const all;
-	}
+    import from Sem_08020306_ImportingDefinitionsFromOtherT3EditionsAndFromNonT3Modules_001_import language "TTCN-3:2003" {
+        const all;
+    }
 }
 
 module Sem_08020306_ImportingDefinitionsFromOtherT3EditionsAndFromNonT3Modules_001_import {
-	const integer c_myconst := 1;
+    const integer c_myconst := 1;
 }

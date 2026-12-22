@@ -30,9 +30,9 @@ module NegSem_050402_actual_parameters_032 {
 
     testcase TC_NegSem_050402_actual_parameters_032() runs on GeneralComp {
         f_caller({field1 := 11 });
-	}
+    }
 
-	control {
-		execute(TC_NegSem_050402_actual_parameters_032());
-	}
+    control {
+        execute(TC_NegSem_050402_actual_parameters_032());
+    }
 }

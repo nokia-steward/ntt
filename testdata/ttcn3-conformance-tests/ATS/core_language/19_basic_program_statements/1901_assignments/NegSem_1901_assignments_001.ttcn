@@ -6,21 +6,21 @@
  ***************************************************/
 module NegSem_1901_assignments_001 {
 
-type component GeneralComp {
-}
+    type component GeneralComp {
+    }
 
-testcase TC_NegSem_1901_assignments_001 () runs on GeneralComp system GeneralComp {
- var integer v_i;
- var integer v_j;
+    testcase TC_NegSem_1901_assignments_001 () runs on GeneralComp system GeneralComp {
+        var integer v_i;
+        var integer v_j;
 
- v_j:=v_i;	//assignment of unbounded expression
+        v_j := v_i; //assignment of unbounded expression
 
-}
+    }
 
-control{
+    control{
 
-    execute(TC_NegSem_1901_assignments_001());
+        execute(TC_NegSem_1901_assignments_001());
 
-}
+    }
 
 }

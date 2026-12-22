@@ -23,9 +23,9 @@ module NegSem_050402_actual_parameters_090 {
     testcase TC_NegSem_050402_actual_parameters_090(inout template integer p_val) runs on GeneralComp {
         if (match(5, p_val)) { setverdict(pass); }
         else { setverdict(fail); }
-	}
+    }
 
-	control {
-		execute(TC_NegSem_050402_actual_parameters_090(f_ret())); // tested parameter passing
-	}
+    control {
+        execute(TC_NegSem_050402_actual_parameters_090(f_ret())); // tested parameter passing
+    }
 }

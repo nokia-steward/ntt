@@ -14,30 +14,28 @@
 // 3. Because the R reference is preferred, the attribute originating from the module level will be used
 //    even though the scope unit where the c_r unit seemingly overrides it
 
-
 module Sem_27010200_general_005 {
 
     type component GeneralComp {
-	}
+    }
 
-	type record R {
-	}
+    type record R {
+    }
 
-	type record of universal charstring RoUC;
+    type record of universal charstring RoUC;
 
-	testcase TC_Sem_27010200_general_005 () runs on GeneralComp {
-		const R c_r := {};
-		var RoUC v_enc := c_r.encode;
-		if(v_enc[0] == "GeneralRule") {
-			setverdict(pass);
-		} else {
-			setverdict(fail);
-		}
-	} with { encode "RuleA" }
+    testcase TC_Sem_27010200_general_005 () runs on GeneralComp {
+        const R c_r := {};
+        var RoUC v_enc := c_r.encode;
+        if(v_enc[0] == "GeneralRule") {
+            setverdict(pass);
+        } else {
+            setverdict(fail);
+        }
+    } with { encode "RuleA" }
 
-
-	control{
-		execute(TC_Sem_27010200_general_005());
-	}
+    control{
+        execute(TC_Sem_27010200_general_005());
+    }
 
 } with { encode "GeneralRule" }

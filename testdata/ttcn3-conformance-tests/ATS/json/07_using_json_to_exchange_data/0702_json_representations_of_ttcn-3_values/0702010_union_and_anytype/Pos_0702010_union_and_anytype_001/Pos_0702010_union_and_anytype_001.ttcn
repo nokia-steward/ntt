@@ -15,12 +15,12 @@ module Pos_0702010_union_and_anytype_001 {
     import from JSON all;
 
     type union MyUnionType{ // proposed order of fields
-			integer i,
-			float f,
-			octetstring os,
-			charstring cs};
+        integer i,
+        float f,
+        octetstring os,
+        charstring cs};
 
-    template MyUnionType m_msg := { cs:= "value of charstring" } with { encode "JSON" }; // encoding union type as JSON object
+    template MyUnionType m_msg := { cs := "value of charstring" } with { encode "JSON" }; // encoding union type as JSON object
 
     /* { "Pos_0702010_union_and_anytype_001.MyUnionType": { "cs" : "value of charstring" } } */
 
@@ -63,7 +63,7 @@ module Pos_0702010_union_and_anytype_001 {
 
         alt {
             // compare the encoded message with the reference JSON file
-            []  p.check(receive(Raw:?) -> value v_rcv) {
+            [] p.check(receive(Raw:?) -> value v_rcv) {
                 log("JSON message: ", v_rcv);
                 if (matchFile(v_rcv, "Pos_0702010_union_and_anytype_001.json", v_matchError)) {
                     alt {

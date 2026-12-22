@@ -10,8 +10,6 @@ module Neg_060109_minexclusive_001 {
 
     template E1 m_msg := 2; // valid values 6..10
 
-
-
     /**
      * @desc The timeout given in seconds after which the test case will be stopped.
      */

@@ -12,7 +12,6 @@ encoded_value represents an encoded instance of the actual type of decoded_value
 - C.5.6 The decoding from octetstring function
 */
 
-
 module Sem_160102_predefined_functions_105 {
 
     type component GeneralComp {}
@@ -20,20 +19,20 @@ module Sem_160102_predefined_functions_105 {
 
     testcase TC_Sem_160102_predefined_functions_105 () runs on GeneralComp {
 
-    var octetstring v_ref := '0A000000'O;	// encoded value
+        var octetstring v_ref := '0A000000'O; // encoded value
 
-    //Decoding:
-    var MyType v_dec;
-    var integer v_res := decvalue_o(v_ref, v_dec); // decode octetstream to integer
+        //Decoding:
+        var MyType v_dec;
+        var integer v_res := decvalue_o(v_ref, v_dec); // decode octetstream to integer
 
-    if (match(v_res, 0) and match(v_dec, 10)) {
-    	// successful decoding
-          setverdict(pass);
-    } else {
-          setverdict(fail,v_res);
+        if (match(v_res, 0) and match(v_dec, 10)) {
+            // successful decoding
+            setverdict(pass);
+        } else {
+            setverdict(fail, v_res);
+        }
+
     }
-
-   }
 
     control{
         execute(TC_Sem_160102_predefined_functions_105());

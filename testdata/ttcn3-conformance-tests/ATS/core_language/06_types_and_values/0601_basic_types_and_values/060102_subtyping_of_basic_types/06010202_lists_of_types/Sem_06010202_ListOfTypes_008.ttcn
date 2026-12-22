@@ -5,15 +5,14 @@
  ** @verdict  pass accept, ttcn3verdict:pass
  ***************************************************/
 module Sem_06010202_ListOfTypes_008 {
-    type boolean MyBoolean1 (false,true);
-
+    type boolean MyBoolean1 (false, true);
 
     type component GeneralComp {}
 
     testcase TC_Sem_06010202_ListOfTypes_008() runs on GeneralComp {
         var MyBoolean1 v_b;
         v_b := false;
-		setverdict(pass);
+        setverdict(pass);
     }
 
     control{

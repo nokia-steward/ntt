@@ -35,22 +35,20 @@ module Pos_07060201_derived_by_extension_002 {
 
       */
     template E1 m_msg := {
-      genderAttrBase := omit,
-      jobPositionAttrGroup  := omit,
-      unitOfAge := omit,
-      titleElemBase := "titleElemBase",
-      forenameElemBase := "forenameElemBase",
-      surnameElemBase := "surnameElemBase",
-      sequence_list := {{
-          g25seq :={
-              familyStatusElemInGroup :="familyStatusElemInGroup",
-              spouseElemInGroup := omit
-          },
-          ageElemExt := 1
-      }}
+        genderAttrBase := omit,
+        jobPositionAttrGroup := omit,
+        unitOfAge := omit,
+        titleElemBase := "titleElemBase",
+        forenameElemBase := "forenameElemBase",
+        surnameElemBase := "surnameElemBase",
+        sequence_list := {{
+                g25seq := {
+                    familyStatusElemInGroup := "familyStatusElemInGroup",
+                    spouseElemInGroup := omit
+                },
+                ageElemExt := 1
+            }}
     }
-
-
 
     /**
      * @desc The timeout given in seconds after which the test case will be stopped.
@@ -91,7 +89,7 @@ module Pos_07060201_derived_by_extension_002 {
 
         alt {
             // compare the encoded message with the reference XML file
-            []    p.check(receive(Raw:?) -> value v_rcv) {
+            [] p.check(receive(Raw:?) -> value v_rcv) {
                 log("XML message ", v_rcv);
                 if (matchFile(v_rcv, "Pos_07060201_derived_by_extension_002.xml", { "Pos_07060201_derived_by_extension_002.xsd" }, v_matchError)) {
                     alt {

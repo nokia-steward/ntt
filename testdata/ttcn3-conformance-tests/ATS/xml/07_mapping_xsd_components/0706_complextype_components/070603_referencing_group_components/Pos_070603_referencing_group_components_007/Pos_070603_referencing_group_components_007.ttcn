@@ -13,13 +13,11 @@
 
 module Pos_070603_referencing_group_components_007 {
 
-   import from schema_Pos_070603_referencing_group_components_007 language "XSD" all;
+    import from schema_Pos_070603_referencing_group_components_007 language "XSD" all;
 
-   template MyType m_msg := {
-       shipAndBill := { shipTo := "Beijing" }
-   };
-
-
+    template MyType m_msg := {
+        shipAndBill := { shipTo := "Beijing" }
+    };
 
     /**
      * @desc The timeout given in seconds after which the test case will be stopped.
@@ -60,7 +58,7 @@ module Pos_070603_referencing_group_components_007 {
 
         alt {
             // compare the encoded message with the reference XML file
-            []    p.check(receive(Raw:?) -> value v_rcv) {
+            [] p.check(receive(Raw:?) -> value v_rcv) {
                 log("XML message ", v_rcv);
                 if (matchFile(v_rcv, "Pos_070603_referencing_group_components_007.xml", { "Pos_070603_referencing_group_components_007.xsd" }, v_matchError)) {
                     alt {
@@ -85,6 +83,5 @@ module Pos_070603_referencing_group_components_007 {
     control {
         execute(TC_Pos_070603_referencing_group_components_007(), PX_TC_EXECUTION_TIMEOUT);
     }
-
 
 }

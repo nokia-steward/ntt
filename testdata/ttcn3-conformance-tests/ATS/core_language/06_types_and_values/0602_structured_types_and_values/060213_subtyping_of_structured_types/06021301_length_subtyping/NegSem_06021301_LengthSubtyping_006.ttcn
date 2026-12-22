@@ -10,8 +10,8 @@
 */
 
 module NegSem_06021301_LengthSubtyping_006 {
-   type record length(0..10) of integer RecordOfLengthLessThan10;
+    type record length(0..10) of integer RecordOfLengthLessThan10;
 
-   type RecordOfLengthLessThan10 RecordOfLengthLessThan5 length(5..2);	//Error: In case of the range syntax the upper bound shall not be lesser than the lower bound value.
+    type RecordOfLengthLessThan10 RecordOfLengthLessThan5 length(5..2); //Error: In case of the range syntax the upper bound shall not be lesser than the lower bound value.
 
 }

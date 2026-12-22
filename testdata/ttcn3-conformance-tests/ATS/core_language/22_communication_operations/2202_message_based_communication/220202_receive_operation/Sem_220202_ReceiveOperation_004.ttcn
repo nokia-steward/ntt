@@ -12,7 +12,6 @@ module Sem_220202_ReceiveOperation_004 {
         inout integer
     }
 
-
     type component GeneralComp {
         port loopbackPort messagePort
     }
@@ -28,7 +27,7 @@ module Sem_220202_ReceiveOperation_004 {
             [] messagePort.receive(2) -> sender v_sender {
                 messagePort.send(5) to v_sender;
                 alt {
-                    [] messagePort.receive(5) from v_sender {  //check that correct sender address has been assigned
+                    [] messagePort.receive(5) from v_sender { //check that correct sender address has been assigned
                         setverdict(pass);
                     }
                     [] messagePort.receive {

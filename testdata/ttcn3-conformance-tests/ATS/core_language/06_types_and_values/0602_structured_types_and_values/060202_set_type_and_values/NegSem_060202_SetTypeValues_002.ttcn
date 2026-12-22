@@ -7,30 +7,30 @@
  ***************************************************/
 module NegSem_060202_SetTypeValues_002 {
 
-type component GeneralComp {
-}
+    type component GeneralComp {
+    }
 
- type set S {
-  integer f1,
-  integer f2 optional,
-  integer f3,
-  integer f4 optional,
-  integer f5 optional
- }
+    type set S {
+        integer f1,
+        integer f2 optional,
+        integer f3,
+        integer f4 optional,
+        integer f5 optional
+    }
 
-testcase TC_NegSem_060202_SetTypeValues_002() runs on GeneralComp {
+    testcase TC_NegSem_060202_SetTypeValues_002() runs on GeneralComp {
 
- var S v_assigned := { 1, 2 } with { optional "implicit omit" }
- template S m_check := { 1, omit, 2, omit, omit }
+        var S v_assigned := { 1, 2 } with { optional "implicit omit" }
+        template S m_check := { 1, omit, 2, omit, omit }
 
-      if (match(v_assigned,m_check)) {  //cannot match undefined components of v_assigned
-	    setverdict(pass);
-      }
+        if (match(v_assigned, m_check)) { //cannot match undefined components of v_assigned
+            setverdict(pass);
+        }
 
-}
+    }
 
-control {
-    execute(TC_NegSem_060202_SetTypeValues_002());
-}
+    control {
+        execute(TC_NegSem_060202_SetTypeValues_002());
+    }
 
 }

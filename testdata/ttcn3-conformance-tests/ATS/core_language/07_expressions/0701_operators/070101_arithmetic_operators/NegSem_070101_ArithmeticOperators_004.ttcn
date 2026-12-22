@@ -7,19 +7,19 @@
 
 module NegSem_070101_ArithmeticOperators_004 {
 
-type component GeneralComp {
-}
+    type component GeneralComp {
+    }
 
-testcase TC_NegSem_070101_ArithmeticOperators_004() runs on GeneralComp {
-	var float v_i := 2.0E1;
-	var float v_k :=2.0E0;
+    testcase TC_NegSem_070101_ArithmeticOperators_004() runs on GeneralComp {
+        var float v_i := 2.0E1;
+        var float v_k := 2.0E0;
 
-	var integer v_result := v_i rem v_k;	// rem operator is only for integer type
+        var integer v_result := v_i rem v_k; // rem operator is only for integer type
 
-	setverdict(pass);
-}
-control{
-    execute(TC_NegSem_070101_ArithmeticOperators_004());
-}
+        setverdict(pass);
+    }
+    control{
+        execute(TC_NegSem_070101_ArithmeticOperators_004());
+    }
 
 }

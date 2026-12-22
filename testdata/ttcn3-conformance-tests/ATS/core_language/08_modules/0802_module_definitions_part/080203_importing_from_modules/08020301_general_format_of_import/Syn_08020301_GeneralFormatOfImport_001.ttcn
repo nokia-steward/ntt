@@ -5,11 +5,10 @@
  ** @verdict  pass accept, noexecution
  *****************************************************************/
 
-
 module Syn_08020301_GeneralFormatOfImport_001 {
-	import from Syn_08020301_GeneralFormatOfImport_001_import all;
+    import from Syn_08020301_GeneralFormatOfImport_001_import all;
 }
 
 module Syn_08020301_GeneralFormatOfImport_001_import {
-	const integer c_myconst := 1;
+    const integer c_myconst := 1;
 }

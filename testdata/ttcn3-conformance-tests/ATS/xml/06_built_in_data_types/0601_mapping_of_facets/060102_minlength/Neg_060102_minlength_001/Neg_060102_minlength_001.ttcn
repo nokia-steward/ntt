@@ -10,7 +10,6 @@ module Neg_060102_minlength_001 {
 
     template Test m_msg := "a"; // minLength is 3 -> the string "a" shall be rejected
 
-
     /**
      * @desc The timeout given in seconds after which the test case will be stopped.
      */

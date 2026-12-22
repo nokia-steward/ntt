@@ -14,7 +14,7 @@
 module Sem_050402_actual_parameters_189 {
 
     type component GeneralComp {
-	}
+    }
 
     function f_test () {
         setverdict(pass);
@@ -22,9 +22,9 @@ module Sem_050402_actual_parameters_189 {
 
     testcase TC_Sem_050402_actual_parameters_189() runs on GeneralComp {
         f_test();
-	}
+    }
 
-	control {
-		execute(TC_Sem_050402_actual_parameters_189());
-	}
+    control {
+        execute(TC_Sem_050402_actual_parameters_189());
+    }
 }

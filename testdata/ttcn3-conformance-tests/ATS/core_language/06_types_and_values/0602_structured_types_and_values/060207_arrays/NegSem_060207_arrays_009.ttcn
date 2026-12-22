@@ -12,21 +12,21 @@ module NegSem_060207_arrays_009 {
 
     type integer MyArrayType1[5] (1 .. 10);
 
-	type port P message {
-		inout MyArrayType1
-	}
+    type port P message {
+        inout MyArrayType1
+    }
 
-	type component GeneralComp {
-		port P p
-	}
+    type component GeneralComp {
+        port P p
+    }
 
-	testcase TC_NegSem_060207_arrays_009() runs on GeneralComp {
+    testcase TC_NegSem_060207_arrays_009() runs on GeneralComp {
         var template MyArrayType1 m_array1 := { 8, 9, -, 3, 4};
-		p.send(m_array1); // error expected
+        p.send(m_array1); // error expected
         setverdict(pass);
-	}
+    }
 
-	control{
-		execute(TC_NegSem_060207_arrays_009());
-	}
+    control{
+        execute(TC_NegSem_060207_arrays_009());
+    }
 }

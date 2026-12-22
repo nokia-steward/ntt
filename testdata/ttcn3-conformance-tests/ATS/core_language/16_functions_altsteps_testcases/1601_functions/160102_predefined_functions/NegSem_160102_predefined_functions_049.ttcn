@@ -12,18 +12,17 @@
 module NegSem_160102_predefined_functions_049 {
 
     type component GeneralComp {
-	}
-
+    }
 
     testcase TC_NegSem_160102_predefined_functions_049() runs on GeneralComp {
-	var universal charstring v_i;
-    template float MyFloat := 1.0;
+        var universal charstring v_i;
+        template float MyFloat := 1.0;
 
- 	v_i:=substr(MyFloat, 0, 1);		// error: in_par template is a float
- 	setverdict(pass);
-	}
+        v_i := substr(MyFloat, 0, 1); // error: in_par template is a float
+        setverdict(pass);
+    }
 
-	control {
-		execute(TC_NegSem_160102_predefined_functions_049());
-	}
+    control {
+        execute(TC_NegSem_160102_predefined_functions_049());
+    }
 }

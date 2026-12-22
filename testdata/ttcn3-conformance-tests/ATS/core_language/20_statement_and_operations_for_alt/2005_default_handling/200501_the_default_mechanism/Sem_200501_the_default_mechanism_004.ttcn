@@ -27,38 +27,38 @@
 
 module Sem_200501_the_default_mechanism_004 {
 
-	type port P message {
-		inout integer;
-	}
+    type port P message {
+        inout integer;
+    }
 
-	type component GeneralComp {
-		port P p;
-	}
+    type component GeneralComp {
+        port P p;
+    }
 
-	altstep a1() runs on GeneralComp {
-		[] p.receive(integer:?) {
-			setverdict(fail, "First default");
-		}
-	}
+    altstep a1() runs on GeneralComp {
+        [] p.receive(integer:?) {
+            setverdict(fail, "First default");
+        }
+    }
 
-	altstep a2() runs on GeneralComp {
-		[] p.receive(integer:?) {
-			setverdict(pass, "Last default");
-		}
-	}
+    altstep a2() runs on GeneralComp {
+        [] p.receive(integer:?) {
+            setverdict(pass, "Last default");
+        }
+    }
 
-	testcase TC_Sem_200501_the_default_mechanism_004() runs on GeneralComp {
-		activate(a1());
-		activate(a2());
-		p.send(integer:5);
-		alt {
-			[] p.receive(integer:0) { // not expected: leads to default invocation
-				setverdict(fail);
-			}
-		}
-	}
+    testcase TC_Sem_200501_the_default_mechanism_004() runs on GeneralComp {
+        activate(a1());
+        activate(a2());
+        p.send(integer:5);
+        alt {
+            [] p.receive(integer:0) { // not expected: leads to default invocation
+                setverdict(fail);
+            }
+        }
+    }
 
-	control{
-		execute(TC_Sem_200501_the_default_mechanism_004());
-	}
+    control{
+        execute(TC_Sem_200501_the_default_mechanism_004());
+    }
 }

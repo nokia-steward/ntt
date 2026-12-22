@@ -11,26 +11,26 @@
 
 module Sem_210101_connect_and_map_operations_010 {
 
-	type port P message {
-		inout integer;
-		map param (integer p_par1);
-	}
+    type port P message {
+        inout integer;
+        map param (integer p_par1);
+    }
 
-	type component GeneralComp {
-		port P p
-	}
+    type component GeneralComp {
+        port P p
+    }
 
-	testcase TC_Sem_210101_connect_and_map_operations_010() runs on GeneralComp system GeneralComp {
-		map(system:p, self:p);
-		if(p.checkstate("Mapped")) {
-			setverdict(pass);
-		} else {
-			setverdict(fail);
-		}
+    testcase TC_Sem_210101_connect_and_map_operations_010() runs on GeneralComp system GeneralComp {
+        map(system:p, self:p);
+        if(p.checkstate("Mapped")) {
+            setverdict(pass);
+        } else {
+            setverdict(fail);
+        }
 
-	}
+    }
 
-	control{
-	    execute(TC_Sem_210101_connect_and_map_operations_010());
-	}
+    control{
+        execute(TC_Sem_210101_connect_and_map_operations_010());
+    }
 }

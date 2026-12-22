@@ -11,22 +11,22 @@
 
 module Sem_220201_SendOperation_006 {
 
-	type port P message {
-		inout integer;
-	}
+    type port P message {
+        inout integer;
+    }
 
     type component GeneralComp
-	{
-		port P p;
-	}
+    {
+        port P p;
+    }
 
-	function f(integer p_expected) runs on GeneralComp
-	{
+    function f(integer p_expected) runs on GeneralComp
+    {
         alt {
             [] p.receive(p_expected) { setverdict(pass); }
             [] p.receive { setverdict(fail); }
         }
-	}
+    }
 
     const integer c_ptcCount := 4;
 
@@ -37,7 +37,7 @@ module Sem_220201_SendOperation_006 {
             connect(self:p, v_ptcs[i]:p);
             v_ptcs[i].start(f(i mod 2));
         }
-		p.send(0) to (v_ptcs[0], v_ptcs[2]);
+        p.send(0) to (v_ptcs[0], v_ptcs[2]);
         p.send(1) to (v_ptcs[1], v_ptcs[3]);
         all component.done;
         setverdict(pass);

@@ -7,23 +7,23 @@
 
 module NegSem_08020307_ImportingOfImportStatementsFromT3Modules_001 {
 
-import from NegSem_08020307_ImportingOfImportStatementsFromT3Modules_001_importA {
-    import all;
-};
+    import from NegSem_08020307_ImportingOfImportStatementsFromT3Modules_001_importA {
+        import all;
+    };
 
-type component GeneralComp {}
+    type component GeneralComp {}
 
-testcase TC_NegSem_08020307_ImportingOfImportStatementsFromT3Modules_001() runs on GeneralComp {
-    if (c_myconst == 43532) { // c_myconst shall not be accessible as the import in the importA module is private.
-        setverdict(fail);
-    } else {
-        setverdict(pass);
+    testcase TC_NegSem_08020307_ImportingOfImportStatementsFromT3Modules_001() runs on GeneralComp {
+        if (c_myconst == 43532) { // c_myconst shall not be accessible as the import in the importA module is private.
+            setverdict(fail);
+        } else {
+            setverdict(pass);
+        }
     }
-}
 
-control{
-    execute(TC_NegSem_08020307_ImportingOfImportStatementsFromT3Modules_001());
-}
+    control{
+        execute(TC_NegSem_08020307_ImportingOfImportStatementsFromT3Modules_001());
+    }
 }
 
 module NegSem_08020307_ImportingOfImportStatementsFromT3Modules_001_importA {

@@ -2,7 +2,7 @@
  * @author TTF 014
  * @version 0.0.1
  * @purpose 1:15.3, Ensure that signature templates with restriction e) are accepted.
- * @verdict pass reject
+ * @verdict pass accept, ttcn3verdict:pass
  *****************************************************************/
 /* The following requirements are tested:
  * Signature templates that do not contain the @abstract modifier and fulfil the following condition:
@@ -22,87 +22,84 @@
  *
  */
 module Sem_1503_GlobalAndLocalTemplates_010 {
-	signature p_Sem_1503_GlobalAndLocalTemplates_010_SignatureTemplate(in integer p_in,
-										   inout integer p_inout,
-										   out integer p_out);
+    signature p_Sem_1503_GlobalAndLocalTemplates_010_SignatureTemplate(in integer p_in,
+                                                                       inout integer p_inout,
+                                                                       out integer p_out);
 
+    template p_Sem_1503_GlobalAndLocalTemplates_010_SignatureTemplate toBeUsedInCallTemplate := {
+        p_in := 1,
+        p_inout := 2,
+        p_out := -
+    }
 
-	template p_Sem_1503_GlobalAndLocalTemplates_010_SignatureTemplate toBeUsedInCallTemplate := {
-		p_in := 1,
-		p_inout := 2,
-		p_out := -
-	}
+    template p_Sem_1503_GlobalAndLocalTemplates_010_SignatureTemplate toBeUsedInReplyTemplate := {
+        p_in := -,
+        p_inout := 2,
+        p_out := 3
+    }
 
-	template p_Sem_1503_GlobalAndLocalTemplates_010_SignatureTemplate toBeUsedInReplyTemplate := {
-		p_in := -,
-		p_inout := 2,
-		p_out := 3
-	}
+    type port remotePort procedure {
+        inout p_Sem_1503_GlobalAndLocalTemplates_010_SignatureTemplate;
+    }
 
+    type component GeneralComp {
+        port remotePort PCO;
+    }
 
-	type port remotePort procedure {
-		inout p_Sem_1503_GlobalAndLocalTemplates_010_SignatureTemplate;
-	}
+    function f_ClientQuery() runs on GeneralComp {
 
-	type component GeneralComp {
-		port remotePort PCO;
-	}
+        PCO.call(p_Sem_1503_GlobalAndLocalTemplates_010_SignatureTemplate:toBeUsedInCallTemplate, 5.0) {
+            [] PCO.getreply(p_Sem_1503_GlobalAndLocalTemplates_010_SignatureTemplate:toBeUsedInReplyTemplate) {
+                // reply is accepted
+                setverdict(pass);
+            }
+            [] PCO.catch(timeout) {
+                setverdict(fail);
+            }
+        };
+    }
 
-	function f_ClientQuery() runs on GeneralComp {
+    function f_ServerResponses() runs on GeneralComp {
 
-		PCO.call(p_Sem_1503_GlobalAndLocalTemplates_010_SignatureTemplate:toBeUsedInCallTemplate, 5.0) {
-			[] PCO.getreply(p_Sem_1503_GlobalAndLocalTemplates_010_SignatureTemplate:toBeUsedInReplyTemplate) {
-					// reply is accepted
-					setverdict(pass);
-				}
-			[] PCO.catch(timeout) {
-					setverdict(fail);
-				}
-		};
-	}
+        timer t_timeout := 30.0;
 
-	function f_ServerResponses() runs on GeneralComp {
+        t_timeout.start;
 
-		timer t_timeout := 30.0;
+        alt {
+            [] PCO.getcall(p_Sem_1503_GlobalAndLocalTemplates_010_SignatureTemplate:toBeUsedInCallTemplate) {
+                PCO.reply(p_Sem_1503_GlobalAndLocalTemplates_010_SignatureTemplate:toBeUsedInReplyTemplate);
+                setverdict(pass);
+            }
+            [] t_timeout.timeout {
+                setverdict(fail);
+            }
+        }
+    }
 
-		t_timeout.start;
+    testcase TC_Sem_1503_GlobalAndLocalTemplates_010()
+        runs on GeneralComp system GeneralComp {
+        var GeneralComp server := GeneralComp.create("RemoteProcedure Service");
+        var GeneralComp client := GeneralComp.create("RemoteProcedure Client");
+        // map the PTCs to the system port
+        connect(server:PCO, client:PCO);
 
-		alt {
-		[] PCO.getcall(p_Sem_1503_GlobalAndLocalTemplates_010_SignatureTemplate:toBeUsedInCallTemplate) {
-				PCO.reply(p_Sem_1503_GlobalAndLocalTemplates_010_SignatureTemplate:toBeUsedInReplyTemplate);
-				setverdict(pass);
-			}
-		[] t_timeout.timeout {
-				setverdict(fail);
-			}
-		}
-	}
+        server.start(f_ServerResponses());
+        client.start(f_ClientQuery());
 
+        alt {
+            [] client.done {
+                server.stop;
+            }
+        }
 
-	testcase TC_Sem_1503_GlobalAndLocalTemplates_010()
-		runs on GeneralComp system GeneralComp {
-		var GeneralComp server := GeneralComp.create("RemoteProcedure Service");
-		var GeneralComp client := GeneralComp.create("RemoteProcedure Client");
-		// map the PTCs to the system port
-		connect(server:PCO, client:PCO);
+        alt {
+            [] all component.done {}
+        }
 
-		server.start(f_ServerResponses());
-		client.start(f_ClientQuery());
+        disconnect(server:PCO);
+    }
 
-		alt {
-		[] client.done {
-				server.stop;
-			}
-		}
-
-		alt {
-		[] all component.done {}
-		}
-
-		disconnect(server:PCO);
-	}
-
-	control {
-		execute(TC_Sem_1503_GlobalAndLocalTemplates_010());
-	};
+    control {
+        execute(TC_Sem_1503_GlobalAndLocalTemplates_010());
+    };
 }

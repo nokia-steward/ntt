@@ -14,20 +14,20 @@
 
 module NegSem_060203_records_and_sets_of_single_types_012 {
 
-	type component GeneralComp {
-	}
+    type component GeneralComp {
+    }
 
-	type set length (0..3) of integer SoI;
+    type set length (0..3) of integer SoI;
 
-	testcase TC_NegSem_060203_records_and_sets_of_single_types_012() runs on GeneralComp {
+    testcase TC_NegSem_060203_records_and_sets_of_single_types_012() runs on GeneralComp {
 
-		var SoI v_set := { 0, 1, 2 };
-		v_set[3] := 3; // error expected
-		setverdict(pass);
-	}
+        var SoI v_set := { 0, 1, 2 };
+        v_set[3] := 3; // error expected
+        setverdict(pass);
+    }
 
-	control {
-		execute(TC_NegSem_060203_records_and_sets_of_single_types_012());
-	}
+    control {
+        execute(TC_NegSem_060203_records_and_sets_of_single_types_012());
+    }
 
 }

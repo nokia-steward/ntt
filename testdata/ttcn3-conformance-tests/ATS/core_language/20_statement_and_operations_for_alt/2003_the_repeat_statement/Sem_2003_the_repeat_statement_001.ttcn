@@ -18,7 +18,7 @@ module Sem_2003_the_repeat_statement_001 {
     template charstring m_test := "ping";
 
     testcase TC_Sem_2003_the_repeat_statement_001() runs on GeneralComp {
-        timer t:= 5.0;
+        timer t := 5.0;
         var integer counter := 1;
 
         p.send(m_test);

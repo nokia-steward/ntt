@@ -21,16 +21,16 @@ module NegSem_210304_kill_test_component_002 {
         port P p;
     }
 
-	function f() runs on GeneralComp {
+    function f() runs on GeneralComp {
         p.receive(integer:?);
-	}
+    }
 
     testcase TC_NegSem_210304_kill_test_component_002() runs on GeneralComp system GeneralComp {
         var GeneralComp ptc := GeneralComp.create alive;
-		ptc.start(f());
+        ptc.start(f());
         ptc.kill;
         ptc.start(f());
-		setverdict(pass);
+        setverdict(pass);
     }
 
     control {

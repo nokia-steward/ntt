@@ -15,34 +15,33 @@ union type "B" with a default alternative of type "C" if value "a" is compatible
 
 module Sem_060302_structured_types_008 {
 
- type union U {
-		 integer option1,
-		@default boolean option2
-		}
+    type union U {
+        integer option1,
+        @default boolean option2
+    }
 
- type union U2 {
-		@default integer option1,
-		boolean option2
-		}
+    type union U2 {
+        @default integer option1,
+        boolean option2
+    }
 
     type component GeneralComp {
     }
 
     testcase TC_Sem_060302_structured_types_008() runs on GeneralComp {
 
-	var U v_u1 := true;	// using default value of U
-	var U2 v_u2 := {option2 := true};
+        var U v_u1 := true; // using default value of U
+        var U2 v_u2 := {option2 := true};
 
-	if(match(v_u1,v_u2)){
-	// correct because all alternatives in U exist in U2 and are compatible
-		setverdict(pass);
-	}
-	else {
-		setverdict(fail);
-	}
+        if(match(v_u1, v_u2)){
+            // correct because all alternatives in U exist in U2 and are compatible
+            setverdict(pass);
+        }
+        else {
+            setverdict(fail);
+        }
 
-
-   }
+    }
 
     control{
         execute(TC_Sem_060302_structured_types_008());

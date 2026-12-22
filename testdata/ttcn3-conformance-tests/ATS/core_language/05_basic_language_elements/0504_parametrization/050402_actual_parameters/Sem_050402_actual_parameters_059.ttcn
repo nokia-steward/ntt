@@ -15,7 +15,7 @@
 module Sem_050402_actual_parameters_059 {
 
     type component GeneralComp {
-	}
+    }
 
     const integer c_val := 3;
 
@@ -26,9 +26,9 @@ module Sem_050402_actual_parameters_059 {
 
     testcase TC_Sem_050402_actual_parameters_059() runs on GeneralComp {
         f_test(c_val); // tested parameter passing
-	}
+    }
 
-	control {
-		execute(TC_Sem_050402_actual_parameters_059());
-	}
+    control {
+        execute(TC_Sem_050402_actual_parameters_059());
+    }
 }

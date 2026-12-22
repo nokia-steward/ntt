@@ -14,20 +14,20 @@
 // the value shall be stored.
 
 module Sem_220202_ReceiveOperation_009 {
-	type record R
+    type record R
     {
         integer field1[2],
         charstring field2
     }
 
-	type port P message {
-		inout R;
-	}
+    type port P message {
+        inout R;
+    }
 
     type component GeneralComp
-	{
-		port P p;
-	}
+    {
+        port P p;
+    }
 
     testcase TC_Sem_220202_ReceiveOperation_009() runs on GeneralComp {
         var integer v_int;

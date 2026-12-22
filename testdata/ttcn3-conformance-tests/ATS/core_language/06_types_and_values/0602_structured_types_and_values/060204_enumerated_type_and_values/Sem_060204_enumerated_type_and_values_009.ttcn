@@ -14,7 +14,7 @@ all the values lists shall be disjoint and shall not include any of the used sin
 module Sem_060204_enumerated_type_and_values_009 {
 
     type component GeneralComp {
-	}
+    }
 
     type enumerated EDays {
         Monday(1), Tuesday(2, 4..255)
@@ -24,14 +24,14 @@ module Sem_060204_enumerated_type_and_values_009 {
     testcase TC_Sem_060204_enumerated_type_and_values_009() runs on GeneralComp {
         var EDays v_day0 := Tuesday(5);
 
-		if (not match(v_day0, Tuesday((6..10), 15, (20..225)))){
+        if (not match(v_day0, Tuesday((6..10), 15, (20..225)))){
             setverdict(pass);
-		} else {
-			setverdict(fail);
-		}
-	}
+        } else {
+            setverdict(fail);
+        }
+    }
 
-	control {
-		execute(TC_Sem_060204_enumerated_type_and_values_009());
-	}
+    control {
+        execute(TC_Sem_060204_enumerated_type_and_values_009());
+    }
 }

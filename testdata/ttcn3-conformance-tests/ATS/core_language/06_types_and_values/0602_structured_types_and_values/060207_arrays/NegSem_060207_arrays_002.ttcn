@@ -6,19 +6,19 @@
  ***************************************************/
 module NegSem_060207_arrays_002 {
 
- type component GeneralComp {
- }
+    type component GeneralComp {
+    }
 
- type integer MyArrayType1[5] (1 .. 10);
+    type integer MyArrayType1[5] (1 .. 10);
 
-testcase TC_NegSem_060207_arrays_002() runs on GeneralComp {
+    testcase TC_NegSem_060207_arrays_002() runs on GeneralComp {
 
-  var MyArrayType1 v_array1 := { 8, 9, 2, 3, 4, 5, 6};  // array is longer than the restricted length
+        var MyArrayType1 v_array1 := { 8, 9, 2, 3, 4, 5, 6}; // array is longer than the restricted length
 
-}
+    }
 
-control {
-    execute(TC_NegSem_060207_arrays_002());
-}
+    control {
+        execute(TC_NegSem_060207_arrays_002());
+    }
 
 }

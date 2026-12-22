@@ -15,23 +15,21 @@ module Sem_160102_predefined_functions_090 {
     type component GeneralComp {
     }
 
-
     testcase TC_Sem_160102_predefined_functions_090 () runs on GeneralComp {
-        var charstring v_example_1:="example text string";
-        var charstring v_example_2:="ExAmPlE TeXt StRinG";
+        var charstring v_example_1 := "example text string";
+        var charstring v_example_2 := "ExAmPlE TeXt StRinG";
 
-        var charstring v_i,v_j;
+        var charstring v_i, v_j;
 
-		v_i := regexp @nocase(v_example_1,charstring:"?+(TeXt)?+",0);    //capital letters in expression
-        v_j := regexp @nocase(v_example_2,charstring:"?+(text)?+",0);    //captial letters in inpar
+        v_i := regexp @nocase(v_example_1, charstring:"?+(TeXt)?+", 0); //capital letters in expression
+        v_j := regexp @nocase(v_example_2, charstring:"?+(text)?+", 0); //captial letters in inpar
 
-        if(match(v_i,"text") and match(v_j,"TeXt")) {
-			setverdict(pass,"Results are: ",v_i, " and ", v_j);
-		} else {
-			setverdict(fail,"Results are: ",v_i, " and ", v_j);
-		}
+        if(match(v_i, "text") and match(v_j, "TeXt")) {
+            setverdict(pass, "Results are: ", v_i, " and ", v_j);
+        } else {
+            setverdict(fail, "Results are: ", v_i, " and ", v_j);
+        }
     }
-
 
     control{
 

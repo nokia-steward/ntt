@@ -6,33 +6,33 @@
  *****************************************************************/
 module Sem_2204_the_check_operation_077 {
 
-	signature S() exception(integer);
-	type port P procedure {
-		inout S;
-	}
+    signature S() exception(integer);
+    type port P procedure {
+        inout S;
+    }
 
     type component GeneralComp {
-		port P p1, p2;
-	}
+        port P p1, p2;
+    }
 
-	function f() runs on GeneralComp {
-		p2.getcall;
-		setverdict(pass, "Call received");
-		p2.raise(S, integer:1);
-	}
+    function f() runs on GeneralComp {
+        p2.getcall;
+        setverdict(pass, "Call received");
+        p2.raise(S, integer:1);
+    }
 
-	testcase TC_Sem_2204_the_check_operation_077() runs on GeneralComp system GeneralComp{
-		var GeneralComp v_ptc := GeneralComp.create;
-		connect(self:p1, v_ptc:p1);
-		connect(self:p2, v_ptc:p2);
-		p2.call(S:{}, nowait);
-		v_ptc.start(f());
+    testcase TC_Sem_2204_the_check_operation_077() runs on GeneralComp system GeneralComp{
+        var GeneralComp v_ptc := GeneralComp.create;
+        connect(self:p1, v_ptc:p1);
+        connect(self:p2, v_ptc:p2);
+        p2.call(S:{}, nowait);
+        v_ptc.start(f());
         alt
-		{
-        	[] any port.check(catch) { setverdict(pass, "Check operation successful"); }
-		}
-		any port.catch;
-		setverdict(pass, "Exception still on the top of the queue");
+        {
+            [] any port.check(catch) { setverdict(pass, "Check operation successful"); }
+        }
+        any port.catch;
+        setverdict(pass, "Exception still on the top of the queue");
     }
 
     control {

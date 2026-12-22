@@ -33,9 +33,9 @@ module Sem_050402_actual_parameters_093 {
         var integer v_val := 5;
         t.start;
         a_test(10 + f_ret() - v_val); // tested parameter passing
-	}
+    }
 
-	control {
-		execute(TC_Sem_050402_actual_parameters_093());
-	}
+    control {
+        execute(TC_Sem_050402_actual_parameters_093());
+    }
 }

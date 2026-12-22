@@ -43,7 +43,7 @@ module Pos_070201_character_strings_001 {
 
     testcase TC_Pos_070201_character_strings_001() runs on C system C {
 
-       var MyChar m_msg := "my Universal charstring value"; // JSON should be: { "Pos_070201_character_strings_003.MyChar" : "my Universal charstring value"}
+        var MyChar m_msg := "my Universal charstring value"; // JSON should be: { "Pos_070201_character_strings_003.MyChar" : "my Universal charstring value"}
 
         var Raw v_rcv;
         var universal charstring v_matchError;
@@ -55,7 +55,7 @@ module Pos_070201_character_strings_001 {
 
         alt {
             // compare the encoded message with the reference JSON file
-            []  p.check(receive(Raw:?) -> value v_rcv) {
+            [] p.check(receive(Raw:?) -> value v_rcv) {
                 log("JSON message: ", v_rcv);
                 if (matchFile(v_rcv, "Pos_070201_character_strings_001.json", v_matchError)) {
                     alt {

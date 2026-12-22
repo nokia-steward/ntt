@@ -13,7 +13,7 @@
 module Sem_050402_actual_parameters_150 {
 
     type component GeneralComp {
-	}
+    }
 
     type record R {
         integer field1,
@@ -35,9 +35,9 @@ module Sem_050402_actual_parameters_150 {
 
     testcase TC_Sem_050402_actual_parameters_150() runs on GeneralComp {
         f_test(mw_rec.field2.subfield1); // tested parameter passing (using referencing rules specified at 15.6.2)
-	}
+    }
 
-	control {
-		execute(TC_Sem_050402_actual_parameters_150());
-	}
+    control {
+        execute(TC_Sem_050402_actual_parameters_150());
+    }
 }

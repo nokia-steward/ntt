@@ -6,20 +6,20 @@
  ***************************************************/
 module NegSem_1901_assignments_002 {
 
-type component GeneralComp {
-}
+    type component GeneralComp {
+    }
 
-testcase TC_NegSem_1901_assignments_002 () runs on GeneralComp system GeneralComp {
- var integer v_i;
+    testcase TC_NegSem_1901_assignments_002 () runs on GeneralComp system GeneralComp {
+        var integer v_i;
 
- v_i:=1.5;	//assignment of incompatible expression
+        v_i := 1.5; //assignment of incompatible expression
 
-}
+    }
 
-control{
+    control{
 
-    execute(TC_NegSem_1901_assignments_002());
+        execute(TC_NegSem_1901_assignments_002());
 
-}
+    }
 
 }

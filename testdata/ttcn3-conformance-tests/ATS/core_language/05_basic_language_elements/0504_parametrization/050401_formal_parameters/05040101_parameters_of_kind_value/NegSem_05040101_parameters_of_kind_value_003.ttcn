@@ -10,8 +10,8 @@
 // Formal value parameters of templates ... shall always be in parameters.
 
 module NegSem_05040101_parameters_of_kind_value_003 {
-	type component GeneralComp {
-	}
+    type component GeneralComp {
+    }
 
     type record R
     {
@@ -29,13 +29,13 @@ module NegSem_05040101_parameters_of_kind_value_003 {
         field2 := f(p_int)
     }
 
-	testcase TC_NegSem_05040101_parameters_of_kind_value_003() runs on GeneralComp {
+    testcase TC_NegSem_05040101_parameters_of_kind_value_003() runs on GeneralComp {
         var integer v_int;
         log(m_t(v_int));
         setverdict(pass);
-	}
+    }
 
-	control{
-		execute(TC_NegSem_05040101_parameters_of_kind_value_003());
-	}
+    control{
+        execute(TC_NegSem_05040101_parameters_of_kind_value_003());
+    }
 }

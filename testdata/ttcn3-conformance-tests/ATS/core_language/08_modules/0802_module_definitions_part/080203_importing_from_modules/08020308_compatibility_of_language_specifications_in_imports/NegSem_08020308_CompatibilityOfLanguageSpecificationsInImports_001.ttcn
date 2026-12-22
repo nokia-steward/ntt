@@ -7,7 +7,7 @@
 
 module NegSem_08020308_CompatibilityOfLanguageSpecificationsInImports_001 {
 
-import from NegSem_08020308_CompatibilityOfLanguageSpecificationsInImports_001_import_A language "TTCN-3:9000" all; // shall be rejected as the cited TTCN-3 version is obviously in the future
+    import from NegSem_08020308_CompatibilityOfLanguageSpecificationsInImports_001_import_A language "TTCN-3:9000" all; // shall be rejected as the cited TTCN-3 version is obviously in the future
 }
 
 module NegSem_08020308_CompatibilityOfLanguageSpecificationsInImports_001_import_A {

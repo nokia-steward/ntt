@@ -7,25 +7,24 @@
 module Sem_210308_killed_operation_003 {
 
     type component GeneralComp {}
-	function f1 ( ) runs on GeneralComp {}
+    function f1 ( ) runs on GeneralComp {}
 
     testcase TC_Sem_210308_killed_operation_003() runs on GeneralComp system GeneralComp {
         var GeneralComp ptc;
         var GeneralComp ptc2;
-		ptc:=GeneralComp.create alive;
-		ptc2:=GeneralComp.create;
+        ptc := GeneralComp.create alive;
+        ptc2 := GeneralComp.create;
 
-		ptc.start(f1());
-		ptc2.start(f1());
+        ptc.start(f1());
+        ptc2.start(f1());
 
-		ptc.stop;
-		ptc2.stop;
+        ptc.stop;
+        ptc2.stop;
 
-		alt {
-			[] all component.killed {setverdict(fail);} //ptc is alive only kill stops it
-			[] ptc2.killed {setverdict(pass);}
-		}
-
+        alt {
+            [] all component.killed {setverdict(fail);} //ptc is alive only kill stops it
+            [] ptc2.killed {setverdict(pass);}
+        }
 
     }
 

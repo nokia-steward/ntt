@@ -5,7 +5,6 @@
  ** @verdict  pass accept, ttcn3verdict:pass
  *****************************************************************/
 
-
 module Sem_2002_TheAltStatement_015 {
 
     type port MyPort message {
@@ -13,34 +12,34 @@ module Sem_2002_TheAltStatement_015 {
     }
 
     type component GeneralComp {
-	    port MyPort p;
+        port MyPort p;
         timer t_myTimer := 3.0;
     }
 
     altstep a_receive() runs on GeneralComp {
-		[] t_myTimer.timeout {
-			setverdict (fail);
-		}
+        [] t_myTimer.timeout {
+            setverdict (fail);
+        }
         [] p.receive {
-			setverdict(fail);
-		}
+            setverdict(fail);
+        }
     }
 
     testcase TC_Sem_2002_TheAltStatement_015() runs on GeneralComp system GeneralComp {
         map(self:p, system: p);
-	    p.send(charstring:"abc");
+        p.send(charstring:"abc");
 
-		t_myTimer.start;
+        t_myTimer.start;
 
         activate(a_receive());
-		alt @nodefault {
+        alt @nodefault {
             [else] {
                 setverdict(pass);
             }
-	    }
+        }
     }
 
     control {
-	    execute(TC_Sem_2002_TheAltStatement_015());
+        execute(TC_Sem_2002_TheAltStatement_015());
     }
 }

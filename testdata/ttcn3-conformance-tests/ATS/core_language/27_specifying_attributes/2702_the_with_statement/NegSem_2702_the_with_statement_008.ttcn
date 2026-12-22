@@ -10,23 +10,23 @@
 // Dot notation in the FreeText part is allowed for variant attributes only.
 
 module NegSem_2702_the_with_statement_008 {
-	type component GeneralComp {
-	}
+    type component GeneralComp {
+    }
 
-	type record R {
-		integer field1
-	} with {
-		encode "RuleA"."Version1";
-	}
+    type record R {
+        integer field1
+    } with {
+        encode "RuleA"."Version1";
+    }
 
-	type record of universal charstring RoUC;
+    type record of universal charstring RoUC;
 
-	testcase TC_NegSem_2702_the_with_statement_008 () runs on GeneralComp {
-		var RoUC v_enc1 := R.encode;
-		setverdict(pass);
-	}
+    testcase TC_NegSem_2702_the_with_statement_008 () runs on GeneralComp {
+        var RoUC v_enc1 := R.encode;
+        setverdict(pass);
+    }
 
-	control{
-		execute(TC_NegSem_2702_the_with_statement_008());
-	}
+    control{
+        execute(TC_NegSem_2702_the_with_statement_008());
+    }
 }

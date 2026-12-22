@@ -22,12 +22,11 @@ module Syn_1503_GlobalAndLocalTemplates_004 {
     }
 
     control{
-        template MyMessageType m_myTemplate(integer p_myFormalParam):= {
+        template MyMessageType m_myTemplate(integer p_myFormalParam) := {
             field1 := p_myFormalParam,
             field2 := pattern "abc*xyz",
             field3 := true
         }
     }
-
 
 }

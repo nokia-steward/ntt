@@ -7,17 +7,17 @@
 
 module Syn_26_ModuleControl_013 {
 
-control{
-	timer t_timerOne;
-	timer t_timerTwo;
-	t_timerOne.start(20E-3);
-	t_timerTwo.start(30E-3);
-	interleave {
-		[] t_timerOne.timeout {
-		}
-		[] t_timerTwo.timeout {
-		}
-	}
-}
+    control{
+        timer t_timerOne;
+        timer t_timerTwo;
+        t_timerOne.start(20E-3);
+        t_timerTwo.start(30E-3);
+        interleave {
+            [] t_timerOne.timeout {
+            }
+            [] t_timerTwo.timeout {
+            }
+        }
+    }
 
 }

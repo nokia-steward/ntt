@@ -9,32 +9,32 @@
 
 module NegSem_220304_getreply_operation_023 {
 
-	signature S();
+    signature S();
 
-	type port P procedure {
-		inout S;
-	}
+    type port P procedure {
+        inout S;
+    }
 
     type component GeneralComp
-	{
-		port P p;
+    {
+        port P p;
         var anytype p2;
-	}
+    }
 
-	function f() runs on GeneralComp
-	{
-		p.getcall(S:?);
-		p2.reply(S:{});    // error: non port type
-	}
+    function f() runs on GeneralComp
+    {
+        p.getcall(S:?);
+        p2.reply(S:{}); // error: non port type
+    }
 
     testcase TC_NegSem_220304_getreply_operation_023() runs on GeneralComp system GeneralComp {
         var GeneralComp v_ptc := GeneralComp.create;
-		var integer v_index;
-		connect(self:p, v_ptc:p);
-		p.call(S:{}, nowait);
-		v_ptc.start(f());
-		v_ptc.done;
-		setverdict(pass);
+        var integer v_index;
+        connect(self:p, v_ptc:p);
+        p.call(S:{}, nowait);
+        v_ptc.start(f());
+        v_ptc.done;
+        setverdict(pass);
 
     }
 

@@ -6,22 +6,22 @@
  *****************************************************************/
 module Sem_2204_the_check_operation_001 {
 
-	type port P message {
-		inout integer;
-	}
+    type port P message {
+        inout integer;
+    }
 
     type component GeneralComp {
-		port P p;
-	}
+        port P p;
+    }
 
-	testcase TC_Sem_2204_the_check_operation_001() runs on GeneralComp {
-		p.send(integer:1);
+    testcase TC_Sem_2204_the_check_operation_001() runs on GeneralComp {
+        p.send(integer:1);
         alt
-		{
-        	[] p.check(receive) { setverdict(pass, "Check operation successful"); }
-		}
-		p.receive;
-		setverdict(pass, "Message still on the top of the queue");
+        {
+            [] p.check(receive) { setverdict(pass, "Check operation successful"); }
+        }
+        p.receive;
+        setverdict(pass, "Message still on the top of the queue");
     }
 
     control {

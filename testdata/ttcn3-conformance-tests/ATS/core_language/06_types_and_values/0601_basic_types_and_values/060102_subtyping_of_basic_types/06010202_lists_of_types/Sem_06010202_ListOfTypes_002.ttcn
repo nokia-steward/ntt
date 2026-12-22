@@ -13,9 +13,9 @@ module Sem_06010202_ListOfTypes_002 {
 
     testcase TC_Sem_06010202_ListOfTypes_002() runs on GeneralComp {
         var HexStrings_1_2 v_b;
-        v_b := 'FE80'H;	 //FE80 value is defined by the type HexStrings1
-        v_b := '7F'H;	//7F value is defined by the type HexStrings2
-		setverdict(pass);
+        v_b := 'FE80'H; //FE80 value is defined by the type HexStrings1
+        v_b := '7F'H;   //7F value is defined by the type HexStrings2
+        setverdict(pass);
     }
 
     control{

@@ -10,18 +10,17 @@
 // of the type provided in the address declaration of the port type of the port instance
 // referenced in the receive operation.
 
-
 module NegSem_220202_ReceiveOperation_014 {
 
-	type port P message {
-		inout integer;
+    type port P message {
+        inout integer;
         address integer;
-	}
+    }
 
     type component GeneralComp
-	{
-		port P p;
-	}
+    {
+        port P p;
+    }
 
     testcase TC_NegSem_220202_ReceiveOperation_014() runs on GeneralComp {
         var charstring v_addr;

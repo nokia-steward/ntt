@@ -15,9 +15,9 @@
 // k) Calling functions and external functions with @fuzzy formal parameters and variables (see notes 4 and 9).
 
 module NegSem_160104_invoking_functions_from_specific_places_303 {
-	type record R {
-		integer field1
-	}
+    type record R {
+        integer field1
+    }
 
     type port P message {
         inout R;
@@ -25,11 +25,11 @@ module NegSem_160104_invoking_functions_from_specific_places_303 {
 
     type component GeneralComp {
         port P p;
-	}
+    }
 
-	external function @deterministic f_test(@fuzzy integer p_par) return template integer;
+    external function @deterministic f_test(@fuzzy integer p_par) return template integer;
 
-	function f_eval() return integer {
+    function f_eval() return integer {
         return 10;
     }
 
@@ -38,11 +38,11 @@ module NegSem_160104_invoking_functions_from_specific_places_303 {
         template @fuzzy R mw_test := { field1 := f_test(v_int) };
         connect(mtc:p, mtc:p);
         p.send(R:{ field1 := 1 });
-		p.receive(mw_test);
-		setverdict(pass);
-	}
+        p.receive(mw_test);
+        setverdict(pass);
+    }
 
-	control {
-		execute(TC_NegSem_160104_invoking_functions_from_specific_places_303());
-	}
+    control {
+        execute(TC_NegSem_160104_invoking_functions_from_specific_places_303());
+    }
 }

@@ -12,17 +12,17 @@
 module NegSem_160102_predefined_functions_043 {
 
     type component GeneralComp {
-	}
+    }
     template boolean MyBoolean := true;
 
     testcase TC_NegSem_160102_predefined_functions_043() runs on GeneralComp {
-	var integer v_i;
+        var integer v_i;
 
- 	v_i:=lengthof(MyBoolean);		// error: template is a boolean
- 	setverdict(pass);
-	}
+        v_i := lengthof(MyBoolean); // error: template is a boolean
+        setverdict(pass);
+    }
 
-	control {
-		execute(TC_NegSem_160102_predefined_functions_043());
-	}
+    control {
+        execute(TC_NegSem_160102_predefined_functions_043());
+    }
 }

@@ -14,24 +14,24 @@
 
 module Sem_200502_the_activate_operation_007 {
 
-	type component GeneralComp {
-	}
+    type component GeneralComp {
+    }
 
-	altstep a(timer t_tmr) runs on GeneralComp {
-		[] t_tmr.timeout {}
-	}
+    altstep a(timer t_tmr) runs on GeneralComp {
+        [] t_tmr.timeout {}
+    }
 
-	testcase TC_Sem_200502_the_activate_operation_007() runs on GeneralComp {
-		if (true) {
-			timer t_local := 0.5;
-			t_local.start;
-			activate(a(t_local));
-		}
-		any port.receive;
-		setverdict(pass);
-	}
+    testcase TC_Sem_200502_the_activate_operation_007() runs on GeneralComp {
+        if (true) {
+            timer t_local := 0.5;
+            t_local.start;
+            activate(a(t_local));
+        }
+        any port.receive;
+        setverdict(pass);
+    }
 
-	control{
-		execute(TC_Sem_200502_the_activate_operation_007());
-	}
+    control{
+        execute(TC_Sem_200502_the_activate_operation_007());
+    }
 }

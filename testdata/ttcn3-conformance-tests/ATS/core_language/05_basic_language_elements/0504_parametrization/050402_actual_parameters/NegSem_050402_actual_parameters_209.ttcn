@@ -17,42 +17,42 @@ module NegSem_050402_actual_parameters_209 {
         inout integer;
     }
 
-	signature S() exception (charstring);
+    signature S() exception (charstring);
 
-	type port PSig procedure {
+    type port PSig procedure {
         inout S;
     }
 
     type component GeneralComp {
         port P p;
-		port PSig psig;
-	}
+        port PSig psig;
+    }
 
-	function f_ptcBehaviour() runs on GeneralComp {
-		psig.getcall(S:?);
-		psig.raise(S, "UserException");
-	}
+    function f_ptcBehaviour() runs on GeneralComp {
+        psig.getcall(S:?);
+        psig.raise(S, "UserException");
+    }
 
-	function f_test() runs on GeneralComp return template integer {
-		psig.catch(S, charstring:?);
+    function f_test() runs on GeneralComp return template integer {
+        psig.catch(S, charstring:?);
         return ?;
-	}
+    }
 
-    function f_param(template @fuzzy @deterministic integer p_param) runs on GeneralComp  {
+    function f_param(template @fuzzy @deterministic integer p_param) runs on GeneralComp {
         log(p_param); // causes validation
     }
 
     testcase TC_NegSem_050402_actual_parameters_209() runs on GeneralComp system GeneralComp {
-		var GeneralComp v_ptc := GeneralComp.create;
+        var GeneralComp v_ptc := GeneralComp.create;
         connect(mtc:p, mtc:p);
-		connect(mtc:psig, v_ptc:psig);
-		v_ptc.start(f_ptcBehaviour());
-		psig.call(S:{}, nowait);
+        connect(mtc:psig, v_ptc:psig);
+        v_ptc.start(f_ptcBehaviour());
+        psig.call(S:{}, nowait);
         f_param(f_test());
-		setverdict(pass);
-	}
+        setverdict(pass);
+    }
 
-	control {
-		execute(TC_NegSem_050402_actual_parameters_209());
-	}
+    control {
+        execute(TC_NegSem_050402_actual_parameters_209());
+    }
 }

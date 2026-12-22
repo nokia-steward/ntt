@@ -6,11 +6,9 @@
  ***************************************************/
 module Pos_A_ttcn3_module_xsd_026 {
 
-	import from XSD all;
+    import from XSD all;
 
-	template UnsignedShort m_msg := 65535;
-
-
+    template UnsignedShort m_msg := 65535;
 
     /**
      * @desc The timeout given in seconds after which the test case will be stopped.

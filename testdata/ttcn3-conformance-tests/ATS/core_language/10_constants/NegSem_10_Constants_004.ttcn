@@ -24,13 +24,13 @@ module NegSem_10_Constants_004 {
 
     testcase TC_NegSem_10_Constants_004() runs on GeneralComp {
 
-   var MyRecordType R1:= {field1 := null,
-                          field2 := 2};
+        var MyRecordType R1 := {field1 := null,
+            field2 := 2};
 
-   const integer C1 := R1.field1; //error
+        const integer C1 := R1.field1; //error
 
-   if (match(C1, R1.field1)) { setverdict(pass,"match") }
-		else { setverdict(fail) }
+        if (match(C1, R1.field1)) { setverdict(pass, "match") }
+        else { setverdict(fail) }
     }
 
     control{

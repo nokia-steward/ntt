@@ -8,15 +8,14 @@
  * #reqname  /Requirements/24 Test verdict operations/24.1 The Verdict mechanism/Five different values of verdict
  **/
 
-
 module Syn_2401_FiveValues_001 {
     control {
-		var verdicttype v_v;
+        var verdicttype v_v;
 
-		v_v := none;
-		v_v := pass;
-		v_v := inconc;
-		v_v := fail;
-		v_v := error;
+        v_v := none;
+        v_v := pass;
+        v_v := inconc;
+        v_v := fail;
+        v_v := error;
     }
 }

@@ -8,7 +8,7 @@
 module Sem_050402_actual_parameters_194 {
 
     type component GeneralComp {
-	}
+    }
 
     type integer MyTemplateType;
 
@@ -22,9 +22,9 @@ module Sem_050402_actual_parameters_194 {
     testcase TC_Sem_050402_actual_parameters_194() runs on GeneralComp {
         // A function call with an actual parameter
         MyFunction(MyGlobalTemplate);
-	}
+    }
 
-	control {
-		execute(TC_Sem_050402_actual_parameters_194());
-	}
+    control {
+        execute(TC_Sem_050402_actual_parameters_194());
+    }
 }

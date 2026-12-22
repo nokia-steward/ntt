@@ -6,22 +6,22 @@
  *****************************************************************/
 module Sem_2204_the_check_operation_020 {
 
-	type port P message {
-		inout integer;
-	}
+    type port P message {
+        inout integer;
+    }
 
     type component GeneralComp {
-		port P p;
-	}
+        port P p;
+    }
 
-	testcase TC_Sem_2204_the_check_operation_020() runs on GeneralComp {
-		var integer v_val;
-		p.send(integer:1);
+    testcase TC_Sem_2204_the_check_operation_020() runs on GeneralComp {
+        var integer v_val;
+        p.send(integer:1);
         p.check(receive(integer:(0..10)) -> value v_val);
-		if (v_val == 1) { setverdict(pass, "Check operation successful"); }
-		else { setverdict(fail, "Incorrect address value"); }
-		p.receive(integer:?);
-		setverdict(pass, "Message still on the top of the queue");
+        if (v_val == 1) { setverdict(pass, "Check operation successful"); }
+        else { setverdict(fail, "Incorrect address value"); }
+        p.receive(integer:?);
+        setverdict(pass, "Message still on the top of the queue");
     }
 
     control {

@@ -13,26 +13,26 @@
 
 module Sem_08020301_GeneralFormatOfImport_003 {
 
-import from Sem_08020301_GeneralFormatOfImport_003_import all;
+    import from Sem_08020301_GeneralFormatOfImport_003_import all;
 
-type component GeneralComp {}
+    type component GeneralComp {}
 
-testcase TC_Sem_08020301_GeneralFormatOfImport_003() runs on GeneralComp {
-	if (c_myconst == -1) {
-		setverdict(pass);
-	} else {
-		setverdict(fail);
-	}
-}
+    testcase TC_Sem_08020301_GeneralFormatOfImport_003() runs on GeneralComp {
+        if (c_myconst == -1) {
+            setverdict(pass);
+        } else {
+            setverdict(fail);
+        }
+    }
 
-const integer c_myconst := -1;
+    const integer c_myconst := -1;
 
-control{
-    execute(TC_Sem_08020301_GeneralFormatOfImport_003());
-}
+    control{
+        execute(TC_Sem_08020301_GeneralFormatOfImport_003());
+    }
 }
 
 module Sem_08020301_GeneralFormatOfImport_003_import
 {
-	const integer c_myconst := 43532;
+    const integer c_myconst := 43532;
 }

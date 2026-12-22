@@ -12,30 +12,29 @@
 module Sem_27010200_general_003 {
 
     type component GeneralComp {
-	}
+    }
 
-	type record MyRecordA {
-	} with { encode "RuleA" }
+    type record MyRecordA {
+    } with { encode "RuleA" }
 
-	type record MyRecordB
-	{
-		MyRecordA field
-	} with { encode "RuleB" }
+    type record MyRecordB
+    {
+        MyRecordA field
+    } with { encode "RuleB" }
 
-	type record of universal charstring RoUC;
+    type record of universal charstring RoUC;
 
-	testcase TC_Sem_27010200_general_003 () runs on GeneralComp {
-		var RoUC v_enc := MyRecordB.field.encode;
-		if(v_enc[0] == "RuleA") {
-			setverdict(pass);
-		} else {
-			setverdict(fail);
-		}
-	}
+    testcase TC_Sem_27010200_general_003 () runs on GeneralComp {
+        var RoUC v_enc := MyRecordB.field.encode;
+        if(v_enc[0] == "RuleA") {
+            setverdict(pass);
+        } else {
+            setverdict(fail);
+        }
+    }
 
-
-	control{
-		execute(TC_Sem_27010200_general_003());
-	}
+    control{
+        execute(TC_Sem_27010200_general_003());
+    }
 
 } with { encode "GeneralRule" }

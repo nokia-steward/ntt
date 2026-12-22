@@ -5,25 +5,23 @@
  ** @verdict  pass accept, ttcn3verdict:pass
  *****************************************************************/
 
-
 module Sem_070101_ArithmeticOperators_042 {
 
-type component GeneralComp {
-}
+    type component GeneralComp {
+    }
 
-testcase TC_Sem_070101_ArithmeticOperators_042() runs on GeneralComp {
-	var float v_i := not_a_number;
-	var float v_k :=not_a_number;
+    testcase TC_Sem_070101_ArithmeticOperators_042() runs on GeneralComp {
+        var float v_i := not_a_number;
+        var float v_k := not_a_number;
 
-	var float v_result := v_k / v_i;	// NaN special float as nominator and denominator
+        var float v_result := v_k / v_i; // NaN special float as nominator and denominator
 
-	if (v_result == not_a_number) { setverdict(pass,"match") }
-	else { setverdict(fail,v_result) }
+        if (v_result == not_a_number) { setverdict(pass, "match") }
+        else { setverdict(fail, v_result) }
 
-
-}
-control{
-    execute(TC_Sem_070101_ArithmeticOperators_042());
-}
+    }
+    control{
+        execute(TC_Sem_070101_ArithmeticOperators_042());
+    }
 
 }

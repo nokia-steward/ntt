@@ -10,15 +10,15 @@
 // parameter shall not be present.
 
 module NegSem_220202_ReceiveOperation_012 {
-	signature S(out octetstring p_par);
+    signature S(out octetstring p_par);
 
-	type port P procedure {
-		inout S;
-	}
+    type port P procedure {
+        inout S;
+    }
 
     type component GeneralComp {
-		port P p;
-	}
+        port P p;
+    }
 
     function f_server() runs on GeneralComp {
         var charstring v_src := "abc";

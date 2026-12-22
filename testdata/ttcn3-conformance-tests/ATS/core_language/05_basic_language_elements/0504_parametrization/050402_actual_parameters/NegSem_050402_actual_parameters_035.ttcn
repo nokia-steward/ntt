@@ -14,7 +14,7 @@ module NegSem_050402_actual_parameters_035 {
 
     type component GeneralComp {
         timer t := 0.0;
-	}
+    }
 
     const integer c_val := 3;
 
@@ -28,9 +28,9 @@ module NegSem_050402_actual_parameters_035 {
     testcase TC_NegSem_050402_actual_parameters_035() runs on GeneralComp {
         t.start;
         a_test(c_val); // tested parameter passing
-	}
+    }
 
-	control {
-		execute(TC_NegSem_050402_actual_parameters_035());
-	}
+    control {
+        execute(TC_NegSem_050402_actual_parameters_035());
+    }
 }

@@ -16,7 +16,7 @@ module Pos_0600401_json_numbers_001 {
 
     import from JSON all;
 
-    template Number m_msg := 2147483647.0;   // float
+    template Number m_msg := 2147483647.0; // float
 
     /**
      * @desc The timeout given in seconds after which the test case will be stopped.
@@ -56,7 +56,7 @@ module Pos_0600401_json_numbers_001 {
 
         alt {
             // compare the encoded message with the reference JSON file
-            []  p.check(receive(Raw:?) -> value v_rcv) {
+            [] p.check(receive(Raw:?) -> value v_rcv) {
                 log("JSON message: ", v_rcv);
                 if (matchFile(v_rcv, "Pos_0600401_json_numbers_001.json", v_matchError)) {
                     alt {

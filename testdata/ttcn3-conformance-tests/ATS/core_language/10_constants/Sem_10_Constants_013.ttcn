@@ -5,22 +5,21 @@
  ** @verdict  pass accept, ttcn3verdict:pass
  ***************************************************/
 
-    // The only value that can be assigned to global constants of default, component, port or timer type or
-    // component constants of default or component types is the special value null.
+// The only value that can be assigned to global constants of default, component, port or timer type or
+// component constants of default or component types is the special value null.
 
-    /* Note: This modification is added in ETSI ES201 873-1 V4.11.1 (2019-04),
-     * Section 10, by removing Restriction A)
-     * */
-
+/* Note: This modification is added in ETSI ES201 873-1 V4.11.1 (2019-04),
+ * Section 10, by removing Restriction A)
+ * */
 
 module Sem_10_Constants_013 {
 
-     type port MyMessagePortType message
-	{
-		inout integer
-	}
+    type port MyMessagePortType message
+    {
+        inout integer
+    }
 
-    const MyMessagePortType c_port:= null;
+    const MyMessagePortType c_port := null;
 
     type component GeneralComp {
     }
@@ -32,7 +31,7 @@ module Sem_10_Constants_013 {
         }else{
             setverdict(fail);
         }
-    }//end testcase
+    } //end testcase
 
     control{
         execute(TC_Sem_10_Constants_013());

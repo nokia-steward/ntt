@@ -13,6 +13,6 @@
 
 module Syn_060205_top_level_002 {
     type union U {
-		integer option1
-	}
+        integer option1
+    }
 }

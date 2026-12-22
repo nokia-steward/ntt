@@ -12,27 +12,27 @@
 
 module NegSem_220304_getreply_operation_021 {
 
-	signature S() return integer;
+    signature S() return integer;
 
-	type port P procedure {
-		inout S;
-	}
+    type port P procedure {
+        inout S;
+    }
 
     type component GeneralComp {
-		port P p;
-	}
+        port P p;
+    }
 
-	function f() runs on GeneralComp {
+    function f() runs on GeneralComp {
         p.getcall(S:{});
         p.reply(S:{} value 1);
-	}
+    }
 
     testcase TC_NegSem_220304_getreply_operation_021() runs on GeneralComp system GeneralComp {
         var charstring v_addr := "addr";
         var GeneralComp v_ptc := GeneralComp.create;
-		connect(self:p, v_ptc:p);
-		v_ptc.start(f());
-		p.call(S:{}) {
+        connect(self:p, v_ptc:p);
+        v_ptc.start(f());
+        p.call(S:{}) {
             [] p.getreply(S:?) from v_addr {} // error expected
             [] p.getreply {}
         }

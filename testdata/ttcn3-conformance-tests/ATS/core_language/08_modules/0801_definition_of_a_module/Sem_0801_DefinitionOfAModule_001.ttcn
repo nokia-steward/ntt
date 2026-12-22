@@ -9,13 +9,13 @@
 
 module Sem_0801_DefinitionOfAModule_001 language "TTCN-3:9999" {
 
-	type component GeneralComp {}
+    type component GeneralComp {}
 
-	testcase TC_Sem_0801_DefinitionOfAModule_001() runs on GeneralComp {
-	    setverdict(pass);
-	}
+    testcase TC_Sem_0801_DefinitionOfAModule_001() runs on GeneralComp {
+        setverdict(pass);
+    }
 
-	control{
-	    execute(TC_Sem_0801_DefinitionOfAModule_001());
-	}
+    control{
+        execute(TC_Sem_0801_DefinitionOfAModule_001());
+    }
 }

@@ -16,7 +16,7 @@
 module NegSem_050402_actual_parameters_133 {
 
     type component GeneralComp {
-	}
+    }
 
     type set of integer SI;
 
@@ -29,9 +29,9 @@ module NegSem_050402_actual_parameters_133 {
     testcase TC_NegSem_050402_actual_parameters_133() runs on GeneralComp {
         var SI v_val := { 1 };
         f_test(v_val[0], v_val);
-	}
+    }
 
-	control {
-		execute(TC_NegSem_050402_actual_parameters_133());
-	}
+    control {
+        execute(TC_NegSem_050402_actual_parameters_133());
+    }
 }

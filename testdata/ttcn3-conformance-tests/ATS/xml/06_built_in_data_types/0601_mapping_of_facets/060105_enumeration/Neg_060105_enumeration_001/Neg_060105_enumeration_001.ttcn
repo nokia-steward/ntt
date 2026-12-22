@@ -8,9 +8,7 @@ module Neg_060105_enumeration_001 {
 
     import from schema_Neg_060105_enumeration_001 language "XSD" all;
 
-    template E1 m_msg :=5;
-
-
+    template E1 m_msg := 5;
 
     /**
      * @desc The timeout given in seconds after which the test case will be stopped.

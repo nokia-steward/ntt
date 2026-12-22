@@ -12,25 +12,24 @@ error.
 
 module NegSem_1101_ValueVars_004 {
 
-type component GeneralComp {
-}
+    type component GeneralComp {
+    }
 
     type integer address;
     type set of address MySetofInt;
 
-testcase TC_NegSem_1101_ValueVars_004() runs on GeneralComp {
+    testcase TC_NegSem_1101_ValueVars_004() runs on GeneralComp {
 
- var MySetofInt R1:= {[0] := null};
+        var MySetofInt R1 := {[0] := null};
 
-    var integer Myvar := R1[0];    //error
+        var integer Myvar := R1[0]; //error
 
-	if (match(Myvar,R1[0])) { setverdict(pass,"match") }
-		else { setverdict(fail) }
+        if (match(Myvar, R1[0])) { setverdict(pass, "match") }
+        else { setverdict(fail) }
     }
 
-
-control{
-    execute(TC_NegSem_1101_ValueVars_004());
-}
+    control{
+        execute(TC_NegSem_1101_ValueVars_004());
+    }
 
 }

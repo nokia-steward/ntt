@@ -10,8 +10,6 @@
 
  * this test focuses on the predefined functions decvalue_unichar (utf-16 little endian)*/
 
-
-
 module Sem_160102_predefined_functions_076 {
 
     type component GeneralComp {
@@ -27,7 +25,7 @@ module Sem_160102_predefined_functions_076 {
 
         //decode:
         var Int v_test_dec;
-        var integer v_res:= decvalue_unichar(v_enc,v_test_dec,"UTF-16LE"); //decode (UTF-16 little endian)
+        var integer v_res := decvalue_unichar(v_enc, v_test_dec, "UTF-16LE"); //decode (UTF-16 little endian)
 
         if (v_res == 0) {
             setverdict(pass, "Decoded ", v_enc , " with result ", v_res);

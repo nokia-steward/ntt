@@ -19,14 +19,14 @@ module Sem_050402_actual_parameters_037 {
     testcase TC_Sem_050402_actual_parameters_037(in integer p_val) runs on GeneralComp {
         if (p_val == 8) { setverdict(pass); }
         else { setverdict(fail); }
-	}
+    }
 
     function f_caller(inout integer p_val) {
         execute(TC_Sem_050402_actual_parameters_037(p_val)); // tested parameter passing
     }
 
-	control {
+    control {
         var integer v_val := 8;
         f_caller(v_val); // this parameter passing is not a subject of the test
-	}
+    }
 }

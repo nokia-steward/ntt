@@ -19,68 +19,67 @@
 // In this test, outlist-PORT1 == inlist-PORT2 and outlist-PORT2 ⊂ inlist-PORT1
 
 module Sem_210101_connect_and_map_operations_003 {
-	type record R {
-		integer field1,
-		charstring field2
-	}
+    type record R {
+        integer field1,
+        charstring field2
+    }
 
-	type port P1 message {
-		inout integer;
-		out R;
-	}
+    type port P1 message {
+        inout integer;
+        out R;
+    }
 
-	type port P2 message {
-	  in charstring, boolean, R, integer;
-	  out integer;
-	}
+    type port P2 message {
+        in charstring, boolean, R, integer;
+        out integer;
+    }
 
-	type component GeneralComp {
-	}
+    type component GeneralComp {
+    }
 
-	type component C1 {
-		port P1 p;
-	}
+    type component C1 {
+        port P1 p;
+    }
 
-	type component C2 {
-		port P2 p;
-	}
+    type component C2 {
+        port P2 p;
+    }
 
-		function f1() runs on C1
-	{
-		timer t := 1.0;
-		t.start;
-		if(p.checkstate("Connected")) {
-			setverdict(pass);
-		} else {
-			setverdict(fail);
-		}
-		t.timeout; // keep alive for 1 second
-	}
+    function f1() runs on C1
+    {
+        timer t := 1.0;
+        t.start;
+        if(p.checkstate("Connected")) {
+            setverdict(pass);
+        } else {
+            setverdict(fail);
+        }
+        t.timeout; // keep alive for 1 second
+    }
 
-	function f2() runs on C2
-	{
-		timer t := 1.0;
-		t.start;
-		if(p.checkstate("Connected")) {
-			setverdict(pass);
-		} else {
-			setverdict(fail);
-		}
-		t.timeout; // keep alive for 1 second
-	}
+    function f2() runs on C2
+    {
+        timer t := 1.0;
+        t.start;
+        if(p.checkstate("Connected")) {
+            setverdict(pass);
+        } else {
+            setverdict(fail);
+        }
+        t.timeout; // keep alive for 1 second
+    }
 
+    testcase TC_Sem_210101_connect_and_map_operations_003() runs on GeneralComp system GeneralComp {
+        var C1 v_ptc1 := C1.create;
+        var C2 v_ptc2 := C2.create;
+        // v_ptc2:p inlist is (charstring, boolean, R, integer) and v_ptc1:p outlist is (integer, R)
+        connect(v_ptc2:p, v_ptc1:p);
+        v_ptc1.start(f1());
+        v_ptc2.start(f2());
+        all component.done;
+    }
 
-	testcase TC_Sem_210101_connect_and_map_operations_003() runs on GeneralComp system GeneralComp {
-		var C1 v_ptc1 := C1.create;
-		var C2 v_ptc2 := C2.create;
-		// v_ptc2:p inlist is (charstring, boolean, R, integer) and v_ptc1:p outlist is (integer, R)
-		connect(v_ptc2:p, v_ptc1:p);
-		v_ptc1.start(f1());
-		v_ptc2.start(f2());
-		all component.done;
-	}
-
-	control{
-	    execute(TC_Sem_210101_connect_and_map_operations_003());
-	}
+    control{
+        execute(TC_Sem_210101_connect_and_map_operations_003());
+    }
 }

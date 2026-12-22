@@ -7,26 +7,26 @@
 
 module Sem_0702_FieldReferencesAndListElements_001 {
 
-type component GeneralComp {
-}
+    type component GeneralComp {
+    }
 
-type record MyRecord1 {
-	integer      field1,
-	charstring   field2
-}
+    type record MyRecord1 {
+        integer field1,
+        charstring field2
+    }
 
-testcase TC_Sem_0702_FieldReferencesAndListElements_001() runs on GeneralComp {
-	var MyRecord1 v_test := {1, "Hello World!"};
+    testcase TC_Sem_0702_FieldReferencesAndListElements_001() runs on GeneralComp {
+        var MyRecord1 v_test := {1, "Hello World!"};
 
-	if ( match(v_test, {1, "Hello World!"})) {
-		setverdict(pass);
-	} else {
-		setverdict(fail);
-	}
-}
+        if ( match(v_test, {1, "Hello World!"})) {
+            setverdict(pass);
+        } else {
+            setverdict(fail);
+        }
+    }
 
-control{
-    execute(TC_Sem_0702_FieldReferencesAndListElements_001());
-}
+    control{
+        execute(TC_Sem_0702_FieldReferencesAndListElements_001());
+    }
 
 }

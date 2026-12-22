@@ -7,35 +7,35 @@
 
 module Sem_070101_ArithmeticOperators_022 {
 
-type component GeneralComp {
-}
+    type component GeneralComp {
+    }
 
-/**
- * @desc Equals method for floats
- * @return true if abs(f1 - f2) < 1.E-6
- */
-function f_isFloatNear(in float f1, in float f2) return boolean {
-  var float delta := f1-f2;
-  if (delta < 0.0) {
-    delta := 0.0 - delta;
-  }
-  return delta < 1E-6;
-}
+    /**
+     * @desc Equals method for floats
+     * @return true if abs(f1 - f2) < 1.E-6
+     */
+    function f_isFloatNear(in float f1, in float f2) return boolean {
+        var float diff := f1-f2;
+        if (diff < 0.0) {
+            diff := 0.0 - diff;
+        }
+        return diff < 1E-6;
+    }
 
-testcase TC_Sem_070101_ArithmeticOperators_022() runs on GeneralComp {
-	var float v_i := 10.2;
-	var float v_j := 0.4;
-	var float v_result := v_i / v_j;
+    testcase TC_Sem_070101_ArithmeticOperators_022() runs on GeneralComp {
+        var float v_i := 10.2;
+        var float v_j := 0.4;
+        var float v_result := v_i / v_j;
 
-	if ( f_isFloatNear(v_result,25.5) ) {
-		setverdict(pass);
-	} else {
-		setverdict(fail);
-	}
-}
+        if ( f_isFloatNear(v_result, 25.5) ) {
+            setverdict(pass);
+        } else {
+            setverdict(fail);
+        }
+    }
 
-control{
-    execute(TC_Sem_070101_ArithmeticOperators_022());
-}
+    control{
+        execute(TC_Sem_070101_ArithmeticOperators_022());
+    }
 
 }

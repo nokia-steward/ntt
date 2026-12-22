@@ -7,6 +7,6 @@
 
 module Syn_070101_ArithmeticOperators_005 {
 
-const integer c_result := 10 mod 3;
+    const integer c_result := 10 mod 3;
 
 }

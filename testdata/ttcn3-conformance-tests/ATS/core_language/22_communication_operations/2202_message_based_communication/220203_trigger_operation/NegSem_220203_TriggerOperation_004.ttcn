@@ -11,20 +11,20 @@
 // right hand side of the assignment symbol.
 
 module NegSem_220203_TriggerOperation_004 {
-	type record R
+    type record R
     {
         integer field1[2],
         charstring field2
     }
 
-	type port P message {
-		inout R;
-	}
+    type port P message {
+        inout R;
+    }
 
     type component GeneralComp
-	{
-		port P p;
-	}
+    {
+        port P p;
+    }
 
     testcase TC_NegSem_220203_TriggerOperation_004() runs on GeneralComp {
         var integer v_int;

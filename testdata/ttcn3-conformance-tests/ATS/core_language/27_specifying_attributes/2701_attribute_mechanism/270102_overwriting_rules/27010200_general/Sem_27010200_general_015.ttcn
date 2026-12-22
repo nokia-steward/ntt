@@ -12,32 +12,32 @@
 module Sem_27010200_general_015 {
 
     type component GeneralComp {
-	}
+    }
 
-	type record MyRecordA {
-		integer field1
-	} with { encode override "RuleA" }
+    type record MyRecordA {
+        integer field1
+    } with { encode override "RuleA" }
 
-	type record MyRecordB {
-		MyRecordA fieldA
-	} with { encode override "RuleB" }
+    type record MyRecordB {
+        MyRecordA fieldA
+    } with { encode override "RuleB" }
 
-	// The following template will use "RuleA" as the override directive for MyRecordB affects only
-	// MyRecordB.fieldA, but not the original MyRecordA.
-	template MyRecordA mw_msg := ?;
+    // The following template will use "RuleA" as the override directive for MyRecordB affects only
+    // MyRecordB.fieldA, but not the original MyRecordA.
+    template MyRecordA mw_msg := ?;
 
-	type record of universal charstring RoUC;
+    type record of universal charstring RoUC;
 
-	testcase TC_Sem_27010200_general_015 () runs on GeneralComp {
-		var RoUC v_enc1 := mw_msg.encode;
-		if(lengthof(v_enc1) == 1 and v_enc1[0] == "RuleA") {
-			setverdict(pass);
-		} else {
-			setverdict(fail);
-		}
-	}
+    testcase TC_Sem_27010200_general_015 () runs on GeneralComp {
+        var RoUC v_enc1 := mw_msg.encode;
+        if(lengthof(v_enc1) == 1 and v_enc1[0] == "RuleA") {
+            setverdict(pass);
+        } else {
+            setverdict(fail);
+        }
+    }
 
-	control {
-		execute(TC_Sem_27010200_general_015());
-	}
+    control {
+        execute(TC_Sem_27010200_general_015());
+    }
 }

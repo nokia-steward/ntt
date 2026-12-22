@@ -9,42 +9,41 @@
 
 module Sem_B010207_subset_008 {
 
-  	type set of integer SoI;
+    type set of integer SoI;
     type record of integer RoI;
 
     type port loopbackPort message {
-	  inout SoI
-	}
-
-
-type component GeneralComp {
-	  port loopbackPort messagePort
-}
-
-testcase TC_Sem_B010207_subset_008() runs on GeneralComp {
-
-    var SoI v_testMessage;
-
- template RoI Template:= {1,?};
-
- template SoI mw_matchingTemplate:= subset(all from Template);   //Template is a record of integers
-
- v_testMessage:={2};
-
- messagePort.send(v_testMessage);
-
-    alt {
-     [] messagePort.receive(mw_matchingTemplate) {
-        setverdict(pass);
-     }
-     [] messagePort.receive {
-        setverdict(fail);
-     }
+        inout SoI
     }
-}
 
-control{
-    execute(TC_Sem_B010207_subset_008());
-}
+    type component GeneralComp {
+        port loopbackPort messagePort
+    }
+
+    testcase TC_Sem_B010207_subset_008() runs on GeneralComp {
+
+        var SoI v_testMessage;
+
+        template RoI Template := {1, ?};
+
+        template SoI mw_matchingTemplate := subset(all from Template); //Template is a record of integers
+
+        v_testMessage := {2};
+
+        messagePort.send(v_testMessage);
+
+        alt {
+            [] messagePort.receive(mw_matchingTemplate) {
+                setverdict(pass);
+            }
+            [] messagePort.receive {
+                setverdict(fail);
+            }
+        }
+    }
+
+    control{
+        execute(TC_Sem_B010207_subset_008());
+    }
 
 }

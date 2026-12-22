@@ -10,24 +10,23 @@
 
 module Sem_B010204_any_value_or_none_002 {
 
-	template integer t_anyOrNone := *; // top-level static template
+    template integer t_anyOrNone := *; // top-level static template
 
+    type component GeneralComp {
+    }
 
-	type component GeneralComp {
-	}
+    function f(in template integer p1) {
+    }
 
-	function f(in template integer p1) {
-	}
+    testcase TC_Sem_B010204_any_value_or_none_002() runs on GeneralComp {
 
-	testcase TC_Sem_B010204_any_value_or_none_002() runs on GeneralComp {
+        var template integer vt_anyOrNone := *; // top-level template variable
+        f(*);                                   // top-level template parameter
+        setverdict(pass);
+    }
 
-	    var template integer vt_anyOrNone := *; // top-level template variable
-		f(*); // top-level template parameter
-		setverdict(pass);
-	}
-
-	control{
-	    execute(TC_Sem_B010204_any_value_or_none_002());
-	}
+    control{
+        execute(TC_Sem_B010204_any_value_or_none_002());
+    }
 
 }

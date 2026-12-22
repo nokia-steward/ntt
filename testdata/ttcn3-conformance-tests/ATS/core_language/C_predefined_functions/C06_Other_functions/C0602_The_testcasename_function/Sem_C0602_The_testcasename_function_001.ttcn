@@ -9,7 +9,7 @@ module Sem_C0602_The_testcasename_function_001 {
     type component GeneralComp {
     }
 
-	// add a second testcase in order to see that the right TC name is returned
+    // add a second testcase in order to see that the right TC name is returned
     testcase TC_Sem_C0602_The_testcasename_function_001_other() runs on GeneralComp {
     }
 

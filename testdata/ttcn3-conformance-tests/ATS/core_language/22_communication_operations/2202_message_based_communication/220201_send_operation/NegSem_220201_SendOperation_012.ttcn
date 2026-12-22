@@ -10,14 +10,13 @@
 
 module NegSem_220201_SendOperation_012 {
 
-
     type component GeneralComp
-	{
-		var anytype p;
-	}
+    {
+        var anytype p;
+    }
 
     testcase TC_NegSem_220201_SendOperation_012() runs on GeneralComp system GeneralComp {
-		p.send(0) to all component;    // error: ObjectReference shall be of a port type
+        p.send(0) to all component; // error: ObjectReference shall be of a port type
         all component.done;
         setverdict(pass);
     }

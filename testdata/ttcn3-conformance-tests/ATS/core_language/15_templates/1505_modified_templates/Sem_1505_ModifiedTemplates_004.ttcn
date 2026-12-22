@@ -7,37 +7,37 @@
 
 module Sem_1505_ModifiedTemplates_004 {
 
-type component GeneralComp { }
+    type component GeneralComp { }
 
-type record MyMessageType {
-	integer field1,
-	charstring field2,
-	boolean field3
-}
+    type record MyMessageType {
+        integer field1,
+        charstring field2,
+        boolean field3
+    }
 
-template MyMessageType m_templateOne(integer p_intValue:=2) := {
-	field1 := p_intValue,
-	field2 := "Hello World",
-	field3 := true
-}
+    template MyMessageType m_templateOne(integer p_intValue := 2) := {
+        field1 := p_intValue,
+        field2 := "Hello World",
+        field3 := true
+    }
 
-template MyMessageType m_templateTwo(integer p_intValue := -) modifies m_templateOne := {
-	field1 := p_intValue
-}
+    template MyMessageType m_templateTwo(integer p_intValue := -) modifies m_templateOne := {
+        field1 := p_intValue
+    }
 
-testcase TC_Sem_1505_ModifiedTemplates_004() runs on GeneralComp {
-	if (match(valueof(m_templateTwo.field1), 2) and
-	    match(valueof(m_templateTwo.field2), "Hello World") and
-	    match(valueof(m_templateTwo.field3), true)
-	   ) {
-		setverdict(pass);
-	} else {
-		setverdict(fail);
-	}
-}
+    testcase TC_Sem_1505_ModifiedTemplates_004() runs on GeneralComp {
+        if (match(valueof(m_templateTwo.field1), 2) and
+                match(valueof(m_templateTwo.field2), "Hello World") and
+                match(valueof(m_templateTwo.field3), true)
+        ) {
+            setverdict(pass);
+        } else {
+            setverdict(fail);
+        }
+    }
 
-control{
-    execute(TC_Sem_1505_ModifiedTemplates_004());
-}
+    control{
+        execute(TC_Sem_1505_ModifiedTemplates_004());
+    }
 
 }

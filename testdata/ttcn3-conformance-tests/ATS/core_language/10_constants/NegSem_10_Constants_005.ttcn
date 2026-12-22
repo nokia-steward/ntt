@@ -21,14 +21,14 @@ module NegSem_10_Constants_005 {
 
     testcase TC_NegSem_10_Constants_005() runs on GeneralComp {
 
-   var MySetofInt R1:= {[0] := null};
-   var MyDef R2:=  null;
+        var MySetofInt R1 := {[0] := null};
+        var MyDef R2 := null;
 
-   const default C2 := R2;       //allowed
-   const integer C1 := R1[0];    //error
+        const default C2 := R2;    //allowed
+        const integer C1 := R1[0]; //error
 
-	if (match(C1,R1[0])) { setverdict(pass,"match") }
-		else { setverdict(fail) }
+        if (match(C1, R1[0])) { setverdict(pass, "match") }
+        else { setverdict(fail) }
     }
 
     control{

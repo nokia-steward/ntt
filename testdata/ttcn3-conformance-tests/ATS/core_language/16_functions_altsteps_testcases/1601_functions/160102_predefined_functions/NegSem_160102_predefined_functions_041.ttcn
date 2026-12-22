@@ -12,17 +12,17 @@
 module NegSem_160102_predefined_functions_041 {
 
     type component GeneralComp {
-	}
+    }
     template integer MyInt := 22;
 
     testcase TC_NegSem_160102_predefined_functions_041() runs on GeneralComp {
-	var integer v_i;
+        var integer v_i;
 
- 	v_i:=lengthof(MyInt);		// error: template is an integer
- 	setverdict(pass);
-	}
+        v_i := lengthof(MyInt); // error: template is an integer
+        setverdict(pass);
+    }
 
-	control {
-		execute(TC_NegSem_160102_predefined_functions_041());
-	}
+    control {
+        execute(TC_NegSem_160102_predefined_functions_041());
+    }
 }

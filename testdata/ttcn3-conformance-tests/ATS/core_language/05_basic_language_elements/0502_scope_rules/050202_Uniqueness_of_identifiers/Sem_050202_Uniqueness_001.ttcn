@@ -6,27 +6,27 @@
  ***************************************************/
 
 module Sem_050202_Uniqueness_001 {
-	import from Sem_050202_Uniqueness_001_import {
-	    const all;
-	}
+    import from Sem_050202_Uniqueness_001_import {
+        const all;
+    }
 
-	type component GeneralComp {
-	}
+    type component GeneralComp {
+    }
 
-	function f_funcScope() {
-		var boolean repeatedIdentifier := true;
+    function f_funcScope() {
+        var boolean repeatedIdentifier := true;
 
-		if(repeatedIdentifier==true) { setverdict(pass); }
-	}
+        if(repeatedIdentifier==true) { setverdict(pass); }
+    }
 
-	testcase TC_Sem_050202_Uniqueness_001() runs on GeneralComp {
-		f_funcScope();
-	}
-	control {
-		execute(TC_Sem_050202_Uniqueness_001());
-	}
+    testcase TC_Sem_050202_Uniqueness_001() runs on GeneralComp {
+        f_funcScope();
+    }
+    control {
+        execute(TC_Sem_050202_Uniqueness_001());
+    }
 }
 
 module Sem_050202_Uniqueness_001_import {
-    const integer repeatedIdentifier := 0; 	  // repeated indentifier from imported module is allowed
+    const integer repeatedIdentifier := 0; // repeated indentifier from imported module is allowed
 }

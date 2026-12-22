@@ -21,33 +21,32 @@ module Sem_210102_disconnect_and_unmap_operations_002{
         port P p;
     }
 
-	function checkDisconnected() runs on GeneralComp
-	{
-		if(not p.checkstate("Connected")) {
-			setverdict(pass);
-		} else {
-			setverdict(fail);
-		}
-	}
+    function checkDisconnected() runs on GeneralComp
+    {
+        if(not p.checkstate("Connected")) {
+            setverdict(pass);
+        } else {
+            setverdict(fail);
+        }
+    }
 
     testcase TC_Sem_210102_disconnect_and_unmap_operations_002() runs on GeneralComp system GeneralComp {
         // components are created alive so that their connections are not destroyed when behaviour stops
-		var GeneralComp v_ptc1 := GeneralComp.create alive,
-			v_ptc2 := GeneralComp.create alive,
-			v_ptc3 := GeneralComp.create alive;
+        var GeneralComp v_ptc1 := GeneralComp.create alive,
+            v_ptc2 := GeneralComp.create alive,
+            v_ptc3 := GeneralComp.create alive;
 
-		connect(v_ptc1:p, v_ptc2:p);
-		connect(v_ptc1:p, v_ptc3:p);
+        connect(v_ptc1:p, v_ptc2:p);
+        connect(v_ptc1:p, v_ptc3:p);
 
-		disconnect(v_ptc1:p);
+        disconnect(v_ptc1:p);
 
-		// verity that ports are really disconnected
+        // verity that ports are really disconnected
         v_ptc2.start(checkDisconnected());
         v_ptc3.start(checkDisconnected());
-		all component.done;
+        all component.done;
     }
     control{
         execute(TC_Sem_210102_disconnect_and_unmap_operations_002());
     }
 }
-

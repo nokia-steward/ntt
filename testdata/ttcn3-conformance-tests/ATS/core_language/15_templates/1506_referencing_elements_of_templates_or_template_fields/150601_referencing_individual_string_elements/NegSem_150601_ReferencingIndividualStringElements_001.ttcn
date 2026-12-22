@@ -7,24 +7,24 @@
 
 module NegSem_150601_ReferencingIndividualStringElements_001 {
 
-type component GeneralComp { }
+    type component GeneralComp { }
 
-testcase TC_NegSem_150601_ReferencingIndividualStringElements_001() runs on GeneralComp {
-	var template charstring m_char1 := "MYCHAR1";
-	var template charstring m_char2;
+    testcase TC_NegSem_150601_ReferencingIndividualStringElements_001() runs on GeneralComp {
+        var template charstring m_char1 := "MYCHAR1";
+        var template charstring m_char2;
 
-	// illegal acchess. Instead, substr should be used.
-	m_char2 := m_char1[1];
+        // illegal acchess. Instead, substr should be used.
+        m_char2 := m_char1[1];
 
-	if (m_char2 == "Y") {
-		setverdict(fail);
-	} else {
-		setverdict(pass);
-	}
-}
+        if (m_char2 == "Y") {
+            setverdict(fail);
+        } else {
+            setverdict(pass);
+        }
+    }
 
-control{
-    execute(TC_NegSem_150601_ReferencingIndividualStringElements_001());
-}
+    control{
+        execute(TC_NegSem_150601_ReferencingIndividualStringElements_001());
+    }
 
 }

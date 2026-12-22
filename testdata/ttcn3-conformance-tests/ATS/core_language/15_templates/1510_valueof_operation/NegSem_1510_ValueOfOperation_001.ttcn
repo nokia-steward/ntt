@@ -7,19 +7,19 @@
 
 module NegSem_1510_ValueOfOperation_001 {
 
-type component GeneralComp { }
+    type component GeneralComp { }
 
-testcase TC_NegSem_1510_ValueOfOperation_001() runs on GeneralComp {
-	var template integer m_int := omit;
-	var integer v_int := valueof(m_int);
+    testcase TC_NegSem_1510_ValueOfOperation_001() runs on GeneralComp {
+        var template integer m_int := omit;
+        var integer v_int := valueof(m_int);
 
-	// if we get here, something must be wrong as valueof on m_int shall cause an error
-	// due to the omit.
-	setverdict(fail);
-}
+        // if we get here, something must be wrong as valueof on m_int shall cause an error
+        // due to the omit.
+        setverdict(fail);
+    }
 
-control{
-    execute(TC_NegSem_1510_ValueOfOperation_001());
-}
+    control{
+        execute(TC_NegSem_1510_ValueOfOperation_001());
+    }
 
 }

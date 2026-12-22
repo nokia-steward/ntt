@@ -14,16 +14,16 @@
 
 module Sem_220202_ReceiveOperation_030 {
 
-	type port P message {
-		inout integer;
-	}
+    type port P message {
+        inout integer;
+    }
 
-	type integer UInt8 (0..255);
+    type integer UInt8 (0..255);
 
     type component GeneralComp
-	{
-		port P p;
-	}
+    {
+        port P p;
+    }
 
     testcase TC_Sem_220202_ReceiveOperation_030() runs on GeneralComp {
         var UInt8 v_int;

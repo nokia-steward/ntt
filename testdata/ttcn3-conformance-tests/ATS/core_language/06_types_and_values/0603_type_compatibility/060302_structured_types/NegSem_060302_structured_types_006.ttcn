@@ -7,26 +7,24 @@
 
 module NegSem_060302_structured_types_006 {
 
+    type record of integer IntegerList(0..10);
+    type record of integer ModifiedList;
 
-	type record of integer IntegerList(0..10);
-	type record of integer ModifiedList;
+    type component GeneralComp {
+    }
 
+    testcase TC_NegSem_060302_structured_types_006() runs on GeneralComp {
 
-type component GeneralComp {
-}
+        var ModifiedList v_list1 := {2, 14, 8};
+        var IntegerList v_list2;
 
-testcase TC_NegSem_060302_structured_types_006() runs on GeneralComp {
+        v_list2 := v_list1;
+        setverdict(pass);
 
-	var ModifiedList v_list1:={2,14,8};
-	var IntegerList v_list2;
+    }
 
-    v_list2:=v_list1;
-	setverdict(pass);
-
-}
-
-control{
-    execute(TC_NegSem_060302_structured_types_006());
-}
+    control{
+        execute(TC_NegSem_060302_structured_types_006());
+    }
 
 }

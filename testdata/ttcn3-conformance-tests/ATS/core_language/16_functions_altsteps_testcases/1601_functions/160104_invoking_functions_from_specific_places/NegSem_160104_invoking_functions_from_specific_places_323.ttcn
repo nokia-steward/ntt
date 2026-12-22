@@ -22,9 +22,9 @@ module NegSem_160104_invoking_functions_from_specific_places_323 {
     type component GeneralComp {
         port P p;
         var @fuzzy integer v_int := f_eval();
-	}
+    }
 
-	external function @deterministic f_test(@fuzzy integer p_par) return boolean;
+    external function @deterministic f_test(@fuzzy integer p_par) return boolean;
 
     function f_eval() return integer {
         return 10;
@@ -38,11 +38,11 @@ module NegSem_160104_invoking_functions_from_specific_places_323 {
     testcase TC_NegSem_160104_invoking_functions_from_specific_places_323() runs on GeneralComp system GeneralComp {
         connect(mtc:p, mtc:p);
         p.send(1);
-		a_rcv();
-		setverdict(pass);
-	}
+        a_rcv();
+        setverdict(pass);
+    }
 
-	control {
-		execute(TC_NegSem_160104_invoking_functions_from_specific_places_323());
-	}
+    control {
+        execute(TC_NegSem_160104_invoking_functions_from_specific_places_323());
+    }
 }

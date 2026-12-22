@@ -12,19 +12,19 @@
 
 module Sem_05040101_parameters_of_kind_value_017 {
 
-	type component GeneralComp {
-	}
+    type component GeneralComp {
+    }
 
     function f(GeneralComp p_comp := null) {
         log(p_comp);
     }
 
-	testcase TC_Sem_05040101_parameters_of_kind_value_017() runs on GeneralComp {
+    testcase TC_Sem_05040101_parameters_of_kind_value_017() runs on GeneralComp {
         f();
         setverdict(pass);
-	}
+    }
 
-	control{
-		execute(TC_Sem_05040101_parameters_of_kind_value_017());
-	}
+    control{
+        execute(TC_Sem_05040101_parameters_of_kind_value_017());
+    }
 }

@@ -9,31 +9,31 @@
  **/
 
 module Syn_24_toplevel_003 {
-	type record MessageType {
-  		integer  		field
-	}
+    type record MessageType {
+        integer field
+    }
 
     type port MessagePort message {
-		inout MessageType;
-	}
+        inout MessageType;
+    }
 
-	type component GeneralComp {
-		port MessagePort PCO1;
-		port MessagePort PCO2;
-		port MessagePort PCO3;
-	}
+    type component GeneralComp {
+        port MessagePort PCO1;
+        port MessagePort PCO2;
+        port MessagePort PCO3;
+    }
 
-	altstep a_test_get_set_verdict() runs on GeneralComp {
-		var verdicttype v_verdict := getverdict;
+    altstep a_test_get_set_verdict() runs on GeneralComp {
+        var verdicttype v_verdict := getverdict;
 
-		[] PCO1.receive {
-			setverdict(pass);
-		}
-		[] PCO2.receive {
-			setverdict(inconc);
-		}
-		[] PCO3.receive {
-			setverdict(fail);
-		}
-	}
+        [] PCO1.receive {
+            setverdict(pass);
+        }
+        [] PCO2.receive {
+            setverdict(inconc);
+        }
+        [] PCO3.receive {
+            setverdict(fail);
+        }
+    }
 }

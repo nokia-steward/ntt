@@ -23,8 +23,8 @@ module NegSem_0602_TopLevel_003 {
             field3 := 3.14
         };
 
-        var integer Integer1 :=3;
-        v_mySet[0] := Integer1;//not possible to use index notation on a set type
+        var integer Integer1 := 3;
+        v_mySet[0] := Integer1; //not possible to use index notation on a set type
 
     }
 

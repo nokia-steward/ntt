@@ -21,10 +21,9 @@ module Sem_05040101_parameters_of_kind_value_031 {
         p_tmr.start(1.0);
     }
 
-
     testcase TC_Sem_05040101_parameters_of_kind_value_031() runs on C{
 
-    	var timer t_tmr;
+        var timer t_tmr;
 
         f_test(t_tmr);
 
@@ -32,7 +31,6 @@ module Sem_05040101_parameters_of_kind_value_031 {
         setverdict(pass);
 
     }
-
 
     control {
 

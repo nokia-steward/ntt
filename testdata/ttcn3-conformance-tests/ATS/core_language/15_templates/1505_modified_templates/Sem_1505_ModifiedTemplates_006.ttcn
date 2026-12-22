@@ -11,37 +11,36 @@ parent.*/
 
 module Sem_1505_ModifiedTemplates_006 {
 
-type component GeneralComp { }
+    type component GeneralComp { }
 
+    type enumerated MyEnum {
+        A, B, C
+    }
 
-type enumerated MyEnum  {
-	A,B,C
-}
+    type record MyMessageType {
+        integer field1,
+        MyEnum field2
+    }
 
-type record MyMessageType {
-  integer field1,
-  MyEnum  field2
-}
+    template MyMessageType m_templateOne := {
+        field1 := 10,
+        field2 := A //enum type
+    }
 
-template MyMessageType m_templateOne := {
-	field1 :=10,
-	field2 := A	//enum type
-}
+    template MyMessageType m_templateTwo(MyEnum p_intValue := B) modifies m_templateOne := {
+        field2 := p_intValue
+    }
 
-template MyMessageType m_templateTwo(MyEnum p_intValue := B) modifies m_templateOne := {
-	field2 := p_intValue
-}
+    testcase TC_Sem_1505_ModifiedTemplates_006() runs on GeneralComp {
+        if (match(valueof(m_templateTwo.field2) , B) and match(valueof(m_templateTwo.field1) , 10)) {
+            setverdict(pass);
+        } else {
+            setverdict(fail);
+        }
+    }
 
-testcase TC_Sem_1505_ModifiedTemplates_006() runs on GeneralComp {
-	if (match(valueof(m_templateTwo.field2) , B) and match(valueof(m_templateTwo.field1) , 10)) {
-		setverdict(pass);
-	} else {
-		setverdict(fail);
-	}
-}
-
-control{
-    execute(TC_Sem_1505_ModifiedTemplates_006());
-}
+    control{
+        execute(TC_Sem_1505_ModifiedTemplates_006());
+    }
 
 }

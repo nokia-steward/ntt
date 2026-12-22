@@ -11,12 +11,12 @@ module Sem_06010101_AccessStringElements_003 {
     testcase TC_Sem_06010101_AccessStringElements_003() runs on GeneralComp {
         var hexstring v_b := '10001'H;
         v_b[2] := '1'H;
-    	if (v_b == '10101'H){
-    		setverdict(pass);
-    	}
-    	else {
-    		setverdict(fail);
-    	}
+        if (v_b == '10101'H){
+            setverdict(pass);
+        }
+        else {
+            setverdict(fail);
+        }
     }
 
     control{

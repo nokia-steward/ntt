@@ -7,8 +7,8 @@
 
 module Syn_26_ModuleControl_007 {
 
-control{
-	stop;
-}
+    control{
+        stop;
+    }
 
 }

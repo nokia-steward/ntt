@@ -10,28 +10,27 @@
 // definition to which the with statement is associated.
 
 module Sem_2702_the_with_statement_002 {
-	group G {
-		type component GeneralComp {
-		}
+    group G {
+        type component GeneralComp {
+        }
 
-		type record R {
-		}
-	} with { encode(R) "RuleA" }
+        type record R {
+        }
+    } with { encode(R) "RuleA" }
 
-	type record of universal charstring RoUC;
+    type record of universal charstring RoUC;
 
-	testcase TC_Sem_2702_the_with_statement_002 () runs on GeneralComp {
-		var RoUC v_enc := R.encode;
-		if(v_enc[0] == "RuleA") {
-			setverdict(pass);
-		} else {
-			setverdict(fail);
-		}
-	}
+    testcase TC_Sem_2702_the_with_statement_002 () runs on GeneralComp {
+        var RoUC v_enc := R.encode;
+        if(v_enc[0] == "RuleA") {
+            setverdict(pass);
+        } else {
+            setverdict(fail);
+        }
+    }
 
-
-	control{
-		execute(TC_Sem_2702_the_with_statement_002());
-	}
+    control{
+        execute(TC_Sem_2702_the_with_statement_002());
+    }
 
 }

@@ -9,42 +9,41 @@
 module Sem_2002_TheAltStatement_013{
 
     type port loopbackPort message {
-	  inout integer
-	}
-
-	type port IntegerOutputPortType message {
-	  inout integer
-	}
-
-type component GeneralComp
-	{
-
-		port IntegerOutputPortType MycomportA
-	}
-
-type component MyTestSystemInterface
-	{
- 		port loopbackPort messagePort
-	}
-
-// MyTestSystemInterface is the test system interface
-testcase TC_Sem_2002_TheAltStatement_013() runs on GeneralComp system MyTestSystemInterface {
- timer tc_timer := 0.1;
- map(mtc:MycomportA, system:messagePort);
-
-
- MycomportA.send(2);
- tc_timer.start;
- unmap(mtc:MycomportA);
-
-    alt {
-     [] tc_timer.timeout {
-        MycomportA.clear;
-        setverdict(pass);
-     }
+        inout integer
     }
-}
-control{
-    execute(TC_Sem_2002_TheAltStatement_013());
-}
+
+    type port IntegerOutputPortType message {
+        inout integer
+    }
+
+    type component GeneralComp
+    {
+
+        port IntegerOutputPortType MycomportA
+    }
+
+    type component MyTestSystemInterface
+    {
+        port loopbackPort messagePort
+    }
+
+    // MyTestSystemInterface is the test system interface
+    testcase TC_Sem_2002_TheAltStatement_013() runs on GeneralComp system MyTestSystemInterface {
+        timer tc_timer := 0.1;
+        map(mtc:MycomportA, system:messagePort);
+
+        MycomportA.send(2);
+        tc_timer.start;
+        unmap(mtc:MycomportA);
+
+        alt {
+            [] tc_timer.timeout {
+                MycomportA.clear;
+                setverdict(pass);
+            }
+        }
+    }
+    control{
+        execute(TC_Sem_2002_TheAltStatement_013());
+    }
 }

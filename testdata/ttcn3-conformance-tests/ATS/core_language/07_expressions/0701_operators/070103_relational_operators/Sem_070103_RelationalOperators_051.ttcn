@@ -12,35 +12,34 @@ identifiers, see also clause 6.3.2.1). Two enumerated values are equal if and on
 associated integer values (associated either explicitly or implicitly, see clause 6.2.4) are the same.
  * */
 
-
 module Sem_070103_RelationalOperators_051 {
 
-type component GeneralComp {
-}
+    type component GeneralComp {
+    }
 
-type enumerated MyEnumType1 {
-	e_monday(2), e_tuesday, e_wednesday, e_thursday, e_friday
-};
+    type enumerated MyEnumType1 {
+        e_monday(2), e_tuesday, e_wednesday, e_thursday, e_friday
+    };
 
-type enumerated MyEnumType2 {
-	e_tuesday, e_wednesday
-};
+    type enumerated MyEnumType2 {
+        e_tuesday, e_wednesday
+    };
 
-// note: MyEnumType1 and MyEnumType2 have different size, but it has the same identifiers and associated integers
+    // note: MyEnumType1 and MyEnumType2 have different size, but it has the same identifiers and associated integers
 
-testcase TC_Sem_070103_RelationalOperators_051() runs on GeneralComp {
-	var MyEnumType1 v_first := e_tuesday;
-	var MyEnumType2 v_second := e_tuesday;
+    testcase TC_Sem_070103_RelationalOperators_051() runs on GeneralComp {
+        var MyEnumType1 v_first := e_tuesday;
+        var MyEnumType2 v_second := e_tuesday;
 
-	if ( v_first == v_second ) {
-		setverdict(pass);
-	} else {
-		setverdict(fail);
-	}
-}
+        if ( v_first == v_second ) {
+            setverdict(pass);
+        } else {
+            setverdict(fail);
+        }
+    }
 
-control{
-    execute(TC_Sem_070103_RelationalOperators_051());
-}
+    control{
+        execute(TC_Sem_070103_RelationalOperators_051());
+    }
 
 }

@@ -10,8 +10,6 @@ module Neg_060111_total_digits_001 {
 
     template E1 m_msg := 0;
 
-
-
     /**
      * @desc The timeout given in seconds after which the test case will be stopped.
      */

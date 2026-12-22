@@ -6,38 +6,35 @@
  ***************************************************/
 module NegSem_1601_toplevel_003 {
 
-
-type component GeneralComp {
-	var integer v_comp:=1;
-}
-
-function f_test ( integer p_integer := 0 ) return integer {
-
- return f_two(p_integer);  	//against restriction 16.1 / a)
-}
-
-function f_two ( integer p_integer := 0 ) runs on GeneralComp return integer {
-
- return p_integer+v_comp;
-}
-
-
-testcase TC_NegSem_1601_toplevel_003 () runs on GeneralComp {
-
- 	if(f_test(1)==2) {
-        setverdict(pass);
-    }
-    else {
-        setverdict(fail);
+    type component GeneralComp {
+        var integer v_comp := 1;
     }
 
-}
+    function f_test ( integer p_integer := 0 ) return integer {
 
+        return f_two(p_integer); //against restriction 16.1 / a)
+    }
 
-control{
+    function f_two ( integer p_integer := 0 ) runs on GeneralComp return integer {
 
-    execute(TC_NegSem_1601_toplevel_003());
+        return p_integer+v_comp;
+    }
 
-}
+    testcase TC_NegSem_1601_toplevel_003 () runs on GeneralComp {
+
+        if(f_test(1)==2) {
+            setverdict(pass);
+        }
+        else {
+            setverdict(fail);
+        }
+
+    }
+
+    control{
+
+        execute(TC_NegSem_1601_toplevel_003());
+
+    }
 
 }

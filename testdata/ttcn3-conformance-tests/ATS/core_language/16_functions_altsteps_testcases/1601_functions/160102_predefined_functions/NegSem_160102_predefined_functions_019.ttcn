@@ -6,23 +6,21 @@
  ***************************************************/
 module NegSem_160102_predefined_functions_019 {
 
-type component GeneralComp {
-}
+    type component GeneralComp {
+    }
 
+    testcase TC_NegSem_160102_predefined_functions_019 () runs on GeneralComp {
+        var charstring v_example := "example text string";
+        var charstring v_i;
 
-testcase TC_NegSem_160102_predefined_functions_019 () runs on GeneralComp {
-	var charstring v_example:="example text string";
-	var charstring v_i;
+        v_i := regexp(v_example, charstring:"?+(text)?+"); //missing group index
 
- 	v_i:=regexp(v_example,charstring:"?+(text)?+");		//missing group index
+    }
 
-}
+    control{
 
+        execute(TC_NegSem_160102_predefined_functions_019());
 
-control{
-
-    execute(TC_NegSem_160102_predefined_functions_019());
-
-}
+    }
 
 }

@@ -10,17 +10,15 @@
 
 module Pos_07060503_choice_with_nested_choice_001 {
 
-   import from schema_Pos_07060503_choice_with_nested_choice_001 language "XSD" all;
+    import from schema_Pos_07060503_choice_with_nested_choice_001 language "XSD" all;
 
-   template MyType m_msg := {
-      choice := {
-         choice_1 := {
-	        foo := 1
-         }
-      }
-   };
-
-
+    template MyType m_msg := {
+        choice := {
+            choice_1 := {
+                foo := 1
+            }
+        }
+    };
 
     /**
      * @desc The timeout given in seconds after which the test case will be stopped.
@@ -61,7 +59,7 @@ module Pos_07060503_choice_with_nested_choice_001 {
 
         alt {
             // compare the encoded message with the reference XML file
-            []    p.check(receive(Raw:?) -> value v_rcv) {
+            [] p.check(receive(Raw:?) -> value v_rcv) {
                 log("XML message ", v_rcv);
                 if (matchFile(v_rcv, "Pos_07060503_choice_with_nested_choice_001.xml", { "Pos_07060503_choice_with_nested_choice_001.xsd" }, v_matchError)) {
                     alt {
@@ -86,6 +84,5 @@ module Pos_07060503_choice_with_nested_choice_001 {
     control {
         execute(TC_Pos_07060503_choice_with_nested_choice_001(), PX_TC_EXECUTION_TIMEOUT);
     }
-
 
 }

@@ -10,8 +10,6 @@
 
  * this test focuses on the predefined functions decvalue_unichar (utf-16 big endian)*/
 
-
-
 module Sem_160102_predefined_functions_077 {
 
     type component GeneralComp {
@@ -20,22 +18,20 @@ module Sem_160102_predefined_functions_077 {
 
     testcase TC_Sem_160102_predefined_functions_077 () runs on GeneralComp {
 
+        //encoded text:
+        var universal charstring v_enc := encvalue_unichar(123, "UTF-16BE");
 
-    //encoded text:
-   var universal charstring v_enc := encvalue_unichar(123,"UTF-16BE");
+        //decode:
+        var integer v_test_dec;
+        var integer v_res := decvalue_unichar(v_enc, v_test_dec, "UTF-16BE"); //decode (UTF-16 big endian)
 
+        if (v_res == 0) {
+            setverdict(pass, "Decoded ", v_enc , " with result ", v_res);
+        } else {
+            setverdict(fail, "Unexpected decoding result: Decoded ", v_enc , " with result ", v_res);
+        }
 
-    //decode:
-    var integer v_test_dec;
-    var integer v_res:= decvalue_unichar(v_enc,v_test_dec,"UTF-16BE"); //decode (UTF-16 big endian)
-
-    if (v_res == 0) {
-          setverdict(pass, "Decoded ", v_enc , " with result ", v_res);
-    } else {
-          setverdict(fail, "Unexpected decoding result: Decoded ", v_enc , " with result ", v_res);
     }
-
-   }
 
     control{
 

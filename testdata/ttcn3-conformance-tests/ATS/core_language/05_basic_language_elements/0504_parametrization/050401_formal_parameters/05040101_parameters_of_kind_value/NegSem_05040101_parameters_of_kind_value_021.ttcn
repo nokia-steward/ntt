@@ -21,7 +21,7 @@ module NegSem_05040101_parameters_of_kind_value_021 {
     template boolean m_msg(P p_par) := p_par.checkstate("Started");
 
     testcase TC_NegSem_05040101_parameters_of_kind_value_021() runs on C system C {
-		log(m_msg(p));
+        log(m_msg(p));
         setverdict(pass);
     }
 

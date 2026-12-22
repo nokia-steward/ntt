@@ -15,7 +15,6 @@ module Neg_0600401_json_numbers_001 {
 
     template JSON.Number m_msg := 15.7 with { encode "JSON" }; // JSON:number
 
-
     /**
      * @desc The timeout given in seconds after which the test case will be stopped.
      */
@@ -40,17 +39,17 @@ module Neg_0600401_json_numbers_001 {
         // encode the message
         p.send(m_msg);
         alt {
-                []  p.check(receive(m_msg) -> value v_rcv) {
-                        log("JSON message: ", v_rcv);
-                       // error: JSON:number can not be decoded as JSON:Integer
-                }
-                [] p.receive {
-                    setverdict(fail, "Raw decoding failure");
-                }
+            [] p.check(receive(m_msg) -> value v_rcv) {
+                log("JSON message: ", v_rcv);
+                // error: JSON:number can not be decoded as JSON:Integer
             }
-
-            unmap(self:p, system:p);
+            [] p.receive {
+                setverdict(fail, "Raw decoding failure");
+            }
         }
+
+        unmap(self:p, system:p);
+    }
 
     control {
         execute(TC_Neg_0600401_json_numbers_001(), PX_TC_EXECUTION_TIMEOUT);

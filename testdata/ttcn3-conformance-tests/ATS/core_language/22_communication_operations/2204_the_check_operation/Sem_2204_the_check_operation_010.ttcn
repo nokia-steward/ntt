@@ -6,28 +6,28 @@
  *****************************************************************/
 module Sem_2204_the_check_operation_010 {
 
-	type port P message {
-		inout integer;
-		address integer;
-	}
+    type port P message {
+        inout integer;
+        address integer;
+    }
 
     type component GeneralComp {
-		port P p;
-	}
+        port P p;
+    }
 
-	testcase TC_Sem_2204_the_check_operation_010() runs on GeneralComp {
-		var integer v_val;
-		p.send(integer:1) to 80;
+    testcase TC_Sem_2204_the_check_operation_010() runs on GeneralComp {
+        var integer v_val;
+        p.send(integer:1) to 80;
         alt
-		{
-        	[] p.check(receive(integer:?) from P.address:(20..40) -> value v_val) {
-				setverdict(fail, "Incorrect match");
-			}
-			[] p.receive {
-				if (not isbound(v_val)) { setverdict(pass, "As expected, the check operation didn't match"); }
-				else { setverdict(fail, "The value should still be undefined at this point"); }
-			}
-		}
+        {
+            [] p.check(receive(integer:?) from P.address:(20..40) -> value v_val) {
+                setverdict(fail, "Incorrect match");
+            }
+            [] p.receive {
+                if (not isbound(v_val)) { setverdict(pass, "As expected, the check operation didn't match"); }
+                else { setverdict(fail, "The value should still be undefined at this point"); }
+            }
+        }
     }
 
     control {

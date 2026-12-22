@@ -10,20 +10,20 @@
 
 module Sem_1511_ConcatenatingTemplatesOfStringAndListTypes_014 {
 
-type component GeneralComp { }
+    type component GeneralComp { }
 
-testcase TC_Sem_1511_ConcatenatingTemplatesOfStringAndListTypes_014() runs on GeneralComp {
-    var template universal charstring v_myString1 := (char ( 0, 0, 1, 113) & "AB" & char ( 0, 0, 1, 112));     // "űABŰ"
+    testcase TC_Sem_1511_ConcatenatingTemplatesOfStringAndListTypes_014() runs on GeneralComp {
+        var template universal charstring v_myString1 := (char ( 0, 0, 1, 113) & "AB" & char ( 0, 0, 1, 112)); // "űABŰ"
 
-    if (match("űABŰ", v_myString1)) {
-        setverdict(pass);
-    } else {
-        setverdict(fail,v_myString1);
+        if (match("űABŰ", v_myString1)) {
+            setverdict(pass);
+        } else {
+            setverdict(fail, v_myString1);
+        }
     }
-}
 
-control{
-    execute(TC_Sem_1511_ConcatenatingTemplatesOfStringAndListTypes_014());
-}
+    control{
+        execute(TC_Sem_1511_ConcatenatingTemplatesOfStringAndListTypes_014());
+    }
 
 }

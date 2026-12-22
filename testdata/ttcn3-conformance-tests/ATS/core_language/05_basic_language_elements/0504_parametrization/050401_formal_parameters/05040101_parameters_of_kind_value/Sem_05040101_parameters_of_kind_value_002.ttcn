@@ -9,10 +9,8 @@ module Sem_05040101_parameters_of_kind_value_002 {
     // the following module parameters must not be set externally, as their default values are being checked
     modulepar boolean BOOLEAN_MODULE_PARAMETER := true;
 
-
     type component GeneralComp {
     }
-
 
     testcase TC_Sem_05040101_parameters_of_kind_value_002() runs on GeneralComp {
         if ( BOOLEAN_MODULE_PARAMETER == true){
@@ -23,7 +21,6 @@ module Sem_05040101_parameters_of_kind_value_002 {
         }
 
     }
-
 
     control{
         execute(TC_Sem_05040101_parameters_of_kind_value_002());

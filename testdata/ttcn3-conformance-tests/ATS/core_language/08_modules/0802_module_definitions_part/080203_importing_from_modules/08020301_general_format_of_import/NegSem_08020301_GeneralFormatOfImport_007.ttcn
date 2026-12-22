@@ -14,27 +14,27 @@
 // User defined type, port type
 
 module NegSem_08020301_GeneralFormatOfImport_007 {
-import from NegSem_08020301_GeneralFormatOfImport_007_import { type P };
+    import from NegSem_08020301_GeneralFormatOfImport_007_import { type P };
 
-type component GeneralComp {
-	port P p1;
-}
+    type component GeneralComp {
+        port P p1;
+    }
 
-testcase TC_NegSem_08020301_GeneralFormatOfImport_007() runs on GeneralComp {
-	// Since the type of the sent message is not compatible with the allowed types of the imported
-	// port type, a type compatibility error shall be generated. This proves that the type information
-	// has been properly imported.
-	p1.send(charstring:"abc");
-	setverdict(pass);
-}
+    testcase TC_NegSem_08020301_GeneralFormatOfImport_007() runs on GeneralComp {
+        // Since the type of the sent message is not compatible with the allowed types of the imported
+        // port type, a type compatibility error shall be generated. This proves that the type information
+        // has been properly imported.
+        p1.send(charstring:"abc");
+        setverdict(pass);
+    }
 
-control{
-    execute(TC_NegSem_08020301_GeneralFormatOfImport_007());
-}
+    control{
+        execute(TC_NegSem_08020301_GeneralFormatOfImport_007());
+    }
 }
 
 module NegSem_08020301_GeneralFormatOfImport_007_import {
-	type port P message {
-		inout integer;
-	}
+    type port P message {
+        inout integer;
+    }
 }

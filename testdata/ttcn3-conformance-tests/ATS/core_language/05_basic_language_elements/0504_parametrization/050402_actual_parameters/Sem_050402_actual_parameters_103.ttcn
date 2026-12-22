@@ -24,9 +24,9 @@ module Sem_050402_actual_parameters_103 {
     testcase TC_Sem_050402_actual_parameters_103(in template integer p_val) runs on GeneralComp {
         if (match(5, p_val)) { setverdict(pass); }
         else { setverdict(fail); }
-	}
+    }
 
-	control {
-		execute(TC_Sem_050402_actual_parameters_103(f_ret())); // tested parameter passing
-	}
+    control {
+        execute(TC_Sem_050402_actual_parameters_103(f_ret())); // tested parameter passing
+    }
 }

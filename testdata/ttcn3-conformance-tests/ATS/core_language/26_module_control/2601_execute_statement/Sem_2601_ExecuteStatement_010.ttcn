@@ -18,22 +18,22 @@ module Sem_2601_ExecuteStatement_010 {
         setverdict(pass);
     }
 
-	altstep a() {
-		[] any timer.timeout {
-			execute(TC_Sem_2601_ExecuteStatement_010());
-		}
-	}
+    altstep a() {
+        [] any timer.timeout {
+            execute(TC_Sem_2601_ExecuteStatement_010());
+        }
+    }
 
     control {
         var verdicttype v_result;
-		timer t_tmr1 := 0.5, t_tmr2 := 2.0;
-		t_tmr1.start;
-		t_tmr2.start;
-		activate(a());
-		alt { // t_tmr1 shall time out first triggering the default and thus executing the test case
-			[] t_tmr2.timeout {
-			}
-		}
+        timer t_tmr1 := 0.5, t_tmr2 := 2.0;
+        t_tmr1.start;
+        t_tmr2.start;
+        activate(a());
+        alt { // t_tmr1 shall time out first triggering the default and thus executing the test case
+            [] t_tmr2.timeout {
+            }
+        }
     }
 
 }

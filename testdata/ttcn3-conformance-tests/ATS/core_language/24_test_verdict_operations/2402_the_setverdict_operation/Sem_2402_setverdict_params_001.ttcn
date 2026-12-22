@@ -12,7 +12,7 @@ module Sem_2402_setverdict_params_001 {
     type component TComp {}
 
     testcase TC_Sem_2402_setverdict_params_001() runs on TComp {
-        var  anytype v_var := { verdicttype := pass };
+        var anytype v_var := { verdicttype := pass };
         setverdict(v_var.verdicttype);
     }
 

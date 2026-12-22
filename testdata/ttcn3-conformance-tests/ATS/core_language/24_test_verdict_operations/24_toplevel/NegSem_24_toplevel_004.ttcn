@@ -9,18 +9,17 @@
  **/
 
 module NegSem_24_toplevel_004 {
-	type component GeneralComp {}
+    type component GeneralComp {}
 
-	testcase TC_NegSem_24_toplevel_004() runs on GeneralComp {
-		setverdict(fail);
-	}
+    testcase TC_NegSem_24_toplevel_004() runs on GeneralComp {
+        setverdict(fail);
+    }
 
-
-	control {
-		if (true) {
-			// It is allowed by BNF: ControlStatement -> BasicStatements -> ConditionalConstruct -> StatementBlock => SetLocalVerdict
-			setverdict(pass);
-		}
-		execute(TC_NegSem_24_toplevel_004())
-	}
+    control {
+        if (true) {
+            // It is allowed by BNF: ControlStatement -> BasicStatements -> ConditionalConstruct -> StatementBlock => SetLocalVerdict
+            setverdict(pass);
+        }
+        execute(TC_NegSem_24_toplevel_004())
+    }
 }

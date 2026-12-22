@@ -8,10 +8,8 @@ module Neg_070104_minoccurs_and_maxoccurs_001 {
 
     import from schema_Neg_070104_minoccurs_and_maxoccurs_001 language "XSD" all;
 
-	// foo_list should not be optional
+    // foo_list should not be optional
     template ElemE15b m_msg := {foo_list := omit, bar := 3.0}
-
-
 
     /**
      * @desc The timeout given in seconds after which the test case will be stopped.

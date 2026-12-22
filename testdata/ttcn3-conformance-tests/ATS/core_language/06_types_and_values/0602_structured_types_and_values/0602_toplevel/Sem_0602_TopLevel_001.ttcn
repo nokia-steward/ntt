@@ -23,7 +23,7 @@ module Sem_0602_TopLevel_001 {
             field3 := 3.14
         };
 
-        if (v_myRecord=={5,"hi",3.14}) {
+        if (v_myRecord=={5, "hi", 3.14}) {
             setverdict(pass);
         }
         else {

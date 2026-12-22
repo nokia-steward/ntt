@@ -8,8 +8,7 @@ module Neg_060101_length_001 {
 
     import from schema_Neg_060101_length_001 language "XSD" all;
 
-    template E1 m_msg := {"A","B","C","D"}; //length is 3
-
+    template E1 m_msg := {"A", "B", "C", "D"}; //length is 3
 
     /**
      * @desc The timeout given in seconds after which the test case will be stopped.

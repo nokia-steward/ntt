@@ -13,16 +13,16 @@
 module NegSem_050402_actual_parameters_071 {
 
     type component GeneralComp {
-	}
+    }
 
     const integer c_val := 3;
 
     testcase TC_NegSem_050402_actual_parameters_071(out template integer p_val) runs on GeneralComp {
         p_val := ?;
         setverdict(pass);
-	}
+    }
 
-	control {
-		execute(TC_NegSem_050402_actual_parameters_071(c_val)); // tested parameter passing
-	}
+    control {
+        execute(TC_NegSem_050402_actual_parameters_071(c_val)); // tested parameter passing
+    }
 }

@@ -13,7 +13,7 @@ module Pos_070202_binary_strings_006 {
     import from JSON all;
 
     type hexstring MyHexstring;
-    const MyHexstring m_msg := 'FFFF'H with { encode "JSON" };    // encoding hexstring as JSON.String
+    const MyHexstring m_msg := 'FFFF'H with { encode "JSON" }; // encoding hexstring as JSON.String
     /* {"Pos_070202_binary_strings_006.MyHexstring" : "FFFF"} */
 
     /**
@@ -55,7 +55,7 @@ module Pos_070202_binary_strings_006 {
 
         alt {
             // compare the encoded message with the reference JSON file
-            []  p.check(receive(Raw:?) -> value v_rcv) {
+            [] p.check(receive(Raw:?) -> value v_rcv) {
                 log("JSON message: ", v_rcv);
                 if (matchFile(v_rcv, "Pos_070202_binary_strings_006.json", v_matchError)) {
                     alt {

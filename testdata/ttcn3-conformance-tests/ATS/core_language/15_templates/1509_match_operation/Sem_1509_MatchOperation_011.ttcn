@@ -7,33 +7,33 @@
 
 module Sem_1509_MatchOperation_011 {
 
-type component GeneralComp { }
+    type component GeneralComp { }
 
-type set MySet {
-	charstring field1,
-	boolean field2 optional
-}
+    type set MySet {
+        charstring field1,
+        boolean field2 optional
+    }
 
-template MySet mw_receiveTemplate := {
-	field1 := pattern "ab*de",
-	field2 := omit
-}
+    template MySet mw_receiveTemplate := {
+        field1 := pattern "ab*de",
+        field2 := omit
+    }
 
-testcase TC_Sem_1509_MatchOperation_011() runs on GeneralComp {
-	var MySet v_value := {
-		field1 := "abcde",
-		field2 := true
-	}
+    testcase TC_Sem_1509_MatchOperation_011() runs on GeneralComp {
+        var MySet v_value := {
+            field1 := "abcde",
+            field2 := true
+        }
 
-	if (match(v_value, mw_receiveTemplate)) {
-		setverdict(fail);
-	} else {
-		setverdict(pass);
-	}
-}
+        if (match(v_value, mw_receiveTemplate)) {
+            setverdict(fail);
+        } else {
+            setverdict(pass);
+        }
+    }
 
-control{
-    execute(TC_Sem_1509_MatchOperation_011());
-}
+    control{
+        execute(TC_Sem_1509_MatchOperation_011());
+    }
 
 }

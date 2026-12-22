@@ -13,15 +13,15 @@
 module Syn_06020503_nested_type_definition_for_field_types_001 {
 
     type union MyUnionType
-	{
-		record {
+    {
+        record {
             integer field1,
             integer field2 optional
         } option1,
-		record of integer option2,
+        record of integer option2,
         union {
             integer suboption1,
             charstring suboption2
         } option3
-	}
+    }
 }

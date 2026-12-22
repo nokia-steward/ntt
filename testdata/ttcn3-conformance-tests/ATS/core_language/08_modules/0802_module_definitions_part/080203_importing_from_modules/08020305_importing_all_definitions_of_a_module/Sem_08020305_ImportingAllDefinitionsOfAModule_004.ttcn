@@ -17,16 +17,16 @@ module Sem_08020305_ImportingAllDefinitionsOfAModule_004 {
 
     testcase TC_Sem_08020305_ImportingAllDefinitionsOfAModule_004() runs on GeneralComp {
         setverdict(pass);
-	}
+    }
 
     control {
-	    Sem_08020305_ImportingAllDefinitionsOfAModule_004_import.control();
+        Sem_08020305_ImportingAllDefinitionsOfAModule_004_import.control();
         execute(TC_Sem_08020305_ImportingAllDefinitionsOfAModule_004());
     }
 }
 
 module Sem_08020305_ImportingAllDefinitionsOfAModule_004_import {
-	control {
-	    log("In imported control function");
-	}
+    control {
+        log("In imported control function");
+    }
 }

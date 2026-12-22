@@ -24,17 +24,17 @@ module NegSem_160104_invoking_functions_from_specific_places_288 {
 
     type component GeneralComp {
         port P p;
-	}
+    }
 
-	/**
-	 * @return always true
-	 */
+    /**
+     * @return always true
+     */
     external function xf_NegSem_160104_invoking_functions_from_specific_places_001() return boolean;
 
-	function f_test() runs on GeneralComp return boolean {
-		if (xf_NegSem_160104_invoking_functions_from_specific_places_001()) { return true; }
-		else { return true; }
-	}
+    function f_test() runs on GeneralComp return boolean {
+        if (xf_NegSem_160104_invoking_functions_from_specific_places_001()) { return true; }
+        else { return true; }
+    }
 
     altstep a_rcv() runs on GeneralComp {
         var boolean v_guard := f_test();
@@ -44,11 +44,11 @@ module NegSem_160104_invoking_functions_from_specific_places_288 {
     testcase TC_NegSem_160104_invoking_functions_from_specific_places_288() runs on GeneralComp system GeneralComp {
         connect(mtc:p, mtc:p);
         p.send(1);
-		a_rcv();
-		setverdict(pass);
-	}
+        a_rcv();
+        setverdict(pass);
+    }
 
-	control {
-		execute(TC_NegSem_160104_invoking_functions_from_specific_places_288());
-	}
+    control {
+        execute(TC_NegSem_160104_invoking_functions_from_specific_places_288());
+    }
 }

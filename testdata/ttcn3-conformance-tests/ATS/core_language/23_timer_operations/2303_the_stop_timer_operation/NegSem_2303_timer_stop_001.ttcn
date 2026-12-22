@@ -9,12 +9,12 @@
 
 module NegSem_2303_timer_stop_001 {
     type component TComp{
-	    timer t_tmr;
+        timer t_tmr;
     }
     testcase TC_NegSem_2303_timer_stop_001() runs on TComp{
         var float v_duration := 1.0;
         t_tmr.start(v_duration);
-		v_duration.stop;
+        v_duration.stop;
         setverdict(pass);
     }
     control {

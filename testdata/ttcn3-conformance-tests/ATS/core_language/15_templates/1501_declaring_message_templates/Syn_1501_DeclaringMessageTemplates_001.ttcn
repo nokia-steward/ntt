@@ -7,16 +7,16 @@
 
 module Syn_1501_DeclaringMessageTemplates_001 {
 
-type record MyMessageType {
-	integer field1 optional,
-	charstring field2,
-	boolean field3
-}
+    type record MyMessageType {
+        integer field1 optional,
+        charstring field2,
+        boolean field3
+    }
 
-template MyMessageType m_myTemplate := {
-	field1 := omit,
-	field2 := "My string",
-	field3 := true
-}
+    template MyMessageType m_myTemplate := {
+        field1 := omit,
+        field2 := "My string",
+        field3 := true
+    }
 
 }

@@ -15,11 +15,11 @@ module Pos_B311_no_type_012 {
     import from JSON all;
 
     type enumerated MyEnumType {
-		firstItem(0),
-		secondItem(1),
-		thirdItem(3),
-		etc(2, 4..255)
-	};
+        firstItem(0),
+        secondItem(1),
+        thirdItem(3),
+        etc(2, 4..255)
+    };
 
     template MyEnumType m_msg := firstItem with { encode "JSON"; variant "noType"};
 
@@ -27,7 +27,6 @@ module Pos_B311_no_type_012 {
      * @desc The timeout given in seconds after which the test case will be stopped.
      */
     modulepar float PX_TC_EXECUTION_TIMEOUT := 5.0;
-
 
     type universal charstring Raw with {encode "Text"};
 
@@ -62,7 +61,7 @@ module Pos_B311_no_type_012 {
 
         alt {
             // compare the encoded message with the reference JSON file
-            []  p.check(receive(Raw:?) -> value v_rcv) {
+            [] p.check(receive(Raw:?) -> value v_rcv) {
                 log("JSON message: ", v_rcv);
                 if (matchFile(v_rcv, "Pos_B311_no_type_012.json", v_matchError)) {
                     alt {

@@ -19,13 +19,13 @@ module NegSem_210303_Stop_test_component_002 {
         port P p;
     }
 
-	function f() runs on GeneralComp {
+    function f() runs on GeneralComp {
         all component.stop;
-	}
+    }
 
     testcase TC_NegSem_210303_Stop_test_component_002() runs on GeneralComp system GeneralComp {
         var GeneralComp ptc := GeneralComp.create;
-		ptc.start(f());
+        ptc.start(f());
         ptc.done;
         setverdict(pass);
     }

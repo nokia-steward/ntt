@@ -12,17 +12,17 @@
 
 module Sem_05040102_parameters_of_kind_template_034 {
 
-	type component GeneralComp {
-	}
+    type component GeneralComp {
+    }
 
-	testcase TC_Sem_05040102_parameters_of_kind_template_034(
+    testcase TC_Sem_05040102_parameters_of_kind_template_034(
         omit integer p_int1, in omit integer p_int2,
         out omit integer p_int3, inout omit integer p_int4) runs on GeneralComp {
         setverdict(pass);
-	}
+    }
 
-	control {
+    control {
         var omit integer v_int1, v_int2 := 20;
-		execute(TC_Sem_05040102_parameters_of_kind_template_034(omit, 2, v_int1, v_int2));
-	}
+        execute(TC_Sem_05040102_parameters_of_kind_template_034(omit, 2, v_int1, v_int2));
+    }
 }

@@ -19,14 +19,14 @@ module NegSem_050402_actual_parameters_203 {
 
     type component GeneralComp {
         port P p;
-	}
+    }
 
-	function f_test() runs on GeneralComp return template integer {
-		p.trigger(integer:?);
+    function f_test() runs on GeneralComp return template integer {
+        p.trigger(integer:?);
         return ?;
-	}
+    }
 
-    function f_param(template @fuzzy @deterministic integer p_param) runs on GeneralComp  {
+    function f_param(template @fuzzy @deterministic integer p_param) runs on GeneralComp {
         log(p_param); // causes validation
     }
 
@@ -34,10 +34,10 @@ module NegSem_050402_actual_parameters_203 {
         connect(mtc:p, mtc:p);
         p.send(1);
         f_param(f_test());
-		setverdict(pass);
-	}
+        setverdict(pass);
+    }
 
-	control {
-		execute(TC_NegSem_050402_actual_parameters_203());
-	}
+    control {
+        execute(TC_NegSem_050402_actual_parameters_203());
+    }
 }

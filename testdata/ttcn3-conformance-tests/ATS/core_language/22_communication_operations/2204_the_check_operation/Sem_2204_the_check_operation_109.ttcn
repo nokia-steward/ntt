@@ -6,23 +6,23 @@
  *****************************************************************/
 module Sem_2204_the_check_operation_109 {
 
-	type integer address;
+    type integer address;
 
-	type port P message {
-		inout integer;
-	}
+    type port P message {
+        inout integer;
+    }
 
     type component GeneralComp {
-		port P p1, p2;
-	}
+        port P p1, p2;
+    }
 
-	testcase TC_Sem_2204_the_check_operation_109() runs on GeneralComp {
-		p2.send(integer:1) to 80;
+    testcase TC_Sem_2204_the_check_operation_109() runs on GeneralComp {
+        p2.send(integer:1) to 80;
         alt
-		{
-        	[] any port.check(from 8080) { setverdict(fail, "Incorrect match"); }
-			[] any port.receive { setverdict(pass, "As expected, the check operation didn't match"); }
-		}
+        {
+            [] any port.check(from 8080) { setverdict(fail, "Incorrect match"); }
+            [] any port.receive { setverdict(pass, "As expected, the check operation didn't match"); }
+        }
     }
 
     control {

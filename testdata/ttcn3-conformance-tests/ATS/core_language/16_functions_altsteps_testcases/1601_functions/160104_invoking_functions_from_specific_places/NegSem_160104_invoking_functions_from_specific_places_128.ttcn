@@ -15,9 +15,9 @@
 // j) Calling functions and deterministic external functions with out or inout parameters (see notes 7 and 8).
 
 module NegSem_160104_invoking_functions_from_specific_places_128 {
-	type record R {
-		integer field1
-	}
+    type record R {
+        integer field1
+    }
 
     type port P message {
         inout R;
@@ -25,23 +25,23 @@ module NegSem_160104_invoking_functions_from_specific_places_128 {
 
     type component GeneralComp {
         port P p;
-		var integer vc_int;
-	}
+        var integer vc_int;
+    }
 
-	function f_test(out integer p_out) runs on GeneralComp return template integer {
-		p_out := 1;
-		return ?;
-	}
+    function f_test(out integer p_out) runs on GeneralComp return template integer {
+        p_out := 1;
+        return ?;
+    }
 
     testcase TC_NegSem_160104_invoking_functions_from_specific_places_128() runs on GeneralComp system GeneralComp {
         var integer v_int;
         connect(mtc:p, mtc:p);
         p.send(R:{ field1 := 1 });
-		p.receive(R:{ field1 := f_test(v_int) });
-		setverdict(pass);
-	}
+        p.receive(R:{ field1 := f_test(v_int) });
+        setverdict(pass);
+    }
 
-	control {
-		execute(TC_NegSem_160104_invoking_functions_from_specific_places_128());
-	}
+    control {
+        execute(TC_NegSem_160104_invoking_functions_from_specific_places_128());
+    }
 }

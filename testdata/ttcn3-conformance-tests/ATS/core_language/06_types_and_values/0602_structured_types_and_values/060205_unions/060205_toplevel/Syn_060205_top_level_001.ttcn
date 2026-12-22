@@ -15,8 +15,8 @@ module Syn_060205_top_level_001 {
     const integer number := 4; // to test rules on uniqueness of identifiers
 
     type union MyUnionType
-	{
-		integer 		number,
-		charstring 		string
-	}
+    {
+        integer number,
+        charstring string
+    }
 }

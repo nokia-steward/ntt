@@ -16,7 +16,7 @@ module Pos_B311_no_type_018 {
 
     type integer MyIntArray[9];
 
-    template MyIntArray m_msg := {1,2,3,4,5,6,7,8,9} with { encode "JSON"; variant "noType"};
+    template MyIntArray m_msg := {1, 2, 3, 4, 5, 6, 7, 8, 9} with { encode "JSON"; variant "noType"};
 
     /**
      * @desc The timeout given in seconds after which the test case will be stopped.
@@ -55,7 +55,7 @@ module Pos_B311_no_type_018 {
 
         alt {
             // compare the encoded message with the reference JSON file
-            []  p.check(receive(Raw:?) -> value v_rcv) {
+            [] p.check(receive(Raw:?) -> value v_rcv) {
                 log("JSON message: ", v_rcv);
                 if (matchFile(v_rcv, "Pos_B311_no_type_018.json", v_matchError)) {
                     alt {

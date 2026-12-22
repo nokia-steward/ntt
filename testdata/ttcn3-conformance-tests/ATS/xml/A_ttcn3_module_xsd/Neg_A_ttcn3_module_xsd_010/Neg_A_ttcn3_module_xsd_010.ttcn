@@ -6,11 +6,9 @@
  ***************************************************/
 module Neg_A_ttcn3_module_xsd_010 {
 
-	import from XSD all;
+    import from XSD all;
 
-	template IDREF m_msg := "ID  Reference";
-
-
+    template IDREF m_msg := "ID  Reference";
 
     /**
      * @desc The timeout given in seconds after which the test case will be stopped.

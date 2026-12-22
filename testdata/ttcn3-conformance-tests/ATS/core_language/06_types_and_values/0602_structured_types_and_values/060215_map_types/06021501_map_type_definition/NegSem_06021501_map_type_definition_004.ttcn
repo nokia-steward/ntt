@@ -12,7 +12,7 @@
 
 module NegSem_06021501_map_type_definition_004 {
     type map from charstring to integer TMap1;
-	type record R {
+    type record R {
         TMap1 field1
     }
 
@@ -21,7 +21,7 @@ module NegSem_06021501_map_type_definition_004 {
 
     testcase TC_NegSem_06021501_map_type_definition_004 () runs on GeneralComp {
         var R v_rec1 := { field1 := {} }, v_rec2 := { field1 := {} };
-	    var boolean v_result := v_rec1 == v_rec2;
+        var boolean v_result := v_rec1 == v_rec2;
         log (v_result);
         setverdict(pass);
     }

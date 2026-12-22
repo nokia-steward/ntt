@@ -8,41 +8,39 @@
 
 module Sem_220202_ReceiveOperation_031 {
 
-
     type port loopbackPort message {
-	  inout integer
-	}
-
+        inout integer
+    }
 
     type component GeneralComp {
-	      port loopbackPort messagePort
+        port loopbackPort messagePort
     }
 
     function f1 ( ) runs on GeneralComp {
-             messagePort.send(2) to mtc;
+        messagePort.send(2) to mtc;
     }
 
-testcase TC_Sem_220202_ReceiveOperation_031() runs on GeneralComp system GeneralComp {
+    testcase TC_Sem_220202_ReceiveOperation_031() runs on GeneralComp system GeneralComp {
 
-    var integer MyInt := 2;
+        var integer MyInt := 2;
 
-    // create PTC
-    var GeneralComp ptc;
-    ptc:=GeneralComp.create;
-    connect(self:messagePort,ptc:messagePort);
-    ptc.start(f1());
+        // create PTC
+        var GeneralComp ptc;
+        ptc := GeneralComp.create;
+        connect(self:messagePort, ptc:messagePort);
+        ptc.start(f1());
 
-    // receive message
-    @nodefault messagePort.receive(MyInt);   // @nodefault modifier with stand-alone receive statement
-    setverdict(pass);
+        // receive message
+        @nodefault messagePort.receive(MyInt); // @nodefault modifier with stand-alone receive statement
+        setverdict(pass);
 
-    //remove PTC
-    disconnect(self:messagePort,ptc:messagePort);
-    ptc.stop;
-}
+        //remove PTC
+        disconnect(self:messagePort, ptc:messagePort);
+        ptc.stop;
+    }
 
-control{
-    execute(TC_Sem_220202_ReceiveOperation_031());
-}
+    control{
+        execute(TC_Sem_220202_ReceiveOperation_031());
+    }
 
 }

@@ -18,7 +18,7 @@ module Sem_1602_toplevel_002 {
 
     type component GeneralComp {
         port P p;
-	}
+    }
 
     altstep a_test() runs on GeneralComp{
         [] any port.receive {
@@ -32,9 +32,9 @@ module Sem_1602_toplevel_002 {
         p.send(1);
         v_ptc.start(a_test());
         v_ptc.done;
-	}
+    }
 
-	control {
-		execute(TC_Sem_1602_toplevel_002());
-	}
+    control {
+        execute(TC_Sem_1602_toplevel_002());
+    }
 }

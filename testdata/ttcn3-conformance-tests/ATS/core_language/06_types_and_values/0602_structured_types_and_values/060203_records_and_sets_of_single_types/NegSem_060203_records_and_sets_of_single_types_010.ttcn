@@ -10,20 +10,20 @@
 // in TTCN-3:2014)
 module NegSem_060203_records_and_sets_of_single_types_010 {
 
-	type component GeneralComp {
-	}
+    type component GeneralComp {
+    }
 
-	type set of integer SoI;
+    type set of integer SoI;
 
-	testcase TC_NegSem_060203_records_and_sets_of_single_types_010() runs on GeneralComp {
+    testcase TC_NegSem_060203_records_and_sets_of_single_types_010() runs on GeneralComp {
 
-		var SoI v_set := { 0, 1, 2 };
-		v_set["0"] := 10; // error expected
-		setverdict(pass);
-	}
+        var SoI v_set := { 0, 1, 2 };
+        v_set["0"] := 10; // error expected
+        setverdict(pass);
+    }
 
-	control {
-		execute(TC_NegSem_060203_records_and_sets_of_single_types_010());
-	}
+    control {
+        execute(TC_NegSem_060203_records_and_sets_of_single_types_010());
+    }
 
 }

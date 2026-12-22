@@ -8,7 +8,6 @@
  * #reqname  /Requirements/24 Test verdict operations/24.1 The Verdict mechanism/Local verdict is initialized with none
  **/
 
-
 module Sem_2401_InitiallyNone_001 {
     type component GeneralComp {}
 

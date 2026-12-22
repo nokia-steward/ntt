@@ -20,35 +20,35 @@
 // In this test, inlists and outlists are completely incompatible
 
 module NegSem_210101_connect_and_map_operations_003 {
-	type record R {
-		integer field1,
-		charstring field2
-	}
+    type record R {
+        integer field1,
+        charstring field2
+    }
 
-	type port P1 message {
-		inout integer;
-		out R;
-	}
+    type port P1 message {
+        inout integer;
+        out R;
+    }
 
-	type port P2 message {
-	  out boolean;
-	  in bitstring;
-	}
+    type port P2 message {
+        out boolean;
+        in bitstring;
+    }
 
-	type component GeneralComp {
-		port P1 p
-	}
+    type component GeneralComp {
+        port P1 p
+    }
 
-	type component SystemComp {
-		port P2 p;
-	}
+    type component SystemComp {
+        port P2 p;
+    }
 
-	testcase TC_NegSem_210101_connect_and_map_operations_003() runs on GeneralComp system SystemComp {
-		map(system:p, self:p);  // incompatible message types: error expected
-		setverdict(pass);
-	}
+    testcase TC_NegSem_210101_connect_and_map_operations_003() runs on GeneralComp system SystemComp {
+        map(system:p, self:p); // incompatible message types: error expected
+        setverdict(pass);
+    }
 
-	control{
-	    execute(TC_NegSem_210101_connect_and_map_operations_003());
-	}
+    control{
+        execute(TC_NegSem_210101_connect_and_map_operations_003());
+    }
 }

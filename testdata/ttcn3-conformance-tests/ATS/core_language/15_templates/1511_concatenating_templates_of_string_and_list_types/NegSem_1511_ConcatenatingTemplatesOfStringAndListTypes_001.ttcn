@@ -8,17 +8,17 @@
 
 module NegSem_1511_ConcatenatingTemplatesOfStringAndListTypes_001 {
 
-type component GeneralComp { }
+    type component GeneralComp { }
 
-testcase TC_NegSem_1511_ConcatenatingTemplatesOfStringAndListTypes_001() runs on GeneralComp {
-	var template octetstring v_str := 'ABCD'O & '?'O & '?E'O;
+    testcase TC_NegSem_1511_ConcatenatingTemplatesOfStringAndListTypes_001() runs on GeneralComp {
+        var template octetstring v_str := 'ABCD'O & '?'O & '?E'O;
 
-	// shall cause an error as it would denote 9 (i.e., uneven) number of digits
-	setverdict(fail);
-}
+        // shall cause an error as it would denote 9 (i.e., uneven) number of digits
+        setverdict(fail);
+    }
 
-control{
-    execute(TC_NegSem_1511_ConcatenatingTemplatesOfStringAndListTypes_001());
-}
+    control{
+        execute(TC_NegSem_1511_ConcatenatingTemplatesOfStringAndListTypes_001());
+    }
 
 }

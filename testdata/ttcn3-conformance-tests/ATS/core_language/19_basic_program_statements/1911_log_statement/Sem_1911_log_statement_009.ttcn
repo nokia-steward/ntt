@@ -10,17 +10,17 @@
 
 module Sem_1911_log_statement_009 {
 
-	type component GeneralComp {
-	}
+    type component GeneralComp {
+    }
 
-	testcase TC_Sem_1911_log_statement_009() runs on GeneralComp {
+    testcase TC_Sem_1911_log_statement_009() runs on GeneralComp {
         var integer v_i := 1;
         var integer v_j := 1;
-        log("Match operation: ", match(v_i,v_j));
-		setverdict(pass);
-	}
+        log("Match operation: ", match(v_i, v_j));
+        setverdict(pass);
+    }
 
-	control{
-		execute(TC_Sem_1911_log_statement_009());
-	}
+    control{
+        execute(TC_Sem_1911_log_statement_009());
+    }
 }

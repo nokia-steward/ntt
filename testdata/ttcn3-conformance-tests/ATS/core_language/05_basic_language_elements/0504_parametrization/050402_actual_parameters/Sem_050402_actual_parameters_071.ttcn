@@ -15,7 +15,7 @@
 module Sem_050402_actual_parameters_071 {
 
     type component GeneralComp {
-	}
+    }
 
     template integer m_test(in template integer p_val) := 11 + valueof(p_val);
 
@@ -25,9 +25,9 @@ module Sem_050402_actual_parameters_071 {
         } else {
             setverdict(fail);
         }
-	}
+    }
 
-	control {
-		execute(TC_Sem_050402_actual_parameters_071());
-	}
+    control {
+        execute(TC_Sem_050402_actual_parameters_071());
+    }
 }

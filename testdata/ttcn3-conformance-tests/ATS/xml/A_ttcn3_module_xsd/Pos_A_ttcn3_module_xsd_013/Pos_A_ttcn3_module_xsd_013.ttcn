@@ -6,11 +6,9 @@
  ***************************************************/
 module Pos_A_ttcn3_module_xsd_013 {
 
-	import from XSD all;
+    import from XSD all;
 
-	template Base64Binary m_msg := 'A12654778899'O;
-
-
+    template Base64Binary m_msg := 'A12654778899'O;
 
     /**
      * @desc The timeout given in seconds after which the test case will be stopped.

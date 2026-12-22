@@ -5,10 +5,9 @@
  ** @verdict  pass accept, ttcn3verdict:pass
  ***************************************************/
 module Sem_06010202_ListOfTypes_009 {
-    type verdicttype Myverdict1 (pass, error);	//only "pass" and "error" values are listed
-	type verdicttype Myverdict2 (inconc, none);	//only "inconc" and "none" values are listed
+    type verdicttype Myverdict1 (pass, error);  //only "pass" and "error" values are listed
+    type verdicttype Myverdict2 (inconc, none); //only "inconc" and "none" values are listed
     type verdicttype Myverdict_1_2 (Myverdict1, Myverdict2);
-
 
     type component GeneralComp {}
 
@@ -16,7 +15,7 @@ module Sem_06010202_ListOfTypes_009 {
         var Myverdict_1_2 v_b;
         v_b := pass;
         v_b := none;
-		setverdict(pass);
+        setverdict(pass);
     }
 
     control{

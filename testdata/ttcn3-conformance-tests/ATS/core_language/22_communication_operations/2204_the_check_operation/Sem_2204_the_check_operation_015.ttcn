@@ -6,25 +6,25 @@
  *****************************************************************/
 module Sem_2204_the_check_operation_015 {
 
-	type port P message {
-		inout integer;
-	}
+    type port P message {
+        inout integer;
+    }
 
     type component GeneralComp {
-		port P p1, p2;
-	}
+        port P p1, p2;
+    }
 
-	altstep a() runs on GeneralComp {
-		[] any port.receive {
-			setverdict(pass, "As expected, the check operation didn't match");
-			stop;
-		}
-	}
-	testcase TC_Sem_2204_the_check_operation_015() runs on GeneralComp {
-		activate(a());
-		p2.send(integer:1);
+    altstep a() runs on GeneralComp {
+        [] any port.receive {
+            setverdict(pass, "As expected, the check operation didn't match");
+            stop;
+        }
+    }
+    testcase TC_Sem_2204_the_check_operation_015() runs on GeneralComp {
+        activate(a());
+        p2.send(integer:1);
         any port.check(receive(integer:(100..200)));
-		setverdict(fail, "Incorrect match");
+        setverdict(fail, "Incorrect match");
     }
 
     control {

@@ -21,7 +21,7 @@ module NegSem_060304_compatibility_of_communication_operations_002
 
     type component GeneralComp {
         port P p;
-	}
+    }
 
     type charstring MyString; // synonym
 
@@ -32,9 +32,9 @@ module NegSem_060304_compatibility_of_communication_operations_002
             []p.receive {} // to avoid alt error in case the previous statement is incorrectly accepted
         }
         setverdict(pass);
-	}
+    }
 
-	control {
-		execute(TC_NegSem_060304_compatibility_of_communication_operations_002());
-	}
+    control {
+        execute(TC_NegSem_060304_compatibility_of_communication_operations_002());
+    }
 }

@@ -8,21 +8,20 @@
 module NegSem_060301_non_structured_types_005 {
     type bitstring ConstrainedBitString ('01'B, '10'B, '11'B);
 
-type component GeneralComp {
-}
+    type component GeneralComp {
+    }
 
-testcase TC_NegSem_060301_non_structured_types_005() runs on GeneralComp {
+    testcase TC_NegSem_060301_non_structured_types_005() runs on GeneralComp {
 
-    var bitstring v_bitstr := '00'B;
-    var ConstrainedBitString v_constrainedBitstr;
+        var bitstring v_bitstr := '00'B;
+        var ConstrainedBitString v_constrainedBitstr;
 
+        v_constrainedBitstr := v_bitstr; // value '00'B not in ConstrainedBitString type
 
-    v_constrainedBitstr:=v_bitstr; // value '00'B not in ConstrainedBitString type
+    }
 
-}
-
-control{
-    execute(TC_NegSem_060301_non_structured_types_005());
-}
+    control{
+        execute(TC_NegSem_060301_non_structured_types_005());
+    }
 
 }

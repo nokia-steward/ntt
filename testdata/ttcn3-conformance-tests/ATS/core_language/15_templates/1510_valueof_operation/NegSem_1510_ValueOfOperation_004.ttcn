@@ -7,20 +7,20 @@
 
 module NegSem_1510_ValueOfOperation_004 {
 
-type component GeneralComp { }
+    type component GeneralComp { }
 
-testcase TC_NegSem_1510_ValueOfOperation_004() runs on GeneralComp {
-	var template integer v_test := (1..5);
+    testcase TC_NegSem_1510_ValueOfOperation_004() runs on GeneralComp {
+        var template integer v_test := (1..5);
 
-	var integer v_second := valueof(v_test);
+        var integer v_second := valueof(v_test);
 
-	// if we get here, something must be wrong as valueof on v_test shall cause an error
-	// as it is not a template.
-	setverdict(fail);
-}
+        // if we get here, something must be wrong as valueof on v_test shall cause an error
+        // as it is not a template.
+        setverdict(fail);
+    }
 
-control{
-    execute(TC_NegSem_1510_ValueOfOperation_004());
-}
+    control{
+        execute(TC_NegSem_1510_ValueOfOperation_004());
+    }
 
 }

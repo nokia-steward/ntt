@@ -1,0 +1,35 @@
+/*****************************************************************
+ ** @author   STF 470
+ ** @version  0.0.1
+ ** @purpose  1:15.8, Ensure that template (omit) can't be parameter to template(present) if it contains omit
+ ** @verdict  pass reject
+ *****************************************************************/
+
+module NegSem_1508_TemplateRestrictions_041 {
+
+    type record ExampleType { // Exampletype record integer and a boolean
+        integer a,
+        boolean b
+    }
+
+    type component GeneralComp {
+    }
+
+    template (present) ExampleType m_baseTemplate(template (omit) integer MyintTemplate := omit) := {
+        a := MyintTemplate, // template (omit) MyintTemplate contains omit, which is not allowed with present restriction
+        b := true
+    }
+
+    testcase TC_NegSem_1508_TemplateRestrictions_041() runs on GeneralComp {
+
+        if (ispresent(m_baseTemplate.a) == true) {
+            setverdict(pass);
+        } else {
+            setverdict(fail);
+        }
+    }
+
+    control{
+        execute(TC_NegSem_1508_TemplateRestrictions_041());
+    }
+}

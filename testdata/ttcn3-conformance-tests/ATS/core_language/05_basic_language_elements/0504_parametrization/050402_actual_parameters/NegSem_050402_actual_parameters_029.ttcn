@@ -21,17 +21,16 @@ module NegSem_050402_actual_parameters_029 {
     }
 
     function f_caller(out template integer p_val) {
-        p_val := 4; // out parameter shall have a value before we can pass it to a function
+        p_val := 4;    // out parameter shall have a value before we can pass it to a function
         f_test(p_val); // tested parameter passing
     }
-
 
     testcase TC_NegSem_050402_actual_parameters_029() runs on GeneralComp {
         var template integer v_val;
         f_caller(v_val); // this parameter passing is not a subject of the test
-	}
+    }
 
-	control {
-		execute(TC_NegSem_050402_actual_parameters_029());
-	}
+    control {
+        execute(TC_NegSem_050402_actual_parameters_029());
+    }
 }

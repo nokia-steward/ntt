@@ -12,7 +12,7 @@ module NegSem_2004_InterleaveStatement_001 {
     }
 
     type component GeneralComp {
-        port loopbackPort pt_myPort1,pt_myPort2;
+        port loopbackPort pt_myPort1, pt_myPort2;
     }
 
     type record MyMessageType {
@@ -23,9 +23,9 @@ module NegSem_2004_InterleaveStatement_001 {
 
     testcase TC_NegSem_2004_InterleaveStatement_001() runs on GeneralComp {
 
-        template MyMessageType MySig1 := {1,"aaa",true};
-        template MyMessageType MySig2 := {2,"bbb",true};
-        template MyMessageType MySig3 := {3,"ccc",true};
+        template MyMessageType MySig1 := {1, "aaa", true};
+        template MyMessageType MySig2 := {2, "bbb", true};
+        template MyMessageType MySig3 := {3, "ccc", true};
 
         var integer v_i;
         timer t_timer;
@@ -35,7 +35,7 @@ module NegSem_2004_InterleaveStatement_001 {
         interleave {
             [] pt_myPort1.receive(MySig1)
             {
-                for(v_i:=1; v_i<10; v_i:= v_i+1) {				//control transfer statement is not allowed
+                for(v_i := 1; v_i<10; v_i := v_i+1) { //control transfer statement is not allowed
                     pt_myPort2.send(MySig2);
                 }
                 alt {
@@ -47,13 +47,12 @@ module NegSem_2004_InterleaveStatement_001 {
                     }
                 }
             }
-            [] pt_myPort2.receive(MySig2) 		//boolean guard must be empty
+            [] pt_myPort2.receive(MySig2) //boolean guard must be empty
             {
                 pt_myPort1.send(MySig3);
             }
 
         }
-
 
     }
 

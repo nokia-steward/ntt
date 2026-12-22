@@ -7,7 +7,7 @@
 
 module Sem_2306_timer_timeout_008 {
     type component TComp{
-        timer t_TimerArray[2][2] :={{0.5, 1.0}, {5.0, 5.5}};
+        timer t_TimerArray[2][2] := {{0.5, 1.0}, {5.0, 5.5}};
     }
     testcase TC_Sem_2306_timer_timeout_008() runs on TComp{
         var integer v_foundIndex[2];
@@ -28,8 +28,7 @@ module Sem_2306_timer_timeout_008 {
     }
     control{
 
-            execute(TC_Sem_2306_timer_timeout_008(), 5.0)
-
+        execute(TC_Sem_2306_timer_timeout_008(), 5.0)
 
     }
 }

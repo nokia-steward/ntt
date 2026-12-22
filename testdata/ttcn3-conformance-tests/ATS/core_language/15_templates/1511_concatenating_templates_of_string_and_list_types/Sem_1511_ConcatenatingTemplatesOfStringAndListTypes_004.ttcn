@@ -8,20 +8,20 @@
 
 module Sem_1511_ConcatenatingTemplatesOfStringAndListTypes_004 {
 
-type component GeneralComp { }
+    type component GeneralComp { }
 
-testcase TC_Sem_1511_ConcatenatingTemplatesOfStringAndListTypes_004() runs on GeneralComp {
-	var template octetstring v_str := 'ABCD'O & 'AB*'O & 'EF'O;
+    testcase TC_Sem_1511_ConcatenatingTemplatesOfStringAndListTypes_004() runs on GeneralComp {
+        var template octetstring v_str := 'ABCD'O & 'AB*'O & 'EF'O;
 
-	if (match('ABCDABEF'O, v_str)) { //matching not present values
-		setverdict(pass);
-	} else {
-		setverdict(fail);
-	}
-}
+        if (match('ABCDABEF'O, v_str)) { //matching not present values
+            setverdict(pass);
+        } else {
+            setverdict(fail);
+        }
+    }
 
-control{
-    execute(TC_Sem_1511_ConcatenatingTemplatesOfStringAndListTypes_004());
-}
+    control{
+        execute(TC_Sem_1511_ConcatenatingTemplatesOfStringAndListTypes_004());
+    }
 
 }

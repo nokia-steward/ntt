@@ -16,10 +16,10 @@ module Sem_210303_Stop_test_component_006 {
         inout charstring;
     }
 
-	type component GeneralComp {
+    type component GeneralComp {
         var integer vc_val := 0;
         port P p;
-	}
+    }
 
     function f_ptcBehaviour() runs on GeneralComp {
         vc_val := 1;
@@ -33,8 +33,7 @@ module Sem_210303_Stop_test_component_006 {
         else { setverdict(fail); }
     }
 
-
-	testcase TC_Sem_210303_Stop_test_component_006() runs on GeneralComp system GeneralComp {
+    testcase TC_Sem_210303_Stop_test_component_006() runs on GeneralComp system GeneralComp {
         var GeneralComp v_ptc := GeneralComp.create("PTC") alive;
         connect(self:p, v_ptc:p);
         v_ptc.start(f_ptcBehaviour());
@@ -43,10 +42,10 @@ module Sem_210303_Stop_test_component_006 {
         p.send("greetings from the MTC");
         v_ptc.start(f_ptcSecondBehaviour());
         v_ptc.done;
-		setverdict(pass);
-	}
+        setverdict(pass);
+    }
 
-	control{
-	    execute(TC_Sem_210303_Stop_test_component_006());
-	}
+    control{
+        execute(TC_Sem_210303_Stop_test_component_006());
+    }
 }

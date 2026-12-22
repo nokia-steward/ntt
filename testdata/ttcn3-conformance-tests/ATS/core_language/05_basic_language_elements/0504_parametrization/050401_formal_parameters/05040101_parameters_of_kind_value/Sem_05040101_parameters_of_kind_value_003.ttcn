@@ -14,7 +14,6 @@ module Sem_05040101_parameters_of_kind_value_003 {
     type component GeneralComp {
     }
 
-
     testcase TC_Sem_05040101_parameters_of_kind_value_003() runs on GeneralComp {
         if ( ADDRESS_MODULE_PARAMETER == 5) {
             setverdict(pass);
@@ -24,7 +23,6 @@ module Sem_05040101_parameters_of_kind_value_003 {
         }
 
     }
-
 
     control{
         execute(TC_Sem_05040101_parameters_of_kind_value_003());

@@ -8,20 +8,20 @@
 
 module Sem_1511_ConcatenatingTemplatesOfStringAndListTypes_006 {
 
-type component GeneralComp { }
+    type component GeneralComp { }
 
-testcase TC_Sem_1511_ConcatenatingTemplatesOfStringAndListTypes_006() runs on GeneralComp {
-    var template charstring m_str := pattern "ABC?#3" & "E?F";  //equivalent to ABC???E?F pattern
+    testcase TC_Sem_1511_ConcatenatingTemplatesOfStringAndListTypes_006() runs on GeneralComp {
+        var template charstring m_str := pattern "ABC?#3" & "E?F"; //equivalent to ABC???E?F pattern
 
-    if (match("ABCXYZE2F", m_str)) {
-        setverdict(pass);
-    } else {
-        setverdict(fail);
+        if (match("ABCXYZE2F", m_str)) {
+            setverdict(pass);
+        } else {
+            setverdict(fail);
+        }
     }
-}
 
-control{
-    execute(TC_Sem_1511_ConcatenatingTemplatesOfStringAndListTypes_006());
-}
+    control{
+        execute(TC_Sem_1511_ConcatenatingTemplatesOfStringAndListTypes_006());
+    }
 
 }

@@ -7,7 +7,7 @@
 module Sem_06010202_ListOfTypes_004 {
     type charstring Firstcharstrings("abc", "def");
     type charstring Secondcharstrings("ghi", "jkl");
-    type charstring charStrings_1_2 (Firstcharstrings,Secondcharstrings);
+    type charstring charStrings_1_2 (Firstcharstrings, Secondcharstrings);
 
     type component GeneralComp {}
 
@@ -15,7 +15,7 @@ module Sem_06010202_ListOfTypes_004 {
         var charStrings_1_2 v_b;
         v_b := "abc";
         v_b := "jkl";
-		setverdict(pass);
+        setverdict(pass);
     }
 
     control{

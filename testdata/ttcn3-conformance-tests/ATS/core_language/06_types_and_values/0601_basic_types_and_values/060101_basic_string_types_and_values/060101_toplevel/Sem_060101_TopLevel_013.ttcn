@@ -16,17 +16,17 @@ module Sem_060101_TopLevel_013 {
     type component GeneralComp {}
 
     testcase TC_Sem_060101_TopLevel_013() runs on GeneralComp {
-        var octetstring v_a  :=   '12\
+        var octetstring v_a := '12\
 				                    34\
-                                    56'O;    // 3 octets
+                                    56'O; // 3 octets
 
-    	if (match(lengthof(v_a), 3))
+        if (match(lengthof(v_a), 3))
         {
-    		setverdict(pass,"Size of v_a is: ",lengthof(v_a));
-    	}
-    	else {
-    		setverdict(fail,"Size of v_a is: ",lengthof(v_a));
-    	}
+            setverdict(pass, "Size of v_a is: ", lengthof(v_a));
+        }
+        else {
+            setverdict(fail, "Size of v_a is: ", lengthof(v_a));
+        }
     }
 
     control{

@@ -15,7 +15,7 @@ module NegSem_150603_ReferencingRecordOfAndSetElements_003 {
         var template RoI m_one;
         var integer v_test;
 
-        m_one := {0,*,1,2};
+        m_one := {0, *, 1, 2};
         v_test := valueof(m_one[1]); // shall cause an error as element one is an "any value or none" field
 
         setverdict(fail);
@@ -24,7 +24,5 @@ module NegSem_150603_ReferencingRecordOfAndSetElements_003 {
     control{
         execute(TC_NegSem_150603_ReferencingRecordOfAndSetElements_003());
     }
-
-
 
 }

@@ -25,15 +25,15 @@ module NegSem_2004_InterleaveStatement_003 {
     testcase TC_NegSem_2004_InterleaveStatement_003() runs on GeneralComp {
         p.send(charstring:"foo");
         p.send(charstring:"bar");
-		for(var integer i := 0; i < 5; i := i + 1) {
-			p.send("ding");
-		}
+        for(var integer i := 0; i < 5; i := i + 1) {
+            p.send("ding");
+        }
         interleave {
             [] p.receive(charstring:"bar") {
                 var integer v_counter := 0;
                 do {
                     v_counter := v_counter + 1;
-					p.receive;
+                    p.receive;
                 } while(v_counter < 5);
             }
             [] p.receive(charstring:"foo") {

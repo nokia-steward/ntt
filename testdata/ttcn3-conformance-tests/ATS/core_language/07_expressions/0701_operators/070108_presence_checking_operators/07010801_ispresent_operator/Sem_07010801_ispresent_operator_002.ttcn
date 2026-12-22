@@ -22,13 +22,13 @@ module Sem_07010801_ispresent_operator_002 {
 
     testcase TC_Sem_07010801_ispresent_operator_002 () runs on GeneralComp {
         template MyRecord template1 := {
-			field1 := {?, *},
-			field2 := 2,
-			field3 := 3,
-			field4 := (e_black, e_white)  ifpresent
-		}
+            field1 := {?, *},
+            field2 := 2,
+            field3 := 3,
+            field4 := (e_black, e_white) ifpresent
+        }
 
-        if (ispresent(template1.field1.innerField2)) {	// not present
+        if (ispresent(template1.field1.innerField2)) { // not present
             setverdict(fail);
         } else {
             setverdict(pass);

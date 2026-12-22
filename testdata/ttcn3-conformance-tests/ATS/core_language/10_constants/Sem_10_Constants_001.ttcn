@@ -13,12 +13,12 @@ module Sem_10_Constants_001 {
     testcase TC_Sem_10_Constants_001() runs on GeneralComp {
         const integer c_j := 5;
 
-    	if (c_i == c_j){
-    		setverdict(pass);
-    	}
-    	else {
-    		setverdict(fail);
-    	}
+        if (c_i == c_j){
+            setverdict(pass);
+        }
+        else {
+            setverdict(fail);
+        }
     }
 
     control{

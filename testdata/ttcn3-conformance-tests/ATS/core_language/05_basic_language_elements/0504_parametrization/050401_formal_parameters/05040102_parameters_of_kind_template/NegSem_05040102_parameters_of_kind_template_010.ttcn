@@ -10,9 +10,9 @@
 // The template instance shall not contain the invocation of functions with a runs on clause.
 
 module NegSem_05040101_parameters_of_kind_value_010 {
-	type component GeneralComp {
+    type component GeneralComp {
         var integer vc_int;
-	}
+    }
 
     function fx() runs on GeneralComp return integer {
         return vc_int + 1;
@@ -22,12 +22,12 @@ module NegSem_05040101_parameters_of_kind_value_010 {
         log(p_int);
     }
 
-	testcase TC_NegSem_05040101_parameters_of_kind_value_010() runs on GeneralComp {
+    testcase TC_NegSem_05040101_parameters_of_kind_value_010() runs on GeneralComp {
         f();
         setverdict(pass);
-	}
+    }
 
-	control{
-		execute(TC_NegSem_05040101_parameters_of_kind_value_010());
-	}
+    control{
+        execute(TC_NegSem_05040101_parameters_of_kind_value_010());
+    }
 }

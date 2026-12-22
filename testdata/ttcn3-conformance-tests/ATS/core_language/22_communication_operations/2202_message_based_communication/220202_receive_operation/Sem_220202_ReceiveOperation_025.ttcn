@@ -14,13 +14,13 @@
 module Sem_220202_ReceiveOperation_025 {
     type integer address;
 
-	type port P message {
-		inout integer;
-	}
+    type port P message {
+        inout integer;
+    }
 
     type component GeneralComp {
-		port P p;
-	}
+        port P p;
+    }
 
     testcase TC_Sem_220202_ReceiveOperation_025() runs on GeneralComp {
         var @lazy address v_addr;

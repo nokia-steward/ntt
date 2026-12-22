@@ -36,9 +36,9 @@ module Sem_050402_actual_parameters_214 {
 
     testcase TC_Sem_050402_actual_parameters_214() runs on GeneralComp {
         f_caller(0);
-	}
+    }
 
-	control {
-		execute(TC_Sem_050402_actual_parameters_214());
-	}
+    control {
+        execute(TC_Sem_050402_actual_parameters_214());
+    }
 }

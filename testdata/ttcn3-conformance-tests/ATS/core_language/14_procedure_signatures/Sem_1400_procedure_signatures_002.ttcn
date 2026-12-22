@@ -9,69 +9,65 @@
 module Sem_1400_procedure_signatures_002 {
 
     signature p_Sig1_001(in integer p_par1) noblock
-	exception (charstring);  //execption is a string
-
+    exception (charstring); //execption is a string
 
     type port remotePort procedure {
-        inout  p_Sig1_001;
+        inout p_Sig1_001;
     }
 
     type component GeneralComp {
         port remotePort PCO;
-		var integer MyComp;
+        var integer MyComp;
     }
 
-
     function f_Server() runs on GeneralComp {
-	PCO.raise(p_Sig1_001,"My string"); // raise exception
-	}
+        PCO.raise(p_Sig1_001, "My string"); // raise exception
+    }
 
-	function f_client() runs on GeneralComp {
-	timer t_timeout:=30.0;
+    function f_client() runs on GeneralComp {
+        timer t_timeout := 30.0;
 
-		t_timeout.start;
+        t_timeout.start;
 
-	 alt {
+        alt {
 
-      [] PCO.catch(p_Sig1_001,charstring:"My string") {
-		setverdict(pass); // receive exception
-	  }
+            [] PCO.catch(p_Sig1_001, charstring:"My string") {
+                setverdict(pass); // receive exception
+            }
 
-	  [] PCO.catch(p_Sig1_001,charstring:?) //receive anything else
-	    {
-		setverdict(fail);
-	  }
-      [] t_timeout.timeout {
-        setverdict(fail);
-      }
+            [] PCO.catch(p_Sig1_001, charstring:?) //receive anything else
+            {
+                setverdict(fail);
+            }
+            [] t_timeout.timeout {
+                setverdict(fail);
+            }
 
-		}
-}
+        }
+    }
 
-	testcase TC_Sem_1400_procedure_signatures_002() runs on GeneralComp system GeneralComp {
+    testcase TC_Sem_1400_procedure_signatures_002() runs on GeneralComp system GeneralComp {
 
-		var GeneralComp server := GeneralComp.create("RemoteProcedure Service");
-	   var GeneralComp client := GeneralComp.create("RemoteProcedure Client");
+        var GeneralComp server := GeneralComp.create("RemoteProcedure Service");
+        var GeneralComp client := GeneralComp.create("RemoteProcedure Client");
 
+        connect(server:PCO, client:PCO);
 
-       connect(server:PCO, client:PCO);
+        server.start(f_Server());
+        client.start(f_client());
 
+        alt {
+            [] client.done {
+                server.stop;
+            }
+        }
 
-       server.start(f_Server());
-	   client.start(f_client());
+        alt {
+            [] all component.done {}
+        }
 
-		       alt {
-           [] client.done {
-               server.stop;
-           }
-       }
-
-       alt {
-           [] all component.done {}
-       }
-
-       disconnect(server:PCO);
-   }
+        disconnect(server:PCO);
+    }
 
     control{
         execute(TC_Sem_1400_procedure_signatures_002());

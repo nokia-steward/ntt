@@ -15,12 +15,12 @@ module Sem_06010101_AccessStringElements_004 {
         v_b[2] := '1'B;
         v_b[3] := '0'B;
         v_b[4] := '1'B;
-    	if (v_b == '10101'B){
-    		setverdict(pass);
-    	}
-    	else {
-    		setverdict(fail);
-    	}
+        if (v_b == '10101'B){
+            setverdict(pass);
+        }
+        else {
+            setverdict(fail);
+        }
     }
 
     control{

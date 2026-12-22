@@ -11,7 +11,7 @@ module NegSem_06010201_ListOfValues_004 {
 
     testcase TC_NegSem_06010201_ListOfValues_004() runs on GeneralComp {
         var MyCharstr v_b := "d"; // value is not defined by the type
-		setverdict(pass);
+        setverdict(pass);
     }
 
     control{

@@ -14,21 +14,21 @@ module Sem_210310_call_test_component_operation_003 {
 
     type component GeneralComp {}
 
-	function f() runs on GeneralComp {
-	    timer t := 1.0;
-		t.start;
-		t.timeout;
-		setverdict(pass);
-	}
+    function f() runs on GeneralComp {
+        timer t := 1.0;
+        t.start;
+        t.timeout;
+        setverdict(pass);
+    }
 
     testcase TC_Sem_210310_call_test_component_operation_003() runs on GeneralComp system GeneralComp {
         var GeneralComp v_ptc := GeneralComp.create;
         v_ptc.call(f(), 2.0);
-		if (v_ptc.running) {
-		    setverdict(fail);
-		} else {
-		    setverdict(pass);
-		}
+        if (v_ptc.running) {
+            setverdict(fail);
+        } else {
+            setverdict(pass);
+        }
     }
 
     control {

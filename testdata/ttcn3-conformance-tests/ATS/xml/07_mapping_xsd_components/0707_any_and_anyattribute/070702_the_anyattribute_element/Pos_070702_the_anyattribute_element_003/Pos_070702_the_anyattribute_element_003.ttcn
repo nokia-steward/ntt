@@ -9,18 +9,16 @@
 
 module Pos_070702_the_anyattribute_element_003 {
 
-   import from schema_Pos_070702_the_anyattribute_element_003 language "XSD" all;
+    import from schema_Pos_070702_the_anyattribute_element_003 language "XSD" all;
 
-   template MyType m_msg := {
-       attr := "test",
-       attr_1 := {
-           "schema:Pos_070702_the_anyattribute_element_003 bar=""bar""",
-           "schema:Pos_070702_the_anyattribute_element_003 foo=""foo"""
-       },
-       base := "Hello world!"
-   };
-
-
+    template MyType m_msg := {
+        attr := "test",
+        attr_1 := {
+            "schema:Pos_070702_the_anyattribute_element_003 bar=""bar""",
+            "schema:Pos_070702_the_anyattribute_element_003 foo=""foo"""
+        },
+        base := "Hello world!"
+    };
 
     /**
      * @desc The timeout given in seconds after which the test case will be stopped.
@@ -61,7 +59,7 @@ module Pos_070702_the_anyattribute_element_003 {
 
         alt {
             // compare the encoded message with the reference XML file
-            []    p.check(receive(Raw:?) -> value v_rcv) {
+            [] p.check(receive(Raw:?) -> value v_rcv) {
                 log("XML message ", v_rcv);
                 if (matchFile(v_rcv, "Pos_070702_the_anyattribute_element_003.xml", { "Pos_070702_the_anyattribute_element_003.xsd" }, v_matchError)) {
                     alt {
@@ -86,6 +84,5 @@ module Pos_070702_the_anyattribute_element_003 {
     control {
         execute(TC_Pos_070702_the_anyattribute_element_003(), PX_TC_EXECUTION_TIMEOUT);
     }
-
 
 }

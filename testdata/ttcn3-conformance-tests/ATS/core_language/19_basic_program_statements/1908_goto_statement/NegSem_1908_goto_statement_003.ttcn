@@ -6,28 +6,28 @@
  *****************************************************************/
 module NegSem_1908_goto_statement_003 {
 
-type component GeneralComp {
-}
+    type component GeneralComp {
+    }
 
-testcase TC_NegSem_1908_goto_statement_003 () runs on GeneralComp{
- var integer v_i:=1;
- goto L1; 	//forbidden jump into a loop
+    testcase TC_NegSem_1908_goto_statement_003 () runs on GeneralComp{
+        var integer v_i := 1;
+        goto L1; //forbidden jump into a loop
 
- if(v_i==2) {
-  label L1;
-  v_i:=1;
- }
- else {
-  v_i:=2;
-  goto L1; 	//forbidden jump into an if-else statement
- }
+        if(v_i==2) {
+            label L1;
+            v_i := 1;
+        }
+        else {
+            v_i := 2;
+            goto L1; //forbidden jump into an if-else statement
+        }
 
-}
+    }
 
-control{
+    control{
 
-    execute(TC_NegSem_1908_goto_statement_003());
+        execute(TC_NegSem_1908_goto_statement_003());
 
-}
+    }
 
 }

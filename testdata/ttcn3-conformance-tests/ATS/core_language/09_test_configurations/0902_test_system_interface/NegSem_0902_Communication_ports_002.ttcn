@@ -9,31 +9,31 @@
 module NegSem_0902_Communication_ports_002{
 
     type port loopbackPort message {
-	  inout integer
-		}
-	type port MyMessagePortType message {
-	  inout integer
-		}
+        inout integer
+    }
+    type port MyMessagePortType message {
+        inout integer
+    }
 
-type component GeneralComp
-	{
-		port MyMessagePortType Mycomport
-	}
+    type component GeneralComp
+    {
+        port MyMessagePortType Mycomport
+    }
 
-type component MyTestSystemInterface
-	{
- 	port loopbackPort messagePortA,messagePortB
-	}
-// MyTestSystemInterface is the test system interface
-testcase TC_NegSem_0902_Communication_ports_002() runs on GeneralComp system MyTestSystemInterface {
-// establishing the port connections
-map(mtc:Mycomport, system:messagePortA);
-map(mtc:Mycomport, system:messagePortB); // not allowed
+    type component MyTestSystemInterface
+    {
+        port loopbackPort messagePortA, messagePortB
+    }
+    // MyTestSystemInterface is the test system interface
+    testcase TC_NegSem_0902_Communication_ports_002() runs on GeneralComp system MyTestSystemInterface {
+        // establishing the port connections
+        map(mtc:Mycomport, system:messagePortA);
+        map(mtc:Mycomport, system:messagePortB); // not allowed
 
-setverdict(fail);
+        setverdict(fail);
 
-}
-control{
-    execute(TC_NegSem_0902_Communication_ports_002());
-}
+    }
+    control{
+        execute(TC_NegSem_0902_Communication_ports_002());
+    }
 }

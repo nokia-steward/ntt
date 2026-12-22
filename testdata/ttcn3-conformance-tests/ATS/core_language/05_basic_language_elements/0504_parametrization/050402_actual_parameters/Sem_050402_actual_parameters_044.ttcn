@@ -30,9 +30,9 @@ module Sem_050402_actual_parameters_044 {
 
     testcase TC_Sem_050402_actual_parameters_044() runs on GeneralComp {
         f_caller({field1 := 11 });
-	}
+    }
 
-	control {
-		execute(TC_Sem_050402_actual_parameters_044());
-	}
+    control {
+        execute(TC_Sem_050402_actual_parameters_044());
+    }
 }

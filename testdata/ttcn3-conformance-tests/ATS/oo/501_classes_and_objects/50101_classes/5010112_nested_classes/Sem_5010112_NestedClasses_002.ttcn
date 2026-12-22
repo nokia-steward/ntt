@@ -10,26 +10,26 @@ module Sem_5010112_ConstructorInvocation_002 language "TTCN-3:2018 Object-Orient
     }
 
     type class Parent {
-    	var charstring v_name;
+        var charstring v_name;
 
-		type class Child {
+        type class Child {
 
-			public function get_parent_name()  return charstring {
-				return v_name;
-			}
+            public function get_parent_name() return charstring {
+                return v_name;
+            }
 
-		}
+        }
     }
 
     testcase TC_Sem_5010112_ConstructorInvocation_002 () runs on GeneralComp {
-    	var Parent v_parent := Parent.create("parent");
-    	var Parent.Child v_child := v_parent.Child.create();
+        var Parent v_parent := Parent.create("parent");
+        var Parent.Child v_child := v_parent.Child.create();
 
-		if (v_child.get_parent_name() == "parent") {
-			setverdict(pass);
-		} else {
-			setverdict(fail);
-		}
+        if (v_child.get_parent_name() == "parent") {
+            setverdict(pass);
+        } else {
+            setverdict(fail);
+        }
     }
 
     control {

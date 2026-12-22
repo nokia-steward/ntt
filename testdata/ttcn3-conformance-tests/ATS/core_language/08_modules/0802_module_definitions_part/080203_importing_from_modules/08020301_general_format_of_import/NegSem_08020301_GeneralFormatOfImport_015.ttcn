@@ -14,18 +14,18 @@
 // Possible referenced definitions for a component type: port types
 
 module NegSem_08020301_GeneralFormatOfImport_015 {
-import from NegSem_08020301_GeneralFormatOfImport_015_import { type C };
-	// P should be undefined, because it is not automatically imported
-	type component GeneralComponent {
-		port P p2;
-	}
+    import from NegSem_08020301_GeneralFormatOfImport_015_import { type C };
+    // P should be undefined, because it is not automatically imported
+    type component GeneralComponent {
+        port P p2;
+    }
 }
 
 module NegSem_08020301_GeneralFormatOfImport_015_import {
-	type port P message {
-		inout integer
-	}
-	type component C {
-		port P p1;
-	}
+    type port P message {
+        inout integer
+    }
+    type component C {
+        port P p1;
+    }
 }

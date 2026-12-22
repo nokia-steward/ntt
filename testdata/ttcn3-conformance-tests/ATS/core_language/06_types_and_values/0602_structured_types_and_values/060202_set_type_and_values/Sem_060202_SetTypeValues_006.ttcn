@@ -7,34 +7,34 @@
  ***************************************************/
 module Sem_060202_SetTypeValues_006 {
 
-type component GeneralComp {
-}
+    type component GeneralComp {
+    }
 
- type set S {
-  integer f1,
-  integer f2 optional,
-  integer f3,
-  integer f4 optional,
-  integer f5 optional
- }
+    type set S {
+        integer f1,
+        integer f2 optional,
+        integer f3,
+        integer f4 optional,
+        integer f5 optional
+    }
 
- const S c_assigned := { 1, -, 2 } with { optional "implicit omit" }
+    const S c_assigned := { 1, -, 2 } with { optional "implicit omit" }
 
-testcase TC_Sem_060202_SetTypeValues_006() runs on GeneralComp {
+    testcase TC_Sem_060202_SetTypeValues_006() runs on GeneralComp {
 
- template S m_check := { 1, omit, 2, omit, omit }
+        template S m_check := { 1, omit, 2, omit, omit }
 
-      if (match(c_assigned,m_check)) {
-	    setverdict(pass);
-      }
-      else {
-	    setverdict(fail);
-	  }
+        if (match(c_assigned, m_check)) {
+            setverdict(pass);
+        }
+        else {
+            setverdict(fail);
+        }
 
-}
+    }
 
-control {
-    execute(TC_Sem_060202_SetTypeValues_006());
-}
+    control {
+        execute(TC_Sem_060202_SetTypeValues_006());
+    }
 
 }

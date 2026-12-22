@@ -8,17 +8,17 @@
 
 module NegSem_1511_ConcatenatingTemplatesOfStringAndListTypes_003 {
 
-type component GeneralComp { }
+    type component GeneralComp { }
 
-testcase TC_NegSem_1511_ConcatenatingTemplatesOfStringAndListTypes_003() runs on GeneralComp {
-	var template octetstring v_str := 'AB'O & '0F'O & '2A'O & 'F'O;
+    testcase TC_NegSem_1511_ConcatenatingTemplatesOfStringAndListTypes_003() runs on GeneralComp {
+        var template octetstring v_str := 'AB'O & '0F'O & '2A'O & 'F'O;
 
-	// shall cause an error as the length of the concantenated octetstring is is uneven
-	setverdict(fail);
-}
+        // shall cause an error as the length of the concantenated octetstring is is uneven
+        setverdict(fail);
+    }
 
-control{
-    execute(TC_NegSem_1511_ConcatenatingTemplatesOfStringAndListTypes_003());
-}
+    control{
+        execute(TC_NegSem_1511_ConcatenatingTemplatesOfStringAndListTypes_003());
+    }
 
 }

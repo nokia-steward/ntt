@@ -19,16 +19,14 @@
 
 module Pos_070604_all_content_001 {
 
-   import from schema_Pos_070604_all_content_001 language "XSD" all;
+    import from schema_Pos_070604_all_content_001 language "XSD" all;
 
-   template MyType m_msg := {
-       order := { bar, ding, foo },
-       foo := 5,
-       bar := 3.14,
-       ding := "ding"
-   };
-
-
+    template MyType m_msg := {
+        order := { bar, ding, foo },
+        foo := 5,
+        bar := 3.14,
+        ding := "ding"
+    };
 
     /**
      * @desc The timeout given in seconds after which the test case will be stopped.
@@ -69,7 +67,7 @@ module Pos_070604_all_content_001 {
 
         alt {
             // compare the encoded message with the reference XML file
-            []    p.check(receive(Raw:?) -> value v_rcv) {
+            [] p.check(receive(Raw:?) -> value v_rcv) {
                 log("XML message ", v_rcv);
                 if (matchFile(v_rcv, "Pos_070604_all_content_001.xml", { "Pos_070604_all_content_001.xsd" }, v_matchError)) {
                     alt {
@@ -94,6 +92,5 @@ module Pos_070604_all_content_001 {
     control {
         execute(TC_Pos_070604_all_content_001(), PX_TC_EXECUTION_TIMEOUT);
     }
-
 
 }

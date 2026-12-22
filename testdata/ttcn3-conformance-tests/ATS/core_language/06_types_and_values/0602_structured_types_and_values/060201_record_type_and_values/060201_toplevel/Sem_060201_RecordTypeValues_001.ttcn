@@ -5,35 +5,35 @@
  ** @purpose  1:6.2, Ensure that assignments with "implicit omit" attribute are correctly handled
  ** @verdict  pass accept, ttcn3verdict:pass
  ***************************************************/
-module Sem_060201_RecordTypeValues_001  {
+module Sem_060201_RecordTypeValues_001 {
 
-type component GeneralComp {
-}
+    type component GeneralComp {
+    }
 
- type record R {
-  integer f1,
-  integer f2 optional,
-  integer f3,
-  integer f4 optional,
-  integer f5 optional
- }
+    type record R {
+        integer f1,
+        integer f2 optional,
+        integer f3,
+        integer f4 optional,
+        integer f5 optional
+    }
 
-testcase TC_Sem_060201_RecordTypeValues_001() runs on GeneralComp {
+    testcase TC_Sem_060201_RecordTypeValues_001() runs on GeneralComp {
 
- var R v_assigned := { 1, -, 2 } with { optional "implicit omit" }
- template R m_check := { 1, omit, 2, omit, omit }
+        var R v_assigned := { 1, -, 2 } with { optional "implicit omit" }
+        template R m_check := { 1, omit, 2, omit, omit }
 
-      if (match(v_assigned,m_check)) {
-	    setverdict(pass);
-      }
-      else {
-	    setverdict(fail);
-	  }
+        if (match(v_assigned, m_check)) {
+            setverdict(pass);
+        }
+        else {
+            setverdict(fail);
+        }
 
-}
+    }
 
-control {
-    execute(TC_Sem_060201_RecordTypeValues_001());
-}
+    control {
+        execute(TC_Sem_060201_RecordTypeValues_001());
+    }
 
 }

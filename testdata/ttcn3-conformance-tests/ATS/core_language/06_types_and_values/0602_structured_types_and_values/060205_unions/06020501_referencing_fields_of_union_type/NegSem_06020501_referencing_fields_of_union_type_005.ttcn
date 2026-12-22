@@ -13,22 +13,22 @@
 
 module NegSem_06020501_referencing_fields_of_union_type_005 {
     type component GeneralComp {
-	}
+    }
 
     type union U {
-		integer option1 (1..10),
-		charstring option2
-	}
+        integer option1 (1..10),
+        charstring option2
+    }
 
     type U.option1 UnionItem;
 
     testcase TC_NegSem_06020501_referencing_fields_of_union_type_005() runs on GeneralComp {
-		var UnionItem v_val := 100;
+        var UnionItem v_val := 100;
         if (v_val == 100) { setverdict(pass); }
         else { setverdict(fail); }
-	}
+    }
 
-	control{
-		execute(TC_NegSem_06020501_referencing_fields_of_union_type_005());
-	}
+    control{
+        execute(TC_NegSem_06020501_referencing_fields_of_union_type_005());
+    }
 }

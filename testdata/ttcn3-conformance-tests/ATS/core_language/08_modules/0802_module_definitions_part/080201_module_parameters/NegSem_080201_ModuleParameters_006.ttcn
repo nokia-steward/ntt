@@ -8,23 +8,23 @@
 
 module NegSem_080201_ModuleParameters_006 {
 
-modulepar integer MY_INT_MODULE_PARAMETER := 2;
+    modulepar integer MY_INT_MODULE_PARAMETER := 2;
 
-type component GeneralComp {
-}
+    type component GeneralComp {
+    }
 
-testcase TC_NegSem_080201_ModuleParameters_006() runs on GeneralComp {
+    testcase TC_NegSem_080201_ModuleParameters_006() runs on GeneralComp {
 
-    var integer my_int_array[1] := MY_INT_MODULE_PARAMETER;    // error: Module parameters shall not be used in type or array definitions.
-    if (my_int_array[2] == 2) {
-		setverdict(pass);
-	} else {
-		setverdict(fail);
-	}
-}
+        var integer my_int_array[1] := MY_INT_MODULE_PARAMETER; // error: Module parameters shall not be used in type or array definitions.
+        if (my_int_array[2] == 2) {
+            setverdict(pass);
+        } else {
+            setverdict(fail);
+        }
+    }
 
-control{
-    execute(TC_NegSem_080201_ModuleParameters_006());
-}
+    control{
+        execute(TC_NegSem_080201_ModuleParameters_006());
+    }
 
 }

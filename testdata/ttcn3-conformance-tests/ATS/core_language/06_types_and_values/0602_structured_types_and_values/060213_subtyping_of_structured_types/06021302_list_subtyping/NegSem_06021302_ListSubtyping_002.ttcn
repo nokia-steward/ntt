@@ -5,20 +5,20 @@
  ** @verdict  pass reject
  ***************************************************/
 module NegSem_06021302_ListSubtyping_002 {
- type record MyRecord {
-  integer f1 optional,
-  charstring f2,
-  charstring f3
- }
+    type record MyRecord {
+        integer f1 optional,
+        charstring f2,
+        charstring f3
+    }
 
- type MyRecord MyRecordSub1 (
-  { f2 := "user", f3 := "password" },
-  { f2 := "User", f3 := "Password" }
-  ); // a valid subtype of MyRecord containing 2 values
+    type MyRecord MyRecordSub1 (
+        { f2 := "user", f3 := "password" },
+        { f2 := "User", f3 := "Password" }
+    ); // a valid subtype of MyRecord containing 2 values
 
-  type MyRecordSub1 MyRecordSub2 (
-   { f1 := 1, f2 := "user", f3 := "password" },
-   { f1 := 2, f2 := "user", f3 := "Password" }
-  ); //invalid subtype, contains wrong combination of f2 and f3
+    type MyRecordSub1 MyRecordSub2 (
+        { f1 := 1, f2 := "user", f3 := "password" },
+        { f1 := 2, f2 := "user", f3 := "Password" }
+    ); //invalid subtype, contains wrong combination of f2 and f3
 
 }
