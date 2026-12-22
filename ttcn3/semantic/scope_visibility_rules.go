@@ -11,7 +11,11 @@
 // assignment notation or a select union case, refers to nothing.
 //
 // A module's definitions are visible in another module only through an
-// import statement, whether both are in the same file or not (8.2.3.1).
+// import statement, whether both are in the same file or not (8.2.3.1):
+// one that names it, by kind, name or group, and does not except it. A
+// private definition is visible in no other module (8.2.5), and what a
+// module imports is not visible in the modules importing it, unless they
+// import its import statements and these are not private (8.2.3.7).
 //
 // The rule fires only for an identifier that resolves to no definition and
 // is the name of a local definition or of a field elsewhere in the module,
@@ -26,9 +30,14 @@ import (
 	"slices"
 	"strings"
 
+	"github.com/nokia/ntt/internal/imports"
 	"github.com/nokia/ntt/ttcn3"
 	"github.com/nokia/ntt/ttcn3/syntax"
 )
+
+// codeNotVisible is the code of a use of a definition no import makes
+// visible.
+const codeNotVisible = "definition-not-visible"
 
 func (a *Analyzer) checkScopeVisibilityRules(tree *ttcn3.Tree, mod *syntax.Module) []Diagnostic {
 	if tree == nil || mod == nil {
@@ -142,24 +151,67 @@ func (a *Analyzer) checkScopeVisibilityRules(tree *ttcn3.Tree, mod *syntax.Modul
 	imported := map[string]bool{}
 	// A module imported but not found may define any name.
 	unknownImport := false
-	for q := []*syntax.Module{mod}; len(q) > 0; q = q[1:] {
-		if imported[syntax.Name(q[0].Name)] {
+	infos := map[string]*imports.Module{}
+	infoOf := func(name string) *imports.Module {
+		info, known := infos[name]
+		if !known {
+			if m := moduleNamed(name); m != nil {
+				info = imports.New(m)
+			}
+			infos[name] = info
+		}
+		return info
+	}
+	own := imports.New(mod)
+	imported[own.Name] = true
+	follow := make([]*imports.Spec, 0, len(own.Imports))
+	for i := range own.Imports {
+		follow = append(follow, &own.Imports[i])
+	}
+	reexported := map[string]bool{}
+	for ; len(follow) > 0; follow = follow[1:] {
+		spec := follow[0]
+		imported[spec.Module] = true
+		from := infoOf(spec.Module)
+		unknownImport = unknownImport || from == nil
+		if from != nil && spec.Reexport && !reexported[spec.Module] {
+			reexported[spec.Module] = true
+			follow = append(follow, from.Exported(own.Name)...)
+		}
+	}
+	// hidden returns the module among those imported from that defines name
+	// at module level when no import makes it visible, or "". A name that is
+	// an enumerated value too is left alone: the value comes with its type.
+	hiddenIn := map[string]string{}
+	enumerated := map[string]bool{}
+	for name := range imported {
+		info := infoOf(name)
+		if info == nil || name == own.Name {
 			continue
 		}
-		imported[syntax.Name(q[0].Name)] = true
-		q[0].Inspect(func(n syntax.Node) bool {
-			if imp, ok := n.(*syntax.ImportDecl); ok {
-				name := syntax.Name(imp.Module)
-				m := moduleNamed(name)
-				if m != nil {
-					q = append(q, m)
-				}
-				imported[name] = imported[name] || m == nil
-				unknownImport = unknownImport || m == nil
-				return false
+		for _, label := range enumLabels(moduleNamed(name)) {
+			enumerated[label] = true
+		}
+		for def := range info.Defs {
+			if !own.Visible(def, name, infoOf) && (hiddenIn[def] == "" || name < hiddenIn[def]) {
+				hiddenIn[def] = name
 			}
-			return true
-		})
+		}
+	}
+	hidden := func(name string) string {
+		if unknownImport || labels[name] || enumerated[name] {
+			return ""
+		}
+		return hiddenIn[name]
+	}
+	whyHidden := func(name, from string) string {
+		switch vis := infoOf(from).Defs[name].Vis; {
+		case vis == syntax.PRIVATE:
+			return fmt.Sprintf("%s is a private definition of module %s, which no other module can import (ETSI 8.2.5)", name, from)
+		case vis == syntax.FRIEND && !infoOf(from).Befriends(own.Name):
+			return fmt.Sprintf("%s is a friend definition of module %s, which does not declare %s its friend (ETSI 8.2.5)", name, from, own.Name)
+		}
+		return fmt.Sprintf("%s is a definition of module %s that no import of %s makes visible (ETSI 8.2.3.1)", name, from, own.Name)
 	}
 	foreign := map[string]string{}
 	for _, mn := range tree.Modules() {
@@ -229,10 +281,49 @@ func (a *Analyzer) checkScopeVisibilityRules(tree *ttcn3.Tree, mod *syntax.Modul
 					})
 				}
 			}
+		case *syntax.ImportDecl:
+			// Importing an invisible definition is an error (8.2.3.2).
+			from := infoOf(syntax.Name(x.Module))
+			for _, kind := range x.List {
+				if from == nil || kind == nil {
+					continue
+				}
+				for _, e := range kind.List {
+					named, ok := e.(*syntax.Ident)
+					if !ok {
+						continue
+					}
+					if def, ok := from.Defs[named.String()]; ok && !from.Exports(def.Vis, own.Name) {
+						diags = append(diags, Diagnostic{
+							Code:     codeNotVisible,
+							Severity: SeverityError,
+							Message:  whyHidden(named.String(), from.Name),
+							Node:     named,
+							Span:     syntax.SpanOf(named),
+						})
+					}
+				}
+			}
+			return false
+		case *syntax.FriendDecl:
+			return false
+		case *syntax.BranchStmt:
+			// A label.
+			return false
 		case *syntax.SelectorExpr:
 			// A field, alternative or member name.
 			if id, ok := x.Sel.(*syntax.Ident); ok {
 				skip[id] = true
+				if from := prefixModule(x, own.Name, infoOf, m); from != "" && !unknownImport && !own.Visible(id.String(), from, infoOf) {
+					diags = append(diags, Diagnostic{
+						Code:     codeNotVisible,
+						Severity: SeverityError,
+						Message:  whyHidden(id.String(), from),
+						Node:     x,
+						Span:     syntax.SpanOf(x),
+					})
+					return false
+				}
 			}
 		case *syntax.BinaryExpr:
 			// A field or named parameter of an assignment notation, and a
@@ -283,6 +374,20 @@ func (a *Analyzer) checkScopeVisibilityRules(tree *ttcn3.Tree, mod *syntax.Modul
 			if skip[x] {
 				return true
 			}
+			if from := hidden(name); from != "" && !redirected[x] {
+				defs := m.tree.LookupWithDB(x, m.db)
+				if len(defs) > 0 && !slices.ContainsFunc(defs, func(d *ttcn3.Node) bool { return !definedAtModuleLevel(d, own.Name) }) ||
+					len(defs) == 0 && !locals[name] && !fields[name] {
+					diags = append(diags, Diagnostic{
+						Code:     codeNotVisible,
+						Severity: SeverityError,
+						Message:  whyHidden(name, from),
+						Node:     x,
+						Span:     syntax.SpanOf(x),
+					})
+					return true
+				}
+			}
 			if !locals[name] && !fields[name] && foreign[name] == "" {
 				// A name of no definition of the file: is it one of a
 				// module in another file that the module does not import?
@@ -330,6 +435,68 @@ func (a *Analyzer) checkScopeVisibilityRules(tree *ttcn3.Tree, mod *syntax.Modul
 		return true
 	})
 	return diags
+}
+
+// prefixModule returns the module of the suite, other than module own, that
+// the prefix of sel names and that defines the name after it, or "".
+func prefixModule(sel *syntax.SelectorExpr, own string, infoOf func(string) *imports.Module, model typeModel) string {
+	prefix, ok := sel.X.(*syntax.Ident)
+	if !ok || prefix.String() == own {
+		return ""
+	}
+	info := infoOf(prefix.String())
+	if info == nil {
+		return ""
+	}
+	if _, defines := info.Defs[syntax.Name(sel.Sel)]; !defines {
+		return ""
+	}
+	for _, d := range model.tree.LookupWithDB(prefix, model.db) {
+		switch d.Node.(type) {
+		case *syntax.Module, *syntax.ImportDecl:
+		default:
+			return "" // a variable, a component, ... of the module's name
+		}
+	}
+	return info.Name
+}
+
+// definedAtModuleLevel reports whether d is a definition of another module
+// than own, not a member of a component type or a local definition.
+func definedAtModuleLevel(d *ttcn3.Node, own string) bool {
+	if mod := d.ModuleOf(d.Node); mod == nil || syntax.Name(mod.Name) == own {
+		return false
+	}
+	for n := d.ParentOf(d.Node); n != nil; n = d.ParentOf(n) {
+		switch n.(type) {
+		case *syntax.ModuleDef:
+			return true
+		case *syntax.ValueDecl, *syntax.ModuleParameterGroup:
+			// The declaration of d's declarator.
+		default:
+			return false
+		}
+	}
+	return false
+}
+
+// enumLabels returns the enumerated values of the types mod declares.
+func enumLabels(mod *syntax.Module) []string {
+	var names []string
+	syntax.Inspect(mod, func(n syntax.Node) bool {
+		switch decl := n.(type) {
+		case *syntax.EnumTypeDecl:
+			for _, e := range decl.Enums {
+				names = append(names, enumLabelName(e))
+			}
+		case *syntax.EnumSpec:
+			for _, e := range decl.Enums {
+				names = append(names, enumLabelName(e))
+			}
+		}
+		return true
+	})
+	return names
 }
 
 // isASN1Source reports whether path is an ASN.1 file, which the database

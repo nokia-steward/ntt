@@ -167,7 +167,7 @@ func TestDefinitionOfAnotherFileNotImported(t *testing.T) {
 		{"type", `testcase TC() runs on C { var MyInt v := 1; }`, true},
 		{"imported through another module", `
 			import from B all;
-			testcase TC() runs on C { var integer v := c_a; }`, false},
+			testcase TC() runs on C { var integer v := c_a; }`, true},
 		{"imported", `
 			import from A { const c_a }
 			testcase TC() runs on C { var integer v := c_a; }`, false},
@@ -190,6 +190,91 @@ func TestDefinitionOfAnotherFileNotImported(t *testing.T) {
 		got := codes(NewAnalyzer(db).Analyze(ttcn3.ParseFile(m)))
 		if has := slices.Contains(got, "definition-not-imported"); has != c.want {
 			t.Errorf("%s: definition-not-imported %v, want %v (%v)", c.name, has, c.want, got)
+		}
+	}
+}
+
+// An import makes visible what it names (8.2.3), never a private definition
+// (8.2.5), and the imports of a module only with `import all` and if they
+// are not private, as they are by default.
+func TestImportVisibility(t *testing.T) {
+	dir := t.TempDir()
+	write := func(name, src string) string {
+		path := filepath.Join(dir, name)
+		if err := os.WriteFile(path, []byte(src), 0o600); err != nil {
+			t.Fatal(err)
+		}
+		return path
+	}
+	files := []string{
+		write("A.ttcn3", `module A {
+			friend module F;
+			group g { const integer c_g := 1; }
+			const integer c_a := 1;
+			const integer c_b := 2;
+			private const integer c_p := 3;
+			friend const integer c_f := 4;
+			const integer red := 5;
+			const integer vc_n := 6;
+			type enumerated E { blue, green }
+			type component CA { var integer v_member }
+		}`),
+		write("Grp.ttcn3", `module Grp {
+			group h { group sub { const integer c_h := 1; } }
+			group k { group sub { const integer c_k := 1; } }
+		}`),
+		write("Prv.ttcn3", `module Prv { import from A all; }`),
+		write("Pub.ttcn3", `module Pub { public import from A all; }`),
+		write("Col.ttcn3", `module Col { type enumerated RGB { red, yellow } }`),
+	}
+	const use = `testcase TC() runs on C { var integer v := %s; }`
+	cases := []struct {
+		name, module, defs string
+		want               bool
+	}{
+		{"named", "M", `import from A { const c_a }` + fmt.Sprintf(use, "c_a"), false},
+		{"not named", "M", `import from A { const c_a }` + fmt.Sprintf(use, "c_b"), true},
+		{"not named, with prefix", "M", `import from A { const c_a }` + fmt.Sprintf(use, "A.c_b"), true},
+		{"named, with prefix", "M", `import from A { const c_a }` + fmt.Sprintf(use, "A.c_a"), false},
+		{"another kind", "M", `import from A { type all }` + fmt.Sprintf(use, "c_a"), true},
+		{"excepted", "M", `import from A all except { const c_b }` + fmt.Sprintf(use, "c_b"), true},
+		{"not excepted", "M", `import from A all except { const c_b }` + fmt.Sprintf(use, "c_a"), false},
+		{"group", "M", `import from A { group g }` + fmt.Sprintf(use, "c_g"), false},
+		{"outside the group", "M", `import from A { group g }` + fmt.Sprintf(use, "c_a"), true},
+		{"excepted by one item, imported by another", "M", `import from A { group g except { const c_g }; const c_g }` + fmt.Sprintf(use, "c_g"), false},
+		{"sub-group by its path", "M", `import from Grp { group h.sub }` + fmt.Sprintf(use, "c_h"), false},
+		{"sub-group of another group", "M", `import from Grp { group h.sub }` + fmt.Sprintf(use, "c_k"), true},
+		{"two imports", "M", `import from A { const c_a } import from A { const c_b }` + fmt.Sprintf(use, "c_b"), false},
+		{"private", "M", `import from A all;` + fmt.Sprintf(use, "c_p"), true},
+		{"private, imported by name", "M", `import from A { const c_p }`, true},
+		{"friend definition, not a friend", "M", `import from A all;` + fmt.Sprintf(use, "c_f"), true},
+		{"friend definition, a friend", "F", `import from A all;` + fmt.Sprintf(use, "c_f"), false},
+		{"import all of a private import", "M", `import from Prv { import all }` + fmt.Sprintf(use, "c_a"), true},
+		{"import all of a public import", "M", `import from Pub { import all }` + fmt.Sprintf(use, "c_a"), false},
+		{"public import without import all", "M", `import from Pub all;` + fmt.Sprintf(use, "c_a"), true},
+		{"enumerated value with its type", "M", `import from A { type E }
+			testcase TC() runs on C { var E v := green; }`, false},
+		{"enumerated value named like a constant not imported", "M", `
+			import from A { type E } import from Col all;
+			testcase TC() runs on C { var RGB v := red; }`, false},
+		{"member of an imported component", "M", `import from A { type CA }
+			testcase TC() runs on CA { v_member := 1; }`, false},
+		{"own definition", "M", `import from A { const c_a } const integer c_b := 9;` + fmt.Sprintf(use, "c_b"), false},
+		{"local definition", "M", `import from A { const c_a }
+			testcase TC() runs on C { var integer c_b := 1; c_b := c_b + 1; }`, false},
+		{"field name", "M", `import from A { const c_a } type record R { integer c_b }
+			testcase TC() runs on C { var R r := { c_b := 1 }; r.c_b := 2; }`, false},
+		{"label", "M", `import from A { const c_a }
+			testcase TC() runs on C { label c_b; }`, false},
+	}
+	for i, c := range cases {
+		m := write(fmt.Sprintf("V%d.ttcn3", i), `module `+c.module+` { type component C {} `+c.defs+` }`)
+		db := &ttcn3.DB{}
+		db.Index(append(slices.Clone(files), m)...)
+		got := codes(NewAnalyzer(db).Analyze(ttcn3.ParseFile(m)))
+		has := slices.Contains(got, "definition-not-visible") || slices.Contains(got, "definition-not-imported")
+		if has != c.want {
+			t.Errorf("%s: reported %v, want %v (%v)", c.name, has, c.want, got)
 		}
 	}
 }

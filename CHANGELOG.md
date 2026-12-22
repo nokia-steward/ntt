@@ -388,6 +388,10 @@ single functional test doubles as a performance probe. See
   not imported** (8.2.3.1), as it did for modules in the same file; the
   run resolved the name anyway. When a module imports a module the suite
   does not contain, the check leaves the names it cannot resolve alone.
+  It also reports a definition an import does not name or excepts, a
+  private one (8.2.5), and one reached only through the imports of an
+  imported module (8.2.3.7). **Upgrade note:** import the definition from
+  the module that declares it.
 - **`ntt run` (the T3XF backend) runs suites of several modules**: it
   compiles `import` statements, definitions with their module prefix
   (`M.f()`, `M.c`), groups, and the files of imported modules first;
