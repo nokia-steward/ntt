@@ -394,7 +394,9 @@ single functional test doubles as a performance probe. See
   modules that import each other's types too. An import makes visible
   what it names: definitions by kind and name, groups, less what it
   excepts, never a private definition, and the imports of the module only
-  with `import all`; a module prefix needs the module imported.
+  with `import all` and if they are declared `public` (or `friend`, for a
+  friend module), as import statements are private by default. A module
+  prefix reaches the same definitions.
   Module constants and variables of different modules no longer share
   their slots, which gave one module the values of another. An image is
   rebuilt when its list of sources or the ntt executable changes, not

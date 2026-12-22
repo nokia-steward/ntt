@@ -13,6 +13,7 @@ import (
 	"strconv"
 	"strings"
 
+	"github.com/nokia/ntt/internal/imports"
 	"github.com/nokia/ntt/internal/t3xf/opcode"
 
 	"github.com/nokia/ntt/ttcn3/syntax"
@@ -163,8 +164,7 @@ type scope struct {
 	// The scope of a module sees the definitions the modules it imports
 	// make visible, after its own and before those of its parent.
 	name    string // the module's
-	info    *moduleInfo
-	imports []importSpec
+	info    *imports.Module
 	modules map[string]*scope
 }
 
@@ -176,7 +176,7 @@ func (s *scope) lookup(name string) (symbol, bool) {
 	if obj, ok := s.store[name]; ok {
 		return obj, true
 	}
-	if obj, ok := s.imported(name, s.name, map[*scope]bool{}); ok {
+	if obj, ok := s.imported(name); ok {
 		return obj, true
 	}
 	if s.parent != nil {
@@ -188,42 +188,54 @@ func (s *scope) lookup(name string) (symbol, bool) {
 }
 
 // imported looks name up in what the imports of module scope s make
-// visible in module importer, and in the imports of those modules that the
-// imports take along (8.2.3.7).
-func (s *scope) imported(name, importer string, seen map[*scope]bool) (symbol, bool) {
+// visible in it, and in the imports of those modules that they take over
+// (8.2.3.7).
+func (s *scope) imported(name string) (symbol, bool) {
 	var none symbol
-	if seen[s] {
+	if s.info == nil {
 		return none, false
 	}
-	seen[s] = true
-	for i := range s.imports {
-		spec := &s.imports[i]
-		from := s.modules[spec.module]
-		if from == nil {
-			continue
-		}
-		if obj, found := from.store[name]; found && spec.takes(name, from.info, importer) {
-			return obj, true
-		}
-		if spec.imports {
-			if obj, found := from.imported(name, importer, seen); found {
+	seen := map[string]bool{}
+	var find func(specs []*imports.Spec) (symbol, bool)
+	find = func(specs []*imports.Spec) (symbol, bool) {
+		for _, spec := range specs {
+			from := s.modules[spec.Module]
+			if from == nil {
+				continue
+			}
+			if obj, found := from.store[name]; found && spec.Takes(name, from.info, s.name) {
 				return obj, true
 			}
+			if spec.Reexport && !seen[spec.Module] {
+				seen[spec.Module] = true
+				if obj, found := find(from.info.Exported(s.name)); found {
+					return obj, true
+				}
+			}
 		}
+		return none, false
 	}
-	return none, false
+	return find(s.specs())
+}
+
+// specs returns the import statements of module scope s.
+func (s *scope) specs() []*imports.Spec {
+	specs := make([]*imports.Spec, 0, len(s.info.Imports))
+	for i := range s.info.Imports {
+		specs = append(specs, &s.info.Imports[i])
+	}
+	return specs
 }
 
 // visibleFrom reports whether an import of module scope s makes the
 // definition name of module from visible.
 func (s *scope) visibleFrom(from, name string) bool {
-	for i := range s.imports {
-		spec := &s.imports[i]
-		if ms := s.modules[spec.module]; spec.module == from && ms != nil && spec.takes(name, ms.info, s.name) {
-			return true
+	return s.info.Visible(name, from, func(module string) *imports.Module {
+		if ms := s.modules[module]; ms != nil {
+			return ms.info
 		}
-	}
-	return false
+		return nil
+	})
 }
 
 func (s *scope) define(name string, sym symbol) {
@@ -496,12 +508,7 @@ func (c *Compiler) compile(n syntax.Node) error {
 
 	case *syntax.Module:
 		c.scope = newScope(c.scope)
-		c.scope.name, c.scope.info, c.scope.modules = n.Name.String(), newModuleInfo(n), c.modules
-		for _, d := range moduleDefs(n.Defs) {
-			if imp, ok := d.Def.(*syntax.ImportDecl); ok && imp.Module != nil {
-				c.scope.imports = append(c.scope.imports, newImportSpec(imp))
-			}
-		}
+		c.scope.name, c.scope.info, c.scope.modules = n.Name.String(), imports.New(n), c.modules
 		c.modules[n.Name.String()] = c.scope
 		defs := moduleDefs(n.Defs)
 		op := opcode.MODULE
@@ -1571,7 +1578,7 @@ func (c *Compiler) compileSelector(n *syntax.SelectorExpr, def bool) {
 		sym, ok := c.moduleMember(mod, syntax.Name(n.Sel))
 		switch {
 		case !ok:
-			c.errorf("%q undefined", syntax.Name(n))
+			c.errorf("%q undefined: no import makes it visible", syntax.Name(n))
 		case sym.op == 0 && sym.arg == nil:
 			// Of a module compiled later.
 			addr := c.emit(opcode.REF, unresolved)
@@ -1583,12 +1590,6 @@ func (c *Compiler) compileSelector(n *syntax.SelectorExpr, def bool) {
 		return
 	}
 	sym, ok := c.resolve(n)
-	if id, isIdent := n.X.(*syntax.Ident); !ok && isIdent && c.modules[id.String()] != nil {
-		if sym, found := c.scope.lookup(id.String()); !found || sym.arg == c.moduleRefs[id.String()] {
-			c.errorf("%q undefined: module %s is not imported", syntax.Name(n), id)
-			return
-		}
-	}
 	if !ok || sym.op == 0 && sym.arg == nil {
 		c.errorf("unsupported selector %s", n.Sel)
 		return
@@ -2902,9 +2903,9 @@ func (c *Compiler) compileCases(n *syntax.SelectStmt, clauses []*syntax.CaseClau
 	}
 }
 
-// qualifyingModule returns the module that n's prefix names, as in `M.f`:
-// the module itself or one it imports, unless another definition hides
-// the name.
+// qualifyingModule returns the module that n's prefix names, as in `M.f`,
+// unless another definition hides the name. Whether the module being
+// compiled sees the definition is for moduleMember to say.
 func (c *Compiler) qualifyingModule(n *syntax.SelectorExpr) (string, bool) {
 	prefix, ok := n.X.(*syntax.Ident)
 	if !ok {
@@ -2917,17 +2918,7 @@ func (c *Compiler) qualifyingModule(n *syntax.SelectorExpr) (string, bool) {
 	if sym, ok := c.scope.lookup(name); ok && sym.arg != c.moduleRefs[name] {
 		return "", false
 	}
-	if name == c.module {
-		return name, true
-	}
-	if own := c.modules[c.module]; own != nil {
-		for _, spec := range own.imports {
-			if spec.module == name {
-				return name, true
-			}
-		}
-	}
-	return "", false
+	return name, true
 }
 
 // moduleMember returns the definition name of module mod, as the module
@@ -2971,12 +2962,12 @@ func (c *Compiler) formalsOf(fun syntax.Expr) []*syntax.FormalPar {
 			return f
 		}
 		if ms := c.modules[c.module]; ms != nil {
-			for _, spec := range ms.imports {
-				f, ok := c.allFormals[spec.module][name]
+			for _, spec := range ms.info.Imports {
+				f, ok := c.allFormals[spec.Module][name]
 				if !ok {
-					f, ok = c.prevFormals[spec.module][name]
+					f, ok = c.prevFormals[spec.Module][name]
 				}
-				if ok && (c.modules[spec.module] == nil || ms.visibleFrom(spec.module, name)) {
+				if ok && (c.modules[spec.Module] == nil || ms.visibleFrom(spec.Module, name)) {
 					return f
 				}
 			}
@@ -3186,197 +3177,4 @@ func (c *Compiler) fieldIndex(name string) int {
 		c.fields[name] = i
 	}
 	return i
-}
-
-// The definitions of a module an import statement makes visible (ETSI
-// ES 201 873-1 8.2.3) are every definition, every one of
-// some kinds, some by name, those of some groups, less what it excepts;
-// never a private one, and a friend one only in a module the exporting
-// module declares its friend.
-
-// moduleDef is a definition of a module: its kind (TYPE, CONST, ...), the
-// groups it sits in, outermost first, and its visibility.
-type moduleDef struct {
-	kind   syntax.Kind
-	groups []string
-	vis    syntax.Kind // PUBLIC, PRIVATE, FRIEND, or 0: public
-}
-
-// moduleInfo is what an importer needs to know of a module.
-type moduleInfo struct {
-	defs    map[string]moduleDef
-	friends map[string]bool // the modules the module declares its friends
-}
-
-// newModuleInfo indexes the definitions of mod, groups looked into.
-func newModuleInfo(mod *syntax.Module) *moduleInfo {
-	info := &moduleInfo{defs: map[string]moduleDef{}, friends: map[string]bool{}}
-	info.index(mod.Defs, nil)
-	return info
-}
-
-func (info *moduleInfo) index(defs []*syntax.ModuleDef, groups []string) {
-	for _, def := range defs {
-		if def == nil {
-			continue
-		}
-		var vis syntax.Kind
-		if def.Visibility != nil {
-			vis = def.Visibility.Kind()
-		}
-		switch node := def.Def.(type) {
-		case *syntax.GroupDecl:
-			info.index(node.Defs, append(append([]string{}, groups...), syntax.Name(node.Name)))
-		case *syntax.FriendDecl:
-			for _, m := range node.Modules {
-				info.friends[syntax.Name(m)] = true
-			}
-		default:
-			for name, kind := range defKinds(node) {
-				if _, seen := info.defs[name]; name != "" && !seen {
-					info.defs[name] = moduleDef{kind: kind, groups: groups, vis: vis}
-				}
-			}
-		}
-	}
-}
-
-// defKinds returns the names a module definition declares, with their kind.
-func defKinds(node syntax.Node) map[string]syntax.Kind {
-	kinds := map[string]syntax.Kind{}
-	switch node := node.(type) {
-	case *syntax.TemplateDecl:
-		kinds[syntax.Name(node.Name)] = syntax.TEMPLATE
-	case *syntax.ValueDecl:
-		if node.KindTok != nil {
-			for _, dec := range node.Decls {
-				if dec != nil {
-					kinds[syntax.Name(dec.Name)] = node.KindTok.Kind()
-				}
-			}
-		}
-	case *syntax.ModuleParameterGroup:
-		for _, vd := range node.Decls {
-			for _, dec := range vd.Decls {
-				if dec != nil {
-					kinds[syntax.Name(dec.Name)] = syntax.MODULEPAR
-				}
-			}
-		}
-	case *syntax.FuncDecl:
-		if node.KindTok != nil {
-			kinds[syntax.Name(node.Name)] = node.KindTok.Kind()
-		}
-	case *syntax.SignatureDecl:
-		kinds[syntax.Name(node.Name)] = syntax.SIGNATURE
-	case *syntax.StructTypeDecl, *syntax.SubTypeDecl, *syntax.EnumTypeDecl,
-		*syntax.ComponentTypeDecl, *syntax.PortTypeDecl, *syntax.MapTypeDecl,
-		*syntax.ClassTypeDecl, *syntax.BehaviourTypeDecl:
-		kinds[syntax.Name(node)] = syntax.TYPE
-	}
-	return kinds
-}
-
-// importSpec is what one import statement takes from its module.
-type importSpec struct {
-	module   string
-	all      bool
-	imports  bool // the module's own imports too (8.2.3.7)
-	kinds    map[syntax.Kind]bool
-	names    map[string]bool
-	groups   map[string]bool
-	exKinds  map[syntax.Kind]bool
-	exNames  map[string]bool
-	exGroups map[string]bool
-}
-
-func newImportSpec(imp *syntax.ImportDecl) importSpec {
-	spec := importSpec{
-		module:   syntax.Name(imp.Module),
-		all:      false,
-		imports:  false,
-		kinds:    map[syntax.Kind]bool{},
-		names:    map[string]bool{},
-		groups:   map[string]bool{},
-		exKinds:  map[syntax.Kind]bool{},
-		exNames:  map[string]bool{},
-		exGroups: map[string]bool{},
-	}
-	for _, list := range imp.List {
-		if list == nil {
-			continue
-		}
-		var kind syntax.Kind
-		if list.KindTok != nil {
-			kind = list.KindTok.Kind()
-		}
-		for _, item := range list.List {
-			target := item
-			if ex, ok := item.(*syntax.ExceptExpr); ok {
-				target = ex.X
-				for _, excepted := range ex.List {
-					if dk, ok := excepted.(*syntax.DefKindExpr); ok {
-						spec.except(dk.KindTok, dk.List)
-					} else {
-						spec.except(list.KindTok, []syntax.Expr{excepted})
-					}
-				}
-			}
-			switch {
-			case kind == syntax.IMPORT:
-				spec.imports = true
-			case list.KindTok == nil && isAll(target):
-				spec.all = true
-			case isAll(target):
-				spec.kinds[kind] = true
-			case kind == syntax.GROUP:
-				spec.groups[syntax.Name(target)] = true
-			default:
-				spec.names[syntax.Name(target)] = true
-			}
-		}
-	}
-	return spec
-}
-
-func (s *importSpec) except(kindTok syntax.Token, list []syntax.Expr) {
-	if kindTok == nil {
-		return
-	}
-	kind := kindTok.Kind()
-	for _, item := range list {
-		switch {
-		case isAll(item):
-			s.exKinds[kind] = true
-		case kind == syntax.GROUP:
-			s.exGroups[syntax.Name(item)] = true
-		default:
-			s.exNames[syntax.Name(item)] = true
-		}
-	}
-}
-
-// takes reports whether the import makes name, a symbol of the module info
-// describes, visible in module importer. A symbol that is no definition of
-// the module, as an enumerated value, comes with any import of it.
-func (s *importSpec) takes(name string, info *moduleInfo, importer string) bool {
-	def, isDef := info.defs[name]
-	if !isDef {
-		return true
-	}
-	if def.vis == syntax.PRIVATE || def.vis == syntax.FRIEND && !info.friends[importer] {
-		return false
-	}
-	taken := s.all || s.kinds[def.kind] || s.names[name]
-	excluded := s.exKinds[def.kind] || s.exNames[name]
-	for _, g := range def.groups {
-		taken = taken || s.groups[g]
-		excluded = excluded || s.exGroups[g]
-	}
-	return taken && !excluded
-}
-
-func isAll(e syntax.Expr) bool {
-	id, ok := e.(*syntax.Ident)
-	return ok && id != nil && id.Tok.Kind() == syntax.ALL
 }

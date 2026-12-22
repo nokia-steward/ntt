@@ -223,6 +223,7 @@ func TestSelectiveImports(t *testing.T) {
 	lib := map[string]string{
 		"L.ttcn3": `module L {
 			import from Base all;
+			public import from Pub all;
 			group g_one {
 				const integer c_g1 := 11;
 				function f_g1() return integer { return 12 }
@@ -236,6 +237,7 @@ func TestSelectiveImports(t *testing.T) {
 			function f_l() return integer { return 5 }
 		}`,
 		"Base.ttcn3": `module Base { const integer c_base := 100; }`,
+		"Pub.ttcn3":  `module Pub { const integer c_pub := 200; }`,
 	}
 	cases := []struct {
 		imports, cond string
@@ -251,11 +253,16 @@ func TestSelectiveImports(t *testing.T) {
 		{`import from L { group g_one }`, `c_g2 == 21`, false},
 		{`import from L { group g_one except { const c_g1 } }`, `f_g1() == 12`, true},
 		{`import from L { group g_one except { const c_g1 } }`, `c_g1 == 11`, false},
+		{`import from L { group g_one except { const c_g1 }; const c_g1 }`, `c_g1 == 11`, true},
 		{`import from L { type E }`, `e_two == e_two`, true},
 		{`import from L { template all }`, `valueof(t_t) == 3`, true},
 		{`import from L all`, `c_priv == 4`, false},
 		{`import from L all`, `c_base == 100`, false},
-		{`import from L { import all }`, `c_base == 100`, true},
+		// L's import of Base is private, as imports are by default.
+		{`import from L { import all }`, `c_base == 100`, false},
+		{`import from L { import all }`, `c_pub == 200`, true},
+		{`import from L all`, `c_pub == 200`, false},
+		{`import from L { import all }`, `Pub.c_pub == 200`, true},
 		{`import from L { const c_a }`, `L.c_a == 1`, true},
 		{`import from L { const c_a }`, `L.c_b == 2`, false},
 		{``, `L.c_a == 1`, false},
@@ -272,7 +279,7 @@ func TestSelectiveImports(t *testing.T) {
 			srcs[k] = v
 		}
 		files := writeFiles(t, srcs)
-		v, err := runImage(t, "T.tc", files["L.ttcn3"], files["Base.ttcn3"], files[fmt.Sprintf("T%d.ttcn3", i)])
+		v, err := runImage(t, "T.tc", files["L.ttcn3"], files["Base.ttcn3"], files["Pub.ttcn3"], files[fmt.Sprintf("T%d.ttcn3", i)])
 		switch {
 		case c.visible && (err != nil || v != runtime.VerdictPass):
 			t.Errorf("%s, %s: verdict %v, %v; want pass", c.imports, c.cond, v, err)
