@@ -4,6 +4,7 @@ import (
 	"context"
 	"errors"
 	"fmt"
+	"maps"
 	"math"
 	"math/big"
 	"os"
@@ -278,11 +279,12 @@ type Compiler struct {
 	allFormals  map[string]map[string][]*syntax.FormalPar // formals of each module compiled, by module
 	moduleRefs  map[string]Reference                      // the addresses of the modules compiled, by name
 
-	// The modules and formals of a first pass over modules that import
-	// each other, for the types and parameters of a module not compiled
-	// yet. Their addresses are those of the first pass and never emitted.
+	// The modules, formals and module addresses of the pass before, over
+	// modules that import each other, for the types and parameters of a
+	// module not compiled yet.
 	prev        map[string]*scope
 	prevFormals map[string]map[string][]*syntax.FormalPar
+	prevRefs    map[string]Reference
 }
 
 func NewCompiler() *Compiler {
@@ -366,17 +368,26 @@ func CompileImage(files ...string) ([]byte, error) {
 	if cyclic {
 		// Modules that import each other cannot all be compiled after
 		// the modules they import: a first pass gives each module the
-		// types and parameters of the modules compiled after it.
-		first := NewImageCompiler()
-		for _, root := range ordered {
-			_ = first.Compile(root) // errors of the first pass are not final
+		// types and parameters of the modules compiled after it. A second
+		// one, which knows them all, lays the image out as the last pass
+		// does, so that the addresses within its types, as of a port's
+		// address type, are those of the image.
+		for range 2 {
+			pass := NewImageCompiler()
+			pass.prev, pass.prevFormals = c.prev, c.prevFormals
+			for _, root := range ordered {
+				_ = pass.Compile(root) // the last pass reports the errors
+			}
+			c.prev, c.prevFormals, c.prevRefs = pass.modules, pass.allFormals, pass.moduleRefs
 		}
-		c.prev, c.prevFormals = first.modules, first.allFormals
 	}
 	for _, root := range ordered {
 		if err := c.Compile(root); err != nil {
 			return nil, err
 		}
+	}
+	if cyclic && !maps.Equal(c.prevRefs, c.moduleRefs) {
+		return nil, errors.New("t3xf: modules that import each other have no stable layout")
 	}
 	return c.Assemble()
 }
@@ -2943,7 +2954,8 @@ func (c *Compiler) moduleMember(mod, name string) (symbol, bool) {
 	return none, false
 }
 
-// earlier returns sym, a symbol of a first pass, without its address.
+// earlier returns sym, a symbol of the pass before, without its address:
+// a reference to it is patched.
 func earlier(sym symbol) symbol {
 	sym.op, sym.callOp, sym.arg, sym.ref = 0, 0, nil, 0
 	return sym

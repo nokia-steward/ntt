@@ -7,8 +7,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/nokia/ntt/internal/t3xf"
 	"github.com/nokia/ntt/internal/runtime"
+	"github.com/nokia/ntt/internal/t3xf"
 )
 
 // TestImportedModules runs a test case whose module imports definitions
@@ -170,6 +170,42 @@ func TestModulesImportingEachOther(t *testing.T) {
 			type record BRec { integer x, charstring s }
 			const BRec c_b := { x := 2, s := "bee" };
 			function f_b(ARec p_a) return integer { return p_a.a }
+		}`,
+	})
+	for _, order := range [][]string{{"A.ttcn3", "B.ttcn3"}, {"B.ttcn3", "A.ttcn3"}} {
+		v, err := runImage(t, "A.tc", files[order[0]], files[order[1]])
+		if err != nil || v != runtime.VerdictPass {
+			t.Errorf("%v: verdict %v, %v; want pass", order, v, err)
+		}
+	}
+}
+
+// TestAddressTypeInImportCycle: the address type of a port, and a component
+// type extended, of a module that imports the one using them.
+func TestAddressTypeInImportCycle(t *testing.T) {
+	files := writeFiles(t, map[string]string{
+		"A.ttcn3": `module A {
+			import from B all;
+			type component CA extends CB { var integer v_a := 1 }
+			function f_x(P.address p) return integer { return p.host }
+			testcase tc() runs on CA {
+				var P.address a := { host := 5 };
+				var U u := { n := 3 };
+				if (a.host == 5 and v_b == 7 and v_a == 1 and u.n == 3 and
+				    f_x({ host := 9 }) == 9 and match(5, t_b)) {
+					setverdict(pass);
+				} else {
+					setverdict(fail);
+				}
+			}
+		}`,
+		"B.ttcn3": `module B {
+			import from A all;
+			type record Ad { integer host }
+			type port P message { address Ad; inout integer }
+			type union U { charstring s, integer n }
+			template integer t_b := (1..10);
+			type component CB { var integer v_b := 7; port P p }
 		}`,
 	})
 	for _, order := range [][]string{{"A.ttcn3", "B.ttcn3"}, {"B.ttcn3", "A.ttcn3"}} {

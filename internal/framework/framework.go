@@ -589,17 +589,18 @@ func (t *T3XF) Run() error {
 			return err
 		}
 	}
-	if err := os.WriteFile(t.target, b, imagePerm); err != nil {
+	if err := os.WriteFile(t.target, b, imagePerm); err != nil { //nolint:gosec // see imagePerm
 		return fmt.Errorf("t3xf: %w", err)
 	}
-	if err := os.WriteFile(t.target+".stamp", []byte(stamp), imagePerm); err != nil {
+	if err := os.WriteFile(t.target+".stamp", []byte(stamp), imagePerm); err != nil { //nolint:gosec // see imagePerm
 		return fmt.Errorf("t3xf: %w", err)
 	}
 	return nil
 }
 
-// imagePerm is the permission of an image and its stamp.
-const imagePerm = 0o600
+// imagePerm is the permission of an image and its stamp: a build artifact
+// others may read.
+const imagePerm = 0o644
 
 // stamp identifies what an image is built from: its sources, in order, and
 // the executable that compiles them.
