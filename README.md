@@ -89,7 +89,7 @@ version might not be correct:
 
 ## Compiling from Source
 
-**ntt** requires a [Go compiler](https://golang.org/dl/) >= 1.13, git and make to
+**ntt** requires a [Go compiler](https://golang.org/dl/) >= 1.25, git and make to
 build. To build and install simply call:
 
 	make
@@ -99,6 +99,54 @@ You may control installation by specifying PREFIX and DESTDIR variables. For exa
 
 	make PREFIX=/
 	make install DESTDIR=$HOME/.local
+
+
+# Run your first TTCN-3 test
+
+This example uses the built-in virtual machine to run a test locally.
+Start in the root of a checkout of this repository. In a POSIX shell,
+build a standalone binary in a new directory. Disabling cgo for this
+build lets you try the example without installing GMP.
+
+```sh
+mkdir quickstart
+CGO_ENABLED=0 go build -o quickstart/ntt .
+cd quickstart
+```
+
+Save the following module as `Hello.ttcn3` in that directory. The test runs
+on a component named `Main` and sets its verdict by checking a sum.
+
+```ttcn3
+module Hello {
+    type component Main {}
+
+    testcase checkSum() runs on Main {
+        var integer sum := 2 + 3;
+        if (sum == 5) {
+            setverdict(pass, "The sum is 5");
+        } else {
+            setverdict(fail, "Unexpected sum");
+        }
+    }
+}
+```
+
+List the test cases, then run the one named `Hello.checkSum`:
+
+```sh
+./ntt list tests Hello.ttcn3
+./ntt run --format plain Hello.ttcn3 -- Hello.checkSum
+```
+
+The first command prints `Hello.checkSum`, the module name followed by the
+test case name. In the second command, `--` separates the input files from
+the test IDs. Look for the final `tcfi` event in the log. Its line ends in
+`|Hello.checkSum|pass` and the command exits with status 0.
+
+To see a failure, change `2 + 3` to `2 + 4` in the source and repeat the
+run command. The verdict changes to `fail` and the exit status to 1.
+Restore the original sum and run again to get a passing test.
 
 
 # Contact us
