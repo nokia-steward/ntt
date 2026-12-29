@@ -1204,6 +1204,10 @@ func eval(n syntax.Node, env runtime.Scope) runtime.Object {
 					return annexEAttrList(selName, nil)
 				}
 			}
+			// Nor does one of a field of a type, `R.f.encode`.
+			if isAnnexEAttr(selName) && isTypeFieldReference(n.X, env) {
+				return annexEAttrList(selName, nil)
+			}
 			// Referencing a field or union alternative of a template
 			// to which AnyValue / AnyValueOrNone is assigned yields
 			// that wildcard again (ETSI 15.6.5 restriction b),
@@ -4375,10 +4379,10 @@ func holdsMapOmit(v runtime.Object) bool {
 
 // predefinedArgError is the error of a call n of a predefined function
 // whose in or inout actual parameter, a reference, is uninitialised (ETSI
-// ES 201 873-1 16.1.2 a 3), or nil. sizeof and the conversion functions
-// (x2y) are looked at: of the others, matching and lengthof among them,
-// the interpreter may give no value for a template or attribute it does
-// not model, which would read as uninitialised.
+// ES 201 873-1 16.1.2 a 3), or nil. sizeof, lengthof and the conversion
+// functions (x2y) are looked at: of the others, matching among them, the
+// interpreter may give no value for a template it does not model, which
+// would read as uninitialised.
 func predefinedArgError(n *syntax.CallExpr, args []runtime.Object) runtime.Object {
 	id, ok := n.Fun.(*syntax.Ident)
 	if !ok || n.Args == nil {
@@ -4386,8 +4390,7 @@ func predefinedArgError(n *syntax.CallExpr, args []runtime.Object) runtime.Objec
 	}
 	name := id.String()
 	// istemplatekind of a variable, not of a template or attribute the
-	// interpreter may not model (C.3.5). lengthof is not looked at: the
-	// result of a codec the engine does not model is no value either.
+	// interpreter may not model (C.3.5).
 	if name == "istemplatekind" {
 		if len(n.Args.List) > 0 && len(args) > 0 && args[0] == runtime.Undefined {
 			if _, ok := n.Args.List[0].(*syntax.Ident); ok {
@@ -4396,7 +4399,7 @@ func predefinedArgError(n *syntax.CallExpr, args []runtime.Object) runtime.Objec
 		}
 		return nil
 	}
-	if name != "sizeof" && !isConversionFunction(name) {
+	if name != "sizeof" && name != "lengthof" && !isConversionFunction(name) {
 		return nil
 	}
 	for i, e := range n.Args.List {
@@ -6164,7 +6167,7 @@ func evalExprList(exprs []syntax.Expr, env runtime.Scope) []runtime.Object {
 				// so the enclosing permutation / record-of fails to
 				// match (the negative-test reject path) instead of
 				// silently widening into a wildcard.
-				if lst, ok := forceThunk(src).(*runtime.List); ok {
+				if lst, ok := withoutMatchingAttributes(src).(*runtime.List); ok {
 					result = append(result, lst.Elements...)
 				} else {
 					result = append(result, runtime.Undefined)
@@ -6179,6 +6182,22 @@ func evalExprList(exprs []syntax.Expr, env runtime.Scope) []runtime.Object {
 		result = append(result, val)
 	}
 	return result
+}
+
+// withoutMatchingAttributes is the template tmpl without the length
+// restriction and ifpresent attached to it: they are its own, not its
+// elements' (ETSI B.1.4).
+func withoutMatchingAttributes(tmpl runtime.Object) runtime.Object { //nolint:ireturn // a template is any object
+	for {
+		switch inner := forceThunk(tmpl).(type) {
+		case *runtime.LengthRestricted:
+			tmpl = inner.Inner
+		case *runtime.IfPresent:
+			tmpl = inner.Inner
+		default:
+			return inner
+		}
+	}
 }
 
 func evalAssign(lhs syntax.Expr, rhs syntax.Expr, env runtime.Scope) (res runtime.Object) {
@@ -10562,7 +10581,11 @@ func evalAnyAllFromMsg(n *syntax.FromExpr, sel *syntax.SelectorExpr, call *synta
 			var tmpl runtime.Object = runtime.Any
 			if call != nil {
 				var matched bool
-				if matched, tmpl = matcher.match(head.Payload, systemLoopback(head)); !matched {
+				matched, tmpl = matcher.match(head.Payload, systemLoopback(head))
+				if matcher.err != nil {
+					return matcher.err, true
+				}
+				if !matched {
 					if exec.TestLogger() != nil {
 						tlReceive(exec, env, call, pn, head, tmpl, nil, "mismatch", false, !isTrigger)
 					}
@@ -15093,6 +15116,19 @@ func fieldAttributeOfValue(n *syntax.SelectorExpr, env runtime.Scope) (runtime.O
 	return annexEAttrList(attr, nil), true
 }
 
+// isTypeFieldReference reports whether e refers to a field of a type,
+// `T.f1.f2`.
+func isTypeFieldReference(e syntax.Expr, env runtime.Scope) bool {
+	sel, ok := e.(*syntax.SelectorExpr)
+	for ok {
+		if id, isIdent := sel.X.(*syntax.Ident); isIdent {
+			return lookupTypeDesc(id.String(), env) != nil
+		}
+		sel, ok = sel.X.(*syntax.SelectorExpr)
+	}
+	return false
+}
+
 // resolveScopeAnnexEAttr returns the Annex E attribute (encode /
 // variant / extension / display / optional) in force at the current
 // testcase scope, or nil when none was recorded. A bare
@@ -16340,6 +16376,9 @@ func evalProcedureCallTo(port string, call *syntax.CallExpr, toExpr syntax.Expr,
 	var params runtime.Object
 	var sig string
 	if call.Args != nil && len(call.Args.List) > 0 {
+		if err := signatureTemplateInitError("call", call, env); err != nil {
+			return err
+		}
 		params, _ = procSignatureArg(call.Args.List[0], env)
 		sig = procSignatureOf(call.Args.List[0], env)
 	}
@@ -16392,6 +16431,9 @@ func evalProcedurePortOp(op, port string, n *syntax.CallExpr, env runtime.Scope)
 		}
 		// Without a to clause (the forms with one route elsewhere).
 		if err := exec.ReceiverError(op, port, false); err != nil {
+			return err
+		}
+		if err := signatureTemplateInitError(op, n, env); err != nil {
 			return err
 		}
 	}
@@ -16493,6 +16535,9 @@ func evalProcedurePortOp(op, port string, n *syntax.CallExpr, env runtime.Scope)
 		if !ok {
 			return runtime.NewBool(false)
 		}
+		if err := signatureTemplateInitError(op, n, env); err != nil {
+			return err
+		}
 		matched, pars, val := procReceiveMatch(op, n, head, env)
 		if !matched {
 			if exec.TestLogger() != nil {
@@ -16543,6 +16588,59 @@ func procSignatureArg(arg syntax.Expr, env runtime.Scope) (params, ret runtime.O
 		params = eval(arg, env)
 	}
 	return
+}
+
+// signatureTemplateInitError is the error of the procedure operation
+// when the signature template of its call n takes a parameter the
+// operation looks at from an uninitialised variable (ETSI ES 201 873-1
+// 15.2), or nil: a call and a getcall leave out the out parameters, a
+// reply and a getreply the in parameters. raise and catch have none.
+func signatureTemplateInitError(operation string, n *syntax.CallExpr, env runtime.Scope) *runtime.Error {
+	if operation == "raise" || operation == "catch" || n == nil || n.Args == nil || len(n.Args.List) == 0 {
+		return nil
+	}
+	arg := n.Args.List[0]
+	sig := callSignatureDecl(arg, env)
+	if sig == nil || sig.Params == nil {
+		return nil
+	}
+	if v, ok := arg.(*syntax.ValueExpr); ok {
+		arg = v.X
+	}
+	if b, ok := arg.(*syntax.BinaryExpr); ok && b.Op.Kind() == syntax.COLON {
+		arg = b.Y
+	}
+	lit, ok := arg.(*syntax.CompositeLiteral)
+	if !ok {
+		return nil
+	}
+	ignored := syntax.OUT
+	if operation == "reply" || operation == "getreply" {
+		ignored = syntax.IN
+	}
+	dirs := map[string]syntax.Kind{}
+	for _, p := range sig.Params.List {
+		dirs[syntax.Name(p.Name)] = syntax.IN
+		if p.Direction != nil {
+			dirs[syntax.Name(p.Name)] = p.Direction.Kind()
+		}
+	}
+	for i, param := range lit.List {
+		name := ""
+		if b, ok := param.(*syntax.BinaryExpr); ok && b.Op.Kind() == syntax.ASSIGN {
+			name, param = syntax.Name(b.X), b.Y
+		} else if i < len(sig.Params.List) {
+			name = syntax.Name(sig.Params.List[i].Name)
+		}
+		id, ok := param.(*syntax.Ident)
+		if dir, known := dirs[name]; !ok || !known || dir == ignored || declaredTypeName(env, id.String()) == "" {
+			continue
+		}
+		if eval(id, env) == runtime.Undefined {
+			return runtime.Errorf("%s: parameter %s of the signature template is %s, which is uninitialised (ETSI 15.2)", operation, name, id.String())
+		}
+	}
+	return nil
 }
 
 // procSignatureName extracts the signature identifier carried by a
@@ -18450,6 +18548,7 @@ func evalPortReceiveInfo(port string, info commOpInfo, env runtime.Scope, consum
 	}
 	// The templates the last head was matched against, for the log.
 	var tmpl, fromTmpl, parsTmpl, valTmpl runtime.Object
+	var initErr *runtime.Error
 	match := func(head runtime.PortMessage) bool {
 		// A message receive matches the payload against its template, a
 		// procedure receive the parameters and the value or exception
@@ -18459,8 +18558,14 @@ func evalPortReceiveInfo(port string, info commOpInfo, env runtime.Scope, consum
 		tmpl, parsTmpl, valTmpl = runtime.Any, nil, nil
 		if matcher != nil {
 			payloadOk, tmpl = matcher.match(head.Payload, systemLoopback(head))
+			if initErr = matcher.err; initErr != nil {
+				return false
+			}
 		}
 		if isProc && info.call != nil {
+			if initErr = signatureTemplateInitError(procReceiveOpName(info.call), info.call, env); initErr != nil {
+				return false
+			}
 			payloadOk, parsTmpl, valTmpl = procReceiveMatch(procReceiveOpName(info.call), info.call, head, env)
 		}
 		mismatchDesc := ""
@@ -18514,6 +18619,9 @@ func evalPortReceiveInfo(port string, info commOpInfo, env runtime.Scope, consum
 		Trigger: isTrigger,
 		Match:   match,
 	})
+	if initErr != nil {
+		return initErr
+	}
 	switch res {
 	case runtime.ReceiveEmpty:
 		// Without the cooperative scheduler, bind a `-> sender v`
@@ -19079,6 +19187,8 @@ type receiveMatcher struct {
 	// any is set when every message matches: the operation has no
 	// template, or its template could not be evaluated.
 	any bool
+	// err is the error of a template not completely initialised.
+	err *runtime.Error
 	// first is the template expression and typeExpr the type of a typed
 	// template, `T: t`.
 	first, typeExpr syntax.Expr
@@ -19118,6 +19228,7 @@ func (m *receiveMatcher) evaluate() {
 	}
 	m.first = first
 	tmpl := eval(first, m.env)
+	m.err = receiveTemplateInitError(first, tmpl, m.env)
 	if runtime.IsError(tmpl) || tmpl == nil {
 		m.any, m.tmpl = true, runtime.Any
 		return
@@ -19154,6 +19265,27 @@ func (m *receiveMatcher) evaluate() {
 	m.xml = xmlLoopbackTransformForTemplate(first, m.env)
 }
 
+// receiveTemplateInitError is the error of tmpl, the matching template expr
+// of a receiving operation, when expr refers to a template variable that is not
+// completely initialised (ETSI ES 201 873-1 15.1, 15.2), or nil.
+func receiveTemplateInitError(expr syntax.Expr, tmpl runtime.Object, env runtime.Scope) *runtime.Error {
+	declared := receiveTemplateTypeDesc(expr, env)
+	if declared == nil {
+		return nil
+	}
+	switch tmpl.(type) {
+	case *runtime.Record, *runtime.List:
+		if completelyInitialised(tmpl, declared, env) {
+			return nil
+		}
+	default:
+		if tmpl != runtime.Undefined {
+			return nil
+		}
+	}
+	return runtime.Errorf("the matching template %s is not completely initialised (ETSI 15.1)", syntax.Name(expr))
+}
+
 // match reports whether head matches the template, and the template it
 // matched against. A typed template (`charstring:?`) matches only a value
 // of its type — unless, for a message looped back by a port mapped to the
@@ -19161,6 +19293,9 @@ func (m *receiveMatcher) evaluate() {
 // encoded form.
 func (m *receiveMatcher) match(head runtime.Object, loopback bool) (bool, runtime.Object) {
 	m.evaluate()
+	if m.err != nil {
+		return false, m.tmpl
+	}
 	if m.any {
 		return true, m.tmpl
 	}

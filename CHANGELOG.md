@@ -384,6 +384,15 @@ single functional test doubles as a performance probe. See
 
 ### Fixed
 
+- **Uninitialised operands are errors where they were passed over** —
+  `lengthof` of a variable never assigned (16.1.2 a) was 0; a matching
+  template not completely initialised when the message is looked at
+  (15.1), or a parameter of a signature template taken from an
+  uninitialised variable (15.2), never matched, or was sent. An attribute
+  a field of a type has not, `R.f.encode`, is the empty record of (27.8).
+- **`all from` a template with a length restriction or `ifpresent`** in
+  `superset` and `subset` takes the template's elements: such a template
+  matched every value (B.1.2.6, B.1.2.7).
 - **`ntt check` reports a definition of a module in another file that is
   not imported** (8.2.3.1), as it did for modules in the same file; the
   run resolved the name anyway. When a module imports a module the suite
