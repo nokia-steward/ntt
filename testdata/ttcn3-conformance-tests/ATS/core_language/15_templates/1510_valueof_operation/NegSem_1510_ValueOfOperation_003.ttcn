@@ -7,27 +7,27 @@
 
 module NegSem_1510_ValueOfOperation_003 {
 
-type component GeneralComp { }
+    type component GeneralComp { }
 
-type record ExampleType {
-	integer field1,
-	boolean field2
-}
+    type record ExampleType {
+        integer field1,
+        boolean field2
+    }
 
-testcase TC_NegSem_1510_ValueOfOperation_003() runs on GeneralComp {
-	var template ExampleType f_first := {
-		field1 := (1, 2),
-		field2 := true
-	};
+    testcase TC_NegSem_1510_ValueOfOperation_003() runs on GeneralComp {
+        var template ExampleType f_first := {
+            field1 := (1, 2),
+            field2 := true
+        };
 
-	var ExampleType v_second := valueof(f_first);
+        var ExampleType v_second := valueof(f_first);
 
-	// if we get here, something must be wrong as valueof on m_template shall cause an error
-	setverdict(fail);
-}
+        // if we get here, something must be wrong as valueof on m_template shall cause an error
+        setverdict(fail);
+    }
 
-control{
-    execute(TC_NegSem_1510_ValueOfOperation_003());
-}
+    control{
+        execute(TC_NegSem_1510_ValueOfOperation_003());
+    }
 
 }

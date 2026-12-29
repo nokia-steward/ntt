@@ -11,27 +11,27 @@ module Sem_1102_TemplateVars_001 {
     }
 
     altstep a_Sem_1102_TemplateVars_001() runs on GeneralComp {
-      var integer v_j := 12;
-      [] t.timeout {
-          var template integer v_k := ?;
-      }
+        var integer v_j := 12;
+        [] t.timeout {
+            var template integer v_k := ?;
+        }
     }
 
-	function f_Sem_1102_TemplateVars_001() runs on GeneralComp {
-  		var template integer v_i := *;
-	}
+    function f_Sem_1102_TemplateVars_001() runs on GeneralComp {
+        var template integer v_i := *;
+    }
 
-	testcase TC_Sem_1102_TemplateVars_001() runs on GeneralComp {
-  		var template integer v_i := (1, 2, 3);
+    testcase TC_Sem_1102_TemplateVars_001() runs on GeneralComp {
+        var template integer v_i := (1, 2, 3);
         f_Sem_1102_TemplateVars_001();
 
         t.start(1.0);
         alt {
-	        [] a_Sem_1102_TemplateVars_001();
+            [] a_Sem_1102_TemplateVars_001();
         }
 
         setverdict(pass);
-	}
+    }
 
     control {
         var template integer v_i := (1..2);

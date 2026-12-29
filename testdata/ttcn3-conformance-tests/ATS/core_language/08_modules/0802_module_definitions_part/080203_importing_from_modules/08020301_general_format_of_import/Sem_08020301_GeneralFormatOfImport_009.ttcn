@@ -17,37 +17,37 @@
 
 module Sem_08020301_GeneralFormatOfImport_009 {
 
-import from Sem_08020301_GeneralFormatOfImport_009_import { type GeneralComp };
+    import from Sem_08020301_GeneralFormatOfImport_009_import { type GeneralComp };
 
-testcase TC_Sem_08020301_GeneralFormatOfImport_009() runs on GeneralComp {
-	// type compatibility is checked during assignment:
-	// for this check, type information for constant and variable types
-	// should be available at this point to compile the script correctly
-	var integer v_test;
-	v_test := cc_test; // testing constant reference
-	log(v_test);
-	v_test := vc_test; // testing variable reference
-	log(v_test);
-	tc_test.start; // testing timer reference
-	p1.start; // testing port reference
-	setverdict(pass);
-}
+    testcase TC_Sem_08020301_GeneralFormatOfImport_009() runs on GeneralComp {
+        // type compatibility is checked during assignment:
+        // for this check, type information for constant and variable types
+        // should be available at this point to compile the script correctly
+        var integer v_test;
+        v_test := cc_test; // testing constant reference
+        log(v_test);
+        v_test := vc_test; // testing variable reference
+        log(v_test);
+        tc_test.start; // testing timer reference
+        p1.start;      // testing port reference
+        setverdict(pass);
+    }
 
-control{
-    execute(TC_Sem_08020301_GeneralFormatOfImport_009());
-}
+    control{
+        execute(TC_Sem_08020301_GeneralFormatOfImport_009());
+    }
 }
 
 module Sem_08020301_GeneralFormatOfImport_009_import
 {
-	type port P message {
-		inout integer;
-	}
-	type component GeneralComp
-	{
-		const integer cc_test := 0;
-		var integer vc_test := 1;
-		timer tc_test := 1.0;
-		port P p1;
-	}
+    type port P message {
+        inout integer;
+    }
+    type component GeneralComp
+    {
+        const integer cc_test := 0;
+        var integer vc_test := 1;
+        timer tc_test := 1.0;
+        port P p1;
+    }
 }

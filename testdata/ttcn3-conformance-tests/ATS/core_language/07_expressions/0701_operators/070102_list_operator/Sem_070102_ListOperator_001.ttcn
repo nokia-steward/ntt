@@ -7,20 +7,20 @@
 
 module Sem_070102_ListOperator_001 {
 
-type component GeneralComp {
-}
+    type component GeneralComp {
+    }
 
-testcase TC_Sem_070102_ListOperator_001() runs on GeneralComp {
-	var bitstring v_result := '1111'B & '0000'B & '1111'B;
-	if (v_result == '111100001111'B) {
-		setverdict(pass);
-	} else {
-		setverdict(fail);
-	}
-}
+    testcase TC_Sem_070102_ListOperator_001() runs on GeneralComp {
+        var bitstring v_result := '1111'B & '0000'B & '1111'B;
+        if (v_result == '111100001111'B) {
+            setverdict(pass);
+        } else {
+            setverdict(fail);
+        }
+    }
 
-control{
-    execute(TC_Sem_070102_ListOperator_001());
-}
+    control{
+        execute(TC_Sem_070102_ListOperator_001());
+    }
 
 }

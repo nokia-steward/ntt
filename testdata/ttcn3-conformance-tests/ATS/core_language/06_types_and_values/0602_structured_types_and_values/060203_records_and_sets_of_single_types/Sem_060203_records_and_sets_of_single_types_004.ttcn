@@ -12,28 +12,28 @@
 // uninitialized.
 module Sem_060203_records_and_sets_of_single_types_004 {
 
-	type component GeneralComp {
-	}
+    type component GeneralComp {
+    }
 
-	type record of integer RoI;
+    type record of integer RoI;
 
-	testcase TC_Sem_060203_records_and_sets_of_single_types_004() runs on GeneralComp {
+    testcase TC_Sem_060203_records_and_sets_of_single_types_004() runs on GeneralComp {
 
-		var RoI v_rec := {
-			[1] := 1
-		};
+        var RoI v_rec := {
+            [1] := 1
+        };
 
-		if (not isbound(v_rec[0]) and match(v_rec[1], 1)) {
-			setverdict(pass);
-		}
-		else {
-			setverdict(fail);
-		}
+        if (not isbound(v_rec[0]) and match(v_rec[1], 1)) {
+            setverdict(pass);
+        }
+        else {
+            setverdict(fail);
+        }
 
-	}
+    }
 
-	control {
-		execute(TC_Sem_060203_records_and_sets_of_single_types_004());
-	}
+    control {
+        execute(TC_Sem_060203_records_and_sets_of_single_types_004());
+    }
 
 }

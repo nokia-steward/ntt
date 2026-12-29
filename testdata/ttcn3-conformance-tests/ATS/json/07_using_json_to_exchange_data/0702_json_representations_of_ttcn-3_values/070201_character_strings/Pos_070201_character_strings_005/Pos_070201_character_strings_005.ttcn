@@ -53,7 +53,7 @@ module Pos_070201_character_strings_005 {
 
         alt {
             // compare the encoded message with the reference JSON file
-            []  p.check(receive(Raw:?) -> value v_rcv) {
+            [] p.check(receive(Raw:?) -> value v_rcv) {
                 log("JSON message: ", v_rcv);
                 if (matchFile(v_rcv, "Pos_070201_character_strings_005.json", v_matchError)) {
                     alt {
@@ -80,4 +80,4 @@ module Pos_070201_character_strings_005 {
         execute(TC_Pos_070201_character_strings_005(), PX_TC_EXECUTION_TIMEOUT);
     }
 
-}  with { encode "JSON" }
+} with { encode "JSON" }

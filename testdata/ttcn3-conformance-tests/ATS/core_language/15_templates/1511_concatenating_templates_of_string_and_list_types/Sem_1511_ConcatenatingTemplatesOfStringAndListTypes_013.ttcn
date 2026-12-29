@@ -7,20 +7,20 @@
 
 module Sem_1511_ConcatenatingTemplatesOfStringAndListTypes_013 {
 
-type component GeneralComp { }
+    type component GeneralComp { }
 
-testcase TC_Sem_1511_ConcatenatingTemplatesOfStringAndListTypes_013() runs on GeneralComp {
-    var template octetstring v_myString1 := ('ABCD'O & ? length(2)) length (1..6);
-    // results in 'ABCD??'O matching an octet string of length 4 (8 hex digits)
-    if (match('ABCD1234'O, v_myString1)) {
-        setverdict(pass);
-    } else {
-        setverdict(fail);
+    testcase TC_Sem_1511_ConcatenatingTemplatesOfStringAndListTypes_013() runs on GeneralComp {
+        var template octetstring v_myString1 := ('ABCD'O & ? length(2)) length (1..6);
+        // results in 'ABCD??'O matching an octet string of length 4 (8 hex digits)
+        if (match('ABCD1234'O, v_myString1)) {
+            setverdict(pass);
+        } else {
+            setverdict(fail);
+        }
     }
-}
 
-control{
-    execute(TC_Sem_1511_ConcatenatingTemplatesOfStringAndListTypes_013());
-}
+    control{
+        execute(TC_Sem_1511_ConcatenatingTemplatesOfStringAndListTypes_013());
+    }
 
 }

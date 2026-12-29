@@ -10,39 +10,31 @@
 attached, shall cause an error (irrespective of the value or the matching mechanism to which ifpresent is
 appended).*/
 
-
 module NegSem_150605_Referencing_union_alternatives_005 {
 
-
     type union My_Union {
-        integer  u1,
-        float    u2
+        integer u1,
+        float u2
     }
 
     type record My_Rec {
-        My_Union  r1 optional
+        My_Union r1 optional
     }
 
-    type component GeneralComp {  }
-
-
+    type component GeneralComp { }
 
     testcase TC_NegSem_150605_Referencing_union_alternatives_005() runs on GeneralComp {
 
-     var template integer m_template;
+        var template integer m_template;
 
+        var template My_Rec My_Template;
+        My_Template.r1 := {u1 := 1} ifpresent;
 
+        m_template := My_Template.r1.u1; //error: ifpresent attribute is attached
 
-     var template My_Rec My_Template;
-     My_Template.r1 := {u1:=1} ifpresent;
+        setverdict(pass, m_template);
 
-
-	 m_template := My_Template.r1.u1;	//error: ifpresent attribute is attached
-
-		setverdict(pass,m_template);
-
-
- }
+    }
 
     control{
         execute(TC_NegSem_150605_Referencing_union_alternatives_005());

@@ -10,19 +10,17 @@
 
 module Sem_160102_predefined_functions_058 {
 
-
     type component GeneralComp {
     }
-     /*Type definitions:*/
+    /*Type definitions:*/
     type record of integer MyRecofInt;
 
     testcase TC_Sem_160102_predefined_functions_058 () runs on GeneralComp {
 
-    var template MyRecofInt v_10 := {permutation(1, 2, 3),?,*} ; // permutation, Any element(?) and AnyElementsOrNone(*)
+        var template MyRecofInt v_10 := {permutation(1, 2, 3), ?, *} ; // permutation, Any element(?) and AnyElementsOrNone(*)
 
-
-     if ( match(istemplatekind(v_10, "AnyElement"), true)) {setverdict(pass," AnyElement: ", istemplatekind(v_10, "AnyElement"));}
-           else{setverdict(fail," AnyElement:",istemplatekind(v_10, "AnyElement"), " expected result: true");}
+        if ( match(istemplatekind(v_10, "AnyElement"), true)) {setverdict(pass, " AnyElement: ", istemplatekind(v_10, "AnyElement"));}
+        else{setverdict(fail, " AnyElement:", istemplatekind(v_10, "AnyElement"), " expected result: true");}
     }
     control{
 

@@ -12,33 +12,33 @@
 module Sem_27010200_general_014 {
 
     type component GeneralComp {
-	}
+    }
 
-	// In the following, rule "RuleB" is overridden by "RuleC" for fieldC, but it is
-	// not overridden by "RuleA" of the group because the direct attachment to fieldC and
-	// MyRecordC override the encode of the outer scope.
-	group myGroup {
-		type record MyRecordC {
-			integer field1
-		} with { encode override "RuleB" }
+    // In the following, rule "RuleB" is overridden by "RuleC" for fieldC, but it is
+    // not overridden by "RuleA" of the group because the direct attachment to fieldC and
+    // MyRecordC override the encode of the outer scope.
+    group myGroup {
+        type record MyRecordC {
+            integer field1
+        } with { encode override "RuleB" }
 
-		type record MyRecordD {
-			MyRecordC fieldC
-		} with { encode override (fieldC) "RuleC" }
-	} with { encode override "RuleA" }
+        type record MyRecordD {
+            MyRecordC fieldC
+        } with { encode override (fieldC) "RuleC" }
+    } with { encode override "RuleA" }
 
-	type record of universal charstring RoUC;
+    type record of universal charstring RoUC;
 
-	testcase TC_Sem_27010200_general_014 () runs on GeneralComp {
-		var RoUC v_enc1 := MyRecordD.fieldC.encode;
-		if(lengthof(v_enc1) == 1 and v_enc1[0] == "RuleC") {
-			setverdict(pass);
-		} else {
-			setverdict(fail);
-		}
-	}
+    testcase TC_Sem_27010200_general_014 () runs on GeneralComp {
+        var RoUC v_enc1 := MyRecordD.fieldC.encode;
+        if(lengthof(v_enc1) == 1 and v_enc1[0] == "RuleC") {
+            setverdict(pass);
+        } else {
+            setverdict(fail);
+        }
+    }
 
-	control {
-		execute(TC_Sem_27010200_general_014());
-	}
+    control {
+        execute(TC_Sem_27010200_general_014());
+    }
 }

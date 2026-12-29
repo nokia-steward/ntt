@@ -16,16 +16,16 @@ module Sem_050402_actual_parameters_129 {
     }
 
     type record R {
-        integer field1
+        integer field1 optional
     }
 
     testcase TC_Sem_050402_actual_parameters_129(out template integer p_val) runs on GeneralComp {
         p_val := ?;
         setverdict(pass);
-	}
+    }
 
-	control {
+    control {
         var template R v_val := { field1 := 10 };
-		execute(TC_Sem_050402_actual_parameters_129(v_val.field1)); // tested parameter passing
-	}
+        execute(TC_Sem_050402_actual_parameters_129(v_val.field1)); // tested parameter passing
+    }
 }

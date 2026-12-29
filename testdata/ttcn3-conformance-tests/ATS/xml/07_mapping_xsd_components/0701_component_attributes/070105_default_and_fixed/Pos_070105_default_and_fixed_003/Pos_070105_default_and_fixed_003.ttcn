@@ -15,13 +15,11 @@
 
 module Pos_070105_default_and_fixed_003 {
 
-   import from schema_Pos_070105_default_and_fixed_003 language "XSD" all;
+    import from schema_Pos_070105_default_and_fixed_003 language "XSD" all;
 
-   template MyType m_msg := {
-       foo := "foo"
-   };
-
-
+    template MyType m_msg := {
+        foo := "foo"
+    };
 
     /**
      * @desc The timeout given in seconds after which the test case will be stopped.
@@ -56,7 +54,7 @@ module Pos_070105_default_and_fixed_003 {
         p.send(v_rcv);
 
         alt {
-            []    p.check(receive(Raw:?) -> value v_rcv) {
+            [] p.check(receive(Raw:?) -> value v_rcv) {
                 log("XML message ", v_rcv);
                 alt {
                     // decode the message
@@ -77,6 +75,5 @@ module Pos_070105_default_and_fixed_003 {
     control {
         execute(TC_Pos_070105_default_and_fixed_003(), PX_TC_EXECUTION_TIMEOUT);
     }
-
 
 }

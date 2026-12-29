@@ -12,7 +12,7 @@
 module NegSem_190302_select_union_statement_001 {
 
     type component GeneralComp {
-	}
+    }
 
     type record R {
         integer intOption optional,
@@ -31,9 +31,9 @@ module NegSem_190302_select_union_statement_001 {
                 setverdict(pass);
             }
         }
-	}
+    }
 
-	control {
-		execute(TC_NegSem_190301_select_union_statement_002());
-	}
+    control {
+        execute(TC_NegSem_190301_select_union_statement_002());
+    }
 }

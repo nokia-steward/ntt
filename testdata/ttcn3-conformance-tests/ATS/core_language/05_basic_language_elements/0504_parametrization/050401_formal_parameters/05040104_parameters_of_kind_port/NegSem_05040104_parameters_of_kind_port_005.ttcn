@@ -18,8 +18,8 @@ module NegSem_05040104_parameters_of_kind_port_005 {
         port P p;
     }
 
-	testcase TC_Test(P p_port) runs on C { // should cause a compilation error
-		p_port.send(1);
+    testcase TC_Test(P p_port) runs on C { // should cause a compilation error
+        p_port.send(1);
         setverdict(pass);
     }
 

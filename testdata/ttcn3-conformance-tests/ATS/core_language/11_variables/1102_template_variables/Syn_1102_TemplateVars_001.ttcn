@@ -10,10 +10,10 @@ module Syn_1102_TemplateVars_001 {
     }
 
     altstep a_Syn_1102_TemplateVars_001() runs on GeneralComp {
-      var integer v_j := 12;
-      [] any timer.timeout {
-          var template integer v_k := ?;
-      }
+        var integer v_j := 12;
+        [] any timer.timeout {
+            var template integer v_k := ?;
+        }
     }
 
     function f_Syn_1102_TemplateVars_001() runs on GeneralComp {

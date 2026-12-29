@@ -7,14 +7,14 @@
 
 module NegSem_15_TopLevel_004 {
 
-type port MyPort message {inout integer};
+    type port MyPort message {inout integer};
 
-type record MyRecord {
-	MyPort myPort1
-}
+    type record MyRecord {
+        MyPort myPort1
+    }
 
-template MyRecord mw_myRecord := {
-    myPort1 := ?
-}
+    template MyRecord mw_myRecord := {
+        myPort1 := ?
+    }
 
 }

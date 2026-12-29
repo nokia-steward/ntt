@@ -15,11 +15,11 @@ module Sem_06010204_StringLenghtRestrict_003 {
         var ocStrings1 v_b1;
         var ocStrings2 v_b2;
         var ocStrings3 v_b3;
-        v_b1 := 'FE80'O;	//2 octets
-        v_b1 := 'FE8001'O;	//3 octets
-        v_b2 := 'FE800201'O;	//4 octets
-        v_b3 := 'FE830043'O;	//4 octets
-		setverdict(pass);
+        v_b1 := 'FE80'O;     //2 octets
+        v_b1 := 'FE8001'O;   //3 octets
+        v_b2 := 'FE800201'O; //4 octets
+        v_b3 := 'FE830043'O; //4 octets
+        setverdict(pass);
     }
 
     control{

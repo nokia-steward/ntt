@@ -12,12 +12,12 @@
 // definition is not required and therefore not imported automatically.
 
 module NegSem_08020301_GeneralFormatOfImport_016 {
-import from NegSem_08020301_GeneralFormatOfImport_016_import { signature S };
-	// MyType should be undefined, because it is not automatically imported
-	const MyType c_test := 1;
+    import from NegSem_08020301_GeneralFormatOfImport_016_import { signature S };
+    // MyType should be undefined, because it is not automatically imported
+    const MyType c_test := 1;
 }
 
 module NegSem_08020301_GeneralFormatOfImport_016_import {
-	type integer MyType;
-	signature S(in MyType p1);
+    type integer MyType;
+    signature S(in MyType p1);
 }

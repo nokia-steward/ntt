@@ -13,7 +13,7 @@
 module Sem_050402_actual_parameters_178 {
 
     type component GeneralComp {
-	}
+    }
 
     function f_test (integer p_val1, integer p_val2 := 20) {
         if (match(p_val1, 1) and match(p_val2, 20)) { setverdict(pass); }
@@ -22,9 +22,9 @@ module Sem_050402_actual_parameters_178 {
 
     testcase TC_Sem_050402_actual_parameters_178() runs on GeneralComp {
         f_test(1);
-	}
+    }
 
-	control {
-		execute(TC_Sem_050402_actual_parameters_178());
-	}
+    control {
+        execute(TC_Sem_050402_actual_parameters_178());
+    }
 }

@@ -16,28 +16,27 @@ module Sem_210102_disconnect_operation_002{
         port P p;
     }
 
-	function f() runs on GeneralComp
-	{
-		if(p.checkstate("Mapped")) {
-			setverdict(pass);
-		} else {
-			setverdict(fail);
-		}
-	}
+    function f() runs on GeneralComp
+    {
+        if(p.checkstate("Mapped")) {
+            setverdict(pass);
+        } else {
+            setverdict(fail);
+        }
+    }
 
     testcase TC_Sem_210102_disconnect_operation_002() runs on GeneralComp system GeneralComp {
         var GeneralComp v_ptc1 := GeneralComp.create,
-			v_ptc2 := GeneralComp.create;
+            v_ptc2 := GeneralComp.create;
 
-		map(v_ptc1:p, system:p);
+        map(v_ptc1:p, system:p);
 
-		disconnect(v_ptc1:p, v_ptc2:p); // acceptable even when not connected
+        disconnect(v_ptc1:p, v_ptc2:p); // acceptable even when not connected
 
         v_ptc1.start(f());
-		all component.done;
+        all component.done;
     }
     control{
         execute(TC_Sem_210102_disconnect_operation_002());
     }
 }
-

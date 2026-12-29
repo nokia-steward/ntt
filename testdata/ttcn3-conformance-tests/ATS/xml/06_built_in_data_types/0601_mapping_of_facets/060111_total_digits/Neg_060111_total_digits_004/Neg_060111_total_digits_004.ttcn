@@ -8,9 +8,7 @@ module Neg_060111_total_digits_004 {
 
     import from schema_Neg_060111_total_digits_004 language "XSD" all;
 
-	template E1 m_msg := 999999.0;
-
-
+    template E1 m_msg := 999999.0;
 
     /**
      * @desc The timeout given in seconds after which the test case will be stopped.

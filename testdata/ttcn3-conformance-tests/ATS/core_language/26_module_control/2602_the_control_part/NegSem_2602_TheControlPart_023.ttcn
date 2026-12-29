@@ -18,7 +18,7 @@ module NegSem_2602_TheControlPart_023 {
     signature MyProcedure(integer p_value, boolean p_bool);
 
     function f_createComp() return MTCComp {
-        return  MTCComp.create;
+        return MTCComp.create;
     }
 
     control {

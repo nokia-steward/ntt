@@ -19,13 +19,13 @@ module Sem_08020305_ImportingAllDefinitionsOfAModule_003 {
         var address v_addr := 3;
         log(v_addr);
         setverdict(pass);
-	}
+    }
 
     control {
-         execute(TC_Sem_08020305_ImportingAllDefinitionsOfAModule_003());
+        execute(TC_Sem_08020305_ImportingAllDefinitionsOfAModule_003());
     }
 }
 
 module Sem_08020305_ImportingAllDefinitionsOfAModule_003_import {
-	type integer address;
+    type integer address;
 }

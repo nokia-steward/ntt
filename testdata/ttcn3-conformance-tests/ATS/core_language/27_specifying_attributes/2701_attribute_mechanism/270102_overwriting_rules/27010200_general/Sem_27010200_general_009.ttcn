@@ -12,32 +12,32 @@
 module Sem_27010200_general_009 {
 
     type component GeneralComp {
-	}
+    }
 
-	type record SourceType1 {
-		integer field1,
-		integer field2
-	}
+    type record SourceType1 {
+        integer field1,
+        integer field2
+    }
 
-	type SourceType1 SynonymType1 with { encode "Rule2" }
+    type SourceType1 SynonymType1 with { encode "Rule2" }
 
-	type record of universal charstring RoUC;
+    type record of universal charstring RoUC;
 
-	testcase TC_Sem_27010200_general_009 () runs on GeneralComp {
-		var RoUC v_enc1 := SynonymType1.encode,
-			v_enc2 := SynonymType1.field1.encode,
-			v_enc3 := SynonymType1.field2.encode;
-		if(lengthof(v_enc1) == 1 and v_enc1[0] == "Rule2" and
-		   lengthof(v_enc2) == 1 and v_enc2[0] == "Rule2" and
-		   lengthof(v_enc3) == 1 and v_enc3[0] == "Rule2") {
-			setverdict(pass);
-		} else {
-			setverdict(fail);
-		}
-	}
+    testcase TC_Sem_27010200_general_009 () runs on GeneralComp {
+        var RoUC v_enc1 := SynonymType1.encode,
+            v_enc2 := SynonymType1.field1.encode,
+            v_enc3 := SynonymType1.field2.encode;
+        if(lengthof(v_enc1) == 1 and v_enc1[0] == "Rule2" and
+                lengthof(v_enc2) == 1 and v_enc2[0] == "Rule2" and
+                lengthof(v_enc3) == 1 and v_enc3[0] == "Rule2") {
+            setverdict(pass);
+        } else {
+            setverdict(fail);
+        }
+    }
 
-	control {
-		execute(TC_Sem_27010200_general_009());
-	}
+    control {
+        execute(TC_Sem_27010200_general_009());
+    }
 
 }

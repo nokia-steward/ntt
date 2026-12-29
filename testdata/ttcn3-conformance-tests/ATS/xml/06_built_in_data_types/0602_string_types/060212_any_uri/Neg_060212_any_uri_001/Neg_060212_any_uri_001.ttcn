@@ -8,9 +8,7 @@ module Neg_060212_any_uri_001 {
 
     import from schema_Neg_060212_any_uri_001 language "XSD" all;
 
-    template E1 m_msg := "http://etsi.org" & char(0,0,0,13) & char(0,0,0,10) & char (0,0,0,9);//String with no CRLFHT
-
-
+    template E1 m_msg := "http://etsi.org" & char(0, 0, 0, 13) & char(0, 0, 0, 10) & char (0, 0, 0, 9); //String with no CRLFHT
 
     /**
      * @desc The timeout given in seconds after which the test case will be stopped.

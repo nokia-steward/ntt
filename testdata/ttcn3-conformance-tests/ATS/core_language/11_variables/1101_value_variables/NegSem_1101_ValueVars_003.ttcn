@@ -12,8 +12,8 @@ error.
 
 module NegSem_1101_ValueVars_003 {
 
-type component GeneralComp {
-}
+    type component GeneralComp {
+    }
 
     type integer address;
     type record MyRecordType
@@ -22,20 +22,18 @@ type component GeneralComp {
         integer field2 optional
     };
 
+    testcase TC_NegSem_1101_ValueVars_003() runs on GeneralComp {
+        var MyRecordType R1 := {field1 := null,
+            field2 := -};
 
-testcase TC_NegSem_1101_ValueVars_003() runs on GeneralComp {
-   var MyRecordType R1:= {field1 := null,
-                          field2 := -};
+        var integer Myvar := R1.field1; //error
 
-    var integer Myvar := R1.field1;    //error
-
-	if (match(Myvar, R1.field1)) { setverdict(pass,"match") }
-		else { setverdict(fail) }
+        if (match(Myvar, R1.field1)) { setverdict(pass, "match") }
+        else { setverdict(fail) }
     }
 
-
-control{
-    execute(TC_NegSem_1101_ValueVars_003());
-}
+    control{
+        execute(TC_NegSem_1101_ValueVars_003());
+    }
 
 }

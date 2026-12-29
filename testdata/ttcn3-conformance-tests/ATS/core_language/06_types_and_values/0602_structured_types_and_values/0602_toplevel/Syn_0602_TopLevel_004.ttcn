@@ -6,9 +6,9 @@
  ***************************************************/
 module Syn_0602_TopLevel_004 {
     type record MyRecord {
-    	integer field1,
+        integer field1,
         charstring field2 optional,
-    	float field3
+        float field3
     }
     const MyRecord c_rec := { 5, "foo", 3.14 };
 }

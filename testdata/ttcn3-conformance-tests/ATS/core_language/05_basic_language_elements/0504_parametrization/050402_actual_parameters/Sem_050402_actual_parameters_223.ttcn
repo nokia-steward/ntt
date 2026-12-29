@@ -22,9 +22,9 @@ module Sem_050402_actual_parameters_223 {
     testcase TC_Sem_050402_actual_parameters_223() runs on GeneralComp {
         f_test(); // tested parameter passing
         setverdict(pass);
-	}
+    }
 
-	control {
-		execute(TC_Sem_050402_actual_parameters_223());
-	}
+    control {
+        execute(TC_Sem_050402_actual_parameters_223());
+    }
 }

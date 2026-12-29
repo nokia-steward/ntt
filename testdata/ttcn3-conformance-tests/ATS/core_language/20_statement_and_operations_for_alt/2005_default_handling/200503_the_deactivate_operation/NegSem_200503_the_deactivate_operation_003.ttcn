@@ -10,32 +10,32 @@
 
 module NegSem_200503_the_deactivate_operation_003 {
 
-	type port P message {
-		inout integer;
-	}
+    type port P message {
+        inout integer;
+    }
 
-	type component GeneralComp {
-		port P p;
-	}
+    type component GeneralComp {
+        port P p;
+    }
 
-	altstep a1() runs on GeneralComp {
-		[] p.receive(integer:?) {
-			setverdict(pass);
-		}
-	}
+    altstep a1() runs on GeneralComp {
+        [] p.receive(integer:?) {
+            setverdict(pass);
+        }
+    }
 
-	testcase TC_NegSem_200503_the_deactivate_operation_003() runs on GeneralComp {
-		var GeneralComp v_ptc := null;
-		p.send(integer:1);
-		deactivate(v_ptc); // incorrect type -> error
-		alt {
-			[] p.receive(integer:0) { // not expected: leads to default invocation
-				setverdict(fail);
-			}
-		}
-	}
+    testcase TC_NegSem_200503_the_deactivate_operation_003() runs on GeneralComp {
+        var GeneralComp v_ptc := null;
+        p.send(integer:1);
+        deactivate(v_ptc); // incorrect type -> error
+        alt {
+            [] p.receive(integer:0) { // not expected: leads to default invocation
+                setverdict(fail);
+            }
+        }
+    }
 
-	control{
-		execute(TC_NegSem_200503_the_deactivate_operation_003());
-	}
+    control{
+        execute(TC_NegSem_200503_the_deactivate_operation_003());
+    }
 }

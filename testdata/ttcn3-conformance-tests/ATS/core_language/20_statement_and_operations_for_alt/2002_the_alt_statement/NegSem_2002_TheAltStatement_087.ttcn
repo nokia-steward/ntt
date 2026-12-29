@@ -17,19 +17,19 @@ module NegSem_2002_TheAltStatement_087 {
 
     type component GeneralComp {
         port P p;
-	}
+    }
 
     function f_eval() return integer {
         return 10;
     }
 
-	function f_test(@fuzzy integer p_par) return boolean {
-		if (p_par > 0) {
-			return true;
-		} else {
-			return false;
-		}
-	}
+    function f_test(@fuzzy integer p_par) return boolean {
+        if (p_par > 0) {
+            return true;
+        } else {
+            return false;
+        }
+    }
 
     altstep a_rcv(boolean p_par) runs on GeneralComp {
         [p_par] p.receive(integer:?) {}
@@ -39,14 +39,14 @@ module NegSem_2002_TheAltStatement_087 {
         var @fuzzy integer v_int := f_eval();
         connect(mtc:p, mtc:p);
         p.send(1);
-		alt {
-			[] a_rcv(f_test(v_int)) {}
-			[] any timer.timeout {}
-		}
-		setverdict(pass);
-	}
+        alt {
+            [] a_rcv(f_test(v_int)) {}
+            [] any timer.timeout {}
+        }
+        setverdict(pass);
+    }
 
-	control {
-		execute(TC_NegSem_2002_TheAltStatement_087());
-	}
+    control {
+        execute(TC_NegSem_2002_TheAltStatement_087());
+    }
 }

@@ -12,26 +12,23 @@ AnyElementsOrNone; */
 
 module NegSem_160102_predefined_functions_036 {
 
-type component GeneralComp {
-}
+    type component GeneralComp {
+    }
 
+    testcase TC_NegSem_160102_predefined_functions_036 () runs on GeneralComp {
 
-testcase TC_NegSem_160102_predefined_functions_036 () runs on GeneralComp {
+        const charstring m_Ref := "abc?def?";
+        var template charstring Mytemp := pattern "{m_Ref}\q{0,0,1,113}";
+        var charstring v_i;
 
-    const charstring m_Ref:="abc?def?";
-    var template charstring Mytemp := pattern "{m_Ref}\q{0,0,1,113}";
-    var charstring v_i;
+        v_i := substr(Mytemp, 1, 2); //error: non allowed matching mechanism
 
- 	v_i:=substr(Mytemp,1,2);		//error: non allowed matching mechanism
+    }
 
+    control{
 
-}
+        execute(TC_NegSem_160102_predefined_functions_036());
 
-
-control{
-
-    execute(TC_NegSem_160102_predefined_functions_036());
-
-}
+    }
 
 }

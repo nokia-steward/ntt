@@ -22,12 +22,12 @@ module NegSem_160104_invoking_functions_from_specific_places_269 {
 
     type component GeneralComp {
         port P p;
-	}
+    }
 
-	function f_test() runs on GeneralComp return boolean {
-		p.receive(integer:?);
+    function f_test() runs on GeneralComp return boolean {
+        p.receive(integer:?);
         return true;
-	}
+    }
 
     altstep a_rcv() runs on GeneralComp {
         var boolean v_guard := f_test();
@@ -37,12 +37,12 @@ module NegSem_160104_invoking_functions_from_specific_places_269 {
     testcase TC_NegSem_160104_invoking_functions_from_specific_places_269() runs on GeneralComp system GeneralComp {
         connect(mtc:p, mtc:p);
         p.send(1);
-		p.send(1);
-		a_rcv();
-		setverdict(pass);
-	}
+        p.send(1);
+        a_rcv();
+        setverdict(pass);
+    }
 
-	control {
-		execute(TC_NegSem_160104_invoking_functions_from_specific_places_269());
-	}
+    control {
+        execute(TC_NegSem_160104_invoking_functions_from_specific_places_269());
+    }
 }

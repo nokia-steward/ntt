@@ -7,27 +7,27 @@
 
 module NegSem_080205_VisibilityOfDefinitions_003 {
 
-import from NegSem_080205_VisibilityOfDefinitions_003_import {
-	group CONST_GROUP;
-}
+    import from NegSem_080205_VisibilityOfDefinitions_003_import {
+        group CONST_GROUP;
+    }
 
-type component GeneralComp {}
+    type component GeneralComp {}
 
-testcase TC_NegSem_080205_VisibilityOfDefinitions_003() runs on GeneralComp {
-	if (c_myconst == 32532) { // c_myconst shall not be visible on import as the definition is private.
-		setverdict(fail);
-	} else {
-		setverdict(pass);
-	}
-}
+    testcase TC_NegSem_080205_VisibilityOfDefinitions_003() runs on GeneralComp {
+        if (c_myconst == 32532) { // c_myconst shall not be visible on import as the definition is private.
+            setverdict(fail);
+        } else {
+            setverdict(pass);
+        }
+    }
 
-control{
-    execute(TC_NegSem_080205_VisibilityOfDefinitions_003());
-}
+    control{
+        execute(TC_NegSem_080205_VisibilityOfDefinitions_003());
+    }
 }
 
 module NegSem_080205_VisibilityOfDefinitions_003_import {
-	group CONST_GROUP {
-		friend const integer c_myconst := 32532;
-	}
+    group CONST_GROUP {
+        friend const integer c_myconst := 32532;
+    }
 }

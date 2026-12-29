@@ -49,7 +49,7 @@ module Sem_1502_DeclaringSignatureTemplates_002 {
             [] PCO.getreply(p_Sem_1502_DeclaringSignatureTemplates_002:s_wrongTemplate value ?) {
                 setverdict(fail);
             }
-            [] PCO.getreply(p_Sem_1502_DeclaringSignatureTemplates_002:s_returnTemplate value ?) {		//check that procedure is returning correct values
+            [] PCO.getreply(p_Sem_1502_DeclaringSignatureTemplates_002:s_returnTemplate value ?) { //check that procedure is returning correct values
                 setverdict(pass);
             }
             [] PCO.catch (timeout) {
@@ -60,53 +60,51 @@ module Sem_1502_DeclaringSignatureTemplates_002 {
 
     function f_ServerResponses() runs on GeneralComp {
 
-	var integer v_par1;
-	var integer v_par3;
-	timer t_timeout:=30.0;
+        var integer v_par1;
+        var integer v_par3;
+        timer t_timeout := 30.0;
 
-	template p_Sem_1502_DeclaringSignatureTemplates_002 s_acceptTemplate := {
-        p_par1 := ?,
-        p_par2 := ?,
-        p_par3 := ?
-    };
+        template p_Sem_1502_DeclaringSignatureTemplates_002 s_acceptTemplate := {
+            p_par1 := ?,
+            p_par2 := ?,
+            p_par3 := ?
+        };
 
+        t_timeout.start;
 
-	t_timeout.start;
-
-	 alt {
-      [] PCO.getcall(p_Sem_1502_DeclaringSignatureTemplates_002:s_acceptTemplate) -> param(v_par1, - , v_par3) {
-        PCO.reply(p_Sem_1502_DeclaringSignatureTemplates_002:{p_par1 := -, p_par2 := v_par1+v_par3, p_par3 := v_par1+v_par3+1} value v_par1);  	//procedure return values are sent
-		repeat;
-	  }
-      [] t_timeout.timeout {
-        setverdict(fail);
-      }
-	 }
+        alt {
+            [] PCO.getcall(p_Sem_1502_DeclaringSignatureTemplates_002:s_acceptTemplate) -> param(v_par1, - , v_par3) {
+                PCO.reply(p_Sem_1502_DeclaringSignatureTemplates_002:{p_par1 := -, p_par2 := v_par1+v_par3, p_par3 := v_par1+v_par3+1} value v_par1); //procedure return values are sent
+                repeat;
+            }
+            [] t_timeout.timeout {
+                setverdict(fail);
+            }
+        }
 
     }
 
+    testcase TC_Sem_1502_DeclaringSignatureTemplates_002() runs on GeneralComp system GeneralComp {
+        var GeneralComp server := GeneralComp.create("RemoteProcedure Service");
+        var GeneralComp client := GeneralComp.create("RemoteProcedure Client");
+        // map the PTCs to the system port
+        connect(server:PCO, client:PCO);
 
-	testcase TC_Sem_1502_DeclaringSignatureTemplates_002() runs on GeneralComp system GeneralComp {
-       var GeneralComp server := GeneralComp.create("RemoteProcedure Service");
-       var GeneralComp client := GeneralComp.create("RemoteProcedure Client");
-       // map the PTCs to the system port
-       connect(server:PCO, client:PCO);
+        server.start(f_ServerResponses());
+        client.start(f_ClientQuery());
 
-       server.start(f_ServerResponses());
-       client.start(f_ClientQuery());
+        alt {
+            [] client.done {
+                server.stop;
+            }
+        }
 
-       alt {
-           [] client.done {
-               server.stop;
-           }
-       }
+        alt {
+            [] all component.done {}
+        }
 
-       alt {
-           [] all component.done {}
-       }
-
-       disconnect(server:PCO);
-   }
+        disconnect(server:PCO);
+    }
 
     control{
         execute(TC_Sem_1502_DeclaringSignatureTemplates_002());

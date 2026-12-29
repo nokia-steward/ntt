@@ -20,40 +20,40 @@ module NegSem_160104_invoking_functions_from_specific_places_024 {
         inout integer;
     }
 
-	signature S();
+    signature S();
 
-	type port PSig procedure {
+    type port PSig procedure {
         inout S;
     }
 
     type component GeneralComp {
         port P p;
-		port PSig psig;
-	}
+        port PSig psig;
+    }
 
-	function f_ptcBehaviour() runs on GeneralComp {
-		psig.getcall(S:?);
-		psig.reply(S:{});
-	}
+    function f_ptcBehaviour() runs on GeneralComp {
+        psig.getcall(S:?);
+        psig.reply(S:{});
+    }
 
-	function f_test() runs on GeneralComp return template integer {
-		psig.getreply(S:?);
+    function f_test() runs on GeneralComp return template integer {
+        psig.getreply(S:?);
         return ?;
-	}
+    }
 
     testcase TC_NegSem_160104_invoking_functions_from_specific_places_024() runs on GeneralComp system GeneralComp {
         template @fuzzy integer mw_test := f_test();
-		var GeneralComp v_ptc := GeneralComp.create;
+        var GeneralComp v_ptc := GeneralComp.create;
         connect(mtc:p, mtc:p);
-		connect(mtc:psig, v_ptc:psig);
-		v_ptc.start(f_ptcBehaviour());
-		psig.call(S:{}, nowait);
+        connect(mtc:psig, v_ptc:psig);
+        v_ptc.start(f_ptcBehaviour());
+        psig.call(S:{}, nowait);
         p.send(1);
-		p.receive(mw_test);
-		setverdict(pass);
-	}
+        p.receive(mw_test);
+        setverdict(pass);
+    }
 
-	control {
-		execute(TC_NegSem_160104_invoking_functions_from_specific_places_024());
-	}
+    control {
+        execute(TC_NegSem_160104_invoking_functions_from_specific_places_024());
+    }
 }

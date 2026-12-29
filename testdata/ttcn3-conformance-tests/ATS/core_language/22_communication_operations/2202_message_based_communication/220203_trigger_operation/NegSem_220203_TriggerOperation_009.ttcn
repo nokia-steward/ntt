@@ -11,20 +11,20 @@
 // parameter shall not be present.
 
 module NegSem_220203_TriggerOperation_009 {
-	type record R
+    type record R
     {
         integer id,
         octetstring payload
     }
 
-	type port P message {
-		inout R;
-	}
+    type port P message {
+        inout R;
+    }
 
     type component GeneralComp
-	{
-		port P p;
-	}
+    {
+        port P p;
+    }
 
     testcase TC_NegSem_220203_TriggerOperation_009() runs on GeneralComp {
         var charstring v_src := "abc", v_res;

@@ -5,19 +5,19 @@
  ** @verdict  pass accept, noexecution
  ***************************************************/
 module Syn_06021001_component_type_definition_001 {
-	type port MyMessagePortType message {
-		inout 	integer
-	}
+    type port MyMessagePortType message {
+        inout integer
+    }
 
     signature Proc1();
 
-	type port MyProcedurePortType procedure {
-		out		Proc1
-	}
+    type port MyProcedurePortType procedure {
+        out Proc1
+    }
 
     type component MyPTCType {
-		port MyMessagePortType		pCO1, pCO4;
-		port MyProcedurePortType	pCO2;
-	}
+        port MyMessagePortType pCO1, pCO4;
+        port MyProcedurePortType pCO2;
+    }
 
 }

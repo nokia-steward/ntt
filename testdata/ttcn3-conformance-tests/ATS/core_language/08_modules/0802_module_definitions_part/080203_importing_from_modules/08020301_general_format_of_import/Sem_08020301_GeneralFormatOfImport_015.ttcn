@@ -15,24 +15,24 @@
 
 module Sem_08020301_GeneralFormatOfImport_015 {
 
-import from Sem_08020301_GeneralFormatOfImport_015_import { modulepar PX_TEST };
+    import from Sem_08020301_GeneralFormatOfImport_015_import { modulepar PX_TEST };
 
-type component GeneralComp {}
+    type component GeneralComp {}
 
-testcase TC_Sem_08020301_GeneralFormatOfImport_015() runs on GeneralComp {
-	// type compatibility is checked during assignment: for this check, the type information for PX_TEST
-	// should be available at this point to compile the script correctly
-	var integer v_test := PX_TEST;
-	if (v_test == 0) { setverdict(pass); }
-	else { setverdict(fail); }
-}
+    testcase TC_Sem_08020301_GeneralFormatOfImport_015() runs on GeneralComp {
+        // type compatibility is checked during assignment: for this check, the type information for PX_TEST
+        // should be available at this point to compile the script correctly
+        var integer v_test := PX_TEST;
+        if (v_test == 0) { setverdict(pass); }
+        else { setverdict(fail); }
+    }
 
-control{
-	// testing if parameter names are imported
-    execute(TC_Sem_08020301_GeneralFormatOfImport_015());
-}
+    control{
+        // testing if parameter names are imported
+        execute(TC_Sem_08020301_GeneralFormatOfImport_015());
+    }
 }
 
 module Sem_08020301_GeneralFormatOfImport_015_import {
-	modulepar integer PX_TEST := 0;
+    modulepar integer PX_TEST := 0;
 }

@@ -17,32 +17,32 @@ module NegSem_1500_general_021 {
         inout integer;
     }
 
-	signature S();
+    signature S();
 
-	type port PSig procedure {
+    type port PSig procedure {
         inout S;
     }
 
     type component GeneralComp {
         port P p;
-		port PSig psig;
-	}
+        port PSig psig;
+    }
 
-	function f_test() runs on GeneralComp return template integer {
-		psig.call(S:{}, nowait);
+    function f_test() runs on GeneralComp return template integer {
+        psig.call(S:{}, nowait);
         return ?;
-	}
+    }
 
     testcase TC_NegSem_1500_general_021() runs on GeneralComp system GeneralComp {
         template @fuzzy @deterministic integer mw_test := f_test();
-		var GeneralComp v_ptc := GeneralComp.create;
+        var GeneralComp v_ptc := GeneralComp.create;
         connect(mtc:p, mtc:p);
-		connect(mtc:psig, v_ptc:psig);
-		log(mw_test); // causes evaluation
-		setverdict(pass);
-	}
+        connect(mtc:psig, v_ptc:psig);
+        log(mw_test); // causes evaluation
+        setverdict(pass);
+    }
 
-	control {
-		execute(TC_NegSem_1500_general_021());
-	}
+    control {
+        execute(TC_NegSem_1500_general_021());
+    }
 }

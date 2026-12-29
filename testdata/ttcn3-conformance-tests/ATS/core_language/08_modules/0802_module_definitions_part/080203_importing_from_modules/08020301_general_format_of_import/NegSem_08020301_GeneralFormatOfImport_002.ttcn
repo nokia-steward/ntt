@@ -5,17 +5,16 @@
  ** @verdict  pass reject
  *****************************************************************/
 
-
 module NegSem_08020301_GeneralFormatOfImport_002 language "TTCN-3:2016"{
-	import from NegSem_08020301_GeneralFormatOfImport_002_import all;
+    import from NegSem_08020301_GeneralFormatOfImport_002_import all;
 
-	const EnumType2 c_enum := enumX;
+    const EnumType2 c_enum := enumX;
 
-	modulepar EnumType px_ModulePar := NegSem_08020301_GeneralFormatOfImport_002.c_enum; //type mismatch
+    modulepar EnumType px_ModulePar := NegSem_08020301_GeneralFormatOfImport_002.c_enum; //type mismatch
 }
 
 module NegSem_08020301_GeneralFormatOfImport_002_import {
-	type enumerated EnumType {enumX, enumY, enumZ};
-	type enumerated EnumType2 {enumX, enumY, enumZ};
+    type enumerated EnumType {enumX, enumY, enumZ};
+    type enumerated EnumType2 {enumX, enumY, enumZ};
 
 }

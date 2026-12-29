@@ -16,14 +16,14 @@ module NegSem_080201_ModuleParameters_010 {
     modulepar integer PX_INT := ?;
 
     type component GeneralComp {
-	}
+    }
 
-	testcase TC_NegSem_080201_ModuleParameters_010() runs on GeneralComp {
-		log(PX_INT);
-	    setverdict(pass);
-	}
+    testcase TC_NegSem_080201_ModuleParameters_010() runs on GeneralComp {
+        log(PX_INT);
+        setverdict(pass);
+    }
 
     control {
-         execute(TC_NegSem_080201_ModuleParameters_010());
+        execute(TC_NegSem_080201_ModuleParameters_010());
     }
 }

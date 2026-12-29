@@ -8,9 +8,9 @@
 module Sem_050402_actual_parameters_197 {
 
     type component GeneralComp {
-	}
+    }
 
-    function MyFunction(inout boolean MyReferenceParameter)  {
+    function MyFunction(inout boolean MyReferenceParameter) {
         // MyReferenceParameter is an inout parameter
         setverdict(pass);
     }
@@ -20,9 +20,9 @@ module Sem_050402_actual_parameters_197 {
         // A function call with an actual parameter
         MyFunction(MyBooleanVariable);
         // The actual parameter can be read and set within the function
-	}
+    }
 
-	control {
-		execute(TC_Sem_050402_actual_parameters_197());
-	}
+    control {
+        execute(TC_Sem_050402_actual_parameters_197());
+    }
 }

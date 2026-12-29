@@ -17,12 +17,12 @@ module Sem_050402_actual_parameters_124 {
     }
 
     type record R {
-        integer field1
+        integer field1 optional
     }
 
     altstep a_test(out template integer p_val) runs on GeneralComp {
         []t.timeout {
-           p_val := 5;
+            p_val := 5;
         }
     }
 
@@ -35,9 +35,9 @@ module Sem_050402_actual_parameters_124 {
     testcase TC_Sem_050402_actual_parameters_124() runs on GeneralComp {
         t.start;
         f_caller({field1 := 11 });
-	}
+    }
 
-	control {
-		execute(TC_Sem_050402_actual_parameters_124());
-	}
+    control {
+        execute(TC_Sem_050402_actual_parameters_124());
+    }
 }

@@ -7,38 +7,38 @@
 
 module Sem_2002_TheAltStatement_005 {
 
-type port MyPort message {
-	inout charstring
-}
+    type port MyPort message {
+        inout charstring
+    }
 
-type component GeneralComp {
-	port MyPort p;
-}
+    type component GeneralComp {
+        port MyPort p;
+    }
 
-template charstring m_testOne := "ping1";
-template charstring m_testTwo := "ping2";
+    template charstring m_testOne := "ping1";
+    template charstring m_testTwo := "ping2";
 
-testcase TC_Sem_2002_TheAltStatement_005() runs on GeneralComp {
-	p.send(m_testOne);
-	p.send(m_testOne);
+    testcase TC_Sem_2002_TheAltStatement_005() runs on GeneralComp {
+        p.send(m_testOne);
+        p.send(m_testOne);
 
-	alt {
-		[] p.receive(m_testTwo) {
-			setverdict(fail);
-		}
-		[false] p.receive(m_testTwo) {
-			setverdict(fail);
-		}
-		[else] {
-			setverdict(pass);
-		}
-	}
+        alt {
+            [] p.receive(m_testTwo) {
+                setverdict(fail);
+            }
+            [false] p.receive(m_testTwo) {
+                setverdict(fail);
+            }
+            [else] {
+                setverdict(pass);
+            }
+        }
 
-	setverdict(pass);
-}
+        setverdict(pass);
+    }
 
-control {
-	execute(TC_Sem_2002_TheAltStatement_005(), 2.0);  // if the altstep isn't handled after 2s, we raise an error
-}
+    control {
+        execute(TC_Sem_2002_TheAltStatement_005(), 2.0); // if the altstep isn't handled after 2s, we raise an error
+    }
 
 }

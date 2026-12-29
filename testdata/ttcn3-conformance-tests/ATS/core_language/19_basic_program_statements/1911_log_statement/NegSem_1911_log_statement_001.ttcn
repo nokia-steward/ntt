@@ -6,28 +6,27 @@
  ***************************************************/
 module NegSem_1911_log_statement_001 {
 
-type component GeneralComp {
-}
+    type component GeneralComp {
+    }
 
-function f_no_return(integer p_arg) {
- var integer v_f;
- v_f:=p_arg;
-}
+    function f_no_return(integer p_arg) {
+        var integer v_f;
+        v_f := p_arg;
+    }
 
-testcase TC_NegSem_1911_log_statement_001 () runs on GeneralComp{
- var integer v_i;
+    testcase TC_NegSem_1911_log_statement_001 () runs on GeneralComp{
+        var integer v_i;
 
- for(v_i:=1; v_i<10; v_i:= v_i+1) {
-  log("Function without return value: ", f_no_return(v_i) );	//not allowed to use function without return value
- }
+        for(v_i := 1; v_i<10; v_i := v_i+1) {
+            log("Function without return value: ", f_no_return(v_i) ); //not allowed to use function without return value
+        }
 
-}
+    }
 
+    control{
 
-control{
+        execute(TC_NegSem_1911_log_statement_001());
 
-    execute(TC_NegSem_1911_log_statement_001());
-
-}
+    }
 
 }

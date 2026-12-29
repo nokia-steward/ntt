@@ -21,11 +21,11 @@ module NegSem_160104_invoking_functions_from_specific_places_298 {
 
     type component GeneralComp {
         port P p;
-	}
+    }
 
-	function f_test(@fuzzy integer p_par) return template integer {
-		return (0..p_par);
-	}
+    function f_test(@fuzzy integer p_par) return template integer {
+        return (0..p_par);
+    }
 
     function f_eval() return integer {
         return 10;
@@ -36,11 +36,11 @@ module NegSem_160104_invoking_functions_from_specific_places_298 {
         template @fuzzy integer mw_test := f_test(v_int);
         connect(mtc:p, mtc:p);
         p.send(1);
-		p.receive(mw_test);
-		setverdict(pass);
-	}
+        p.receive(mw_test);
+        setverdict(pass);
+    }
 
-	control {
-		execute(TC_NegSem_160104_invoking_functions_from_specific_places_298());
-	}
+    control {
+        execute(TC_NegSem_160104_invoking_functions_from_specific_places_298());
+    }
 }

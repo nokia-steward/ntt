@@ -8,17 +8,17 @@
 module Sem_D05_macro_scope_002 {
 
     type component GeneralComp {
-        var charstring variable1:=__SCOPE__; //variable1=="GeneralComp"
+        var charstring variable1 := __SCOPE__; //variable1=="GeneralComp"
     }
 
     type record MyRecord {
-        charstring variable0 ("1","2",__SCOPE__)
+        charstring variable0 ("1", "2", __SCOPE__)
     }
 
     testcase TC_Sem_D05_macro_scope_002() runs on GeneralComp system GeneralComp {
 
-        template MyRecord Mytemplate:={
-            variable0:="MyRecord"  //MyRecord is a legal element because of __SCOPE__
+        template MyRecord Mytemplate := {
+            variable0 := "MyRecord" //MyRecord is a legal element because of __SCOPE__
         }
 
         if(match(variable1, "GeneralComp")){

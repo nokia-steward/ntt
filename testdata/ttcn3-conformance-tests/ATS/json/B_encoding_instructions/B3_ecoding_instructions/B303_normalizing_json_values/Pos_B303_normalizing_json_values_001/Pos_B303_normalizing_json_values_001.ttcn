@@ -12,9 +12,9 @@ module Pos_B303_normalizing_json_values_001{
     // charstring with horizontal tabulator, line feed and carriage return
     template charstring m_msg := "abcd" & char(UA) & char(U20) & char(UD) & "efgh" with { encode "JSON"; variant "normalize" };
 
-   /**
-     * @desc The timeout given in seconds after which the test case will be stopped.
-     */
+    /**
+      * @desc The timeout given in seconds after which the test case will be stopped.
+      */
     modulepar float PX_TC_EXECUTION_TIMEOUT := 5.0;
 
     type universal charstring Raw with { encode "Text"};
@@ -51,7 +51,7 @@ module Pos_B303_normalizing_json_values_001{
 
         alt {
             // compare the encoded message with the reference JSON file
-            []  p.check(receive(Raw:?) -> value v_rcv) {
+            [] p.check(receive(Raw:?) -> value v_rcv) {
                 log("JSON message: ", v_rcv);
                 if (matchFile(v_rcv, "Pos_B303_normalizing_json_values_001.json", v_matchError)) {
                     alt {
@@ -77,6 +77,5 @@ module Pos_B303_normalizing_json_values_001{
     control {
         execute(TC_Pos_B303_normalizing_json_values_001(), PX_TC_EXECUTION_TIMEOUT);
     }
-
 
 }

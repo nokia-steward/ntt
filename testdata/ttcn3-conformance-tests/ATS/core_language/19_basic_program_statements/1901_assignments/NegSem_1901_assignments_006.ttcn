@@ -11,26 +11,23 @@ the right-hand side shall not be a reference to an omitted field or the omit sym
 
 module NegSem_1901_assignments_006{
 
-type component GeneralComp {
-}
+    type component GeneralComp {
+    }
 
+    testcase TC_NegSem_1901_assignments_006 () runs on GeneralComp system GeneralComp {
 
+        var integer v_i[2];
 
-testcase TC_NegSem_1901_assignments_006 () runs on GeneralComp system GeneralComp {
+        v_i := {11, omit}; //assignment not allowed
 
- var integer v_i[2];
+        setverdict(pass, v_i);
 
-   v_i:={11,omit};	//assignment not allowed
+    }
 
-    setverdict(pass,v_i);
+    control{
 
-}
+        execute(TC_NegSem_1901_assignments_006());
 
-
-control{
-
-    execute(TC_NegSem_1901_assignments_006());
-
-}
+    }
 
 }

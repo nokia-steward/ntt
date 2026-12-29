@@ -9,28 +9,27 @@ module NegSem_5010112_ConstructorInvocation_004 language "TTCN-3:2018 Object-Ori
     type component GeneralComp {
     }
 
+    type class Parent {
+        type class Child {
+            var charstring v_name;
 
-	type class Parent {
-		type class Child {
-			var charstring v_name;
+            public function get_name() return charstring {
+                return v_name;
+            }
+        }
+    }
 
-			public function get_name()  return charstring {
-				return v_name;
-			}
-		}
-	}
+    testcase TC_NegSem_5010112_ConstructorInvocation_004 () runs on GeneralComp {
+        var Parent v_parent := Parent.create();
+        v_parent := null;
+        var Parent.Child v_child := v_parent.Child.create("child"); //cause an error
 
-	testcase TC_NegSem_5010112_ConstructorInvocation_004 () runs on GeneralComp {
-		var Parent v_parent := Parent.create();
-		v_parent := null;
-		var Parent.Child v_child := v_parent.Child.create("child"); //cause an error
-
-		if (v_child.get_name() == "child") {
-			setverdict(fail);
-		} else {
-			setverdict(inconc);
-		}
-	}
+        if (v_child.get_name() == "child") {
+            setverdict(fail);
+        } else {
+            setverdict(inconc);
+        }
+    }
 
     control {
         execute(TC_NegSem_5010112_ConstructorInvocation_004());

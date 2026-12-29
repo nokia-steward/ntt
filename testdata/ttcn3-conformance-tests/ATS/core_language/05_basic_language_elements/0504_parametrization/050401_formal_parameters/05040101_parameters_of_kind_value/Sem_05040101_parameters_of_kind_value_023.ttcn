@@ -10,19 +10,19 @@
 // of the optional runs on clause in the default value expression.
 
 module Sem_05040101_parameters_of_kind_value_023 {
-	type component GeneralComp {
+    type component GeneralComp {
         var integer vc_int := 0;
-	}
+    }
 
     function f(in integer p_int := vc_int) runs on GeneralComp {
     }
 
-	testcase TC_Sem_05040101_parameters_of_kind_value_023() runs on GeneralComp {
+    testcase TC_Sem_05040101_parameters_of_kind_value_023() runs on GeneralComp {
         f();
         setverdict(pass);
-	}
+    }
 
-	control{
-		execute(TC_Sem_05040101_parameters_of_kind_value_023());
-	}
+    control{
+        execute(TC_Sem_05040101_parameters_of_kind_value_023());
+    }
 }

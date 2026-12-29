@@ -18,13 +18,13 @@ module NegSem_050402_actual_parameters_178 {
     testcase TC_NegSem_050402_actual_parameters_178(out template integer p_val) runs on GeneralComp {
         p_val := ?;
         setverdict(pass);
-	}
+    }
 
     function f_caller(in integer p_val) {
         execute(TC_NegSem_050402_actual_parameters_178(p_val)); // tested parameter passing
     }
 
-	control {
-		f_caller(3); // this parameter passing is not a subject of the test
-	}
+    control {
+        f_caller(3); // this parameter passing is not a subject of the test
+    }
 }

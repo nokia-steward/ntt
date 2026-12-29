@@ -7,21 +7,20 @@
 
 module Sem_070103_RelationalOperators_047 {
 
-type component GeneralComp {
-}
+    type component GeneralComp {
+    }
 
-testcase TC_Sem_070103_RelationalOperators_047() runs on GeneralComp {
+    testcase TC_Sem_070103_RelationalOperators_047() runs on GeneralComp {
 
+        if (-infinity < infinity) {
+            setverdict(pass);
+        } else {
+            setverdict(fail);
+        }
+    }
 
-	if (-infinity < infinity) {
-		setverdict(pass);
-	} else {
-		setverdict(fail);
-	}
-}
-
-control{
-    execute(TC_Sem_070103_RelationalOperators_047());
-}
+    control{
+        execute(TC_Sem_070103_RelationalOperators_047());
+    }
 
 }

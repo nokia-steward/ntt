@@ -10,8 +10,6 @@ module Neg_060105_enumeration_002 {
 
     template E1 m_msg := black; // only enumeration elements with 2 to 4 chars are allowed
 
-
-
     /**
      * @desc The timeout given in seconds after which the test case will be stopped.
      */

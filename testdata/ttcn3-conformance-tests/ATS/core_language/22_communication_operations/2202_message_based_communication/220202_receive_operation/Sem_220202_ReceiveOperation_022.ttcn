@@ -12,14 +12,14 @@
 
 module Sem_220202_ReceiveOperation_022 {
 
-	type port P message {
-		inout integer;
-	}
+    type port P message {
+        inout integer;
+    }
 
     type component GeneralComp
-	{
-		port P p;
-	}
+    {
+        port P p;
+    }
 
     altstep a() runs on GeneralComp {
         [] p.receive(10) { setverdict(pass); }
@@ -29,7 +29,7 @@ module Sem_220202_ReceiveOperation_022 {
         activate(a()); // defaults should be processed as a part of alt
         p.send(10);
         p.receive(0); // no match here, but because the statement is actually an alt statement,
-                      // the default shall be automatically exectuted and accept the message
+        // the default shall be automatically exectuted and accept the message
     }
 
     control {

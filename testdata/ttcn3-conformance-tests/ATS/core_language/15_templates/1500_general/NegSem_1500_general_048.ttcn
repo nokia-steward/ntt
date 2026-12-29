@@ -18,12 +18,12 @@ module NegSem_1500_general_048 {
 
     type component GeneralComp {
         port P p;
-	}
+    }
 
-	function f_test() return template integer {
+    function f_test() return template integer {
         var @fuzzy integer v_int := f_eval();
-		return (0..v_int);
-	}
+        return (0..v_int);
+    }
 
     function f_eval() return integer {
         return 100;
@@ -32,10 +32,10 @@ module NegSem_1500_general_048 {
     testcase TC_NegSem_1500_general_048() runs on GeneralComp system GeneralComp {
         template @fuzzy @deterministic integer mw_test := f_test();
         log(mw_test); // causes evaluation
-		setverdict(pass);
-	}
+        setverdict(pass);
+    }
 
-	control {
-		execute(TC_NegSem_1500_general_048());
-	}
+    control {
+        execute(TC_NegSem_1500_general_048());
+    }
 }

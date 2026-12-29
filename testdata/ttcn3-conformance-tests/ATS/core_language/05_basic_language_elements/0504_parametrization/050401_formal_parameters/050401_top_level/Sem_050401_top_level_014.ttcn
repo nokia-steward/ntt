@@ -11,24 +11,24 @@
 
 module Sem_050401_top_level_014 {
 
-	type component GeneralComp {
-	}
+    type component GeneralComp {
+    }
 
     function fx(out integer p_int) {
         p_int := 3;
     }
 
-	function f(inout integer p_int) {
+    function f(inout integer p_int) {
         fx(p_int);
         setverdict(pass);
-	}
+    }
 
-	testcase TC_Sem_050401_top_level_014() runs on GeneralComp {
-		var integer v_int := 0;
+    testcase TC_Sem_050401_top_level_014() runs on GeneralComp {
+        var integer v_int := 0;
         f(v_int);
-	}
+    }
 
-	control{
-		execute(TC_Sem_050401_top_level_014());
-	}
+    control{
+        execute(TC_Sem_050401_top_level_014());
+    }
 }

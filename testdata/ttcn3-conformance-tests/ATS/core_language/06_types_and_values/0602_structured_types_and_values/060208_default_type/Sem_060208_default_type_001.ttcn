@@ -12,21 +12,21 @@
 
 module Sem_060208_default_type_001 {
 
-	type component GeneralComp {
-	}
+    type component GeneralComp {
+    }
 
-	altstep a() runs on GeneralComp
-	{
-		[] any port.receive {}
-	}
+    altstep a() runs on GeneralComp
+    {
+        [] any port.receive {}
+    }
 
-	testcase TC_Sem_060208_default_type_001() runs on GeneralComp {
-		var default v_default := activate(a());
-		if (v_default != null) { setverdict(pass) }
-		else { setverdict(fail) }
-	}
+    testcase TC_Sem_060208_default_type_001() runs on GeneralComp {
+        var default v_default := activate(a());
+        if (v_default != null) { setverdict(pass) }
+        else { setverdict(fail) }
+    }
 
-	control{
-		execute(TC_Sem_060208_default_type_001());
-	}
+    control{
+        execute(TC_Sem_060208_default_type_001());
+    }
 }

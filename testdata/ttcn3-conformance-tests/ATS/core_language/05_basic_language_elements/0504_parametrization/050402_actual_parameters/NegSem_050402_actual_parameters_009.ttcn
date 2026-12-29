@@ -19,7 +19,7 @@ module NegSem_050402_actual_parameters_009 {
     template integer m_test(in integer p_val) := 5 + p_val;
 
     function f_caller(out template integer p_val) {
-        p_val := 4; // out parameter shall have a value before we can pass it to a function
+        p_val := 4;                    // out parameter shall have a value before we can pass it to a function
         if (match(9, m_test(p_val))) { // tested parameter passing
             setverdict(pass);
         } else {
@@ -27,13 +27,12 @@ module NegSem_050402_actual_parameters_009 {
         }
     }
 
-
     testcase TC_NegSem_050402_actual_parameters_009() runs on GeneralComp {
         var template integer v_val;
         f_caller(v_val); // this parameter passing is not a subject of the test
-	}
+    }
 
-	control {
-		execute(TC_NegSem_050402_actual_parameters_009());
-	}
+    control {
+        execute(TC_NegSem_050402_actual_parameters_009());
+    }
 }

@@ -13,15 +13,15 @@
 // variable the decoded field is stored into.
 
 module NegSem_220302_getcall_operation_017 {
-	signature S(bitstring p_par);
+    signature S(bitstring p_par);
 
-	type port P procedure {
-		inout S;
-	}
+    type port P procedure {
+        inout S;
+    }
 
     type component GeneralComp {
-		port P p;
-	}
+        port P p;
+    }
 
     type record Wrapped {
         integer num

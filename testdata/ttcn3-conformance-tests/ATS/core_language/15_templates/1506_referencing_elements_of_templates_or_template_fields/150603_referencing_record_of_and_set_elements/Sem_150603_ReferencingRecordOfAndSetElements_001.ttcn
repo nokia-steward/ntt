@@ -15,11 +15,11 @@ module Sem_150603_ReferencingRecordOfAndSetElements_001 {
         var template RoI m_one;
         var template RoI m_two;
 
-        m_one := {0,?,2};
-        m_two := {0,1,2};
+        m_one := {0, ?, 2};
+        m_two := {0, 1, 2};
         m_two[1] := m_one[1];
 
-        if (match(5,m_two[1])) {
+        if (match(5, m_two[1])) {
             setverdict(pass);
         } else {
             setverdict(fail);
@@ -29,7 +29,5 @@ module Sem_150603_ReferencingRecordOfAndSetElements_001 {
     control{
         execute(TC_Sem_150603_ReferencingRecordOfAndSetElements_001());
     }
-
-
 
 }

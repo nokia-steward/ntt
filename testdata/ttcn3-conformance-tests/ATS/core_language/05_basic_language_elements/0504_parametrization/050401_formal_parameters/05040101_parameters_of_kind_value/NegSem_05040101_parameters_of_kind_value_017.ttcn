@@ -11,20 +11,20 @@
 
 module NegSem_05040101_parameters_of_kind_value_017 {
 
-	type component GeneralComp {
-	}
+    type component GeneralComp {
+    }
 
     function f(inout @fuzzy integer p_int) {
         p_int := 6;
     }
-	testcase TC_NegSem_05040101_parameters_of_kind_value_017() runs on GeneralComp {
+    testcase TC_NegSem_05040101_parameters_of_kind_value_017() runs on GeneralComp {
         var integer v_int := 0;
         f(v_int);
         log(v_int);
         setverdict(pass);
-	}
+    }
 
-	control{
-		execute(TC_NegSem_05040101_parameters_of_kind_value_017());
-	}
+    control{
+        execute(TC_NegSem_05040101_parameters_of_kind_value_017());
+    }
 }

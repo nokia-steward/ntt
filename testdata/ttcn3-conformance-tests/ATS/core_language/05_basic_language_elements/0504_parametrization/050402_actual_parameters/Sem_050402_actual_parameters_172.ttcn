@@ -13,16 +13,16 @@
 module Sem_050402_actual_parameters_172 {
 
     type component GeneralComp {
-	}
+    }
 
-    template integer mw_int (integer p_val := 10):= (0..p_val);
+    template integer mw_int (integer p_val := 10) := (0..p_val);
 
     testcase TC_Sem_050402_actual_parameters_172() runs on GeneralComp {
         if (match(5, mw_int)) { setverdict(pass); }
         else { setverdict(fail); }
-	}
+    }
 
-	control {
-		execute(TC_Sem_050402_actual_parameters_172());
-	}
+    control {
+        execute(TC_Sem_050402_actual_parameters_172());
+    }
 }

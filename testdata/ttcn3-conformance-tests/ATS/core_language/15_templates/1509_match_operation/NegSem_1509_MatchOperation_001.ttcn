@@ -7,21 +7,21 @@
 
 module NegSem_1509_MatchOperation_001 {
 
-type component GeneralComp { }
+    type component GeneralComp { }
 
-template integer m_lessThan10 := (-infinity..9);
-template integer m_second := (-20,-40);
+    template integer m_lessThan10 := (-infinity..9);
+    template integer m_second := (-20, -40);
 
-testcase TC_NegSem_1509_MatchOperation_001() runs on GeneralComp {
-	if (match(m_second, m_lessThan10)) { // shall fail as both actual parameters refer to templates
-		setverdict(fail);
-	} else {
-		setverdict(pass);
-	}
-}
+    testcase TC_NegSem_1509_MatchOperation_001() runs on GeneralComp {
+        if (match(m_second, m_lessThan10)) { // shall fail as both actual parameters refer to templates
+            setverdict(fail);
+        } else {
+            setverdict(pass);
+        }
+    }
 
-control{
-    execute(TC_NegSem_1509_MatchOperation_001());
-}
+    control{
+        execute(TC_NegSem_1509_MatchOperation_001());
+    }
 
 }

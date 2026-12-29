@@ -13,21 +13,21 @@
 
 module Sem_08020301_GeneralFormatOfImport_018 {
 
-import from Sem_08020301_GeneralFormatOfImport_018_import language "TTCN-3:2013" all;
+    import from Sem_08020301_GeneralFormatOfImport_018_import language "TTCN-3:2013" all;
 
-type component GeneralComp {}
+    type component GeneralComp {}
 
-testcase TC_Sem_08020301_GeneralFormatOfImport_018() runs on GeneralComp {
-	if (c_test == 0) { setverdict(pass); }
-	else { setverdict(fail); }
-}
+    testcase TC_Sem_08020301_GeneralFormatOfImport_018() runs on GeneralComp {
+        if (c_test == 0) { setverdict(pass); }
+        else { setverdict(fail); }
+    }
 
-control{
-	// testing if parameter names are imported
-    execute(TC_Sem_08020301_GeneralFormatOfImport_018());
-}
+    control{
+        // testing if parameter names are imported
+        execute(TC_Sem_08020301_GeneralFormatOfImport_018());
+    }
 }
 
 module Sem_08020301_GeneralFormatOfImport_018_import {
-	const integer c_test := 0;
+    const integer c_test := 0;
 }

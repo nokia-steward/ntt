@@ -14,7 +14,7 @@ module Sem_06010203_Ranges_001 {
         v_i := 0;
         v_i := 100;
         v_i := 255;
-		setverdict(pass);
+        setverdict(pass);
     }
 
     control{

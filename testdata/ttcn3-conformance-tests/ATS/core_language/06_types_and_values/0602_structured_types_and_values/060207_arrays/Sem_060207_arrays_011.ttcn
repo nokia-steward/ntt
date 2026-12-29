@@ -13,29 +13,29 @@
 
 module Sem_060207_arrays_011 {
 
-	type component GeneralComp {
-	}
+    type component GeneralComp {
+    }
 
     type record R {
         integer field1[3] optional
     }
 
-	testcase TC_Sem_060207_arrays_011() runs on GeneralComp {
+    testcase TC_Sem_060207_arrays_011() runs on GeneralComp {
 
         var R v_rec := { field1 := omit };
         v_rec.field1[2] := 3;
 
-		if (not isbound(v_rec.field1[0]) and not isbound(v_rec.field1[1]) and
-            v_rec.field1[2] == 3) {
-			setverdict(pass);
-		}
-		else {
-			setverdict(fail);
-		}
-	}
+        if (not isbound(v_rec.field1[0]) and not isbound(v_rec.field1[1]) and
+                v_rec.field1[2] == 3) {
+            setverdict(pass);
+        }
+        else {
+            setverdict(fail);
+        }
+    }
 
-	control {
-		execute(TC_Sem_060207_arrays_011());
-	}
+    control {
+        execute(TC_Sem_060207_arrays_011());
+    }
 
 }

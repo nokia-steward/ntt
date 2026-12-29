@@ -6,7 +6,6 @@
  ***************************************************/
 // #reqname  /Requirements/23 Timer operations/23.5 The Running timer operation/The any keyword may be used to check if any timer started on a component or module control is running
 
-
 module Sem_2305_timer_running_001 {
     type component TComp{
         timer t_timer[2] := {1.0, 1.0};
@@ -24,8 +23,7 @@ module Sem_2305_timer_running_001 {
     }
     control{
 
-            execute(TC_Sem_2305_timer_running_001())
-
+        execute(TC_Sem_2305_timer_running_001())
 
     }
 }

@@ -10,15 +10,13 @@
 
  * this test focuses on the predefined functions decvalue_unichar (utf-32)*/
 
-
-
 module Sem_160102_predefined_functions_074 {
 
     type component GeneralComp {
 
     }
 
-    type integer Int  with { variant "32 bit" }; // produces value that can be transformed to UTF-32
+    type integer Int with { variant "32 bit" }; // produces value that can be transformed to UTF-32
     testcase TC_Sem_160102_predefined_functions_074 () runs on GeneralComp {
         var Int v_src := 123;
 
@@ -27,7 +25,7 @@ module Sem_160102_predefined_functions_074 {
 
         //decode:
         var Int v_test_dec;
-        var integer v_res:= decvalue_unichar(v_enc, v_test_dec, "UTF-32"); //decode (UTF-32)
+        var integer v_res := decvalue_unichar(v_enc, v_test_dec, "UTF-32"); //decode (UTF-32)
 
         if (v_res == 0) {
             setverdict(pass, "Decoded ", v_enc , " with result ", v_res);

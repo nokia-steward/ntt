@@ -11,12 +11,12 @@ module Sem_06010101_AccessStringElements_001 {
     testcase TC_Sem_06010101_AccessStringElements_001() runs on GeneralComp {
         var bitstring v_b := '10001'B;
         v_b[2] := '1'B;
-    	if (v_b == '10101'B){
-    		setverdict(pass);
-    	}
-    	else {
-    		setverdict(fail);
-    	}
+        if (v_b == '10101'B){
+            setverdict(pass);
+        }
+        else {
+            setverdict(fail);
+        }
     }
 
     control{

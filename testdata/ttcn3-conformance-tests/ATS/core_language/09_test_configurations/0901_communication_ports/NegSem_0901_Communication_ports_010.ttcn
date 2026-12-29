@@ -19,13 +19,12 @@ module NegSem_0901_Communication_ports_010 {
         port P p1, p2;
     }
 
-        type component General_System_Comp
+    type component General_System_Comp
     {
         port P p_system_1, p_system_2;
     }
 
     testcase TC_NegSem_0901_Communication_ports_010() runs on GeneralComp system General_System_Comp {
-
 
         connect(system:p_system_1, system:p_system_2); // error: p_system_1 and p_system_2 cannot be connected
 
@@ -36,4 +35,3 @@ module NegSem_0901_Communication_ports_010 {
         execute(TC_NegSem_0901_Communication_ports_010());
     }
 }
-

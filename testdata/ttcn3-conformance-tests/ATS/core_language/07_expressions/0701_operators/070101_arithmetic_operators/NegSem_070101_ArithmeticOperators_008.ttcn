@@ -7,20 +7,20 @@
 
 module NegSem_070101_ArithmeticOperators_008 {
 
-type component GeneralComp {
-}
+    type component GeneralComp {
+    }
 
-testcase TC_NegSem_070101_ArithmeticOperators_008() runs on GeneralComp {
-	var integer v_i := 20;
-	var integer v_k :=0;
+    testcase TC_NegSem_070101_ArithmeticOperators_008() runs on GeneralComp {
+        var integer v_i := 20;
+        var integer v_k := 0;
 
-	var integer v_result := v_i mod v_k;	// arithmetic operator mod with 0 is not allowed
+        var integer v_result := v_i mod v_k; // arithmetic operator mod with 0 is not allowed
 
-		setverdict(pass);
+        setverdict(pass);
 
-}
-control{
-    execute(TC_NegSem_070101_ArithmeticOperators_008());
-}
+    }
+    control{
+        execute(TC_NegSem_070101_ArithmeticOperators_008());
+    }
 
 }

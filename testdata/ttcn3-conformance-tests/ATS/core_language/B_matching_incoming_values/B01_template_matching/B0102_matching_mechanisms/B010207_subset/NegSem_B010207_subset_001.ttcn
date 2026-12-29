@@ -5,32 +5,31 @@
  ** @verdict  pass reject
  ***************************************************/
 module NegSem_B010207_subset_001 {
-	type record MessageType {
-		record of integer
-		field1 //     subset definition is only allowed over set of
-	}
+    type record MessageType {
+        record of integer
+        field1 //     subset definition is only allowed over set of
+    }
 
-	type port loopbackPort message {
-		inout MessageType;
-	}
+    type port loopbackPort message {
+        inout MessageType;
+    }
 
+    type component GeneralComp {
+        port loopbackPort messagePort;
+    }
 
-	type component GeneralComp {
-		port loopbackPort messagePort;
-	}
+    testcase TC_NegSem_B010207_subset_001() runs on GeneralComp {
 
-	testcase TC_NegSem_B010207_subset_001() runs on GeneralComp {
+        var MessageType v_testMessage;
 
-		var MessageType v_testMessage;
+        template MessageType mw_matchingTemplate := {field1 := subset(1, 2)}
 
-		template MessageType mw_matchingTemplate := {field1 := subset(1, 2)}
+        v_testMessage := {field1 := {1}};
 
-		v_testMessage := {field1 := {1}};
-
-		messagePort.send(v_testMessage);
-	 	setverdict(pass);
-	}
-	control {
-		execute(TC_NegSem_B010207_subset_001());
-	}
+        messagePort.send(v_testMessage);
+        setverdict(pass);
+    }
+    control {
+        execute(TC_NegSem_B010207_subset_001());
+    }
 }

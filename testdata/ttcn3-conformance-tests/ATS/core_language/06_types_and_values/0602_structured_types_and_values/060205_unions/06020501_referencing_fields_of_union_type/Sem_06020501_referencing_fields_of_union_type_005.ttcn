@@ -13,30 +13,30 @@
 
 module Sem_06020501_referencing_fields_of_union_type_005 {
     type component GeneralComp {
-	}
+    }
 
     type union SubU {
-		integer suboption1,
-		charstring suboption2
-	}
+        integer suboption1,
+        charstring suboption2
+    }
 
     type union U {
-		integer option1,
-		SubU option2
-	}
+        integer option1,
+        SubU option2
+    }
 
     testcase TC_Sem_06020501_referencing_fields_of_union_type_005() runs on GeneralComp {
-		var U v_union;
+        var U v_union;
         v_union.option1 := 1;
-        if (v_union.option1 ==  1) { setverdict(pass); }
+        if (v_union.option1 == 1) { setverdict(pass); }
         else { setverdict(fail); }
 
         v_union.option2.suboption2 := "test";
-        if (v_union.option2.suboption2 ==  "test") { setverdict(pass); }
+        if (v_union.option2.suboption2 == "test") { setverdict(pass); }
         else { setverdict(fail); }
-	}
+    }
 
-	control{
-		execute(TC_Sem_06020501_referencing_fields_of_union_type_005());
-	}
+    control{
+        execute(TC_Sem_06020501_referencing_fields_of_union_type_005());
+    }
 }

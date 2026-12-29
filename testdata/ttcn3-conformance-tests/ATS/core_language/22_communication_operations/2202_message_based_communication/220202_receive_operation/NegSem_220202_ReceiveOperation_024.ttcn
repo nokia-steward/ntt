@@ -11,17 +11,17 @@
 
 module NegSem_220202_ReceiveOperation_024 {
 
-	type port P message {
-		inout integer;
-	}
+    type port P message {
+        inout integer;
+    }
 
     type component GeneralComp {
-		port P p;
-	}
+        port P p;
+    }
 
     type component CustomComp {
-		var integer vc_int;
-	}
+        var integer vc_int;
+    }
 
     testcase TC_NegSem_220202_ReceiveOperation_024() runs on GeneralComp system GeneralComp {
         var CustomComp v_sender;
@@ -30,7 +30,7 @@ module NegSem_220202_ReceiveOperation_024 {
         alt {
             // this alternative shall be selected, but the assignment shall generate an error
             [] p.receive(integer:?) -> sender v_sender { }
-			[] p.receive {}
+            [] p.receive {}
         }
         setverdict(pass);
     }

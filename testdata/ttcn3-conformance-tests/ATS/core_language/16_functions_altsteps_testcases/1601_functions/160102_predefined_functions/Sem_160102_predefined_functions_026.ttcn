@@ -8,30 +8,26 @@
 /* The following requirements are tested:
  * This function converts a universal charstring value to an octetstring.*/
 
-
 module Sem_160102_predefined_functions_026 {
-
 
     type component GeneralComp {
     }
 
-
     testcase TC_Sem_160102_predefined_functions_026 () runs on GeneralComp {
 
-    // universal charstring:
+        // universal charstring:
         var universal charstring v_0 := "ABC123abc";
 
-    // predefined function for universal charstring to octetstring conversion:
-        var octetstring v_encoded := unichar2oct(v_0);        //string_encoding parameter is omitted, the default value "UTF-8", expected value: '414243313233616263'O
+        // predefined function for universal charstring to octetstring conversion:
+        var octetstring v_encoded := unichar2oct(v_0); //string_encoding parameter is omitted, the default value "UTF-8", expected value: '414243313233616263'O
         var octetstring v_1 := '414243313233616263'O;
 
-
-        if( match(v_encoded,v_1)
+        if( match(v_encoded, v_1)
         ) {
-            setverdict(pass,"Encoded value for: ",v_0, " is ", v_encoded);
+            setverdict(pass, "Encoded value for: ", v_0, " is ", v_encoded);
         }
         else {
-            setverdict(fail,"encoded value is: ", v_encoded, " expected ", v_1);
+            setverdict(fail, "encoded value is: ", v_encoded, " expected ", v_1);
         }
     }
 

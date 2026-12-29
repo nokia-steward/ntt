@@ -22,18 +22,18 @@ module NegSem_210101_connect_and_map_operations_018 {
 
     type port LoopbackPort message {
         out integer
-	}
+    }
     type port IntegerOutputPortType message {
         in integer
-	}
+    }
 
     type component GeneralComp {
-		port IntegerOutputPortType MycomportA
-	}
+        port IntegerOutputPortType MycomportA
+    }
 
     type component MyTestSystemInterface {
- 	    port LoopbackPort messagePort
-	}
+        port LoopbackPort messagePort
+    }
 
     // MyTestSystemInterface is the test system interface
     testcase TC_NegSem_210101_connect_and_map_operations_018() runs on GeneralComp system MyTestSystemInterface {

@@ -7,27 +7,27 @@
 
 module Sem_2002_TheAltStatement_011 {
 
-type component GeneralComp { }
+    type component GeneralComp { }
 
-testcase TC_Sem_2002_TheAltStatement_011() runs on GeneralComp {
-    timer t_timer;
-    var boolean v_altVisited := false;
+    testcase TC_Sem_2002_TheAltStatement_011() runs on GeneralComp {
+        timer t_timer;
+        var boolean v_altVisited := false;
 
-    t_timer.start(20E-3);
-    alt { // block until a timeout happens in 20ms
-        [] t_timer.timeout {
-            v_altVisited := true;
+        t_timer.start(20E-3);
+        alt { // block until a timeout happens in 20ms
+            [] t_timer.timeout {
+                v_altVisited := true;
+            }
+        }
+
+        if (v_altVisited == true) {
+            setverdict(pass);
+        } else {
+            setverdict(fail); // for some reason the alt has not been processed correctly.
         }
     }
 
-    if (v_altVisited == true) {
-        setverdict(pass);
-    } else {
-        setverdict(fail); // for some reason the alt has not been processed correctly.
+    control {
+        execute(TC_Sem_2002_TheAltStatement_011(), 200E-3); // timeout in 100ms, then error
     }
-}
-
-control {
-    execute(TC_Sem_2002_TheAltStatement_011(), 200E-3); // timeout in 100ms, then error
-}
 }

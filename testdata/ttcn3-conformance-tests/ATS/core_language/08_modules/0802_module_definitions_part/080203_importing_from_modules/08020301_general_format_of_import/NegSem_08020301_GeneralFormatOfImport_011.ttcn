@@ -14,13 +14,13 @@
 // Possible referenced definitions for a port type: message types
 
 module NegSem_08020301_GeneralFormatOfImport_011 {
-import from NegSem_08020301_GeneralFormatOfImport_011_import { type P };
-	const MyType c_test := 1; // MyType should be undefined, because it is not automatically imported
+    import from NegSem_08020301_GeneralFormatOfImport_011_import { type P };
+    const MyType c_test := 1; // MyType should be undefined, because it is not automatically imported
 }
 
 module NegSem_08020301_GeneralFormatOfImport_011_import {
-	type integer MyType;
-	type port P message {
-		inout MyType
-	}
+    type integer MyType;
+    type port P message {
+        inout MyType
+    }
 }

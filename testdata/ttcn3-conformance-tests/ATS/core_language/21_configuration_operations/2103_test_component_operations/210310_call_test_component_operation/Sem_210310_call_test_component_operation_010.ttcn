@@ -13,22 +13,22 @@ module Sem_210310_call_test_component_operation_010 {
 
     type component GeneralComp {}
 
-	function f(out integer p_par1, inout integer p_par2) runs on GeneralComp {
-	    p_par1 := 10;
-		p_par2 := p_par2 * 2;
-		setverdict(pass);
-		stop;
-	}
+    function f(out integer p_par1, inout integer p_par2) runs on GeneralComp {
+        p_par1 := 10;
+        p_par2 := p_par2 * 2;
+        setverdict(pass);
+        stop;
+    }
 
     testcase TC_Sem_210310_call_test_component_operation_010() runs on GeneralComp system GeneralComp {
         var GeneralComp v_ptc := GeneralComp.create;
-		var integer v_var1 := 0, v_var2 := 3;
+        var integer v_var1 := 0, v_var2 := 3;
         v_ptc.call(f(v_var1, v_var2)) catch (stop) {}
-		if (v_var1 == 0 and v_var2 == 3) {
-		    setverdict(pass);
-		} else {
-		    setverdict(fail);
-		}
+        if (v_var1 == 0 and v_var2 == 3) {
+            setverdict(pass);
+        } else {
+            setverdict(fail);
+        }
     }
 
     control {

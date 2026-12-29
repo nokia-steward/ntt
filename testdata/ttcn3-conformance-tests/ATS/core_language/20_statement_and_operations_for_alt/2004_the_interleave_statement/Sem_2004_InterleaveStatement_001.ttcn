@@ -12,7 +12,7 @@ module Sem_2004_InterleaveStatement_001 {
     }
 
     type component GeneralComp {
-        port loopbackPort pt_myPort1,pt_myPort2;
+        port loopbackPort pt_myPort1, pt_myPort2;
         timer t_timer;
     }
 
@@ -30,14 +30,14 @@ module Sem_2004_InterleaveStatement_001 {
 
     testcase TC_Sem_2004_InterleaveStatement_001() runs on GeneralComp system GeneralComp {
 
-        template MyMessageType MySig1 := {1,"aaa",true};
-        template MyMessageType MySig2 := {2,"bbb",true};
-        template MyMessageType MySig3 := {3,"ccc",true};
+        template MyMessageType MySig1 := {1, "aaa", true};
+        template MyMessageType MySig2 := {2, "bbb", true};
+        template MyMessageType MySig3 := {3, "ccc", true};
 
         map(mtc:pt_myPort1, system:pt_myPort1);
         map(mtc:pt_myPort2, system:pt_myPort2);
 
-	    activate(checkTimeout(t_timer));
+        activate(checkTimeout(t_timer));
         pt_myPort1.send(MyMessageType:{1, "aaa", true});
         t_timer.start(3.0);
 
@@ -56,7 +56,6 @@ module Sem_2004_InterleaveStatement_001 {
                 pt_myPort1.send(MySig3);
             }
         }
-
 
     }
 

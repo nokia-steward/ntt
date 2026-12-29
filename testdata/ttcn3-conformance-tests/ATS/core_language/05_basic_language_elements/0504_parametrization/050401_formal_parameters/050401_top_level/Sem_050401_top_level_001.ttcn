@@ -11,19 +11,19 @@
 
 module Sem_050401_top_level_001 {
 
-	type component GeneralComp {
-	}
+    type component GeneralComp {
+    }
 
-	function f(in integer p_int) {
+    function f(in integer p_int) {
         if (p_int == 0) { setverdict(pass); } // reading from p_int
         else { setverdict(fail); }
-	}
+    }
 
-	testcase TC_Sem_050401_top_level_001() runs on GeneralComp {
-		f(0);
-	}
+    testcase TC_Sem_050401_top_level_001() runs on GeneralComp {
+        f(0);
+    }
 
-	control{
-		execute(TC_Sem_050401_top_level_001());
-	}
+    control{
+        execute(TC_Sem_050401_top_level_001());
+    }
 }

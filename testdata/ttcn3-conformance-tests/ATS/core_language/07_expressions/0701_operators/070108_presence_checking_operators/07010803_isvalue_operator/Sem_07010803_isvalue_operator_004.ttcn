@@ -9,7 +9,6 @@
  * check that isvalue() predefined function works properly
  */
 
-
 module Sem_07010803_isvalue_operator_004 {
 
     type integer address;
@@ -19,21 +18,16 @@ module Sem_07010803_isvalue_operator_004 {
 
     testcase TC_Sem_07010803_isvalue_operator_004 () runs on GeneralComp {
 
-    var boolean v_res;
+        var boolean v_res;
 
-    var address MyAddr := null;
+        var address MyAddr := null;
 
+        v_res := isvalue(MyAddr); //address, expected result: true
 
-
-    v_res := isvalue(MyAddr);        //address, expected result: true
-
-
-
-    if ( match(v_res, true)) {setverdict(pass," isvalue(MyAddr): ", v_res);}
-           else{setverdict(fail," isvalue(MyAddr):", v_res, " expected result: true");}
+        if ( match(v_res, true)) {setverdict(pass, " isvalue(MyAddr): ", v_res);}
+        else{setverdict(fail, " isvalue(MyAddr):", v_res, " expected result: true");}
 
     }
-
 
     control{
         execute(TC_Sem_07010803_isvalue_operator_004());

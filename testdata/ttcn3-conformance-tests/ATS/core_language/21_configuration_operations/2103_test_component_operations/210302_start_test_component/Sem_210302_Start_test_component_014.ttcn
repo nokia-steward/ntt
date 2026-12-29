@@ -11,25 +11,25 @@
 module Sem_210302_Start_test_component_014 {
 
     type component GeneralComp {
-       var integer v_var:=5;
+        var integer v_var := 5;
     }
 
     function f() runs on GeneralComp return integer {
-    v_var:=1;
-    return v_var;  // return value v_var:=1
+        v_var := 1;
+        return v_var; // return value v_var:=1
     }
 
     testcase TC_Sem_210302_Start_test_component_014() runs on GeneralComp system GeneralComp {
         var GeneralComp ptc;
 
-		ptc:=GeneralComp.create alive;
-		ptc.start(f());
+        ptc := GeneralComp.create alive;
+        ptc.start(f());
 
-         if(match(v_var,5)){
-             setverdict(pass);
-         }
+        if(match(v_var, 5)){
+            setverdict(pass);
+        }
         else {
-            setverdict(fail,v_var);
+            setverdict(fail, v_var);
         }
     }
 

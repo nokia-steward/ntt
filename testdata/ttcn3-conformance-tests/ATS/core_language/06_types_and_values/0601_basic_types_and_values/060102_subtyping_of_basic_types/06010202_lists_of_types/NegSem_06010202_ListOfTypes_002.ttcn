@@ -13,8 +13,8 @@ module NegSem_06010202_ListOfTypes_002 {
 
     testcase TC_NegSem_06010202_ListOfTypes_002() runs on GeneralComp {
         var HexStrings_1_2 v_b;
-        v_b := 'FE70'H;	 //FE70 value is not defined by any hexstrings
-		setverdict(pass);
+        v_b := 'FE70'H; //FE70 value is not defined by any hexstrings
+        setverdict(pass);
     }
 
     control{

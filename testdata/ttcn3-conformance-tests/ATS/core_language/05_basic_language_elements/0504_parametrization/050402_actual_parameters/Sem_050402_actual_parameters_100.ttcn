@@ -15,16 +15,16 @@
 module Sem_050402_actual_parameters_100 {
 
     type component GeneralComp {
-	}
+    }
 
     modulepar integer PX_VAL := 2;
 
     testcase TC_Sem_050402_actual_parameters_100(in template integer p_val) runs on GeneralComp {
         if (match(2, p_val)) { setverdict(pass); }
         else { setverdict(fail); }
-	}
+    }
 
-	control {
-		execute(TC_Sem_050402_actual_parameters_100(PX_VAL)); // tested parameter passing
-	}
+    control {
+        execute(TC_Sem_050402_actual_parameters_100(PX_VAL)); // tested parameter passing
+    }
 }

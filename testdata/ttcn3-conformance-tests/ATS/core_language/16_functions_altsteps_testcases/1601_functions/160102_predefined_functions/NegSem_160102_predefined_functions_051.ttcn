@@ -12,18 +12,17 @@
 module NegSem_160102_predefined_functions_051 {
 
     type component GeneralComp {
-	}
-
+    }
 
     testcase TC_NegSem_160102_predefined_functions_051() runs on GeneralComp {
-	var universal charstring v_i;
-    template verdicttype MyVerdicttype := pass;
+        var universal charstring v_i;
+        template verdicttype MyVerdicttype := pass;
 
- 	v_i:=substr(MyVerdicttype, 0, 1);		// error: in_par template is a verdicttype
- 	setverdict(MyVerdicttype);
-	}
+        v_i := substr(MyVerdicttype, 0, 1); // error: in_par template is a verdicttype
+        setverdict(MyVerdicttype);
+    }
 
-	control {
-		execute(TC_NegSem_160102_predefined_functions_051());
-	}
+    control {
+        execute(TC_NegSem_160102_predefined_functions_051());
+    }
 }

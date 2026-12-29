@@ -21,16 +21,16 @@ module NegSem_060304_compatibility_of_communication_operations_001
 
     type component GeneralComp {
         port P p;
-	}
+    }
 
     type charstring MyString; // synonym
 
     testcase TC_NegSem_060304_compatibility_of_communication_operations_001() runs on GeneralComp {
         p.send(MyString:"abc");
         setverdict(pass);
-	}
+    }
 
-	control {
-		execute(TC_NegSem_060304_compatibility_of_communication_operations_001());
-	}
+    control {
+        execute(TC_NegSem_060304_compatibility_of_communication_operations_001());
+    }
 }

@@ -12,26 +12,25 @@
 
 module Sem_210302_Start_test_component_010 {
 
-	type component GeneralComp {
-	}
+    type component GeneralComp {
+    }
 
-  	type component GeneralCompEx extends GeneralComp {
-          var integer vc_int := 0;
-	}
-
+    type component GeneralCompEx extends GeneralComp {
+        var integer vc_int := 0;
+    }
 
     function f_ptcBehaviour() runs on GeneralComp {
         setverdict(pass, "Executing PTC behaviour...");
     }
 
-	testcase TC_Sem_210302_Start_test_component_010() runs on GeneralComp system GeneralComp {
+    testcase TC_Sem_210302_Start_test_component_010() runs on GeneralComp system GeneralComp {
         var GeneralCompEx v_ptc := GeneralCompEx.create("PTC") alive;
         v_ptc.start(f_ptcBehaviour());
         v_ptc.done;
-		setverdict(pass);
-	}
+        setverdict(pass);
+    }
 
-	control{
-	    execute(TC_Sem_210302_Start_test_component_010());
-	}
+    control{
+        execute(TC_Sem_210302_Start_test_component_010());
+    }
 }

@@ -11,8 +11,8 @@
 
 module Sem_210302_Start_test_component_003 {
 
-	type component GeneralComp {
-	}
+    type component GeneralComp {
+    }
 
     function f_ptcBehaviour() runs on GeneralComp {
         setverdict(pass, "Executing PTC behaviour...");
@@ -22,13 +22,13 @@ module Sem_210302_Start_test_component_003 {
         return GeneralComp.create("PTC");
     }
 
-	testcase TC_Sem_210302_Start_test_component_003() runs on GeneralComp system GeneralComp {
+    testcase TC_Sem_210302_Start_test_component_003() runs on GeneralComp system GeneralComp {
         f_create().start(f_ptcBehaviour());
         all component.done;
-		setverdict(pass);
-	}
+        setverdict(pass);
+    }
 
-	control{
-	    execute(TC_Sem_210302_Start_test_component_003());
-	}
+    control{
+        execute(TC_Sem_210302_Start_test_component_003());
+    }
 }

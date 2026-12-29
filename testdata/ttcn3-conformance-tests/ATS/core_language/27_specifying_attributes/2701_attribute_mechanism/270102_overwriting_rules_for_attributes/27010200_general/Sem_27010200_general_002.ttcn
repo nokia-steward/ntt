@@ -12,28 +12,27 @@
 module Sem_27010200_general_002 {
 
     type component GeneralComp {
-	}
+    }
 
-	type integer I with { encode "RuleA" }
+    type integer I with { encode "RuleA" }
 
-	type record R {
-		I field1
-	} with { encode(field1) "RuleB" }
+    type record R {
+        I field1
+    } with { encode(field1) "RuleB" }
 
-	type record of universal charstring RoUC;
+    type record of universal charstring RoUC;
 
-	testcase TC_Sem_27010200_general_002 () runs on GeneralComp {
-		var RoUC v_enc := R.field1.encode;
-		if(v_enc[0] == "RuleB") {
-			setverdict(pass);
-		} else {
-			setverdict(fail);
-		}
-	}
+    testcase TC_Sem_27010200_general_002 () runs on GeneralComp {
+        var RoUC v_enc := R.field1.encode;
+        if(v_enc[0] == "RuleB") {
+            setverdict(pass);
+        } else {
+            setverdict(fail);
+        }
+    }
 
-
-	control{
-		execute(TC_Sem_27010200_general_002());
-	}
+    control{
+        execute(TC_Sem_27010200_general_002());
+    }
 
 } with { encode "GeneralRule" }

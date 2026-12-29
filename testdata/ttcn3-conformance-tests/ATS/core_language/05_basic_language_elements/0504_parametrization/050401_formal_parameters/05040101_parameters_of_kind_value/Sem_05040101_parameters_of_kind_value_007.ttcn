@@ -15,19 +15,19 @@
 
 module Sem_05040101_parameters_of_kind_value_007 {
 
-	type component GeneralComp {
-	}
+    type component GeneralComp {
+    }
 
     function f(integer p_int1, in integer p_int2, out integer p_int3, inout integer p_int4){
         setverdict(pass);
     }
 
-	testcase TC_Sem_05040101_parameters_of_kind_value_007() runs on GeneralComp {
+    testcase TC_Sem_05040101_parameters_of_kind_value_007() runs on GeneralComp {
         var integer v_int1, v_int2 := 0;
         f(1, 2, v_int1, v_int2);
-	}
+    }
 
-	control{
-		execute(TC_Sem_05040101_parameters_of_kind_value_007());
-	}
+    control{
+        execute(TC_Sem_05040101_parameters_of_kind_value_007());
+    }
 }

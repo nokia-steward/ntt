@@ -12,26 +12,26 @@
 
 module NegSem_220302_getcall_operation_021 {
 
-	signature S() return integer;
+    signature S() return integer;
 
-	type port P procedure {
-		inout S;
-	}
+    type port P procedure {
+        inout S;
+    }
 
     type component GeneralComp {
-		port P p;
-	}
+        port P p;
+    }
 
-	function f() runs on GeneralComp {
+    function f() runs on GeneralComp {
         p.call(S:{}, nowait);
-	}
+    }
 
     testcase TC_NegSem_220302_getcall_operation_021() runs on GeneralComp system GeneralComp {
         var charstring v_addr := "addr";
         var GeneralComp v_ptc := GeneralComp.create;
-		connect(self:p, v_ptc:p);
-		v_ptc.start(f());
-		alt {
+        connect(self:p, v_ptc:p);
+        v_ptc.start(f());
+        alt {
             [] p.getcall(S:?) from v_addr {} // error expected
             [] p.getcall {}
         }

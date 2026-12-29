@@ -7,53 +7,51 @@
 
 module Sem_B010301_any_element_005 {
 
-
-	type record MessageType {
-  	 charstring  	field1,
-  	 bitstring		field2,
-  	 hexstring		field3
-	}
+    type record MessageType {
+        charstring field1,
+        bitstring field2,
+        hexstring field3
+    }
 
     type port loopbackPort message {
-	  inout MessageType
-	}
-
-
-type component GeneralComp {
-	  port loopbackPort messagePort
-}
-
-testcase TC_Sem_B010301_any_element_005() runs on GeneralComp {
-
-    var MessageType v_testMessage;
-
- template MessageType mw_matchingTemplate:=
- {
-  field1 := "test s?ring", 	//literally interpreted string without the pattern keyword
-  field2 := '10???'B,
-  field3 := '8?A?C'H
- }
-
- v_testMessage:=  {
-  field1 := "test string",
-  field2 := '10101'B,
-  field3 := '89ABC'H
- }
-
- messagePort.send(v_testMessage);
-
-    alt {
-     [] messagePort.receive(mw_matchingTemplate) {
-        setverdict(fail);
-     }
-     [] messagePort.receive {
-        setverdict(pass);
-     }
+        inout MessageType
     }
-}
 
-control{
-    execute(TC_Sem_B010301_any_element_005());
-}
+    type component GeneralComp {
+        port loopbackPort messagePort
+    }
+
+    testcase TC_Sem_B010301_any_element_005() runs on GeneralComp {
+
+        var MessageType v_testMessage;
+
+        template MessageType mw_matchingTemplate :=
+        {
+            field1 := "test s?ring", //literally interpreted string without the pattern keyword
+            field2 := '10???'B,
+            field3 := '8?A?C'H
+        }
+
+        v_testMessage := {
+            field1 := "test string",
+            field2 := '10101'B,
+            field3 := '89ABC'H
+        }
+
+        messagePort.send(v_testMessage);
+
+        alt {
+            [] messagePort.receive(mw_matchingTemplate) {
+                setverdict(fail);
+            }
+            [] messagePort.receive {
+                setverdict(pass);
+            }
+        }
+    }
+
+    control{
+        execute(TC_Sem_B010301_any_element_005());
+    }
 
 }

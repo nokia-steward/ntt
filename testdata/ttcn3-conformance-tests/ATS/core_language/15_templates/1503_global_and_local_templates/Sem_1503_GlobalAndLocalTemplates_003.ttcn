@@ -21,7 +21,7 @@ module Sem_1503_GlobalAndLocalTemplates_003 {
         boolean field3
     }
 
-    template MyMessageType m_myTemplate(integer p_myFormalParam):= {
+    template MyMessageType m_myTemplate(integer p_myFormalParam) := {
         field1 := p_myFormalParam,
         field2 := "abcxyz",
         field3 := true
@@ -35,6 +35,5 @@ module Sem_1503_GlobalAndLocalTemplates_003 {
     control{
         execute(TC_Sem_1503_GlobalAndLocalTemplates_003());
     }
-
 
 }

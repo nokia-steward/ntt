@@ -14,20 +14,20 @@
 // side of the assignment.
 
 module Sem_220306_catch_operation_009 {
-	type record R {
+    type record R {
         integer id,
         bitstring payload
     }
 
     signature S() exception (R);
 
-	type port P procedure {
-		inout S;
-	}
+    type port P procedure {
+        inout S;
+    }
 
     type component GeneralComp {
-		port P p;
-	}
+        port P p;
+    }
 
     function f_server() runs on GeneralComp {
         var charstring v_src := "abc";

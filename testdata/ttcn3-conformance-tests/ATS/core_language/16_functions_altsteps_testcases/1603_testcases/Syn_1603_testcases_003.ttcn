@@ -9,15 +9,15 @@
  */
 module Syn_1603_testcases_003 {
 
-	type component GeneralComp { }
+    type component GeneralComp { }
 
-	// testcase without clause "runs on"
-	testcase TC_Syn_1603_testcases_003 () {
-		setverdict(pass);
-	}
+    // testcase without clause "runs on"
+    testcase TC_Syn_1603_testcases_003 () {
+        setverdict(pass);
+    }
 
-	control{
-	    execute(TC_Syn_1603_testcases_003());
-	}
+    control{
+        execute(TC_Syn_1603_testcases_003());
+    }
 
 }

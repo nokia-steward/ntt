@@ -7,8 +7,8 @@
 module NegSem_1602_toplevel_006 {
 
     type record MessageType {
-        integer  		field1,
-        charstring  	field2
+        integer field1,
+        charstring field2
     }
 
     type port loopbackPort message {
@@ -19,10 +19,9 @@ module NegSem_1602_toplevel_006 {
         port loopbackPort messagePort
     }
 
-    function f_test(integer p_int) runs on GeneralComp return boolean { 	//use of a function with runs on clause from an altstep without a runs on clause
+    function f_test(integer p_int) runs on GeneralComp return boolean { //use of a function with runs on clause from an altstep without a runs on clause
         if (p_int==1) { return true; }
     }
-
 
     altstep AltSet1() {
         var integer v_LocalVar1 := 1;
@@ -35,7 +34,7 @@ module NegSem_1602_toplevel_006 {
 
     testcase TC_NegSem_1602_toplevel_006 () runs on GeneralComp {
         var MessageType v_testMessage;
-        v_testMessage:=  {
+        v_testMessage := {
             field1 := 1,
             field2 := "test string"
         }

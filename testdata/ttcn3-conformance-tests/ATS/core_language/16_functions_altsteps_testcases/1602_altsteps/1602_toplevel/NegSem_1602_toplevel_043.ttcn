@@ -20,13 +20,13 @@ module NegSem_1602_toplevel_043 {
 
     type component GeneralComp {
         port P p;
-		var integer vc_int;
-	}
+        var integer vc_int;
+    }
 
-	function f_test() runs on GeneralComp return boolean {
-		vc_int := 1;
-		return true;
-	}
+    function f_test() runs on GeneralComp return boolean {
+        vc_int := 1;
+        return true;
+    }
 
     altstep a_rcv(boolean p_par := f_test()) runs on GeneralComp {
         [] p.receive(integer:?) {}
@@ -36,13 +36,13 @@ module NegSem_1602_toplevel_043 {
         connect(mtc:p, mtc:p);
         p.send(1);
         alt {
-	        [] a_rcv();
+            [] a_rcv();
             [] any timer.timeout {}
         }
-		setverdict(pass);
-	}
+        setverdict(pass);
+    }
 
-	control {
-		execute(TC_NegSem_1602_toplevel_043());
-	}
+    control {
+        execute(TC_NegSem_1602_toplevel_043());
+    }
 }

@@ -11,43 +11,40 @@ shall not be the matching mechanisms length restriction and ifpresent).*/
 
 module Sem_B010207_subset_006 {
 
-  	type set of integer SoI;
+    type set of integer SoI;
 
-    template SoI Template:= {1,2} ifpresent;
+    template SoI Template := {1, 2} ifpresent;
 
     type port loopbackPort message {
-	  inout SoI
-	}
-
-
-type component GeneralComp {
-	  port loopbackPort messagePort
-}
-
-testcase TC_Sem_B010207_subset_006() runs on GeneralComp {
-
-    var SoI v_testMessage;
-
-
-
- template SoI mw_matchingTemplate:= subset(all from Template);    //subset(1,2);
-
- v_testMessage:={2};
-
- messagePort.send(v_testMessage);
-
-    alt {
-     [] messagePort.receive(mw_matchingTemplate) {
-        setverdict(pass);
-     }
-     [] messagePort.receive {
-        setverdict(fail);
-     }
+        inout SoI
     }
-}
 
-control{
-    execute(TC_Sem_B010207_subset_006());
-}
+    type component GeneralComp {
+        port loopbackPort messagePort
+    }
+
+    testcase TC_Sem_B010207_subset_006() runs on GeneralComp {
+
+        var SoI v_testMessage;
+
+        template SoI mw_matchingTemplate := subset(all from Template); //subset(1,2);
+
+        v_testMessage := {2};
+
+        messagePort.send(v_testMessage);
+
+        alt {
+            [] messagePort.receive(mw_matchingTemplate) {
+                setverdict(pass);
+            }
+            [] messagePort.receive {
+                setverdict(fail);
+            }
+        }
+    }
+
+    control{
+        execute(TC_Sem_B010207_subset_006());
+    }
 
 }

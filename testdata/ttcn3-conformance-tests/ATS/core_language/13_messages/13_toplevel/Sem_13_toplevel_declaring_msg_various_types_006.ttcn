@@ -7,7 +7,6 @@
 
 // #reqname  /Requirements/13 Declaring messages/Any type can be declared as type of message in a message port type
 
-
 module Sem_13_toplevel_declaring_msg_various_types_006{
     type record CompositeType{
         integer i
@@ -17,7 +16,7 @@ module Sem_13_toplevel_declaring_msg_various_types_006{
         charstring str1
     }
     type enumerated MyEnum{
-        Perl,Bash,Python
+        Perl, Bash, Python
     }
     type integer MyArray[3];
     type union MyUnion{
@@ -41,7 +40,7 @@ module Sem_13_toplevel_declaring_msg_various_types_006{
         MyArray arr1
     }
     type record MsgType2{
-            integer j
+        integer j
     }
 
     type port MyPort message{
@@ -89,10 +88,10 @@ module Sem_13_toplevel_declaring_msg_various_types_006{
         cs := "ab",
         ucs := "the",
         rec1 := {1},
-        set1 := {int1:=1, str1:="the"},
+        set1 := {int1 := 1, str1 := "the"},
         union1 := make_union(),
         enum1 := Bash,
-        arr1 := {1,2,3}
+        arr1 := {1, 2, 3}
     };
 
     function f_sender() runs on Sender
@@ -102,34 +101,34 @@ module Sem_13_toplevel_declaring_msg_various_types_006{
         src.send(c_values.bs);
         alt {
             [] src.receive(c_values.bs) { setverdict(pass); }
-			[] src.receive {
-				setverdict(fail, "Unexpected data, expected bitstring ", c_values.bs);
-				stop;
-			}
-			[] t_timer.timeout {
-				setverdict(fail, "No response from echo service");
-				stop;
-			}
+            [] src.receive {
+                setverdict(fail, "Unexpected data, expected bitstring ", c_values.bs);
+                stop;
+            }
+            [] t_timer.timeout {
+                setverdict(fail, "No response from echo service");
+                stop;
+            }
         }
     }
 
-	function f_receiver() runs on Receiver
-	{
-	    timer t_timer := 30.0;
-	    t_timer.start;
-	    alt
-	    {
+    function f_receiver() runs on Receiver
+    {
+        timer t_timer := 30.0;
+        t_timer.start;
+        alt
+        {
             [] dst.receive(c_values.bs) { setverdict(pass); dst.send(c_values.bs); }
 
             [] dst.receive { setverdict(fail, "Unexpected messagem expected bitstring", c_values.bs); stop; }
-	        [] t_timer.timeout { setverdict(fail, "No more messages"); stop; }
-	    }
-	}
+            [] t_timer.timeout { setverdict(fail, "No more messages"); stop; }
+        }
+    }
 
     testcase TC_Sem_13_toplevel_declaring_msg_various_types_006() runs on MTC system MTC
     {
-		var Sender c_sender := Sender.create;
-		var Receiver c_receiver := Receiver.create;
+        var Sender c_sender := Sender.create;
+        var Receiver c_receiver := Receiver.create;
         connect(c_sender:src, c_receiver:dst);
         c_sender.start(f_sender());
         c_receiver.start(f_receiver());
@@ -137,6 +136,6 @@ module Sem_13_toplevel_declaring_msg_various_types_006{
         c_receiver.kill;
     }
     control {
-            execute(TC_Sem_13_toplevel_declaring_msg_various_types_006())
+        execute(TC_Sem_13_toplevel_declaring_msg_various_types_006())
     }
 }

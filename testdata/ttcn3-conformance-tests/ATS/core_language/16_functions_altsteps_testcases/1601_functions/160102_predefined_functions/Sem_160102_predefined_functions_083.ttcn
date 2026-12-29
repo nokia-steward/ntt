@@ -9,7 +9,6 @@
  * check that isvalue() predefined function works properly
  */
 
-
 module Sem_160102_predefined_functions_083 {
 
     type component GeneralComp {
@@ -17,21 +16,16 @@ module Sem_160102_predefined_functions_083 {
 
     testcase TC_Sem_160102_predefined_functions_083 () runs on GeneralComp {
 
-    var boolean v_res;
+        var boolean v_res;
 
-    template charstring Mytemaplate:= "1234ABCD";
+        template charstring Mytemaplate := "1234ABCD";
 
+        v_res := isvalue(Mytemaplate); //template, expected result: true
 
-
-    v_res := isvalue(Mytemaplate);   //template, expected result: true
-
-
-
-        if ( match(v_res, true)) {setverdict(pass," isvalue(Mytemaplate): ", v_res);}
-           else{setverdict(fail," isvalue(Mytemaplate):", v_res, " expected result: true");}
+        if ( match(v_res, true)) {setverdict(pass, " isvalue(Mytemaplate): ", v_res);}
+        else{setverdict(fail, " isvalue(Mytemaplate):", v_res, " expected result: true");}
 
     }
-
 
     control{
         execute(TC_Sem_160102_predefined_functions_083());

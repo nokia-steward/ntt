@@ -6,34 +6,34 @@
  *****************************************************************/
 module Sem_2204_the_check_operation_098 {
 
-	signature S();
-	type port P procedure {
-		inout S;
-	}
+    signature S();
+    type port P procedure {
+        inout S;
+    }
 
     type component GeneralComp {
-		port P p;
-	}
+        port P p;
+    }
 
-	function f() runs on GeneralComp {
+    function f() runs on GeneralComp {
         var GeneralComp v_src;
-		alt
-		{
-        	[] p.check(-> sender v_src) {
-				if (v_src == mtc) { setverdict(pass, "Check operation successful"); }
-				else { setverdict(fail, "Unexpected sender value"); }
-			}
-		}
-		p.getcall;
-		setverdict(pass, "Call still on the top of the queue");
-	}
+        alt
+        {
+            [] p.check(-> sender v_src) {
+                if (v_src == mtc) { setverdict(pass, "Check operation successful"); }
+                else { setverdict(fail, "Unexpected sender value"); }
+            }
+        }
+        p.getcall;
+        setverdict(pass, "Call still on the top of the queue");
+    }
 
-	testcase TC_Sem_2204_the_check_operation_098() runs on GeneralComp system GeneralComp{
-		var GeneralComp v_ptc := GeneralComp.create;
-		connect(self:p, v_ptc:p);
-		p.call(S:{}, nowait);
-		v_ptc.start(f());
-		v_ptc.done;
+    testcase TC_Sem_2204_the_check_operation_098() runs on GeneralComp system GeneralComp{
+        var GeneralComp v_ptc := GeneralComp.create;
+        connect(self:p, v_ptc:p);
+        p.call(S:{}, nowait);
+        v_ptc.start(f());
+        v_ptc.done;
     }
 
     control {

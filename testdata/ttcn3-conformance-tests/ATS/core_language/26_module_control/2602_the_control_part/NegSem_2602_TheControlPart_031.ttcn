@@ -18,7 +18,6 @@ module NegSem_2602_TheControlPart_031 {
         setverdict(fail);
     }
 
-
     control {
         execute(TC_NegSem_2602_TheControlPart_031());
     }

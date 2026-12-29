@@ -14,9 +14,8 @@ module Sem_1910_return_statement_002 {
         return ?;
     }
 
-
     testcase TC_Sem_1910_return_statement_002 () runs on GeneralComp {
-        if ( match("A",f_template_return() ) ) {
+        if ( match("A", f_template_return() ) ) {
             setverdict(pass, "function return value correct");
         }
         else {
@@ -24,7 +23,6 @@ module Sem_1910_return_statement_002 {
         }
 
     }
-
 
     control{
 

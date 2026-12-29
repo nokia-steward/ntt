@@ -17,20 +17,20 @@
 
 module Sem_200502_the_activate_operation_001 {
 
-	type component GeneralComp {
-	}
+    type component GeneralComp {
+    }
 
-	altstep a() runs on GeneralComp
-	{
-		[] any port.receive {}
-	}
+    altstep a() runs on GeneralComp
+    {
+        [] any port.receive {}
+    }
 
-	testcase TC_Sem_200502_the_activate_operation_001() runs on GeneralComp {
-		activate(a());
-		setverdict(pass);
-	}
+    testcase TC_Sem_200502_the_activate_operation_001() runs on GeneralComp {
+        activate(a());
+        setverdict(pass);
+    }
 
-	control{
-		execute(TC_Sem_200502_the_activate_operation_001());
-	}
+    control{
+        execute(TC_Sem_200502_the_activate_operation_001());
+    }
 }

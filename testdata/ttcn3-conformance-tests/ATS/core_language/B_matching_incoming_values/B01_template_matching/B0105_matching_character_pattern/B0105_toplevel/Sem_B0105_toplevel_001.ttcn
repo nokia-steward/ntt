@@ -7,59 +7,57 @@
 
 module Sem_B0105_toplevel_001 {
 
-
-	type record MessageType {
-  	 charstring  	field1,
-  	 charstring		field2,
-  	 charstring		field3,
-  	 charstring  	field4,
-  	 charstring		field5
-	}
+    type record MessageType {
+        charstring field1,
+        charstring field2,
+        charstring field3,
+        charstring field4,
+        charstring field5
+    }
 
     type port loopbackPort message {
-	  inout MessageType
-	}
-
-
-type component GeneralComp {
-	  port loopbackPort messagePort
-}
-
-testcase TC_Sem_B0105_toplevel_001() runs on GeneralComp {
-
-    var MessageType v_testMessage;
-
- template MessageType mw_matchingTemplate:=
- {
-  field1 := pattern "te?t\?",
-  field2 := pattern "test|string",
-  field3 := pattern "test" & " " & "string",
-  field4 := pattern "tes\w\b\s\d",
-  field5 := pattern "\[\\\]"
- }
-
- v_testMessage:=  {
-  field1 := "test?",
-  field2 := "string",
-  field3 := "test string",
-  field4 := "test 1",
-  field5 := "[\]"
- }
-
- messagePort.send(v_testMessage);
-
-    alt {
-     [] messagePort.receive(mw_matchingTemplate) {
-        setverdict(pass);
-     }
-     [] messagePort.receive {
-        setverdict(fail);
-     }
+        inout MessageType
     }
-}
 
-control{
-    execute(TC_Sem_B0105_toplevel_001());
-}
+    type component GeneralComp {
+        port loopbackPort messagePort
+    }
+
+    testcase TC_Sem_B0105_toplevel_001() runs on GeneralComp {
+
+        var MessageType v_testMessage;
+
+        template MessageType mw_matchingTemplate :=
+        {
+            field1 := pattern "te?t\?",
+            field2 := pattern "test|string",
+            field3 := pattern "test" & " " & "string",
+            field4 := pattern "tes\w\b\s\d",
+            field5 := pattern "\[\\\]"
+        }
+
+        v_testMessage := {
+            field1 := "test?",
+            field2 := "string",
+            field3 := "test string",
+            field4 := "test 1",
+            field5 := "[\]"
+        }
+
+        messagePort.send(v_testMessage);
+
+        alt {
+            [] messagePort.receive(mw_matchingTemplate) {
+                setverdict(pass);
+            }
+            [] messagePort.receive {
+                setverdict(fail);
+            }
+        }
+    }
+
+    control{
+        execute(TC_Sem_B0105_toplevel_001());
+    }
 
 }

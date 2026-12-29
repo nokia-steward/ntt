@@ -15,12 +15,10 @@
 
 module Pos_06_top_level_001 {
 
-   import from schema_Pos_06_top_level_001 language "XSD" all;
+    import from schema_Pos_06_top_level_001 language "XSD" all;
 
-   template E1 m_base := 5;
-   template MyType m_msg := m_base;
-
-
+    template E1 m_base := 5;
+    template MyType m_msg := m_base;
 
     /**
      * @desc The timeout given in seconds after which the test case will be stopped.
@@ -61,7 +59,7 @@ module Pos_06_top_level_001 {
 
         alt {
             // compare the encoded message with the reference XML file
-            []    p.check(receive(Raw:?) -> value v_rcv) {
+            [] p.check(receive(Raw:?) -> value v_rcv) {
                 log("XML message ", v_rcv);
                 if (matchFile(v_rcv, "Pos_06_top_level_001.xml", { "Pos_06_top_level_001.xsd" }, v_matchError)) {
                     alt {
@@ -86,6 +84,5 @@ module Pos_06_top_level_001 {
     control {
         execute(TC_Pos_06_top_level_001(), PX_TC_EXECUTION_TIMEOUT);
     }
-
 
 }

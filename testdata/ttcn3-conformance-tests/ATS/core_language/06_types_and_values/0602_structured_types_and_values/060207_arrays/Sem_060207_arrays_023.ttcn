@@ -15,18 +15,18 @@
 
 module Sem_060207_arrays_023 {
 
-	type component GeneralComp {
-	}
+    type component GeneralComp {
+    }
 
-	testcase TC_Sem_060207_arrays_023() runs on GeneralComp {
-        var integer v_arr[2][2][3] := { { { 1, 2, 3 }, { 4, 5, 6 } },  { { 7, 8, 9 }, { 10, 11, 12 } } };
+    testcase TC_Sem_060207_arrays_023() runs on GeneralComp {
+        var integer v_arr[2][2][3] := { { { 1, 2, 3 }, { 4, 5, 6 } }, { { 7, 8, 9 }, { 10, 11, 12 } } };
         v_arr[0][1] := { 400, 500, 600 };
-        if (v_arr == { { { 1, 2, 3 }, { 400, 500, 600 } },  { { 7, 8, 9 }, { 10, 11, 12 } } }) { setverdict(pass); }
+        if (v_arr == { { { 1, 2, 3 }, { 400, 500, 600 } }, { { 7, 8, 9 }, { 10, 11, 12 } } }) { setverdict(pass); }
         else { setverdict(fail); }
-	}
+    }
 
-	control {
-		execute(TC_Sem_060207_arrays_023());
-	}
+    control {
+        execute(TC_Sem_060207_arrays_023());
+    }
 
 }

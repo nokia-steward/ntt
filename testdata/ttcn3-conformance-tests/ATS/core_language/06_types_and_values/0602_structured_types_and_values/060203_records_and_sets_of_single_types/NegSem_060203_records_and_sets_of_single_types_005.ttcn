@@ -10,20 +10,20 @@
 // in TTCN-3:2014)
 module NegSem_060203_records_and_sets_of_single_types_005 {
 
-	type component GeneralComp {
-	}
+    type component GeneralComp {
+    }
 
-	type record of integer RoI;
+    type record of integer RoI;
 
-	testcase TC_NegSem_060203_records_and_sets_of_single_types_005() runs on GeneralComp {
+    testcase TC_NegSem_060203_records_and_sets_of_single_types_005() runs on GeneralComp {
 
-		var RoI v_rec := { 0, 1, 2 };
-		v_rec[-1] := 10; // error expected
-		setverdict(pass);
-	}
+        var RoI v_rec := { 0, 1, 2 };
+        v_rec[-1] := 10; // error expected
+        setverdict(pass);
+    }
 
-	control {
-		execute(TC_NegSem_060203_records_and_sets_of_single_types_005());
-	}
+    control {
+        execute(TC_NegSem_060203_records_and_sets_of_single_types_005());
+    }
 
 }

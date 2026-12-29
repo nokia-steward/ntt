@@ -18,7 +18,7 @@ module NegSem_06021501_map_type_definition_003 {
 
     testcase TC_NegSem_06021501_map_type_definition_003 () runs on GeneralComp {
         var TMap1 v_map1 := {}, v_map2 := { };
-	    var boolean v_result := v_map1 == v_map2;
+        var boolean v_result := v_map1 == v_map2;
         log (v_result);
         setverdict(pass);
     }

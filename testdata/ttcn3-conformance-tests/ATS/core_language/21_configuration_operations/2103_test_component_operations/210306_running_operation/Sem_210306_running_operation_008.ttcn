@@ -11,22 +11,22 @@ module Sem_210306_running_operation_008 {
 
     type component GeneralComp {}
 
-	function f() runs on GeneralComp {
-		timer t := 100.0;
-		t.start;
-		t.timeout;
-	}
+    function f() runs on GeneralComp {
+        timer t := 100.0;
+        t.start;
+        t.timeout;
+    }
 
     testcase TC_Sem_210306_running_operation_008() runs on GeneralComp system GeneralComp {
-		var boolean v_isRunning;
-		const integer c_size := 4;
+        var boolean v_isRunning;
+        const integer c_size := 4;
         var GeneralComp v_ptc[c_size];
-		var integer v_index;
-		for (var integer i := 0; i < c_size; i := i + 1) {
-			v_ptc[i] := GeneralComp.create; // created components are inactive
-			if (i mod 2 == 0) { v_ptc[i].kill; } // kill components on even indices
-			else { v_ptc[i].start(f());} // activate PTC
-		}
+        var integer v_index;
+        for (var integer i := 0; i < c_size; i := i + 1) {
+            v_ptc[i] := GeneralComp.create;      // created components are inactive
+            if (i mod 2 == 0) { v_ptc[i].kill; } // kill components on even indices
+            else { v_ptc[i].start(f());}         // activate PTC
+        }
         v_isRunning := any from v_ptc.running -> @index value v_index and v_index == 1;
         if(v_isRunning){
             setverdict(pass);

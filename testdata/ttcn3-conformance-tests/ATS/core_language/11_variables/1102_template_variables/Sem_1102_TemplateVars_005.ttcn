@@ -5,46 +5,43 @@
  ** @verdict  pass accept, ttcn3verdict:pass
  *****************************************************************/
 
- /*The following requirement is tested: At most one of the union alternatives can be declared as the default alternative by
+/*The following requirement is tested: At most one of the union alternatives can be declared as the default alternative by
 using the @default modifier before the type of the alternative.*/
-
 
 module Sem_1102_TemplateVars_005 {
 
-   type union U {
-		@default integer option1,
-		charstring option2
-	}
-
-    type port loopbackPort message {
-	  inout U
-	}
-
-
-type component GeneralComp {
-	  port loopbackPort messagePort
-}
-
-
-testcase TC_Sem_1102_TemplateVars_005() runs on GeneralComp {
-	var template U mw_pattern := 12345;
-	var U v_int := { option1 := 12345};
-
-    messagePort.send(v_int);
-
-    alt {
-     [] messagePort.receive(mw_pattern) {
-        setverdict(pass);
-     }
-     [] messagePort.receive {
-        setverdict(fail);
-     }
+    type union U {
+        @default integer option1,
+        charstring option2
     }
 
-}
+    type port loopbackPort message {
+        inout U
+    }
 
-control{
-    execute(TC_Sem_1102_TemplateVars_005());
-}
+    type component GeneralComp {
+        port loopbackPort messagePort
+    }
+
+    testcase TC_Sem_1102_TemplateVars_005() runs on GeneralComp {
+        var template U mw_pattern := 12345;
+        var U v_int := { option1 := 12345};
+
+        messagePort.send(v_int);
+
+        alt {
+            [] messagePort.receive(mw_pattern) {
+                setverdict(pass);
+            }
+            [] messagePort.receive {
+                setverdict(fail);
+            }
+        }
+
+    }
+
+    control{
+        execute(TC_Sem_1102_TemplateVars_005());
+    }
 
 }

@@ -13,7 +13,7 @@ module Pos_B307_escape_as_002 {
 
     import from JSON all;
 
-       template String m_msg := "ab" & char(U7) & cu_ht & "cd" with { encode "JSON"; variant "escape as usi"};
+    template String m_msg := "ab" & char(U7) & cu_ht & "cd" with { encode "JSON"; variant "escape as usi"};
     // the json should be: { "string": "ab\u0007\u0009cd" }
 
     /**
@@ -54,7 +54,7 @@ module Pos_B307_escape_as_002 {
 
         alt {
             // compare the encoded message with the reference JSON file
-            []  p.check(receive(Raw:?) -> value v_rcv) {
+            [] p.check(receive(Raw:?) -> value v_rcv) {
                 log("JSON message: ", v_rcv);
                 if (matchFile(v_rcv, "Pos_B307_escape_as_002.json", v_matchError)) {
                     alt {

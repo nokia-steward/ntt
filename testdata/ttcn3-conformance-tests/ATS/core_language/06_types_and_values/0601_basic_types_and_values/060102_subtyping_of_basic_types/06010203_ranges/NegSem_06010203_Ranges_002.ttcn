@@ -5,13 +5,13 @@
  ** @verdict  pass reject
  ***************************************************/
 module NegSem_06010203_Ranges_002 {
-	type integer MyIntegerRange (-infinity .. 0);
+    type integer MyIntegerRange (-infinity .. 0);
 
     type component GeneralComp {}
 
     testcase TC_NegSem_06010203_Ranges_002() runs on GeneralComp {
         var MyIntegerRange v_i := 1; // 1 is outside range
-		setverdict(pass);
+        setverdict(pass);
     }
 
     control{

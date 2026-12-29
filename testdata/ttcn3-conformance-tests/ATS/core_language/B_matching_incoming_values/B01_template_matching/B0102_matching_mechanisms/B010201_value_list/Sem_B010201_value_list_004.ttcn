@@ -10,45 +10,43 @@
 
 module Sem_B010201_value_list_004 {
 
-
-	type record MessageType {
-  	 integer  		field1,
-  	 charstring  	field2 optional
-	}
+    type record MessageType {
+        integer field1,
+        charstring field2 optional
+    }
 
     template(present) MessageType mw_examplePresent := {1, ?};
 
     type port loopbackPort message {
-	  inout MessageType
-	}
-
-
-type component GeneralComp {
-	  port loopbackPort messagePort
-}
-
-testcase TC_Sem_B010201_value_list_004() runs on GeneralComp {
-
-    var MessageType v_testMessage;
-     v_testMessage:=  {
-  	         field1:= 1,
-             field2:= "abc"
-	}
-
- messagePort.send(v_testMessage);
-
-    alt {
-     [] messagePort.receive(mw_examplePresent) {
-        setverdict(pass);
-     }
-     [] messagePort.receive {
-        setverdict(fail);
-     }
+        inout MessageType
     }
-}
 
-control{
-    execute(TC_Sem_B010201_value_list_004());
-}
+    type component GeneralComp {
+        port loopbackPort messagePort
+    }
+
+    testcase TC_Sem_B010201_value_list_004() runs on GeneralComp {
+
+        var MessageType v_testMessage;
+        v_testMessage := {
+            field1 := 1,
+            field2 := "abc"
+        }
+
+        messagePort.send(v_testMessage);
+
+        alt {
+            [] messagePort.receive(mw_examplePresent) {
+                setverdict(pass);
+            }
+            [] messagePort.receive {
+                setverdict(fail);
+            }
+        }
+    }
+
+    control{
+        execute(TC_Sem_B010201_value_list_004());
+    }
 
 }

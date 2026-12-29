@@ -15,7 +15,7 @@ module Sem_06010203_Ranges_004 {
         v_c1 := "c";
         v_c1 := "f";
         v_c1 := "acdef";
-		setverdict(pass);
+        setverdict(pass);
     }
 
     control{

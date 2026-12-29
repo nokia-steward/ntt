@@ -9,5 +9,5 @@
 // Module parameters are values or templates that are may be supplied by the test environment at runtime.
 
 module Syn_080201_ModuleParameters_001 {
-	modulepar template integer MY_INTEGER_MODULE_PARAMETER := ?;
+    modulepar template integer MY_INTEGER_MODULE_PARAMETER := ?;
 }

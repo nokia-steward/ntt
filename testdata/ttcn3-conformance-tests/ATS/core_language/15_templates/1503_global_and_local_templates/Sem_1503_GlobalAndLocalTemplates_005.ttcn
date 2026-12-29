@@ -21,13 +21,13 @@ module Sem_1503_GlobalAndLocalTemplates_005 {
         MyMessageType field3 optional
     }
 
-    template MyMessageType m_myTemplate(integer p_myFormalParam):= {
+    template MyMessageType m_myTemplate(integer p_myFormalParam) := {
         field1 := p_myFormalParam,
         field2 := "abc1xyz",
         field3 := omit
     }
 
-    template MyMessageType m_myOtherTemplate(template MyMessageType p_myTemplate):= {
+    template MyMessageType m_myOtherTemplate(template MyMessageType p_myTemplate) := {
         field1 := 2,
         field2 := "abcxyz",
         field3 := p_myTemplate
@@ -41,6 +41,5 @@ module Sem_1503_GlobalAndLocalTemplates_005 {
     control{
         execute(TC_Sem_1503_GlobalAndLocalTemplates_005());
     }
-
 
 }

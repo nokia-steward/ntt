@@ -9,14 +9,14 @@
  **/
 
 module NegSem_24_toplevel_002 {
-	type component GeneralComp {}
+    type component GeneralComp {}
 
-	testcase TC_NegSem_24_toplevel_002(verdicttype v_param) runs on GeneralComp {
-		setverdict(fail);
-	}
+    testcase TC_NegSem_24_toplevel_002(verdicttype v_param) runs on GeneralComp {
+        setverdict(fail);
+    }
 
-	control {
-		// BNF allows getverdict in expression -- this is a semantic test
-		execute(TC_NegSem_24_toplevel_002(getverdict));
-	}
+    control {
+        // BNF allows getverdict in expression -- this is a semantic test
+        execute(TC_NegSem_24_toplevel_002(getverdict));
+    }
 }

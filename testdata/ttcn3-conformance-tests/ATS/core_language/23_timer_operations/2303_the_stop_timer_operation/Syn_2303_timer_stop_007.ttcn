@@ -19,8 +19,7 @@ module Syn_2303_timer_stop_007 {
     }
     control{
 
-            execute(TC_Syn_2303_timer_stop_007())
-
+        execute(TC_Syn_2303_timer_stop_007())
 
     }
 }

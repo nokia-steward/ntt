@@ -7,7 +7,7 @@
 
 module Sem_2305_timer_running_005 {
     type component TComp {
-        timer t_TimerArray[2][2] :={{3.0,3.0}, {5.0,5.0}};
+        timer t_TimerArray[2][2] := {{3.0, 3.0}, {5.0, 5.0}};
     }
     testcase TC_Sem_2305_timer_running_005() runs on TComp {
 
@@ -25,7 +25,7 @@ module Sem_2305_timer_running_005 {
         }
     }
 
-    control    {
+    control {
         execute(TC_Sem_2305_timer_running_005())
     }
 }

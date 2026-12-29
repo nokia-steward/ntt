@@ -6,11 +6,9 @@
  ***************************************************/
 module Neg_A_ttcn3_module_xsd_005 {
 
-	import from XSD all;
+    import from XSD all;
 
-	template Token m_msg := 123;
-
-
+    template Token m_msg := 123;
 
     /**
      * @desc The timeout given in seconds after which the test case will be stopped.

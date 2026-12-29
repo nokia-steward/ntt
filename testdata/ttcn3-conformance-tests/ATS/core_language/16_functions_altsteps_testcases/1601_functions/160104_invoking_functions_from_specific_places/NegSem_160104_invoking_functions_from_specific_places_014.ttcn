@@ -22,12 +22,12 @@ module NegSem_160104_invoking_functions_from_specific_places_013 {
 
     type component GeneralComp {
         port P p;
-	}
+    }
 
-	function f_test() runs on GeneralComp return template integer {
-		p.stop;
+    function f_test() runs on GeneralComp return template integer {
+        p.stop;
         return ?;
-	}
+    }
 
     testcase TC_NegSem_160104_invoking_functions_from_specific_places_013() runs on GeneralComp system GeneralComp {
         template @fuzzy integer mw_test := f_test();
@@ -40,9 +40,9 @@ module NegSem_160104_invoking_functions_from_specific_places_013 {
             [] t_tmr.timeout {}
         }
         setverdict(pass);
-	}
+    }
 
-	control {
-		execute(TC_NegSem_160104_invoking_functions_from_specific_places_013());
-	}
+    control {
+        execute(TC_NegSem_160104_invoking_functions_from_specific_places_013());
+    }
 }

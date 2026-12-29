@@ -13,12 +13,12 @@
 
 module NegSem_06020501_referencing_fields_of_union_type_007 {
     type component GeneralComp {
-	}
+    }
 
     type union U {
-		integer option1,
-		charstring option2
-	}
+        integer option1,
+        charstring option2
+    }
 
     type record R {
         integer field1,
@@ -26,13 +26,13 @@ module NegSem_06020501_referencing_fields_of_union_type_007 {
     }
 
     testcase TC_NegSem_06020501_referencing_fields_of_union_type_007() runs on GeneralComp {
-		var R v_rec;
+        var R v_rec;
         v_rec.field1 := 5;
-        if (v_rec.field2.option1 !=  100) { setverdict(pass); }
+        if (v_rec.field2.option1 != 100) { setverdict(pass); }
         else { setverdict(fail); }
-	}
+    }
 
-	control{
-		execute(TC_NegSem_06020501_referencing_fields_of_union_type_007());
-	}
+    control{
+        execute(TC_NegSem_06020501_referencing_fields_of_union_type_007());
+    }
 }

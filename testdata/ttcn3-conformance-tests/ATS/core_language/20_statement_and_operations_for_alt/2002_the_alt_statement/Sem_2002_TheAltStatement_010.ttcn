@@ -7,21 +7,21 @@
 
 module Sem_2002_TheAltStatement_010 {
 
-type component GeneralComp { }
+    type component GeneralComp { }
 
-testcase TC_Sem_2002_TheAltStatement_010() runs on GeneralComp {
-	timer t_timer;
+    testcase TC_Sem_2002_TheAltStatement_010() runs on GeneralComp {
+        timer t_timer;
 
-	t_timer.start(20E-3);
+        t_timer.start(20E-3);
 
-	alt { // block until a timeout happens in 20ms
-		[] t_timer.timeout {
-			setverdict(pass);
-		}
-	}
-}
+        alt { // block until a timeout happens in 20ms
+            [] t_timer.timeout {
+                setverdict(pass);
+            }
+        }
+    }
 
-control {
-	execute(TC_Sem_2002_TheAltStatement_010(), 200E-3); // timeout in 100ms, then error
-}
+    control {
+        execute(TC_Sem_2002_TheAltStatement_010(), 200E-3); // timeout in 100ms, then error
+    }
 }

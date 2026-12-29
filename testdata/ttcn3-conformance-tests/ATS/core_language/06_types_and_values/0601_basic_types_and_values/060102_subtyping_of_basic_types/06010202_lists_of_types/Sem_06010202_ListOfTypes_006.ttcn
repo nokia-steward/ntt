@@ -15,7 +15,7 @@ module Sem_06010202_ListOfTypes_006 {
         var Integer_1_2 v_b;
         v_b := 5;
         v_b := 25;
-		setverdict(pass);
+        setverdict(pass);
     }
 
     control{

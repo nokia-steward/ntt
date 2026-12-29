@@ -12,8 +12,8 @@
 
 module NegSem_210302_Start_test_component_006 {
 
-	type component GeneralComp {
-	}
+    type component GeneralComp {
+    }
 
     type record R {
         GeneralComp comp
@@ -27,12 +27,12 @@ module NegSem_210302_Start_test_component_006 {
     function f_ptcBehaviour() runs on GeneralComp {
     }
 
-	testcase TC_NegSem_210302_Start_test_component_006() runs on GeneralComp system GeneralComp {
+    testcase TC_NegSem_210302_Start_test_component_006() runs on GeneralComp system GeneralComp {
         f_create().start(f_ptcBehaviour());
-		setverdict(pass);
-	}
+        setverdict(pass);
+    }
 
-	control{
-	    execute(TC_NegSem_210302_Start_test_component_006());
-	}
+    control{
+        execute(TC_NegSem_210302_Start_test_component_006());
+    }
 }

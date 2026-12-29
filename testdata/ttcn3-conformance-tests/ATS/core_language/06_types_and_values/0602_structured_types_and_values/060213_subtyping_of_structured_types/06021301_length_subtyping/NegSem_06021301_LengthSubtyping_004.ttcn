@@ -5,8 +5,8 @@
  ** @verdict  pass reject
  ***************************************************/
 module NegSem_06021301_LengthSubtyping_004 {
-   type set length(0..10) of integer SetOfLengthLessThan10;
+    type set length(0..10) of integer SetOfLengthLessThan10;
 
-   type SetOfLengthLessThan10 SetOfLength5 length(!4..5);	//only inclusive boundary is allowed
+    type SetOfLengthLessThan10 SetOfLength5 length(!4..5); //only inclusive boundary is allowed
 
 }

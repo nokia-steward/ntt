@@ -13,50 +13,50 @@
 
 module Sem_220301_CallOperation_012 {
 
-	signature S();
+    signature S();
 
-	type port P procedure {
-		inout S;
-	}
+    type port P procedure {
+        inout S;
+    }
 
     type component GeneralComp {
-		port P p;
-	}
+        port P p;
+    }
 
-	function f_called() runs on GeneralComp {
-		p.getcall(S:?);
-		p.reply(S:{});
-	}
+    function f_called() runs on GeneralComp {
+        p.getcall(S:?);
+        p.reply(S:{});
+    }
 
     testcase TC_Sem_220301_CallOperation_012() runs on GeneralComp system GeneralComp {
         var GeneralComp v_ptc1 := GeneralComp.create,
-			v_ptc2 := GeneralComp.create,
-			v_ptc3 := GeneralComp.create,
-			v_comp;
-		connect(self:p, v_ptc1:p);
-		connect(self:p, v_ptc2:p);
-		connect(self:p, v_ptc3:p);
-		v_ptc1.start(f_called());
-		v_ptc2.start(f_called());
-		v_ptc3.start(f_called());
-		p.call(S:{}) to (v_ptc1, v_ptc3) {
-			[] p.getreply(S:?) -> sender v_comp {
-				if (v_comp == v_ptc1 or v_comp == v_ptc3) {
-					setverdict(pass, "First reply received");
-				} else {
-					setverdict(fail, "Wrong component");
-				}
-			}
-		}
-		alt {
-			[] p.getreply(S:?) -> sender v_comp {
-				if (v_comp == v_ptc1 or v_comp == v_ptc3) {
-					setverdict(pass, "Second reply received");
-				} else {
-					setverdict(fail, "Wrong component");
-				}
-			}
-		}
+            v_ptc2 := GeneralComp.create,
+            v_ptc3 := GeneralComp.create,
+            v_comp;
+        connect(self:p, v_ptc1:p);
+        connect(self:p, v_ptc2:p);
+        connect(self:p, v_ptc3:p);
+        v_ptc1.start(f_called());
+        v_ptc2.start(f_called());
+        v_ptc3.start(f_called());
+        p.call(S:{}) to (v_ptc1, v_ptc3) {
+            [] p.getreply(S:?) -> sender v_comp {
+                if (v_comp == v_ptc1 or v_comp == v_ptc3) {
+                    setverdict(pass, "First reply received");
+                } else {
+                    setverdict(fail, "Wrong component");
+                }
+            }
+        }
+        alt {
+            [] p.getreply(S:?) -> sender v_comp {
+                if (v_comp == v_ptc1 or v_comp == v_ptc3) {
+                    setverdict(pass, "Second reply received");
+                } else {
+                    setverdict(fail, "Wrong component");
+                }
+            }
+        }
     }
 
     control {

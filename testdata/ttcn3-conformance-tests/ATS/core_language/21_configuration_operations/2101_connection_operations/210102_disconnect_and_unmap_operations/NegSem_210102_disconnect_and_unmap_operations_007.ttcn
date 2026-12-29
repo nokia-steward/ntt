@@ -12,27 +12,27 @@
 
 module NegSem_210102_disconnect_and_unmap_operations_007 {
 
-	type port P message {
-		inout integer;
-		unmap param (integer p_par1);
-	}
+    type port P message {
+        inout integer;
+        unmap param (integer p_par1);
+    }
 
-	type component GeneralComp {
-		port P p
-	}
+    type component GeneralComp {
+        port P p
+    }
 
-	testcase TC_NegSem_210102_disconnect_and_unmap_operations_007() runs on GeneralComp system GeneralComp {
-		map(system:p, self:p);
-		unmap(self:p) param(3);
-		if(not p.checkstate("Mapped")) {
-			setverdict(pass);
-		} else {
-			setverdict(fail);
-		}
+    testcase TC_NegSem_210102_disconnect_and_unmap_operations_007() runs on GeneralComp system GeneralComp {
+        map(system:p, self:p);
+        unmap(self:p) param(3);
+        if(not p.checkstate("Mapped")) {
+            setverdict(pass);
+        } else {
+            setverdict(fail);
+        }
 
-	}
+    }
 
-	control{
-	    execute(TC_NegSem_210102_disconnect_and_unmap_operations_007());
-	}
+    control{
+        execute(TC_NegSem_210102_disconnect_and_unmap_operations_007());
+    }
 }

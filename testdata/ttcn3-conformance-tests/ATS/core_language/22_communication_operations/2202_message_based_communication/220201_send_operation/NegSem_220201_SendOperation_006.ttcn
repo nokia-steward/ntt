@@ -13,14 +13,14 @@ module NegSem_220201_SendOperation_006 {
 
     type record of integer RoI;
 
-	type port P message {
-		inout RoI;
-	}
+    type port P message {
+        inout RoI;
+    }
 
     type component GeneralComp
-	{
-		port P p;
-	}
+    {
+        port P p;
+    }
 
     testcase TC_NegSem_220201_SendOperation_006() runs on GeneralComp {
         var template RoI vm_msg := {1, -, 2};

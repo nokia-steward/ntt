@@ -7,13 +7,13 @@
 
 module Syn_26_ModuleControl_017 {
 
-type component GeneralComp { }
+    type component GeneralComp { }
 
-testcase t_myTestCase() runs on GeneralComp {
-}
+    testcase t_myTestCase() runs on GeneralComp {
+    }
 
-control{
-	execute(t_myTestCase());
-}
+    control{
+        execute(t_myTestCase());
+    }
 
 }

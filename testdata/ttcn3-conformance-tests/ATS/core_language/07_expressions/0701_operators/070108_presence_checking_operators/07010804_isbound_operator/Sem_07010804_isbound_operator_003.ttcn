@@ -6,51 +6,50 @@
  ***************************************************/
 module Sem_07010804_isbound_operator_003 {
 
-	type component GeneralComp {
-	}
+    type component GeneralComp {
+    }
 
     type record MyRec {
-		integer f1,
-		MyRec f2 optional
-	}
+        integer f1,
+        MyRec f2 optional
+    }
 
-
-	testcase TC_Sem_07010804_isbound_operator_003() runs on GeneralComp {
+    testcase TC_Sem_07010804_isbound_operator_003() runs on GeneralComp {
         var MyRec v_myRec;
         var boolean checkResult := isbound(v_myRec); // yields false
         if(checkResult == false) {
-			setverdict(pass);
-		} else {
-			setverdict(fail, "isbound should yield false as v_myRec is uninitialized");
-		}
+            setverdict(pass);
+        } else {
+            setverdict(fail, "isbound should yield false as v_myRec is uninitialized");
+        }
 
         v_myRec.f2 := omit;
-        checkResult := isbound(v_myRec);    // yields true as v_myRec is partially initialized,
-                                            // field f2 is set to omit
+        checkResult := isbound(v_myRec); // yields true as v_myRec is partially initialized,
+        // field f2 is set to omit
         if(checkResult) {
-			setverdict(pass);
-		} else {
-			setverdict(fail, "isbound should yield true as v_myRec is partially initialized, field f2 is set to omit");
-		}
+            setverdict(pass);
+        } else {
+            setverdict(fail, "isbound should yield true as v_myRec is partially initialized, field f2 is set to omit");
+        }
 
-        v_myRec  := { f1 := 5, f2 := omit }
-        checkResult := isbound(v_myRec);        // yields true as v_myRec is completely initialized
+        v_myRec := { f1 := 5, f2 := omit }
+        checkResult := isbound(v_myRec); // yields true as v_myRec is completely initialized
         if(checkResult) {
-			setverdict(pass);
-		} else {
-			setverdict(fail, "isbound should yield true as v_myRec is completely initialized");
-		}
+            setverdict(pass);
+        } else {
+            setverdict(fail, "isbound should yield true as v_myRec is completely initialized");
+        }
 
-        checkResult := isbound(v_myRec.f2.f1);  // yields false as v_myRec.f2.f1 is inaccessible
+        checkResult := isbound(v_myRec.f2.f1); // yields false as v_myRec.f2.f1 is inaccessible
         if(checkResult == false) {
-			setverdict(pass);
-		} else {
-			setverdict(fail, "isbound should yield false as v_myRec.f2.f1 is inaccessible");
-		}
+            setverdict(pass);
+        } else {
+            setverdict(fail, "isbound should yield false as v_myRec.f2.f1 is inaccessible");
+        }
 
-	}
+    }
 
-	control {
-		execute(TC_Sem_07010804_isbound_operator_003());
-	}
+    control {
+        execute(TC_Sem_07010804_isbound_operator_003());
+    }
 }

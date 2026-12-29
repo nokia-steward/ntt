@@ -22,12 +22,12 @@ module NegSem_160104_invoking_functions_from_specific_places_013 {
 
     type component GeneralComp {
         port P p;
-	}
+    }
 
-	function f_test() runs on GeneralComp return boolean {
-		p.stop;
+    function f_test() runs on GeneralComp return boolean {
+        p.stop;
         return true;
-	}
+    }
 
     altstep a_rcv() runs on GeneralComp {
         var boolean v_guard := f_test();
@@ -44,9 +44,9 @@ module NegSem_160104_invoking_functions_from_specific_places_013 {
             [] t_tmr.timeout {}
         }
         setverdict(pass);
-	}
+    }
 
-	control {
-		execute(TC_NegSem_160104_invoking_functions_from_specific_places_013());
-	}
+    control {
+        execute(TC_NegSem_160104_invoking_functions_from_specific_places_013());
+    }
 }

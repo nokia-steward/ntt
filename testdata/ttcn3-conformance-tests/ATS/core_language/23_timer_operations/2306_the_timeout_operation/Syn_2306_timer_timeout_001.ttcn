@@ -22,7 +22,7 @@ module Syn_2306_timer_timeout_001
             t_array[0].start;
             if (t_array[0].running)
             {
-	            v_bool := t_array[1].running;
+                v_bool := t_array[1].running;
             }
         }
 
@@ -36,7 +36,7 @@ module Syn_2306_timer_timeout_001
     }
 
     control{
-            execute(TC_Syn_2306_timer_timeout_001())
+        execute(TC_Syn_2306_timer_timeout_001())
     }
 
 }

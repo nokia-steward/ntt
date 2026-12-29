@@ -5,13 +5,13 @@
  ** @verdict  pass reject
  ***************************************************/
 module NegSem_06010203_Ranges_011 {
-	type float MyFloatRange (-5.0 .. 0.0);
+    type float MyFloatRange (-5.0 .. 0.0);
 
     type component GeneralComp {}
 
     testcase TC_NegSem_06010203_Ranges_011() runs on GeneralComp {
         var MyFloatRange v_f := 10.0; // 10.0 is outside range
-		setverdict(pass);
+        setverdict(pass);
     }
 
     control{

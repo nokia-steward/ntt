@@ -9,26 +9,24 @@
  *16.1.2 Restriction a.3:
  * any parameters of the functions lengthof may be partially initialized; */
 
-
 module Sem_160102_predefined_functions_115 {
 
     type component GeneralComp {}
 
     type record of integer RoI;
 
-
     testcase TC_Sem_160102_predefined_functions_115 () runs on GeneralComp {
 
         var RoI v_Rec1;
         var integer v_res;
 
-        v_Rec1 :={-,0,-,2};      //partially initialized record of integers
-        v_res := lengthof(v_Rec1);            //expected result: 4
+        v_Rec1 := {-, 0, -, 2};    //partially initialized record of integers
+        v_res := lengthof(v_Rec1); //expected result: 4
 
         if(v_res == 4) {
-            setverdict(pass,v_res);
+            setverdict(pass, v_res);
         } else {
-            setverdict(fail,"The value of v_res:",v_res);
+            setverdict(fail, "The value of v_res:", v_res);
         }
     }
 

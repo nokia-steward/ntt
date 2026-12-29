@@ -12,20 +12,20 @@
 
 module NegSem_210101_connect_and_map_operations_005 {
 
-	type port P message {
-		inout integer;
-	}
+    type port P message {
+        inout integer;
+    }
 
-	type component GeneralComp {
-		port P p
-	}
+    type component GeneralComp {
+        port P p
+    }
 
-	testcase TC_NegSem_210101_connect_and_map_operations_005() runs on GeneralComp system GeneralComp {
-		map(system:p, self:p) param(5);
-		setverdict(pass);
-	}
+    testcase TC_NegSem_210101_connect_and_map_operations_005() runs on GeneralComp system GeneralComp {
+        map(system:p, self:p) param(5);
+        setverdict(pass);
+    }
 
-	control{
-	    execute(TC_NegSem_210101_connect_and_map_operations_005());
-	}
+    control{
+        execute(TC_NegSem_210101_connect_and_map_operations_005());
+    }
 }

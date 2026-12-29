@@ -7,23 +7,23 @@
 // A module parameter shall only be of type address if the address type is explicitly defined within the associated module
 module Sem_080201_ModuleParameters_002 {
 
-type integer address;
+    type integer address;
 
-modulepar address MY_ADDRESS_MODULE_PARAMETER := 2;
+    modulepar address MY_ADDRESS_MODULE_PARAMETER := 2;
 
-type component GeneralComp {
-}
+    type component GeneralComp {
+    }
 
-testcase TC_Sem_080201_ModuleParameters_002() runs on GeneralComp {
-	if (MY_ADDRESS_MODULE_PARAMETER == 2) {
-		setverdict(pass);
-	} else {
-		setverdict(fail);
-	}
-}
+    testcase TC_Sem_080201_ModuleParameters_002() runs on GeneralComp {
+        if (MY_ADDRESS_MODULE_PARAMETER == 2) {
+            setverdict(pass);
+        } else {
+            setverdict(fail);
+        }
+    }
 
-control{
-    execute(TC_Sem_080201_ModuleParameters_002());
-}
+    control{
+        execute(TC_Sem_080201_ModuleParameters_002());
+    }
 
 }

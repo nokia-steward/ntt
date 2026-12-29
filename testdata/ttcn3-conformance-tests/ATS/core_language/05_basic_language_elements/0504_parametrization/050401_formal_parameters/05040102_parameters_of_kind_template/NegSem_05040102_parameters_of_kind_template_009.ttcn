@@ -10,18 +10,18 @@
 // The template instance shall not refer to other parameters in the same parameter list.
 
 module NegSem_05040102_parameters_of_kind_template_009 {
-	type component GeneralComp {
-	}
+    type component GeneralComp {
+    }
 
     function f(in template integer p_int, in template integer p_int2 := p_int) runs on GeneralComp {
     }
 
-	testcase TC_NegSem_05040102_parameters_of_kind_template_009() runs on GeneralComp {
+    testcase TC_NegSem_05040102_parameters_of_kind_template_009() runs on GeneralComp {
         f(?);
         setverdict(pass);
-	}
+    }
 
-	control{
-		execute(TC_NegSem_05040102_parameters_of_kind_template_009());
-	}
+    control{
+        execute(TC_NegSem_05040102_parameters_of_kind_template_009());
+    }
 }

@@ -28,9 +28,9 @@ module Sem_050402_actual_parameters_220 {
         t_tmr.start;
         a_test(-); // tested parameter passing
         setverdict(pass);
-	}
+    }
 
-	control {
-		execute(TC_Sem_050402_actual_parameters_220());
-	}
+    control {
+        execute(TC_Sem_050402_actual_parameters_220());
+    }
 }

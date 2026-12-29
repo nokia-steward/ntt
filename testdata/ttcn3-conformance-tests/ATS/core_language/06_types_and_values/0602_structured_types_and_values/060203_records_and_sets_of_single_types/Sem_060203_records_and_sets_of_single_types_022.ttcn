@@ -12,27 +12,27 @@
 // and without assigned value are created with an undefined value.
 module Sem_060203_records_and_sets_of_single_types_022 {
 
-	type component GeneralComp {
-	}
+    type component GeneralComp {
+    }
 
-	type set of integer SoI;
+    type set of integer SoI;
 
-	testcase TC_Sem_060203_records_and_sets_of_single_types_022() runs on GeneralComp {
+    testcase TC_Sem_060203_records_and_sets_of_single_types_022() runs on GeneralComp {
 
-		var SoI v_set;
-		v_set[2] := 2; // {-, -, 2}
-		if (not isbound(v_set[0]) and
-			not isbound(v_set[1]) and
-			match(v_set[2], 2)) {
-			setverdict(pass);
-		}
-		else {
-			setverdict(fail);
-		}
-	}
+        var SoI v_set;
+        v_set[2] := 2; // {-, -, 2}
+        if (not isbound(v_set[0]) and
+                not isbound(v_set[1]) and
+                match(v_set[2], 2)) {
+            setverdict(pass);
+        }
+        else {
+            setverdict(fail);
+        }
+    }
 
-	control {
-		execute(TC_Sem_060203_records_and_sets_of_single_types_022());
-	}
+    control {
+        execute(TC_Sem_060203_records_and_sets_of_single_types_022());
+    }
 
 }

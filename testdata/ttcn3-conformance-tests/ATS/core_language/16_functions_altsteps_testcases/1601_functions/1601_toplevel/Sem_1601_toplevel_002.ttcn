@@ -25,7 +25,6 @@ module Sem_1601_toplevel_002 {
 
     }
 
-
     control{
 
         execute(TC_Sem_1601_toplevel_002());

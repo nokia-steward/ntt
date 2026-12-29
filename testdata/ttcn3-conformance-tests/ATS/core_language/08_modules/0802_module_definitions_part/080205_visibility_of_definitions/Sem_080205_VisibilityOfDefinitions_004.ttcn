@@ -7,29 +7,29 @@
 
 module Sem_080205_VisibilityOfDefinitions_004 {
 
-import from Sem_080205_VisibilityOfDefinitions_004_import {
-	group CONST_GROUP;
-};
+    import from Sem_080205_VisibilityOfDefinitions_004_import {
+        group CONST_GROUP;
+    };
 
-type component GeneralComp {}
+    type component GeneralComp {}
 
-testcase TC_Sem_080205_VisibilityOfDefinitions_004() runs on GeneralComp {
-	if (c_myconst == 32532) { // c_myconst shall be visible on import when it is explicitly set to public.
-		setverdict(pass);
-	} else {
-		setverdict(fail);
-	}
-}
+    testcase TC_Sem_080205_VisibilityOfDefinitions_004() runs on GeneralComp {
+        if (c_myconst == 32532) { // c_myconst shall be visible on import when it is explicitly set to public.
+            setverdict(pass);
+        } else {
+            setverdict(fail);
+        }
+    }
 
-control{
-    execute(TC_Sem_080205_VisibilityOfDefinitions_004());
-}
+    control{
+        execute(TC_Sem_080205_VisibilityOfDefinitions_004());
+    }
 }
 
 module Sem_080205_VisibilityOfDefinitions_004_import {
-	friend module Sem_080205_VisibilityOfDefinitions_004;
+    friend module Sem_080205_VisibilityOfDefinitions_004;
 
-	group CONST_GROUP {
-		public const integer c_myconst := 32532;
-	}
+    group CONST_GROUP {
+        public const integer c_myconst := 32532;
+    }
 }

@@ -13,19 +13,19 @@
 module NegSem_060204_enumerated_type_and_values_015{
 
     type component GeneralComp {
-	}
+    }
 
-    type integer v_int;    // unbound value
+    type integer v_int; // unbound value
 
     type enumerated EDays {
         Monday(v_int), Tuesday(1), Wednesday(2), Thursday(3), Friday(5)
-    };    // error: assigned expression shall be integer value
+    }; // error: assigned expression shall be integer value
 
     testcase TC_NegSem_060204_enumerated_type_and_values_015() runs on GeneralComp {
 
     }
 
-	control {
-		execute(TC_NegSem_060204_enumerated_type_and_values_015());
-	}
+    control {
+        execute(TC_NegSem_060204_enumerated_type_and_values_015());
+    }
 }

@@ -10,28 +10,27 @@
 
 module NegSem_0901_Communication_ports_002{
 
-
     type port loopbackPort message {
-	  inout integer
-	}
-	type port MyPort message {
-	  inout integer
-	}
+        inout integer
+    }
+    type port MyPort message {
+        inout integer
+    }
 
-type component GeneralComp {
-	  port loopbackPort messagePort;
-	  port MyPort messagePortB;
+    type component GeneralComp {
+        port loopbackPort messagePort;
+        port MyPort messagePortB;
 
-}
+    }
 
-testcase TC_NegSem_0901_Communication_ports_002() runs on GeneralComp {
+    testcase TC_NegSem_0901_Communication_ports_002() runs on GeneralComp {
 
-connect(mtc:messagePort,mtc:messagePortB); // not allowed
+        connect(mtc:messagePort, mtc:messagePortB); // not allowed
 
-}
+    }
 
-control{
-    execute(TC_NegSem_0901_Communication_ports_002());
-}
+    control{
+        execute(TC_NegSem_0901_Communication_ports_002());
+    }
 
 }

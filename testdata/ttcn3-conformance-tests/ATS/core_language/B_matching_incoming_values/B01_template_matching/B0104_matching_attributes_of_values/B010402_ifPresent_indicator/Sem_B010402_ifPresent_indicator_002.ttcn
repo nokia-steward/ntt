@@ -7,69 +7,68 @@
 
 module Sem_B010402_ifPresent_indicator_002 {
 
-	type enumerated EnumeratedType {e_black, e_white, e_green};
+    type enumerated EnumeratedType {e_black, e_white, e_green};
 
-	type record RecordType {
- 	 integer  a optional,
- 	 integer  b optional,
- 	 boolean  c
-	}
+    type record RecordType {
+        integer a optional,
+        integer b optional,
+        boolean c
+    }
 
-	type union UnionType {
- 	 integer  a,
- 	 EnumeratedType  b,
- 	 boolean  c
-	}
+    type union UnionType {
+        integer a,
+        EnumeratedType b,
+        boolean c
+    }
 
-	type record MessageType {
-  	 integer  		field1 optional,
-  	 charstring  	field2 optional,
-  	 RecordType		field3,
-  	 UnionType		field4 optional
-	}
+    type record MessageType {
+        integer field1 optional,
+        charstring field2 optional,
+        RecordType field3,
+        UnionType field4 optional
+    }
 
     type port loopbackPort message {
-	  inout MessageType
-	}
-
-
-type component GeneralComp {
-	  port loopbackPort messagePort
-}
-
-testcase TC_Sem_B010402_ifPresent_indicator_002() runs on GeneralComp {
-
-    var MessageType v_testMessage;
-
- template MessageType mw_matchingTemplate:=
- {
-  field1 := (0..2) ifpresent,
-  field2 := ("a".."f") length (3) ifpresent,
-  field3 := {a:=1,b:=(0..2) ifpresent,c:=true}, 	//element b is present and out of range
-  field4 := {a:=(0..2)} ifpresent
- }
-
- v_testMessage:=  {
-  field1 := omit,
-  field2 := omit,
-  field3 := {a:=1,b:=3,c:=true},
-  field4 := omit
- }
-
- messagePort.send(v_testMessage);
-
-    alt {
-     [] messagePort.receive(mw_matchingTemplate) {
-        setverdict(fail);
-     }
-     [] messagePort.receive {
-        setverdict(pass);
-     }
+        inout MessageType
     }
-}
 
-control{
-    execute(TC_Sem_B010402_ifPresent_indicator_002());
-}
+    type component GeneralComp {
+        port loopbackPort messagePort
+    }
+
+    testcase TC_Sem_B010402_ifPresent_indicator_002() runs on GeneralComp {
+
+        var MessageType v_testMessage;
+
+        template MessageType mw_matchingTemplate :=
+        {
+            field1 := (0..2) ifpresent,
+            field2 := ("a".."f") length (3) ifpresent,
+            field3 := {a := 1, b := (0..2) ifpresent, c := true}, //element b is present and out of range
+            field4 := {a := (0..2)} ifpresent
+        }
+
+        v_testMessage := {
+            field1 := omit,
+            field2 := omit,
+            field3 := {a := 1, b := 3, c := true},
+            field4 := omit
+        }
+
+        messagePort.send(v_testMessage);
+
+        alt {
+            [] messagePort.receive(mw_matchingTemplate) {
+                setverdict(fail);
+            }
+            [] messagePort.receive {
+                setverdict(pass);
+            }
+        }
+    }
+
+    control{
+        execute(TC_Sem_B010402_ifPresent_indicator_002());
+    }
 
 }

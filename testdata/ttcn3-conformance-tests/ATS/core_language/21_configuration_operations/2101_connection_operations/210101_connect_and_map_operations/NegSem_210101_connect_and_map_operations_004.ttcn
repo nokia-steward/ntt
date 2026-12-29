@@ -21,41 +21,41 @@
 // strong typing rules)
 
 module NegSem_210101_connect_and_map_operations_004 {
-	type record R {
-		integer field1,
-		charstring field2
-	}
+    type record R {
+        integer field1,
+        charstring field2
+    }
 
-	type record R2 {
-		integer field1,
-		charstring field2
-	}
+    type record R2 {
+        integer field1,
+        charstring field2
+    }
 
-	type port P1 message {
-		in integer;
-		inout R;
-	}
+    type port P1 message {
+        in integer;
+        inout R;
+    }
 
-	type port P2 message {
-	  in integer, R;
-	  out R2;
-	}
+    type port P2 message {
+        in integer, R;
+        out R2;
+    }
 
-	type component GeneralComp {
-		port P1 p
-	}
+    type component GeneralComp {
+        port P1 p
+    }
 
-	type component SystemComp {
-		port P2 p;
-	}
+    type component SystemComp {
+        port P2 p;
+    }
 
-	testcase TC_NegSem_210101_connect_and_map_operations_004() runs on GeneralComp system SystemComp {
-		// R2 and R are compatible types, but strong typing is required in case of connection operation
-		map(system:p, self:p);  // incompatible message types: error expected
-		setverdict(pass);
-	}
+    testcase TC_NegSem_210101_connect_and_map_operations_004() runs on GeneralComp system SystemComp {
+        // R2 and R are compatible types, but strong typing is required in case of connection operation
+        map(system:p, self:p); // incompatible message types: error expected
+        setverdict(pass);
+    }
 
-	control{
-	    execute(TC_NegSem_210101_connect_and_map_operations_004());
-	}
+    control{
+        execute(TC_NegSem_210101_connect_and_map_operations_004());
+    }
 }

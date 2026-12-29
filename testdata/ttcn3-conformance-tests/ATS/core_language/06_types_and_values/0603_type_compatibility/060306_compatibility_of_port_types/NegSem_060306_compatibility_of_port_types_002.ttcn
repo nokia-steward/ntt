@@ -11,23 +11,23 @@
 
 module NegSem_060306_compatibility_of_port_types_002 {
     type port P message {
-		inout integer
-	}
+        inout integer
+    }
 
-	type port P2 message {
-		inout integer
-	}
+    type port P2 message {
+        inout integer
+    }
 
     type component GeneralComp {
-	    port P p;
-	}
+        port P p;
+    }
 
-	testcase TC_Sem_060306_compatibility_of_port_types_002() runs on GeneralComp {
+    testcase TC_Sem_060306_compatibility_of_port_types_002() runs on GeneralComp {
         var P2 v_port := p;
-	    setverdict(pass);
-	}
+        setverdict(pass);
+    }
 
     control {
-         execute(TC_Sem_060306_compatibility_of_port_types_002());
+        execute(TC_Sem_060306_compatibility_of_port_types_002());
     }
 }

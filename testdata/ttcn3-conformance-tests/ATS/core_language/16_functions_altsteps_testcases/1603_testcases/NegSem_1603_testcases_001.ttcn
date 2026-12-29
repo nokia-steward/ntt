@@ -6,24 +6,22 @@
  ***************************************************/
 module NegSem_1603_testcases_001 {
 
-type component GeneralComp {
-}
+    type component GeneralComp {
+    }
 
+    testcase TC_NegSem_1603_testcases_001 () runs on GeneralComp {
+        execute(TC_fail()); //testcases can only be invoked from the control part
+        setverdict(pass);
+    }
 
-testcase TC_NegSem_1603_testcases_001 () runs on GeneralComp {
- execute(TC_fail());		//testcases can only be invoked from the control part
- setverdict(pass);
-}
+    testcase TC_fail () runs on GeneralComp {
+        setverdict(fail);
+    }
 
-testcase TC_fail () runs on GeneralComp {
- setverdict(fail);
-}
+    control{
 
+        execute(TC_NegSem_1603_testcases_001());
 
-control{
-
-    execute(TC_NegSem_1603_testcases_001());
-
-}
+    }
 
 }

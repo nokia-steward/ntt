@@ -35,15 +35,13 @@ module Pos_07060201_derived_by_extension_007 {
         genderAttrBase := omit,
         jobPositionAttrGroup := omit,
         unitAttrExt := omit,
-        titleElemBase :="titleElemBase",
-        forenameElemBase :="forenameElemBase",
-        surnameElemBase :="surnameElemBase",
+        titleElemBase := "titleElemBase",
+        forenameElemBase := "forenameElemBase",
+        surnameElemBase := "surnameElemBase",
         choice := {
             ageElemExt := 10
         }
     };
-
-
 
     /**
      * @desc The timeout given in seconds after which the test case will be stopped.
@@ -84,7 +82,7 @@ module Pos_07060201_derived_by_extension_007 {
 
         alt {
             // compare the encoded message with the reference XML file
-            []    p.check(receive(Raw:?) -> value v_rcv) {
+            [] p.check(receive(Raw:?) -> value v_rcv) {
                 log("XML message ", v_rcv);
                 if (matchFile(v_rcv, "Pos_07060201_derived_by_extension_007.xml", { "Pos_07060201_derived_by_extension_007.xsd" }, v_matchError)) {
                     alt {

@@ -9,31 +9,30 @@
 // Values of the same or any two anytype types can be compared.
 // For anytype values the same rule apply as to union values, with the addition that names of user-defined types defined with the same name in different modules do not denote the same type name of the selected alternatives.
 
-
 module Sem_070103_RelationalOperators_049 {
 
-type component GeneralComp {
-}
+    type component GeneralComp {
+    }
 
-type anytype Atype;
+    type anytype Atype;
 
-testcase TC_Sem_070103_RelationalOperators_049() runs on GeneralComp {
+    testcase TC_Sem_070103_RelationalOperators_049() runs on GeneralComp {
 
-    var Atype v_any1;
-    var Atype v_any2;
+        var Atype v_any1;
+        var Atype v_any2;
 
-    v_any1.float := 2.4;
-    v_any2.float := 4.2;
+        v_any1.float := 2.4;
+        v_any2.float := 4.2;
 
-	if (v_any1.float < v_any2.float) {
-		setverdict(pass);
-	} else {
-		setverdict(fail);
-	}
-}
+        if (v_any1.float < v_any2.float) {
+            setverdict(pass);
+        } else {
+            setverdict(fail);
+        }
+    }
 
-control{
-    execute(TC_Sem_070103_RelationalOperators_049());
-}
+    control{
+        execute(TC_Sem_070103_RelationalOperators_049());
+    }
 
 }

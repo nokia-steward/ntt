@@ -13,34 +13,34 @@
 
 module Sem_2709_dynamic_configuration_001 {
 
-	type port P message {
-		inout MyPDU;
-	}
+    type port P message {
+        inout MyPDU;
+    }
 
     type component GeneralComp {
-		port P p;
-	}
+        port P p;
+    }
 
-	type record MyPDU {
-		integer field1,
-		boolean field2
-	} with {
-		encode "Codec 1";
-		encode "Codec 2";
-		encode "Codec 3"
-	}
+    type record MyPDU {
+        integer field1,
+        boolean field2
+    } with {
+        encode "Codec 1";
+        encode "Codec 2";
+        encode "Codec 3"
+    }
 
-	type record of universal charstring RoUC;
+    type record of universal charstring RoUC;
 
-	testcase TC_Sem_2709_dynamic_configuration_001 () runs on GeneralComp {
-		p.setencode(MyPDU, "Codec 1");
-		// Compilation and seamless execution tested.
-		// Actual effect not tested as it would require dedicated TCI implementation
-		setverdict(pass);
-	}
+    testcase TC_Sem_2709_dynamic_configuration_001 () runs on GeneralComp {
+        p.setencode(MyPDU, "Codec 1");
+        // Compilation and seamless execution tested.
+        // Actual effect not tested as it would require dedicated TCI implementation
+        setverdict(pass);
+    }
 
-	control{
-		execute(TC_Sem_2709_dynamic_configuration_001());
-	}
+    control{
+        execute(TC_Sem_2709_dynamic_configuration_001());
+    }
 
 }

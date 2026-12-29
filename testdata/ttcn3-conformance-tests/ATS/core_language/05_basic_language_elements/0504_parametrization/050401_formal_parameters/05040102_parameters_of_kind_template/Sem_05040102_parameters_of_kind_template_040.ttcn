@@ -9,9 +9,9 @@
 // Prior to the version TTCN-3:2017, the template instance could not contain invocation of functions with a runs on clause.
 
 module Sem_05040101_parameters_of_kind_value_040 {
-	type component GeneralComp {
+    type component GeneralComp {
         var integer vc_int := 1;
-	}
+    }
 
     function fx() runs on GeneralComp return template integer {
         return (vc_int..100);
@@ -21,12 +21,12 @@ module Sem_05040101_parameters_of_kind_value_040 {
         log(p_int);
     }
 
-	testcase TC_Sem_05040101_parameters_of_kind_value_040() runs on GeneralComp {
+    testcase TC_Sem_05040101_parameters_of_kind_value_040() runs on GeneralComp {
         f();
         setverdict(pass);
-	}
+    }
 
-	control{
-		execute(TC_Sem_05040101_parameters_of_kind_value_040());
-	}
+    control{
+        execute(TC_Sem_05040101_parameters_of_kind_value_040());
+    }
 }

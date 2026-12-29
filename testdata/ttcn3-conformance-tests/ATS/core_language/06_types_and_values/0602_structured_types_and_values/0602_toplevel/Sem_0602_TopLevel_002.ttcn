@@ -19,7 +19,7 @@ module Sem_0602_TopLevel_002 {
             [2] := 3
         };
 
-        if (v_allRecords=={1,2,3}) {
+        if (v_allRecords=={1, 2, 3}) {
             setverdict(pass);
         }
         else {

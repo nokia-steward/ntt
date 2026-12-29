@@ -13,13 +13,13 @@
 
 module NegSem_210102_disconnect_and_unmap_operations_009 {
 
-	type port P message {
-		inout integer;
-	}
+    type port P message {
+        inout integer;
+    }
 
-	type component GeneralComp {
-		port P p;
-	}
+    type component GeneralComp {
+        port P p;
+    }
 
     type component GeneralCompEx extends GeneralComp {
         port P p2;
@@ -27,17 +27,17 @@ module NegSem_210102_disconnect_and_unmap_operations_009 {
 
     function f_disconnect() runs on GeneralCompEx mtc GeneralComp {
         disconnect(mtc:p2, self:p); // although the actual instance of MTC contains the p2 port,
-          // it cannot be referenced as the mtc clause of the f_connect function contains
-          // the GeneralComp type and not GeneralCompEx
+        // it cannot be referenced as the mtc clause of the f_connect function contains
+        // the GeneralComp type and not GeneralCompEx
     }
 
-	testcase TC_NegSem_210102_disconnect_and_unmap_operations_009() runs on GeneralCompEx system GeneralComp {
+    testcase TC_NegSem_210102_disconnect_and_unmap_operations_009() runs on GeneralCompEx system GeneralComp {
         connect(mtc:p2, self:p);
-		f_disconnect();
-		setverdict(pass);
-	}
+        f_disconnect();
+        setverdict(pass);
+    }
 
-	control{
-	    execute(TC_NegSem_210102_disconnect_and_unmap_operations_009());
-	}
+    control{
+        execute(TC_NegSem_210102_disconnect_and_unmap_operations_009());
+    }
 }

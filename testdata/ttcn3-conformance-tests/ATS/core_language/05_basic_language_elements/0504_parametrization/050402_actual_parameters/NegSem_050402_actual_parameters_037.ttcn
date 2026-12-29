@@ -31,9 +31,9 @@ module NegSem_050402_actual_parameters_037 {
         var integer v_val := 5;
         t.start;
         a_test(10 + f_ret() - v_val); // tested parameter passing
-	}
+    }
 
-	control {
-		execute(TC_NegSem_050402_actual_parameters_037());
-	}
+    control {
+        execute(TC_NegSem_050402_actual_parameters_037());
+    }
 }

@@ -17,15 +17,13 @@ module Pos_0600402_json_strings_002 {
     import from JSON all;
 
     template String m_msg := char(U22) &
-                                char(U5C)&
-                                char(U2F) &
-                                char(U8) &
-                                char(UC) &
-                                char(UA)&
-                                char(UD)&
-                                char(U9);    // Note: these characters should be escaped: \"\\\/\b\f\n\r\t
-
-
+        char(U5C)&
+        char(U2F) &
+        char(U8) &
+        char(UC) &
+        char(UA)&
+        char(UD)&
+        char(U9); // Note: these characters should be escaped: \"\\\/\b\f\n\r\t
 
     /**
      * @desc The timeout given in seconds after which the test case will be stopped.
@@ -65,7 +63,7 @@ module Pos_0600402_json_strings_002 {
 
         alt {
             // compare the encoded message with the reference JSON file
-            []  p.check(receive(Raw:?) -> value v_rcv) {
+            [] p.check(receive(Raw:?) -> value v_rcv) {
                 log("JSON message: ", v_rcv);
                 if (matchFile(v_rcv, "Pos_0600402_json_strings_002.json", v_matchError)) {
                     alt {

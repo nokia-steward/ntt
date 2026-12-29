@@ -22,17 +22,16 @@ module Sem_050402_actual_parameters_009 {
     }
 
     function f_caller(out integer p_val) {
-        p_val := 7; // out parameter shall have a value before we can pass it to a function
+        p_val := 7;    // out parameter shall have a value before we can pass it to a function
         f_test(p_val); // tested parameter passing
     }
-
 
     testcase TC_Sem_050402_actual_parameters_009() runs on GeneralComp {
         var integer v_val;
         f_caller(v_val); // this parameter passing is not a subject of the test
-	}
+    }
 
-	control {
-		execute(TC_Sem_050402_actual_parameters_009());
-	}
+    control {
+        execute(TC_Sem_050402_actual_parameters_009());
+    }
 }

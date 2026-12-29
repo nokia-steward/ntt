@@ -13,6 +13,6 @@ module Neg_0600401_json_numbers_002 {
 
     import from JSON all;
 
-    template Number m_msg := infinity;    // error: special float value, not allowed!
+    template Number m_msg := infinity; // error: special float value, not allowed!
 
 }

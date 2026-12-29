@@ -7,19 +7,19 @@
 
 module Sem_2601_ExecuteStatement_001 {
 
-type component GeneralComp { }
+    type component GeneralComp { }
 
-testcase TC_Sem_2601_ExecuteStatement_001(integer p_value) runs on GeneralComp {
-	if (p_value == 20) {
-		setverdict(pass);
-	} else {
-		setverdict(fail);
-	}
-}
+    testcase TC_Sem_2601_ExecuteStatement_001(integer p_value) runs on GeneralComp {
+        if (p_value == 20) {
+            setverdict(pass);
+        } else {
+            setverdict(fail);
+        }
+    }
 
-control {
-	var integer v_test := 20;
-	execute(TC_Sem_2601_ExecuteStatement_001(v_test));
-}
+    control {
+        var integer v_test := 20;
+        execute(TC_Sem_2601_ExecuteStatement_001(v_test));
+    }
 
 }

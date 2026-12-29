@@ -14,16 +14,16 @@ module NegSem_2204_the_check_operation_005 {
     type integer address;
 
     type port P message {
-		inout integer;
-	}
+        inout integer;
+    }
 
     type component GeneralComp {
-		port P p;
-	}
+        port P p;
+    }
 
     testcase TC_NegSem_2204_the_check_operation_005() runs on GeneralComp {
         var address v_addr := 2;
-		var GeneralComp v_ptc;
+        var GeneralComp v_ptc;
         p.send(100) to v_addr;
         alt {
             [] p.check(-> sender v_ptc) { }
@@ -33,6 +33,6 @@ module NegSem_2204_the_check_operation_005 {
     }
 
     control {
-        execute(TC_NegSem_2204_the_check_operation_005()/*, 5.0*/);
+        execute(TC_NegSem_2204_the_check_operation_005() /*, 5.0*/);
     }
 }

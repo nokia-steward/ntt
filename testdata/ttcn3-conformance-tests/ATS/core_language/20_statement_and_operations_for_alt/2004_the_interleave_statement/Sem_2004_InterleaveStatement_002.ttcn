@@ -12,7 +12,7 @@ module Sem_2004_InterleaveStatement_002 {
     }
 
     type component GeneralComp {
-        port loopbackPort pt_myPort1,pt_myPort2;
+        port loopbackPort pt_myPort1, pt_myPort2;
     }
 
     type record MyMessageType {
@@ -21,7 +21,7 @@ module Sem_2004_InterleaveStatement_002 {
         boolean field3
     }
 
-	altstep checkTimeout(timer t_timer){
+    altstep checkTimeout(timer t_timer){
         [] t_timer.timeout {
             setverdict(fail);
         }
@@ -29,9 +29,9 @@ module Sem_2004_InterleaveStatement_002 {
 
     testcase TC_Sem_2004_InterleaveStatement_002() runs on GeneralComp {
 
-        template MyMessageType MySig1 := {1,"aaa",true};
-        template MyMessageType MySig2 := {2,"bbb",true};
-        template MyMessageType MySig3 := {3,"ccc",true};
+        template MyMessageType MySig1 := {1, "aaa", true};
+        template MyMessageType MySig2 := {2, "bbb", true};
+        template MyMessageType MySig3 := {3, "ccc", true};
 
         timer t_timer;
 
@@ -52,12 +52,11 @@ module Sem_2004_InterleaveStatement_002 {
             [] pt_myPort2.receive(MySig2)
             {
                 setverdict(pass);
-                break;						//evaluation of correct exit from interleave
+                break; //evaluation of correct exit from interleave
                 pt_myPort1.send(MySig3);
                 setverdict(fail);
             }
         }
-
 
     }
 

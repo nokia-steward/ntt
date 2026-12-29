@@ -5,31 +5,29 @@
  ** @verdict  pass reject
  *****************************************************************/
 
-
 module NegSem_08020301_GeneralFormatOfImport_004 {
 
-import from NegSem_08020301_GeneralFormatOfImport_004_import all;
+    import from NegSem_08020301_GeneralFormatOfImport_004_import all;
 
-type component GeneralComp {}
+    type component GeneralComp {}
 
-testcase TC_NegSem_08020301_GeneralFormatOfImport_004() runs on GeneralComp {
-	if (c_myconst == 43532) {
-		setverdict(pass);
-	} else {
-		setverdict(fail);
-	}
-}
+    testcase TC_NegSem_08020301_GeneralFormatOfImport_004() runs on GeneralComp {
+        if (c_myconst == 43532) {
+            setverdict(pass);
+        } else {
+            setverdict(fail);
+        }
+    }
 
-control{
-    execute(TC_NegSem_08020301_GeneralFormatOfImport_004());
-}
+    control{
+        execute(TC_NegSem_08020301_GeneralFormatOfImport_004());
+    }
 }
 
 module NegSem_08020301_GeneralFormatOfImport_004_import {
-  import from NegSem_08020301_GeneralFormatOfImport_004_import_2 all;
+    import from NegSem_08020301_GeneralFormatOfImport_004_import_2 all;
 }
 
-
 module NegSem_08020301_GeneralFormatOfImport_004_import_2 {
-	const integer c_myconst := 43532;
+    const integer c_myconst := 43532;
 }

@@ -13,7 +13,7 @@
 module NegSem_07_toplevel_002
 {
     type component GeneralComp {
-	}
+    }
 
     function f()
     {
@@ -24,9 +24,9 @@ module NegSem_07_toplevel_002
         var template(value) integer vm_num := 3;
         var integer p_num := 3 * vm_num;
         setverdict(pass);
-	}
+    }
 
-	control {
-		execute(TC_NegSem_07_toplevel_002());
-	}
+    control {
+        execute(TC_NegSem_07_toplevel_002());
+    }
 }

@@ -12,7 +12,6 @@ to inpar is a template, it shall resolve to a specific value.
 - C.5.5 The encoding to octetstring function
 */
 
-
 module Sem_160102_predefined_functions_103 {
 
     type integer MyInt with { variant "32 bit" };
@@ -22,18 +21,18 @@ module Sem_160102_predefined_functions_103 {
 
     testcase TC_Sem_160102_predefined_functions_103 () runs on GeneralComp {
 
-    var octetstring v_ref := '0A000000'O;	// expected encoding
+        var octetstring v_ref := '0A000000'O; // expected encoding
 
-    //Encoding:
-    var octetstring v_enc := encvalue_o(MyInt:10); //encode to universal charstring to octetstring
+        //Encoding:
+        var octetstring v_enc := encvalue_o(MyInt:10); //encode to universal charstring to octetstring
 
-    if (match(v_enc, v_ref)) {
-          setverdict(pass);
-    } else {
-          setverdict(fail,v_enc, v_ref);
+        if (match(v_enc, v_ref)) {
+            setverdict(pass);
+        } else {
+            setverdict(fail, v_enc, v_ref);
+        }
+
     }
-
-   }
 
     control{
 

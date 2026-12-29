@@ -6,21 +6,20 @@
  *****************************************************************/
 // __SCOPE__ replaces the actual higher basic unit (name of the test component)
 module Sem_D05_macro_scope_001 {
-	type component GeneralComp {
-		const charstring MyConst := __SCOPE__;
-	}
+    type component GeneralComp {
+        const charstring MyConst := __SCOPE__;
+    }
 
-	testcase TC_Sem_D05_macro_scope_001()
-		runs on GeneralComp system GeneralComp {
+    testcase TC_Sem_D05_macro_scope_001()
+        runs on GeneralComp system GeneralComp {
 
-
-		if (match(MyConst, "GeneralComp")) {
-			setverdict(pass);
-		} else {
-			setverdict(fail);
-		}
-	}
-	control {
-		execute(TC_Sem_D05_macro_scope_001());
-	}
+        if (match(MyConst, "GeneralComp")) {
+            setverdict(pass);
+        } else {
+            setverdict(fail);
+        }
+    }
+    control {
+        execute(TC_Sem_D05_macro_scope_001());
+    }
 }

@@ -41,23 +41,22 @@ module Pos_B2_the_json_encode_attribute_004{
      */
     external function matchFile(Raw p_textToMatch, File p_referenceJsonFile, out universal charstring p_matchError, File p_referenceTTCN3File := __FILE__) return boolean;
 
-
     group TYPEDEF_GROUP {
-         testcase TC_Pos_B2_the_json_encode_attribute_004() runs on C system C {
+        testcase TC_Pos_B2_the_json_encode_attribute_004() runs on C system C {
 
-           var Raw v_rcv;
-           var universal charstring v_matchError;
+            var Raw v_rcv;
+            var universal charstring v_matchError;
 
-           template charstring m_msg := "abcd";
+            template charstring m_msg := "abcd";
 
-           map(self:p, system:p);
+            map(self:p, system:p);
 
-           // encode the message
+            // encode the message
             p.send(m_msg);
 
             alt {
                 // compare the encoded message with the reference JSON file
-                []  p.check(receive(Raw:?) -> value v_rcv) {
+                [] p.check(receive(Raw:?) -> value v_rcv) {
                     log("JSON message: ", v_rcv);
                     if (matchFile(v_rcv, "Pos_B2_the_json_encode_attribute_004.json", v_matchError)) {
                         alt {
@@ -79,10 +78,9 @@ module Pos_B2_the_json_encode_attribute_004{
                 }
             }
         }
-	} with { encode "JSON" }
+    } with { encode "JSON" }
 
     control {
         execute(TC_Pos_B2_the_json_encode_attribute_004(), PX_TC_EXECUTION_TIMEOUT);
     }
 }
-

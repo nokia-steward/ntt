@@ -13,19 +13,19 @@
 
 module NegSem_08020301_GeneralFormatOfImport_041 {
     import from NegSem_08020301_GeneralFormatOfImport_041_import -> Imported all;
-	type component GeneralComp {}
+    type component GeneralComp {}
 
-	testcase TC_Sem_08020301_GeneralFormatOfImport_041() runs on GeneralComp {
+    testcase TC_Sem_08020301_GeneralFormatOfImport_041() runs on GeneralComp {
         log(NegSem_08020301_GeneralFormatOfImport_041_import.c_int);
-		setverdict(pass);
-	}
+        setverdict(pass);
+    }
 
-	control{
-		// testing if parameter names are imported
-	    execute(TC_Sem_08020301_GeneralFormatOfImport_041());
-	}
+    control{
+        // testing if parameter names are imported
+        execute(TC_Sem_08020301_GeneralFormatOfImport_041());
+    }
 }
 
 module NegSem_08020301_GeneralFormatOfImport_041_import {
-	const integer c_int := 1;
+    const integer c_int := 1;
 }

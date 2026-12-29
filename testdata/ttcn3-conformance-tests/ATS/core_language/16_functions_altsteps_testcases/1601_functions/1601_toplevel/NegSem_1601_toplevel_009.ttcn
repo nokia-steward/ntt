@@ -12,32 +12,30 @@
 
 module NegSem_1601_toplevel_009 {
 
-
-type component GeneralComp {
-}
-
-function f_test ( integer p_integer := 0 ) runs on GeneralComp return integer {
-
- return p_integer+1;
-}
-
-testcase TC_NegSem_1601_toplevel_009 () runs on GeneralComp {
-
- 	if(f_test(1)==2) {
-        setverdict(pass);
-    }
-    else {
-        setverdict(fail);
+    type component GeneralComp {
     }
 
-}
+    function f_test ( integer p_integer := 0 ) runs on GeneralComp return integer {
 
+        return p_integer+1;
+    }
 
-control{
+    testcase TC_NegSem_1601_toplevel_009 () runs on GeneralComp {
 
-	f_test(1);	//attempt to invoke a function with runs on clause
-    execute(TC_NegSem_1601_toplevel_009());
+        if(f_test(1)==2) {
+            setverdict(pass);
+        }
+        else {
+            setverdict(fail);
+        }
 
-}
+    }
+
+    control{
+
+        f_test(1); //attempt to invoke a function with runs on clause
+        execute(TC_NegSem_1601_toplevel_009());
+
+    }
 
 }

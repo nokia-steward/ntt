@@ -11,8 +11,8 @@
 
 module NegSem_210302_Start_test_component_009 {
 
-	type component GeneralComp {
-	}
+    type component GeneralComp {
+    }
 
     function f_behaviour(default p_default) runs on GeneralComp {
         setverdict(pass);
@@ -22,15 +22,15 @@ module NegSem_210302_Start_test_component_009 {
         [] any timer.timeout { }
     }
 
-	testcase TC_NegSem_210302_Start_test_component_009() runs on GeneralComp system GeneralComp {
+    testcase TC_NegSem_210302_Start_test_component_009() runs on GeneralComp system GeneralComp {
         var GeneralComp v_ptc := GeneralComp.create("PTC");
         var default v_def := activate(a_timeout());
         v_ptc.start(f_behaviour(v_def));
         v_ptc.done;
-		setverdict(pass);
-	}
+        setverdict(pass);
+    }
 
-	control{
-	    execute(TC_NegSem_210302_Start_test_component_009());
-	}
+    control{
+        execute(TC_NegSem_210302_Start_test_component_009());
+    }
 }

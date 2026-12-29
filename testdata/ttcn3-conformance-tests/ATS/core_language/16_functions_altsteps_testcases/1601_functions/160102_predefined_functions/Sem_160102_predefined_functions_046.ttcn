@@ -12,7 +12,7 @@
 
 module Sem_160102_predefined_functions_046 {
 
-        type record MyRec {
+    type record MyRec {
         integer field1,
         boolean field2,
         integer field3 optional
@@ -20,15 +20,14 @@ module Sem_160102_predefined_functions_046 {
     type component GeneralComp {
     }
 
-
     testcase TC_Sem_160102_predefined_functions_046 () runs on GeneralComp {
-        var template MyRec v_4 := {1,false,-}; // record containing integer, boolean and optional elements
+        var template MyRec v_4 := {1, false, -}; // record containing integer, boolean and optional elements
         // record containing integer, boolean and optional elements
         // NOTE: different tools might use different whitespace formats
         if(match(any2unistr(v_4), pattern "\s#(){\s#()field1\s#():=\s#()1\s#(),\s#()field2\s#():=\s#()false\s#(),\s#()field3\s#():=\s#()((UNINITIALIZED)|\-)\s#()}\s#()" )) {
-            setverdict(pass,"Result: ",any2unistr(v_4));
+            setverdict(pass, "Result: ", any2unistr(v_4));
         } else {
-            setverdict(fail,"Result is: ",any2unistr(v_4), " Expected:{ field1 := 1, field2 := false, field3 := UNINITIALIZED }");
+            setverdict(fail, "Result is: ", any2unistr(v_4), " Expected:{ field1 := 1, field2 := false, field3 := UNINITIALIZED }");
         }
     }
 

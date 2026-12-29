@@ -6,11 +6,9 @@
  ***************************************************/
 module Pos_A_ttcn3_module_xsd_023 {
 
-	import from XSD all;
+    import from XSD all;
 
-	template Int m_msg := 23;
-
-
+    template Int m_msg := 23;
 
     /**
      * @desc The timeout given in seconds after which the test case will be stopped.

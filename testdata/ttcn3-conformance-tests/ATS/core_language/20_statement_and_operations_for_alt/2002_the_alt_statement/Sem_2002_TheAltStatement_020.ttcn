@@ -9,30 +9,30 @@
  **/
 module Sem_2002_TheAltStatement_020 {
 
-	type port loopbackPort message {
-		inout charstring
-	}
+    type port loopbackPort message {
+        inout charstring
+    }
 
-	type component GeneralComp {
-		port loopbackPort p;
-	}
+    type component GeneralComp {
+        port loopbackPort p;
+    }
 
-	template charstring m_test := "abc";
+    template charstring m_test := "abc";
 
-	testcase TC_Sem_2002_TheAltStatement_020() runs on GeneralComp system GeneralComp {
+    testcase TC_Sem_2002_TheAltStatement_020() runs on GeneralComp system GeneralComp {
 
-         alt {
-	        timer t_timer := 5.0;    // local definition of timer
-			[else]{
-	           t_timer.start;    // start local timer
-	           setverdict(pass);    // timeout event occurred
-			}
-		}
+        alt {
+            timer t_timer := 5.0; // local definition of timer
+            [else]{
+                t_timer.start;    // start local timer
+                setverdict(pass); // timeout event occurred
+            }
+        }
 
-	}
+    }
 
-	control {
-		execute(TC_Sem_2002_TheAltStatement_020());
-	}
+    control {
+        execute(TC_Sem_2002_TheAltStatement_020());
+    }
 
 }

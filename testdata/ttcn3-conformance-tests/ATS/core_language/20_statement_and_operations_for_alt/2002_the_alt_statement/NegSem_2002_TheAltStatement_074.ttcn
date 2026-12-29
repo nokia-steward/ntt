@@ -19,22 +19,22 @@ module NegSem_2002_TheAltStatement_074 {
     }
 
     type component GeneralComp {
-	    port MyPort p;
+        port MyPort p;
     }
 
-	template boolean mw_msg (boolean p_par) := (false, p_par);
+    template boolean mw_msg (boolean p_par) := (false, p_par);
 
     testcase TC_NegSem_2002_TheAltStatement_074() runs on GeneralComp system GeneralComp {
         map(self:p, system: p);
-	    p.send(true);
-	    alt {
-		    [] p.receive(mw_msg(mtc.running)) {
-			    setverdict(pass);
-		    }
-	    }
+        p.send(true);
+        alt {
+            [] p.receive(mw_msg(mtc.running)) {
+                setverdict(pass);
+            }
+        }
     }
 
     control {
-	    execute(TC_NegSem_2002_TheAltStatement_074());
+        execute(TC_NegSem_2002_TheAltStatement_074());
     }
 }

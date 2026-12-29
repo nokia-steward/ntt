@@ -9,35 +9,35 @@
 // to an accepted procedure call the result of which leads to an exceptional event.
 
 module NegSem_220305_raise_operation_005 {
-	signature S() exception(integer);
+    signature S() exception(integer);
 
-	type port PSig procedure {
-		inout S;
-	}
+    type port PSig procedure {
+        inout S;
+    }
 
     type port PMsg message {
-		inout integer;
-	}
+        inout integer;
+    }
 
     type component GeneralComp
-	{
-		port PSig p1;
+    {
+        port PSig p1;
         port PMsg p2;
-	}
+    }
 
-	function f() runs on GeneralComp
-	{
-		p1.getcall(S:?);
-		p2.raise(S, 1);
+    function f() runs on GeneralComp
+    {
+        p1.getcall(S:?);
+        p2.raise(S, 1);
         setverdict(pass);
-	}
+    }
 
     testcase TC_NegSem_220305_raise_operation_005() runs on GeneralComp system GeneralComp {
         var GeneralComp v_ptc := GeneralComp.create;
-		connect(self:p1, v_ptc:p1);
+        connect(self:p1, v_ptc:p1);
         connect(self:p2, v_ptc:p2);
         v_ptc.start(f());
-	    p1.call(S:{}, nowait); // no processing of the exception to avoid possible errors in the catch operation
+        p1.call(S:{}, nowait); // no processing of the exception to avoid possible errors in the catch operation
         v_ptc.done;
     }
 

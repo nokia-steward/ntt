@@ -8,7 +8,6 @@
  * #reqname  /Requirements/13 Declaring messages/Sorts of message insances/Variable as a message
  **/
 
-
 module Sem_13_declaring_msg_003 {
     type record CompositeType{
         integer i
@@ -18,7 +17,7 @@ module Sem_13_declaring_msg_003 {
         charstring str1
     }
     type enumerated MyEnum{
-        Perl,Bash,Python
+        Perl, Bash, Python
     }
     type integer MyArray[3];
     type union MyUnion{
@@ -42,7 +41,7 @@ module Sem_13_declaring_msg_003 {
         MyArray arr1
     }
     type record MsgType2{
-            integer j
+        integer j
     }
 
     type port MyPort1 message{
@@ -79,11 +78,11 @@ module Sem_13_declaring_msg_003 {
         os := 'FF96'O,
         cs := """ab""",
         ucs := "the",
-        rec1 := {i:=1},
-        set1 := {int1:=1, str1:="the"},
+        rec1 := {i := 1},
+        set1 := {int1 := 1, str1 := "the"},
         union1 := make_union(),
         enum1 := Bash,
-        arr1 := {1,2,3}
+        arr1 := {1, 2, 3}
     };
 
     function f_sender() runs on Sender
@@ -92,27 +91,27 @@ module Sem_13_declaring_msg_003 {
         src.send(msg1);
     }
 
-	function f_receiver() runs on Receiver
-	{
-		var MsgType1 v_message;
-	    timer t_timer := 3.0;
-	    t_timer.start;
-	    alt
-	    {
-	        [] dst.receive(MsgType1: {1, 1.0, true, pass, '0101'B, '123ABD'H, 'FF96'O,
-            """ab""", "the", {i:=1}, {int1:=1, str1:="the"}, make_union(), Bash, {1,2,3}})
-            -> value v_message
-	        {
-	            setverdict(pass);
-	        }
-	        [] t_timer.timeout { setverdict(fail, "The template failed to match the message"); }
-	    }
-	}
+    function f_receiver() runs on Receiver
+    {
+        var MsgType1 v_message;
+        timer t_timer := 3.0;
+        t_timer.start;
+        alt
+        {
+            [] dst.receive(MsgType1: {1, 1.0, true, pass, '0101'B, '123ABD'H, 'FF96'O,
+                    """ab""", "the", {i := 1}, {int1 := 1, str1 := "the"}, make_union(), Bash, {1, 2, 3}})
+                -> value v_message
+            {
+                setverdict(pass);
+            }
+            [] t_timer.timeout { setverdict(fail, "The template failed to match the message"); }
+        }
+    }
 
     testcase TC_Sem_13_declaring_msg_003() runs on MTC system MTC
     {
-		var Sender c_sender := Sender.create;
-		var Receiver c_receiver := Receiver.create;
+        var Sender c_sender := Sender.create;
+        var Receiver c_receiver := Receiver.create;
         connect(c_sender:src, c_receiver:dst);
         c_sender.start(f_sender());
         c_receiver.start(f_receiver());
@@ -121,8 +120,7 @@ module Sem_13_declaring_msg_003 {
     }
     control{
 
-            execute(TC_Sem_13_declaring_msg_003())
-
+        execute(TC_Sem_13_declaring_msg_003())
 
     }
 }

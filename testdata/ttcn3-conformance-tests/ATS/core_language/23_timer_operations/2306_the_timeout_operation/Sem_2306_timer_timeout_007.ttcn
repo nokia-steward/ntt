@@ -15,23 +15,22 @@ module Sem_2306_timer_timeout_007 {
         t_medium.start(2.0);
         t_short.start(1.0);
 
-		t_medium.timeout;
+        t_medium.timeout;
         if (t_short.running)
         {
             setverdict(fail, "The timer has expired too early");
             stop;
         }
-		if (not t_long.running)
-		{
-		    setverdict(fail, "The timer has expired too late");
-		    stop;
-		}
-		setverdict(pass);
+        if (not t_long.running)
+        {
+            setverdict(fail, "The timer has expired too late");
+            stop;
+        }
+        setverdict(pass);
     }
     control{
 
-            execute(TC_Sem_2306_timer_timeout_007())
-
+        execute(TC_Sem_2306_timer_timeout_007())
 
     }
 }

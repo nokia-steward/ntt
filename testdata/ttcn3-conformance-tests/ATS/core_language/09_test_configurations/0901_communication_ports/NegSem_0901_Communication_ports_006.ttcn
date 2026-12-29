@@ -27,19 +27,18 @@ module NegSem_0901_Communication_ports_006 {
 
     testcase TC_NegSem_0901_Communication_ports_006() runs on GeneralComp system GeneralComp {
 
-// Creating test component:
-    var MyComp MycompA;
-    MycompA := MyComp.create;
+        // Creating test component:
+        var MyComp MycompA;
+        MycompA := MyComp.create;
 
-// make the connections between ports:
-    connect(self:S1,MycompA:p1);
-    connect(self:S1,MycompA:p2);     //not allowed, since p1 is already connected to S1
+        // make the connections between ports:
+        connect(self:S1, MycompA:p1);
+        connect(self:S1, MycompA:p2); //not allowed, since p1 is already connected to S1
 
-		setverdict(pass);
+        setverdict(pass);
     }
 
     control{
         execute(TC_NegSem_0901_Communication_ports_006());
     }
 }
-

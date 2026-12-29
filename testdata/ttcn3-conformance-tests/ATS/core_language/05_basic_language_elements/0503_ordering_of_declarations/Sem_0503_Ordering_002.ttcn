@@ -7,31 +7,30 @@
  ***************************************************/
 module Sem_0503_Ordering_002 {
 
-
     type port loopbackPort message {
-	  inout integer
-	}
+        inout integer
+    }
 
-type component GeneralComp	//declarations inside a component can be in any order
-{
- timer t_rec,t_rec2;
- var integer v_comp1:=0;
- port loopbackPort messagePortA;
- var integer v_comp2:=0;
-}
+    type component GeneralComp //declarations inside a component can be in any order
+    {
+        timer t_rec, t_rec2;
+        var integer v_comp1 := 0;
+        port loopbackPort messagePortA;
+        var integer v_comp2 := 0;
+    }
 
-testcase TC_Sem_0503_Ordering_002() runs on GeneralComp  {
+    testcase TC_Sem_0503_Ordering_002() runs on GeneralComp {
 
-     v_comp1 := 1;
-     v_comp2 := v_comp1;
-      if (v_comp2 == 1) {
-	    setverdict(pass);
-      }
+        v_comp1 := 1;
+        v_comp2 := v_comp1;
+        if (v_comp2 == 1) {
+            setverdict(pass);
+        }
 
-}
+    }
 
-control {
-    execute(TC_Sem_0503_Ordering_002());
-}
+    control {
+        execute(TC_Sem_0503_Ordering_002());
+    }
 
 }

@@ -21,7 +21,7 @@
 
 module Sem_06020501_referencing_fields_of_union_type_006 {
     type component GeneralComp {
-	}
+    }
 
     type record of integer RI;
     type record R {
@@ -30,21 +30,21 @@ module Sem_06020501_referencing_fields_of_union_type_006 {
     }
 
     type union U {
-		integer option1,
-		R option2
-	}
+        integer option1,
+        R option2
+    }
 
     testcase TC_Sem_06020501_referencing_fields_of_union_type_006() runs on GeneralComp {
-		var U v_union;
+        var U v_union;
         v_union.option2.field1[1] := 10;
 
         if (ischosen(v_union.option2) and isbound(v_union.option2.field1) and
-           not isbound(v_union.option2.field2) and not isbound(v_union.option2.field1[0]) and
-           v_union.option2.field1[1] == 10) { setverdict(pass); }
+                not isbound(v_union.option2.field2) and not isbound(v_union.option2.field1[0]) and
+                v_union.option2.field1[1] == 10) { setverdict(pass); }
         else { setverdict(fail); }
-	}
+    }
 
-	control{
-		execute(TC_Sem_06020501_referencing_fields_of_union_type_006());
-	}
+    control{
+        execute(TC_Sem_06020501_referencing_fields_of_union_type_006());
+    }
 }

@@ -7,29 +7,29 @@
 
 module Sem_08020307_ImportingOfImportStatementsFromT3Modules_001 {
 
-import from Sem_08020307_ImportingOfImportStatementsFromT3Modules_001_importA {
-	import all;
-};
+    import from Sem_08020307_ImportingOfImportStatementsFromT3Modules_001_importA {
+        import all;
+    };
 
-type component GeneralComp {}
+    type component GeneralComp {}
 
-testcase TC_Sem_08020307_ImportingOfImportStatementsFromT3Modules_001() runs on GeneralComp {
-	if (c_myconst == 43532) {
-		setverdict(pass);
-	} else {
-		setverdict(fail);
-	}
-}
+    testcase TC_Sem_08020307_ImportingOfImportStatementsFromT3Modules_001() runs on GeneralComp {
+        if (c_myconst == 43532) {
+            setverdict(pass);
+        } else {
+            setverdict(fail);
+        }
+    }
 
-control{
-    execute(TC_Sem_08020307_ImportingOfImportStatementsFromT3Modules_001());
-}
+    control{
+        execute(TC_Sem_08020307_ImportingOfImportStatementsFromT3Modules_001());
+    }
 }
 
 module Sem_08020307_ImportingOfImportStatementsFromT3Modules_001_importA {
-	public import from Sem_08020307_ImportingOfImportStatementsFromT3Modules_001_importB all;
+    public import from Sem_08020307_ImportingOfImportStatementsFromT3Modules_001_importB all;
 }
 
 module Sem_08020307_ImportingOfImportStatementsFromT3Modules_001_importB {
-	const integer c_myconst := 43532;
+    const integer c_myconst := 43532;
 }

@@ -7,12 +7,12 @@
 module NegSem_1102_TemplateVars_001 {
     type component GeneralComp {}
 
-	testcase TC_NegSem_1102_TemplateVars_001() runs on GeneralComp {
-  		var template integer v_i1;
+    testcase TC_NegSem_1102_TemplateVars_001() runs on GeneralComp {
+        var template integer v_i1;
         var template integer v_i2 := v_i1; // v_i1 is not initialized
 
         setverdict(pass);
-	}
+    }
 
     control {
         execute(TC_NegSem_1102_TemplateVars_001());

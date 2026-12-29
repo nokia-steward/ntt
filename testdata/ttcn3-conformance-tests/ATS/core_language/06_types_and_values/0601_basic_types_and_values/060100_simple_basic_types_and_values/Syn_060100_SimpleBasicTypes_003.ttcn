@@ -6,8 +6,8 @@
  ***************************************************/
 module Syn_060100_SimpleBasicTypes_003 {
     const float c_f1 := 0.0;
-	const float c_f2 := 131E57;
-	const float c_f3 := 131E-57;
+    const float c_f2 := 131E57;
+    const float c_f3 := 131E-57;
     const float c_f4 := -502E55;
-	const float c_f5 := -502E-55;
+    const float c_f5 := -502E-55;
 }

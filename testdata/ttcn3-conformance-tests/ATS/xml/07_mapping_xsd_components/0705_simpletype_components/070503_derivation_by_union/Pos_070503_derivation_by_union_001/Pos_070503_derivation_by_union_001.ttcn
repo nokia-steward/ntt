@@ -15,11 +15,9 @@
 // in XSD data types and user defined named types) ... .
 module Pos_070503_derivation_by_union_001 {
 
-   import from schema_Pos_070503_derivation_by_union_001 language "XSD" all;
+    import from schema_Pos_070503_derivation_by_union_001 language "XSD" all;
 
-   template MyType m_msg := { integer_ := 5 };
-
-
+    template MyType m_msg := { integer_ := 5 };
 
     /**
      * @desc The timeout given in seconds after which the test case will be stopped.
@@ -60,7 +58,7 @@ module Pos_070503_derivation_by_union_001 {
 
         alt {
             // compare the encoded message with the reference XML file
-            []    p.check(receive(Raw:?) -> value v_rcv) {
+            [] p.check(receive(Raw:?) -> value v_rcv) {
                 log("XML message ", v_rcv);
                 if (matchFile(v_rcv, "Pos_070503_derivation_by_union_001.xml", { "Pos_070503_derivation_by_union_001.xsd" }, v_matchError)) {
                     alt {
@@ -85,6 +83,5 @@ module Pos_070503_derivation_by_union_001 {
     control {
         execute(TC_Pos_070503_derivation_by_union_001(), PX_TC_EXECUTION_TIMEOUT);
     }
-
 
 }

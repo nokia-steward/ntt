@@ -5,7 +5,7 @@
  ** @verdict  pass accept, ttcn3verdict:pass
  ***************************************************/
 module Sem_06010203_Ranges_008 {
-	//  Defines a string type of any length with each character within the range (111 or 112)
+    //  Defines a string type of any length with each character within the range (111 or 112)
     type universal charstring MyUCharString (char(0, 0, 1, 111) .. !char(0, 0, 1, 113));
 
     type component GeneralComp {}

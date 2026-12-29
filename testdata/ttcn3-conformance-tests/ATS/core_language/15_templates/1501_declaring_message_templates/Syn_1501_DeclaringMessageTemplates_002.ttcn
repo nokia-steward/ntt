@@ -7,12 +7,12 @@
 
 module Syn_1501_DeclaringMessageTemplates_002 {
 
-type record MyMessageType {
-	integer field1 optional
-}
+    type record MyMessageType {
+        integer field1 optional
+    }
 
-template MyMessageType m_myTemplate := {
-	field1 := ?
-}
+    template MyMessageType m_myTemplate := {
+        field1 := ?
+    }
 
 }

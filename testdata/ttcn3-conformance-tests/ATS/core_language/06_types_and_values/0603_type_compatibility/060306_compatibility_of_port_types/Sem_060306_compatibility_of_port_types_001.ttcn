@@ -11,19 +11,18 @@
 
 module Sem_060306_compatibility_of_port_types_001 {
     type port P message {
-		inout integer
-	}
+        inout integer
+    }
     type component GeneralComp {
-		port P p;
-	}
+        port P p;
+    }
 
-
-	testcase TC_Sem_060306_compatibility_of_port_types_001() runs on GeneralComp {
+    testcase TC_Sem_060306_compatibility_of_port_types_001() runs on GeneralComp {
         var P v_port := p;
-	    setverdict(pass);
-	}
+        setverdict(pass);
+    }
 
     control {
-         execute(TC_Sem_060306_compatibility_of_port_types_001());
+        execute(TC_Sem_060306_compatibility_of_port_types_001());
     }
 }

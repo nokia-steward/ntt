@@ -7,8 +7,8 @@
 module Syn_0602_TopLevel_002 {
     // In case of record and set types, to avoid infinite recursion, fields referencing to its own type, shall be optional.
     type record MyRecord {
-    	integer field1,
+        integer field1,
         MyRecord field2 optional,
-    	float field3
+        float field3
     }
 }

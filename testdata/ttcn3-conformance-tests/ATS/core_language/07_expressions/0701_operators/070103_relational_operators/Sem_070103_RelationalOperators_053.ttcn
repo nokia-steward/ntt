@@ -13,23 +13,23 @@
 
 module Sem_070103_RelationalOperators_053 {
 
-type component GeneralComp {
-}
+    type component GeneralComp {
+    }
 
-testcase TC_Sem_070103_RelationalOperators_053() runs on GeneralComp {
-    timer t_ref := 10.0;
-	var timer t1 := t_ref;
-	var timer t2 := t_ref;
+    testcase TC_Sem_070103_RelationalOperators_053() runs on GeneralComp {
+        timer t_ref := 10.0;
+        var timer t1 := t_ref;
+        var timer t2 := t_ref;
 
-	if ( t1 == t2 ) {
-		setverdict(pass);
-	} else {
-		setverdict(fail);
-	}
-}
+        if ( t1 == t2 ) {
+            setverdict(pass);
+        } else {
+            setverdict(fail);
+        }
+    }
 
-control{
-    execute(TC_Sem_070103_RelationalOperators_053());
-}
+    control{
+        execute(TC_Sem_070103_RelationalOperators_053());
+    }
 
 }

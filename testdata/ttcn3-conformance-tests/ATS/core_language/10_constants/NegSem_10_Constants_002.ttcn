@@ -8,7 +8,6 @@ module NegSem_10_Constants_002 {
 
     const float c_i := 3.14;
 
-
     type component GeneralComp {}
 
     testcase TC_NegSem_10_Constants_002() runs on GeneralComp {

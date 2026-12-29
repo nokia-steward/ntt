@@ -6,7 +6,7 @@
  ***************************************************/
 module Sem_160102_predefined_functions_012 {
     type enumerated EnumeratedType {e_black, e_white};
-    type enumerated EnumeratedTypeWithLabels1 {e_black (-1), e_red (1), e_white(0) , e_yellow };  //e_yellow is 2
+    type enumerated EnumeratedTypeWithLabels1 {e_black (-1), e_red (1), e_white(0) , e_yellow }; //e_yellow is 2
 
     type component GeneralComp {
     }
@@ -22,8 +22,8 @@ module Sem_160102_predefined_functions_012 {
         const EnumeratedTypeWithLabels1 c_enum1_red := e_red;
         const EnumeratedTypeWithLabels1 c_enum1_yellow := e_yellow;
 
-        int2enum(1,vl_enum1_red);
-        int2enum(2,vl_enum1_yellow);
+        int2enum(1, vl_enum1_red);
+        int2enum(2, vl_enum1_yellow);
 
         setverdict(pass);
 

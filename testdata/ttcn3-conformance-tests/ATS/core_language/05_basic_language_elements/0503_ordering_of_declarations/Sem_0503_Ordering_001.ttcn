@@ -7,31 +7,31 @@
  ***************************************************/
 module Sem_0503_Ordering_001 {
 
-type component GeneralComp {
-    var integer vc_component := 0;
-}
-
-testcase TC_Sem_0503_Ordering_001() runs on GeneralComp  {
-    var integer v_testcase := 0;
-
-    f_function();
-    if(true) {
-     var integer v_statement := 0;
-      if (v_statement == 0) {
-            var integer v_nested_statement := 0;
-	    setverdict(pass);
-      }
-
+    type component GeneralComp {
+        var integer vc_component := 0;
     }
-}
 
-function f_function() runs on GeneralComp {
-    var integer v_function := 0;
-}
+    testcase TC_Sem_0503_Ordering_001() runs on GeneralComp {
+        var integer v_testcase := 0;
 
-control {
-    var integer v_control := 0;
-    execute(TC_Sem_0503_Ordering_001());
-}
+        f_function();
+        if(true) {
+            var integer v_statement := 0;
+            if (v_statement == 0) {
+                var integer v_nested_statement := 0;
+                setverdict(pass);
+            }
+
+        }
+    }
+
+    function f_function() runs on GeneralComp {
+        var integer v_function := 0;
+    }
+
+    control {
+        var integer v_control := 0;
+        execute(TC_Sem_0503_Ordering_001());
+    }
 
 }

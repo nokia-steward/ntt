@@ -11,19 +11,19 @@
 // type of "B" is compatible with the totype of "A".
 
 module NegSem_060308_compatibility_of_map_types_001 {
-	type map from integer to charstring TMap1;
-	type component C {}
+    type map from integer to charstring TMap1;
+    type component C {}
 
-	testcase TC_NegSem_060308_compatibility_of_map_types_001() runs on C {
-		var TMap1 v_map;
-		v_map[0] := "test1";
-		v_map[1] := "test2";
-		var integer v_arr[2] := v_map;
-		log(v_arr);
-		setverdict(pass);
-	}
+    testcase TC_NegSem_060308_compatibility_of_map_types_001() runs on C {
+        var TMap1 v_map;
+        v_map[0] := "test1";
+        v_map[1] := "test2";
+        var integer v_arr[2] := v_map;
+        log(v_arr);
+        setverdict(pass);
+    }
 
-	control {
-		execute(TC_NegSem_060308_compatibility_of_map_types_001());
-	}
+    control {
+        execute(TC_NegSem_060308_compatibility_of_map_types_001());
+    }
 }

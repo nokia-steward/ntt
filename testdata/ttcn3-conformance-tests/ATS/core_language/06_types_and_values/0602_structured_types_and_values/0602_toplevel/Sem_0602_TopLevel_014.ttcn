@@ -18,9 +18,9 @@ module Sem_0602_TopLevel_014 {
 
     testcase TC_Sem_0602_TopLevel_014() runs on GeneralComp {
 
-        var MySet v_mySet := {5,"hi",3.14};// SEE NOTE under 6.2.2
+        var MySet v_mySet := {5, "hi", 3.14}; // SEE NOTE under 6.2.2
 
-        if (v_mySet=={5,"hi",3.14}) {
+        if (v_mySet=={5, "hi", 3.14}) {
             setverdict(pass);
         }
         else {

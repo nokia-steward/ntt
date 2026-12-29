@@ -10,23 +10,23 @@
  */
 
 module Sem_050202_Uniqueness_004 {
-	type component GeneralComp {
-	}
-	type enumerated MyFirstEnumType {MyFirstEnumValue,MySecondEnumValue};
-    type enumerated MySecondEnumType{MyFirstEnumValue,MySecondEnumValue}; //enumerated values within other enumerated types or as identifiers for fields of structured types
+    type component GeneralComp {
+    }
+    type enumerated MyFirstEnumType {MyFirstEnumValue, MySecondEnumValue};
+    type enumerated MySecondEnumType{MyFirstEnumValue, MySecondEnumValue}; //enumerated values within other enumerated types or as identifiers for fields of structured types
 
     testcase TC_Sem_050202_Uniqueness_004() runs on GeneralComp {
 
-        var MyFirstEnumType     v_enum    :=  MySecondEnumValue;
-        var MySecondEnumType    v_enum_2  :=  MySecondEnumValue;
+        var MyFirstEnumType v_enum := MySecondEnumValue;
+        var MySecondEnumType v_enum_2 := MySecondEnumValue;
 
-        if (match(v_enum,MySecondEnumValue) and match(v_enum_2,MySecondEnumValue)) { // local value
-			setverdict(pass);
-		} else {
-		    setverdict(fail);
-		}
-	}
-	control {
-		execute(TC_Sem_050202_Uniqueness_004());
-	}
+        if (match(v_enum, MySecondEnumValue) and match(v_enum_2, MySecondEnumValue)) { // local value
+            setverdict(pass);
+        } else {
+            setverdict(fail);
+        }
+    }
+    control {
+        execute(TC_Sem_050202_Uniqueness_004());
+    }
 }

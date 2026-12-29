@@ -6,7 +6,6 @@
  ***************************************************/
 // #reqname  /Requirements/23 Timer operations/23.5 The Running timer operation/The operation returns the value true if the timer is listed on the running list, false otherwise.
 
-
 module Sem_2305_timer_running_003 {
     type component TComp{
         timer t_timer := 1.0;
@@ -15,12 +14,12 @@ module Sem_2305_timer_running_003 {
         t_timer.start;
         t_timer.stop;
         if (t_timer.running){
-	        setverdict(fail);
+            setverdict(fail);
         } else {
             setverdict(pass);
         }
     }
     control{
-            execute(TC_Sem_2305_timer_running_003())
+        execute(TC_Sem_2305_timer_running_003())
     }
 }

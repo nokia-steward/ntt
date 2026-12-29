@@ -11,53 +11,51 @@ charstring and universal charstring types.*/
 
 module Sem_B010209_decoded_content_002 {
 
-	type record MessageType {
-	  hexstring payload
-	}
-
-	type record Mymessage {
-	  integer field1,
-	  bitstring field2 optional
+    type record MessageType {
+        hexstring payload
     }
 
+    type record Mymessage {
+        integer field1,
+        bitstring field2 optional
+    }
 
     type port loopbackPort message{inout MessageType};
 
-
-type component GeneralComp {
-	  port loopbackPort messagePort
-}
-
-testcase TC_Sem_B010209_decoded_content_002() runs on GeneralComp {
-    var bitstring v_enc;
-    var Mymessage v_testMessage;
-    var MessageType Message;
-    template MessageType mw_matchingTemplate:= {
-        payload :=  decmatch Mymessage: {field1:= 10, field2 := '1001'B}
+    type component GeneralComp {
+        port loopbackPort messagePort
     }
 
-    v_testMessage:=  {
-        field1 := 10,
-        field2 := '1001'B
-     }
+    testcase TC_Sem_B010209_decoded_content_002() runs on GeneralComp {
+        var bitstring v_enc;
+        var Mymessage v_testMessage;
+        var MessageType Message;
+        template MessageType mw_matchingTemplate := {
+            payload := decmatch Mymessage: {field1 := 10, field2 := '1001'B}
+        }
 
-      Message.payload := bit2hex(encvalue(v_testMessage));		//encode message to payload, hexstring
+        v_testMessage := {
+            field1 := 10,
+            field2 := '1001'B
+        }
 
-  messagePort.send(Message);	//send message
+        Message.payload := bit2hex(encvalue(v_testMessage)); //encode message to payload, hexstring
 
-    alt {
-     [] messagePort.receive(mw_matchingTemplate) {
-        setverdict(pass);
-     }
-     [] messagePort.receive {
-        setverdict(fail);
-     }
+        messagePort.send(Message); //send message
+
+        alt {
+            [] messagePort.receive(mw_matchingTemplate) {
+                setverdict(pass);
+            }
+            [] messagePort.receive {
+                setverdict(fail);
+            }
+        }
+
     }
 
-}
-
-control{
-    execute(TC_Sem_B010209_decoded_content_002());
-}
+    control{
+        execute(TC_Sem_B010209_decoded_content_002());
+    }
 
 }

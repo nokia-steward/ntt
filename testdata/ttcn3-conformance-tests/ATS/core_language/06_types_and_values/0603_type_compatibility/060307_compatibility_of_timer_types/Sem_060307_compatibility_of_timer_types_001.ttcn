@@ -10,16 +10,16 @@
 
 module Sem_060307_compatibility_of_timer_types_001 {
     type component GeneralComp {
-	}
+    }
 
-	testcase TC_Sem_060307_compatibility_of_timer_types_001() runs on GeneralComp {
+    testcase TC_Sem_060307_compatibility_of_timer_types_001() runs on GeneralComp {
         var timer v_timer := null;
-		var timer v_timer2;
-		v_timer2 := v_timer;
-	    setverdict(pass);
-	}
+        var timer v_timer2;
+        v_timer2 := v_timer;
+        setverdict(pass);
+    }
 
     control {
-         execute(TC_Sem_060307_compatibility_of_timer_types_001());
+        execute(TC_Sem_060307_compatibility_of_timer_types_001());
     }
 }

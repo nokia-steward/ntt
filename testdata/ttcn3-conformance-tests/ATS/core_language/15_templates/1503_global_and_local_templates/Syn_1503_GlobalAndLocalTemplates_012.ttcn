@@ -11,13 +11,13 @@
  * all in procedure parameters are marked as not relevant using the NotUsedSymbol.
  */
 module Syn_1503_GlobalAndLocalTemplates_012 {
-	signature p_Syn_1503_SignatureTemplate(in integer p_in,
-										   inout integer p_inout,
-										   out integer p_out) return integer;
+    signature p_Syn_1503_SignatureTemplate(in integer p_in,
+                                           inout integer p_inout,
+                                           out integer p_out) return integer;
 
-	template p_Syn_1503_SignatureTemplate s_myTemplate := {
-		p_in := -,
-		p_inout := 2,
-	    p_out := 3
-	}
+    template p_Syn_1503_SignatureTemplate s_myTemplate := {
+        p_in := -,
+        p_inout := 2,
+        p_out := 3
+    }
 }

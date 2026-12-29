@@ -23,19 +23,19 @@ module Sem_0901_Communication_ports_010 {
         port MyPort p;
     }
 
-    	function checkMapped() runs on MyCompA
-	{
-		if(p.checkstate("Mapped")) {
-			setverdict(pass,"Mapped");
-		} else {
-			setverdict(fail,"Not Mapped");
-		}
-	}
+    function checkMapped() runs on MyCompA
+    {
+        if(p.checkstate("Mapped")) {
+            setverdict(pass, "Mapped");
+        } else {
+            setverdict(fail, "Not Mapped");
+        }
+    }
 
     testcase TC_Sem_0901_Communication_ports_010() runs on MyCompA system GeneralComp {
 
-        map(self:p,system:p);
-     	checkMapped();
+        map(self:p, system:p);
+        checkMapped();
     }
 
     control{

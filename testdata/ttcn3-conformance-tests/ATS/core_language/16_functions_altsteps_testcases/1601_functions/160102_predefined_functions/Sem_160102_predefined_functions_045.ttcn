@@ -16,14 +16,13 @@ module Sem_160102_predefined_functions_045 {
     type component GeneralComp {
     }
 
-
     testcase TC_Sem_160102_predefined_functions_045 () runs on GeneralComp {
 
-        template MyRoI v_3 := *;     //template record of integer anyvalue
+        template MyRoI v_3 := *; //template record of integer anyvalue
 
         //template record of integer anyvalue (*)
-        if(match(any2unistr(v_3),"*")) { setverdict(pass,"Result: ",any2unistr(v_3));}
-         else{setverdict(fail,"Result is: ",any2unistr(v_3), " Expected:*");}
+        if(match(any2unistr(v_3), "*")) { setverdict(pass, "Result: ", any2unistr(v_3));}
+        else{setverdict(fail, "Result is: ", any2unistr(v_3), " Expected:*");}
 
     }
 

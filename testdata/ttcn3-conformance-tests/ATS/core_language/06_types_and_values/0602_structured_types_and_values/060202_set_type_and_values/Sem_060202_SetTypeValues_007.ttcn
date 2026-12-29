@@ -7,35 +7,35 @@
  ***************************************************/
 module Sem_060202_SetTypeValues_007 {
 
-type component GeneralComp {
-}
+    type component GeneralComp {
+    }
 
- type record S {
-  integer f1,
-  integer f2 optional,
-  integer f3,
-  integer f4 optional,
-  integer f5 optional
- }
+    type record S {
+        integer f1,
+        integer f2 optional,
+        integer f3,
+        integer f4 optional,
+        integer f5 optional
+    }
 
-testcase TC_Sem_060202_SetTypeValues_007() runs on GeneralComp {
+    testcase TC_Sem_060202_SetTypeValues_007() runs on GeneralComp {
 
- var S v_assigned := { 1, 2, 3 } with { optional "implicit omit" }
+        var S v_assigned := { 1, 2, 3 } with { optional "implicit omit" }
 
-      if ( match(v_assigned.f1,1)
-           and match(v_assigned.f3,3)
-           and not ispresent(v_assigned.f4)
-           and not ispresent(v_assigned.f5) ) {
-	    setverdict(pass);
-      }
-      else {
-	    setverdict(fail);
-	  }
+        if ( match(v_assigned.f1, 1)
+                and match(v_assigned.f3, 3)
+                and not ispresent(v_assigned.f4)
+                and not ispresent(v_assigned.f5) ) {
+            setverdict(pass);
+        }
+        else {
+            setverdict(fail);
+        }
 
-}
+    }
 
-control {
-    execute(TC_Sem_060202_SetTypeValues_007());
-}
+    control {
+        execute(TC_Sem_060202_SetTypeValues_007());
+    }
 
 }

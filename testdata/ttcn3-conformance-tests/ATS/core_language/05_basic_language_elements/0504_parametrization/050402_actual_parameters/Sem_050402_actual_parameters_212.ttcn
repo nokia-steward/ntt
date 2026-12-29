@@ -33,9 +33,9 @@ module Sem_050402_actual_parameters_212 {
         }else {
             setverdict(fail);
         }
-	}
+    }
 
-	control {
-		execute(TC_Sem_050402_actual_parameters_212());
-	}
+    control {
+        execute(TC_Sem_050402_actual_parameters_212());
+    }
 }

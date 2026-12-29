@@ -12,25 +12,25 @@
 
 module Sem_060207_arrays_006 {
 
-	type component GeneralComp {
-	}
+    type component GeneralComp {
+    }
 
     type integer MyArrayType1[3] (1 .. 10);
 
-	testcase TC_Sem_060207_arrays_006() runs on GeneralComp {
+    testcase TC_Sem_060207_arrays_006() runs on GeneralComp {
 
         var MyArrayType1 v_array1 := {8, -, 2}
         v_array1 := {8, 1, 2};
-		if (v_array1 == { 8, 1, 2} ) {
-			setverdict(pass);
-		}
-		else {
-			setverdict(fail);
-		}
-	}
+        if (v_array1 == { 8, 1, 2} ) {
+            setverdict(pass);
+        }
+        else {
+            setverdict(fail);
+        }
+    }
 
-	control {
-		execute(TC_Sem_060207_arrays_006());
-	}
+    control {
+        execute(TC_Sem_060207_arrays_006());
+    }
 
 }

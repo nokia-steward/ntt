@@ -22,23 +22,23 @@ module NegSem_160104_invoking_functions_from_specific_places_185 {
 
     type component GeneralComp {
         port P p;
-	}
+    }
 
-	function f_test() runs on GeneralComp return boolean {
-		if (p.checkstate("Started")) { return true; }
-		else { return false; }
-	}
+    function f_test() runs on GeneralComp return boolean {
+        if (p.checkstate("Started")) { return true; }
+        else { return false; }
+    }
 
     testcase TC_NegSem_160104_invoking_functions_from_specific_places_185() runs on GeneralComp system GeneralComp {
         connect(mtc:p, mtc:p);
         p.send(1);
-		alt {
+        alt {
             [f_test()] p.receive(integer:?) {}
         }
-		setverdict(pass);
-	}
+        setverdict(pass);
+    }
 
-	control {
-		execute(TC_NegSem_160104_invoking_functions_from_specific_places_185());
-	}
+    control {
+        execute(TC_NegSem_160104_invoking_functions_from_specific_places_185());
+    }
 }

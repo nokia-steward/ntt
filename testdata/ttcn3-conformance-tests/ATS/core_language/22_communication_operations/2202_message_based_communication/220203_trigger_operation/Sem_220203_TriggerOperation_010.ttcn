@@ -11,20 +11,20 @@
 // message shall be stored in a variable.
 
 module Sem_220203_TriggerOperation_010 {
-	type record R
+    type record R
     {
         integer field1[2],
         charstring field2
     }
 
-	type port P message {
-		inout R;
-	}
+    type port P message {
+        inout R;
+    }
 
     type component GeneralComp
-	{
-		port P p;
-	}
+    {
+        port P p;
+    }
 
     testcase TC_Sem_220203_TriggerOperation_010() runs on GeneralComp {
         var integer v_int;

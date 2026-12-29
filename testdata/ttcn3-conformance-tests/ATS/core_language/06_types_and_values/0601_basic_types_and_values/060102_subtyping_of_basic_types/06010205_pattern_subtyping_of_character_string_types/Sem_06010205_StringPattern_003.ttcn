@@ -24,7 +24,7 @@ module Sem_06010205_StringPattern_003 {
         v_c := "AbC.xyZ";
         v_c := "ABc*xYZ";
         v_c := "ABC?XYZ";
-		setverdict(pass,"The resuls is: ",v_c);
+        setverdict(pass, "The resuls is: ", v_c);
     }
 
     control{

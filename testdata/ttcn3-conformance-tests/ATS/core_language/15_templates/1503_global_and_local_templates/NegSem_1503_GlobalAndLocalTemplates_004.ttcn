@@ -13,10 +13,10 @@
 // template use.
 module NegSem_1503_GlobalAndLocalTemplates_004
 {
-	type component GeneralComp {
-	}
-	testcase TC_NegSem_1503_GlobalAndLocalTemplates_004() runs on GeneralComp {
-		template integer t(in integer p) := (0..p);
-		t := 2; // error expected
-	}
+    type component GeneralComp {
+    }
+    testcase TC_NegSem_1503_GlobalAndLocalTemplates_004() runs on GeneralComp {
+        template integer t(in integer p) := (0..p);
+        t := 2; // error expected
+    }
 }

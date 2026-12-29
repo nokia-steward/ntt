@@ -20,7 +20,7 @@ module Sem_160102_predefined_functions_010 {
         var EnumeratedTypeWithLabels1 vl_enum1_white := e_white;
 
         if( match(enum2int(vl_enum_black), 0) and
-            match(enum2int(vl_enum_white), 1)
+                match(enum2int(vl_enum_white), 1)
         ) {
             setverdict(pass);
         }
@@ -29,7 +29,7 @@ module Sem_160102_predefined_functions_010 {
         }
 
         if( match(enum2int(vl_enum1_black), 1) and
-            match(enum2int(vl_enum1_white), 0)
+                match(enum2int(vl_enum1_white), 0)
         ) {
             setverdict(pass);
         }

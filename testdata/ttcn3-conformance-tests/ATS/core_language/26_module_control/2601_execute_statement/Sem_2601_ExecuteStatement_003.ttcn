@@ -7,20 +7,20 @@
 
 module Sem_2601_ExecuteStatement_003 {
 
-type port P message { inout integer; }
-type component GeneralComp { port P p; }
+    type port P message { inout integer; }
+    type component GeneralComp { port P p; }
 
-testcase TC_Sem_2601_ExecuteStatement_003() runs on GeneralComp {
-	alt { // this alt is intentionally blocking!
-		[] any port.receive {
-			repeat;
-		}
-	}
-	setverdict(pass);
-}
+    testcase TC_Sem_2601_ExecuteStatement_003() runs on GeneralComp {
+        alt { // this alt is intentionally blocking!
+            [] any port.receive {
+                repeat;
+            }
+        }
+        setverdict(pass);
+    }
 
-control {
-	execute(TC_Sem_2601_ExecuteStatement_003(), 2.0); // let the testcase timeout after 2 seconds
-}
+    control {
+        execute(TC_Sem_2601_ExecuteStatement_003(), 2.0); // let the testcase timeout after 2 seconds
+    }
 
 }

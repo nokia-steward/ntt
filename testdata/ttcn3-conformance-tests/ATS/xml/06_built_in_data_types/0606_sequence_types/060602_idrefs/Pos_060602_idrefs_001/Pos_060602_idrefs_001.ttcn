@@ -9,10 +9,9 @@ module Pos_060602_idrefs_001 {
     import from schema_Pos_060602_idrefs_001 language "XSD" all;
 
     template Test m_msg := {
-		item_list := { "abc", "def", "ghi" },
-		itemrefs := { "ghi", "def", "abc" }
-	}
-
+        item_list := { "abc", "def", "ghi" },
+        itemrefs := { "ghi", "def", "abc" }
+    }
 
     /**
      * @desc The timeout given in seconds after which the test case will be stopped.
@@ -53,7 +52,7 @@ module Pos_060602_idrefs_001 {
 
         alt {
             // compare the encoded message with the reference XML file
-            []    p.check(receive(Raw:?) -> value v_rcv) {
+            [] p.check(receive(Raw:?) -> value v_rcv) {
                 log("XML message ", v_rcv);
                 if (matchFile(v_rcv, "Pos_060602_idrefs_001.xml", { "Pos_060602_idrefs_001.xsd" }, v_matchError)) {
                     alt {

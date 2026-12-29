@@ -16,7 +16,7 @@
 module NegSem_050402_actual_parameters_134 {
 
     type component GeneralComp {
-	}
+    }
 
     type integer A[2];
 
@@ -29,9 +29,9 @@ module NegSem_050402_actual_parameters_134 {
     testcase TC_NegSem_050402_actual_parameters_134() runs on GeneralComp {
         var A v_val := { 1, 2 };
         f_test(v_val[0], v_val);
-	}
+    }
 
-	control {
-		execute(TC_NegSem_050402_actual_parameters_134());
-	}
+    control {
+        execute(TC_NegSem_050402_actual_parameters_134());
+    }
 }

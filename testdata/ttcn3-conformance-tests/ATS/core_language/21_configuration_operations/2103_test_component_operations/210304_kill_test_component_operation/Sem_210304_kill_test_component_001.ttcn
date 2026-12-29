@@ -24,15 +24,15 @@ module Sem_210304_kill_test_component_001 {
         port P p;
     }
 
-	function f() runs on GeneralComp {
+    function f() runs on GeneralComp {
         p.receive(integer:?);
     }
 
     testcase TC_Sem_210304_kill_test_component_001() runs on GeneralComp system GeneralComp {
         var GeneralComp ptc;
-		ptc:=GeneralComp.create;
+        ptc := GeneralComp.create;
 
-		ptc.start(f());
+        ptc.start(f());
         ptc.kill;
         ptc.killed;
         setverdict(pass);

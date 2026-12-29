@@ -27,18 +27,18 @@ module NegSem_220301_CallOperation_006 {
         port P p;
     }
 
-	function f_called() runs on GeneralComp {
-		p.getcall(S:?);
-		p.reply(S:{});
-	}
+    function f_called() runs on GeneralComp {
+        p.getcall(S:?);
+        p.reply(S:{});
+    }
 
     testcase TC_NegSem_220301_CallOperation_006() runs on GeneralComp system GeneralComp {
         var GeneralComp v_ptc := GeneralComp.create("PTC");
         connect(self:p, v_ptc:p);
-		v_ptc.start(f_called);
+        v_ptc.start(f_called);
         p.call(S:{}) {
-			[] p.getreply(S:?) {}
-		}
+            [] p.getreply(S:?) {}
+        }
         setverdict(pass);
     }
 

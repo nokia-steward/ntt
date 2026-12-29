@@ -13,17 +13,15 @@
 
 module Pos_0709_group_components_001 {
 
-   import from schema_Pos_0709_group_components_001 language "XSD" all;
+    import from schema_Pos_0709_group_components_001 language "XSD" all;
 
-   template ShipAndBill m_groupContent := {
-       shipTo := "New York",
-       billTo := "SuperMegaCorp Inc."
-   }
-   template MyType m_msg := {
-       shipAndBill_list := { m_groupContent }
-   };
-
-
+    template ShipAndBill m_groupContent := {
+        shipTo := "New York",
+        billTo := "SuperMegaCorp Inc."
+    }
+    template MyType m_msg := {
+        shipAndBill_list := { m_groupContent }
+    };
 
     /**
      * @desc The timeout given in seconds after which the test case will be stopped.
@@ -64,7 +62,7 @@ module Pos_0709_group_components_001 {
 
         alt {
             // compare the encoded message with the reference XML file
-            []    p.check(receive(Raw:?) -> value v_rcv) {
+            [] p.check(receive(Raw:?) -> value v_rcv) {
                 log("XML message ", v_rcv);
                 if (matchFile(v_rcv, "Pos_0709_group_components_001.xml", { "Pos_0709_group_components_001.xsd" }, v_matchError)) {
                     alt {
@@ -89,6 +87,5 @@ module Pos_0709_group_components_001 {
     control {
         execute(TC_Pos_0709_group_components_001(), PX_TC_EXECUTION_TIMEOUT);
     }
-
 
 }

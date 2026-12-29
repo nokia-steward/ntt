@@ -11,33 +11,33 @@ module Sem_220306_catch_operation_018 {
 
     signature S() exception(integer);
 
-	type port P procedure {
-		inout S;
-	}
+    type port P procedure {
+        inout S;
+    }
 
-	const integer c_portCount := 1;
+    const integer c_portCount := 1;
     type component GeneralComp
-	{
-		port P p[c_portCount];
-	}
+    {
+        port P p[c_portCount];
+    }
 
-	function f() runs on GeneralComp
-	{
-			p[0].getcall;    // get call
-            p[0].raise(S, 1);    // and raise an exception
-	}
-	testcase TC_Sem_220306_catch_operation_018() runs on GeneralComp system GeneralComp {
+    function f() runs on GeneralComp
+    {
+        p[0].getcall;     // get call
+        p[0].raise(S, 1); // and raise an exception
+    }
+    testcase TC_Sem_220306_catch_operation_018() runs on GeneralComp system GeneralComp {
         var GeneralComp v_ptc := GeneralComp.create;
-		for(var integer i := 0; i < c_portCount; i := i + 1) {
-			connect(self:p[i], v_ptc:p[i]);
-			p[i].call(S:{}, nowait);
-		}
+        for(var integer i := 0; i < c_portCount; i := i + 1) {
+            connect(self:p[i], v_ptc:p[i]);
+            p[i].call(S:{}, nowait);
+        }
 
-		v_ptc.start(f());
-		v_ptc.done;
+        v_ptc.start(f());
+        v_ptc.done;
 
         // catch the raised exception from v_ptc
-        @nodefault p[0].catch;    // catch with @nodefault in a stand-alone statement
+        @nodefault p[0].catch; // catch with @nodefault in a stand-alone statement
         setverdict(pass);
     }
 

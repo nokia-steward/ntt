@@ -11,25 +11,24 @@
  * default, port, timer or test component, independent of the actual state of the denoted object).
  * */
 
-
 module Sem_070103_RelationalOperators_052 {
 
-type component GeneralComp {
-}
+    type component GeneralComp {
+    }
 
-testcase TC_Sem_070103_RelationalOperators_052() runs on GeneralComp {
-	var timer t1 := null;
-	var timer t2 := null;
+    testcase TC_Sem_070103_RelationalOperators_052() runs on GeneralComp {
+        var timer t1 := null;
+        var timer t2 := null;
 
-	if ( t1 == t2 ) {
-		setverdict(pass);
-	} else {
-		setverdict(fail);
-	}
-}
+        if ( t1 == t2 ) {
+            setverdict(pass);
+        } else {
+            setverdict(fail);
+        }
+    }
 
-control{
-    execute(TC_Sem_070103_RelationalOperators_052());
-}
+    control{
+        execute(TC_Sem_070103_RelationalOperators_052());
+    }
 
 }

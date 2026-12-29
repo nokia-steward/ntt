@@ -10,8 +10,8 @@
 // of structured types (record, set, enumerated, setof, recordof and map) is allowed.
 
 module Sem_06021508_nested_type_definitions_002 {
-	type map from charstring to union {
-		integer option1,
-		charstring option2
-	} TMap1;
+    type map from charstring to union {
+        integer option1,
+        charstring option2
+    } TMap1;
 }

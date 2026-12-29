@@ -5,31 +5,29 @@
  ** @verdict  pass accept, ttcn3verdict:pass
  *****************************************************************/
 
-
 module Sem_08020301_GeneralFormatOfImport_001 {
 
-import from Sem_08020301_GeneralFormatOfImport_001_import { import all };
+    import from Sem_08020301_GeneralFormatOfImport_001_import { import all };
 
-type component GeneralComp {}
+    type component GeneralComp {}
 
-testcase TC_Sem_08020301_GeneralFormatOfImport_001() runs on GeneralComp {
-	if (c_myconst == 43532) {
-		setverdict(pass);
-	} else {
-		setverdict(fail);
-	}
-}
+    testcase TC_Sem_08020301_GeneralFormatOfImport_001() runs on GeneralComp {
+        if (c_myconst == 43532) {
+            setverdict(pass);
+        } else {
+            setverdict(fail);
+        }
+    }
 
-control{
-    execute(TC_Sem_08020301_GeneralFormatOfImport_001());
-}
+    control{
+        execute(TC_Sem_08020301_GeneralFormatOfImport_001());
+    }
 }
 
 module Sem_08020301_GeneralFormatOfImport_001_import {
-	public import from Sem_08020301_GeneralFormatOfImport_001_import_2 all;
+    public import from Sem_08020301_GeneralFormatOfImport_001_import_2 all;
 }
 
-
 module Sem_08020301_GeneralFormatOfImport_001_import_2 {
-	const integer c_myconst := 43532;
+    const integer c_myconst := 43532;
 }

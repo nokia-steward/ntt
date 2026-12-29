@@ -11,38 +11,38 @@
  **/
 module Sem_2002_TheAltStatement_019 {
 
-	type port MyPort message {
-		inout charstring
-	}
+    type port MyPort message {
+        inout charstring
+    }
 
-	type component GeneralComp {
-		port MyPort p;
-	}
+    type component GeneralComp {
+        port MyPort p;
+    }
 
-	template charstring m_test := "";
+    template charstring m_test := "";
 
-	testcase TC_Sem_2002_TheAltStatement_019() runs on GeneralComp {
-		p.send(m_test);
-	    timer t_timer := 5.0;
-	    t_timer.start;
-		alt {
-	        var integer v_a := 2;    // local variable
-			[] p.receive {
-	            v_a := 1;    // change value of local variable and repeat
-	            repeat;
-			}
-	        [] t_timer.timeout{
-	          if(match(v_a, 2)){    // check that local variable value remains 2
-				    setverdict(pass);
-	            }else{
-	                setverdict(fail, v_a);
-	            }
-	        }
-		}
-	}
+    testcase TC_Sem_2002_TheAltStatement_019() runs on GeneralComp {
+        p.send(m_test);
+        timer t_timer := 5.0;
+        t_timer.start;
+        alt {
+            var integer v_a := 2; // local variable
+            [] p.receive {
+                v_a := 1; // change value of local variable and repeat
+                repeat;
+            }
+            [] t_timer.timeout{
+                if(match(v_a, 2)){ // check that local variable value remains 2
+                    setverdict(pass);
+                }else{
+                    setverdict(fail, v_a);
+                }
+            }
+        }
+    }
 
-	control {
-		execute(TC_Sem_2002_TheAltStatement_019());
-	}
+    control {
+        execute(TC_Sem_2002_TheAltStatement_019());
+    }
 
 }

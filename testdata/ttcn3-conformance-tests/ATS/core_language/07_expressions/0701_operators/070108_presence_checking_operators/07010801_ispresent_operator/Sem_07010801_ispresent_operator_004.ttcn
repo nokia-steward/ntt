@@ -20,19 +20,17 @@ module Sem_07010801_ispresent_operator_004 {
     type component GeneralComp {
     }
 
-
     testcase TC_Sem_07010801_ispresent_operator_004 () runs on GeneralComp {
         var MyRecord v_record1 := { field1 := omit, field2 := 2, field3 := 3, field4 := omit } ;
         var boolean v_i;
 
-        v_i:=ispresent(v_record1.field1.innerField1);	//function returns false value
-		if(v_i==false) {
-			setverdict(pass);
-		} else {
-			setverdict(fail, "Unexpected decoding result");
-		}
+        v_i := ispresent(v_record1.field1.innerField1); //function returns false value
+        if(v_i==false) {
+            setverdict(pass);
+        } else {
+            setverdict(fail, "Unexpected decoding result");
+        }
     }
-
 
     control{
 

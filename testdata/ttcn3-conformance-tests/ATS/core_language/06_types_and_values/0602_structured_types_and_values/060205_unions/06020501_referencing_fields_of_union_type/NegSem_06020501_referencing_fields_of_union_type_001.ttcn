@@ -14,21 +14,21 @@
 
 module NegSem_06020501_referencing_fields_of_union_type_001 {
     type component GeneralComp {
-	}
+    }
 
     type union U {
-		integer option1,
-		charstring option2
-	}
+        integer option1,
+        charstring option2
+    }
 
     testcase TC_NegSem_06020501_referencing_fields_of_union_type_001() runs on GeneralComp {
-		var U v_union;
+        var U v_union;
         v_union.option3 := 1;
         if (ischosen(v_union.option1) or ischosen(v_union.option2)) { setverdict(pass); }
         else { setverdict(fail); }
-	}
+    }
 
-	control{
-		execute(TC_NegSem_06020501_referencing_fields_of_union_type_001());
-	}
+    control{
+        execute(TC_NegSem_06020501_referencing_fields_of_union_type_001());
+    }
 }

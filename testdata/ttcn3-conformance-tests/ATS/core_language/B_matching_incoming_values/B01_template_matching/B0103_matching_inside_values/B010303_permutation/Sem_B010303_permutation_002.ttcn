@@ -7,56 +7,54 @@
 
 module Sem_B010303_permutation_002 {
 
-
-	type record MessageType {
-  	 record of integer  	field1,
-  	 record of integer  	field2,
-  	 record of integer  	field3,
-  	 record of integer  	field4
-	}
+    type record MessageType {
+        record of integer field1,
+        record of integer field2,
+        record of integer field3,
+        record of integer field4
+    }
 
     type port loopbackPort message {
-	  inout MessageType
-	}
-
-
-type component GeneralComp {
-	  port loopbackPort messagePort
-}
-
-testcase TC_Sem_B010303_permutation_002() runs on GeneralComp {
-
-    var MessageType v_testMessage;
-
- template MessageType mw_matchingTemplate:=
- {
-  field1 := { permutation ( 1, 2, 3 ), 5 },		//3 is missing from the match
-  field2 := { permutation ( 1, 2, ? ), 5 },
-  field3 := { permutation ( 1, 2, 3 ), * },
-  field4 := { permutation ( (1,2,3), 2, 3 ), 5 }
- }
-
- v_testMessage:=  {
-  field1 := {2,1,2,5},
-  field2 := {2,1,8,5},
-  field3 := {3,2,1,8},
-  field4 := {3,2,2,5}
- }
-
- messagePort.send(v_testMessage);
-
-    alt {
-     [] messagePort.receive(mw_matchingTemplate) {
-        setverdict(fail);
-     }
-     [] messagePort.receive {
-        setverdict(pass);
-     }
+        inout MessageType
     }
-}
 
-control{
-    execute(TC_Sem_B010303_permutation_002());
-}
+    type component GeneralComp {
+        port loopbackPort messagePort
+    }
+
+    testcase TC_Sem_B010303_permutation_002() runs on GeneralComp {
+
+        var MessageType v_testMessage;
+
+        template MessageType mw_matchingTemplate :=
+        {
+            field1 := { permutation ( 1, 2, 3 ), 5 }, //3 is missing from the match
+            field2 := { permutation ( 1, 2, ? ), 5 },
+            field3 := { permutation ( 1, 2, 3 ), * },
+            field4 := { permutation ( (1, 2, 3), 2, 3 ), 5 }
+        }
+
+        v_testMessage := {
+            field1 := {2, 1, 2, 5},
+            field2 := {2, 1, 8, 5},
+            field3 := {3, 2, 1, 8},
+            field4 := {3, 2, 2, 5}
+        }
+
+        messagePort.send(v_testMessage);
+
+        alt {
+            [] messagePort.receive(mw_matchingTemplate) {
+                setverdict(fail);
+            }
+            [] messagePort.receive {
+                setverdict(pass);
+            }
+        }
+    }
+
+    control{
+        execute(TC_Sem_B010303_permutation_002());
+    }
 
 }

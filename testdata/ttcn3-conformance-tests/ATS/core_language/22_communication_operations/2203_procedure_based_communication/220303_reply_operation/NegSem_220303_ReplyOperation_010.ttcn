@@ -23,7 +23,7 @@ module NegSem_220303_ReplyOperation_010 {
 
     function f_server() runs on GeneralComp {
         p.getcall(S:?);
-		disconnect(self:p);
+        disconnect(self:p);
         p.reply(S:{});
     }
 
@@ -33,9 +33,9 @@ module NegSem_220303_ReplyOperation_010 {
         v_ptc.start(f_server());
         p.call(S:{}, nowait);
         alt {
-			[] p.getreply {}
-			[] v_ptc.done {}
-		}
+            [] p.getreply {}
+            [] v_ptc.done {}
+        }
         setverdict(pass);
     }
 

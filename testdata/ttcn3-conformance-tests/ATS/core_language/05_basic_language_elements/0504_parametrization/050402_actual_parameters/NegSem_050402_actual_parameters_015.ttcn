@@ -28,14 +28,13 @@ module NegSem_050402_actual_parameters_015 {
         a_test(p_val); // tested parameter passing
     }
 
-
     testcase TC_NegSem_050402_actual_parameters_015() runs on GeneralComp {
         var template integer v_val := 5;
         t.start;
         f_caller(v_val); // this parameter passing is not a subject of the test
-	}
+    }
 
-	control {
-		execute(TC_NegSem_050402_actual_parameters_015());
-	}
+    control {
+        execute(TC_NegSem_050402_actual_parameters_015());
+    }
 }

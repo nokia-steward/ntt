@@ -42,31 +42,29 @@ module Pos_07060201_derived_by_extension_005 {
     }
       */
     template E1 m_msg := {
-      genderAttrBase := omit,
-      jobPositionAttrGroup  := omit,
-      unitOfAge := omit,
-      sequence_list := {
-          {
-              titleElemBase := "titleElemBase",
-              forenameElemBase := "forenameElemBase",
-              surnameElemBase := "surnameElemBase"
-          },
-          {
-              titleElemBase := "titleElemBase1",
-              forenameElemBase := "forenameElemBase1",
-              surnameElemBase := "surnameElemBase1"
-          }
-      },
-      sequence_list_1 := {{
-          g25seq :={
-              familyStatusElemInGroup :="familyStatusElemInGroup",
-              spouseElemInGroup := omit
-          },
-          ageElemExt := 1
-      }}
+        genderAttrBase := omit,
+        jobPositionAttrGroup := omit,
+        unitOfAge := omit,
+        sequence_list := {
+            {
+                titleElemBase := "titleElemBase",
+                forenameElemBase := "forenameElemBase",
+                surnameElemBase := "surnameElemBase"
+            },
+            {
+                titleElemBase := "titleElemBase1",
+                forenameElemBase := "forenameElemBase1",
+                surnameElemBase := "surnameElemBase1"
+            }
+        },
+        sequence_list_1 := {{
+                g25seq := {
+                    familyStatusElemInGroup := "familyStatusElemInGroup",
+                    spouseElemInGroup := omit
+                },
+                ageElemExt := 1
+            }}
     }
-
-
 
     /**
      * @desc The timeout given in seconds after which the test case will be stopped.
@@ -107,7 +105,7 @@ module Pos_07060201_derived_by_extension_005 {
 
         alt {
             // compare the encoded message with the reference XML file
-            []    p.check(receive(Raw:?) -> value v_rcv) {
+            [] p.check(receive(Raw:?) -> value v_rcv) {
                 log("XML message ", v_rcv);
                 if (matchFile(v_rcv, "Pos_07060201_derived_by_extension_005.xml", { "Pos_07060201_derived_by_extension_005.xsd" }, v_matchError)) {
                     alt {

@@ -1,0 +1,35 @@
+/*****************************************************************
+ ** @author   STF 409
+ ** @version  0.0.1
+ ** @purpose  1:15.8, Ensure that a template(omit) can be assigned to a template(omit) variable.
+ ** @verdict  pass accept, ttcn3verdict:pass
+ *****************************************************************/
+
+module Sem_1508_TemplateRestrictions_002 {
+
+    type component GeneralComp { }
+
+    type record ExampleType {
+        integer a,
+        boolean b optional
+    }
+
+    template(omit) ExampleType exampleOmit := omit;
+
+    testcase TC_Sem_1508_TemplateRestrictions_002() runs on GeneralComp {
+        var template(omit) ExampleType v_omit;
+
+        v_omit := exampleOmit;
+
+        if ( ispresent(v_omit) ) {
+            setverdict(fail);
+        } else {
+            setverdict(pass);
+        }
+    }
+
+    control{
+        execute(TC_Sem_1508_TemplateRestrictions_002());
+    }
+
+}

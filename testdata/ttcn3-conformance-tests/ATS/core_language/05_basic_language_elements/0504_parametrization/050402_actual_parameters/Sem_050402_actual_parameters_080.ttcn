@@ -15,7 +15,7 @@
 module Sem_050402_actual_parameters_080 {
 
     type component GeneralComp {
-	}
+    }
 
     template integer m_msg := 1;
 
@@ -27,9 +27,9 @@ module Sem_050402_actual_parameters_080 {
         } else {
             setverdict(fail);
         }
-	}
+    }
 
-	control {
-		execute(TC_Sem_050402_actual_parameters_080());
-	}
+    control {
+        execute(TC_Sem_050402_actual_parameters_080());
+    }
 }

@@ -7,30 +7,30 @@
  ***************************************************/
 module NegSem_060201_RecordTypeValues_001 {
 
-type component GeneralComp {
-}
+    type component GeneralComp {
+    }
 
- type record R {
-  integer f1,
-  integer f2 optional,
-  integer f3,
-  integer f4 optional,
-  integer f5 optional
- }
+    type record R {
+        integer f1,
+        integer f2 optional,
+        integer f3,
+        integer f4 optional,
+        integer f5 optional
+    }
 
-testcase TC_NegSem_060201_RecordTypeValues_001() runs on GeneralComp {
+    testcase TC_NegSem_060201_RecordTypeValues_001() runs on GeneralComp {
 
- var R v_assigned := { 1, 2 } with { optional "implicit omit" }
- template R m_check := { 1, omit, 2, omit, omit }
+        var R v_assigned := { 1, 2 } with { optional "implicit omit" }
+        template R m_check := { 1, omit, 2, omit, omit }
 
-      if (match(v_assigned,m_check)) {  //cannot match undefined components of v_assigned
-	    setverdict(pass);
-      }
+        if (match(v_assigned, m_check)) { //cannot match undefined components of v_assigned
+            setverdict(pass);
+        }
 
-}
+    }
 
-control {
-    execute(TC_NegSem_060201_RecordTypeValues_001());
-}
+    control {
+        execute(TC_NegSem_060201_RecordTypeValues_001());
+    }
 
 }

@@ -10,20 +10,20 @@
 
 module NegSem_060205_top_level_006 {
     type component GeneralComp {
-	}
+    }
 
-      type union U {
-		@default integer option1,
-		charstring option2
-	}
+    type union U {
+        @default integer option1,
+        charstring option2
+    }
 
     testcase TC_NegSem_060205_top_level_006() runs on GeneralComp {
-		var U v_choice := "abc";	//	error default type should be integer
+        var U v_choice := "abc"; //	error default type should be integer
         if (ischosen(v_choice.option1)) { setverdict(pass); }
         else { setverdict(fail); }
-	}
+    }
 
-	control{
-		execute(TC_NegSem_060205_top_level_006());
-	}
+    control{
+        execute(TC_NegSem_060205_top_level_006());
+    }
 }

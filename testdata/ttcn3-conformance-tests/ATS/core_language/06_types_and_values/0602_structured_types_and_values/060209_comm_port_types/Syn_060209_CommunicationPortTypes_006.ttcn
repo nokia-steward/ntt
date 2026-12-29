@@ -7,9 +7,9 @@
 
 module Syn_060209_CommunicationPortTypes_006 {
 
-	type record MyType {
-	    integer f1
-	}
+    type record MyType {
+        integer f1
+    }
 
     type port MyMessagePortTypeOne message {
         inout integer;

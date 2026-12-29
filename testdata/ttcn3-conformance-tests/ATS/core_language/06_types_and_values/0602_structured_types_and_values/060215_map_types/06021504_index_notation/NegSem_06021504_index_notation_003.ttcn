@@ -11,20 +11,20 @@
 // completely initialized and compatible with the from type of the map type.
 
 module NegSem_06021504_index_notation_003 {
-	type record R {
-		charstring ip,
-		integer portNum
-	}
-	type map from R to integer TMap1;
-	type component C {}
+    type record R {
+        charstring ip,
+        integer portNum
+    }
+    type map from R to integer TMap1;
+    type component C {}
 
-	testcase TC_NegSem_06021504_index_notation_003() runs on C {
-		var TMap1 v_map := { [ { "127.0.01", 80 }] := 1, [{"192.168.0.1", 433}] := 5 };
-		v_map[{"192.168.0.100", -}] := 6;
-		setverdict(pass);
-	}
+    testcase TC_NegSem_06021504_index_notation_003() runs on C {
+        var TMap1 v_map := { [ { "127.0.01", 80 }] := 1, [{"192.168.0.1", 433}] := 5 };
+        v_map[{"192.168.0.100", -}] := 6;
+        setverdict(pass);
+    }
 
-	control {
-		execute(TC_NegSem_06021504_index_notation_003());
-	}
+    control {
+        execute(TC_NegSem_06021504_index_notation_003());
+    }
 }

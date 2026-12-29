@@ -8,8 +8,6 @@ module Neg_060110_maxexclusive_001 {
 
     import from schema_Neg_060110_maxexclusive_001 language "XSD" all;
 
-
-
     /**
      * @desc The timeout given in seconds after which the test case will be stopped.
      */

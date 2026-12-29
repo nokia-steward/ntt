@@ -10,7 +10,6 @@ module Neg_060104_pattern_001 {
 
     template Test m_msg := "aUser@iNstitute"; // should fail as the pattern doesn't allow capital N
 
-
     /**
      * @desc The timeout given in seconds after which the test case will be stopped.
      */

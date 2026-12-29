@@ -7,23 +7,23 @@
 
 module Sem_080205_VisibilityOfDefinitions_001 {
 
-import from Sem_080205_VisibilityOfDefinitions_001_import all;
+    import from Sem_080205_VisibilityOfDefinitions_001_import all;
 
-type component GeneralComp {}
+    type component GeneralComp {}
 
-testcase TC_Sem_080205_VisibilityOfDefinitions_001() runs on GeneralComp {
-	if (c_myconst == 32532) { // c_myconst shall be visible on import when it is explicitly set to public.
-		setverdict(pass);
-	} else {
-		setverdict(fail);
-	}
-}
+    testcase TC_Sem_080205_VisibilityOfDefinitions_001() runs on GeneralComp {
+        if (c_myconst == 32532) { // c_myconst shall be visible on import when it is explicitly set to public.
+            setverdict(pass);
+        } else {
+            setverdict(fail);
+        }
+    }
 
-control{
-    execute(TC_Sem_080205_VisibilityOfDefinitions_001());
-}
+    control{
+        execute(TC_Sem_080205_VisibilityOfDefinitions_001());
+    }
 }
 
 module Sem_080205_VisibilityOfDefinitions_001_import {
-	public const integer c_myconst := 32532;
+    public const integer c_myconst := 32532;
 }

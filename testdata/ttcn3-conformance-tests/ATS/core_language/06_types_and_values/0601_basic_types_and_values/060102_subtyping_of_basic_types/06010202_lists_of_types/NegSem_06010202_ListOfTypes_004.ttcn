@@ -7,14 +7,14 @@
 module NegSem_06010202_ListOfTypes_004 {
     type charstring Firstcharstrings("abc", "def");
     type charstring Secondcharstrings("ghi", "jkl");
-    type charstring charStrings_1_2 (Firstcharstrings,Secondcharstrings);
+    type charstring charStrings_1_2 (Firstcharstrings, Secondcharstrings);
 
     type component GeneralComp {}
 
     testcase TC_NegSem_06010202_ListOfTypes_004() runs on GeneralComp {
         var charStrings_1_2 v_b;
-        v_b := "xyz";	// invalid charsting
-		setverdict(pass);
+        v_b := "xyz"; // invalid charsting
+        setverdict(pass);
     }
 
     control{

@@ -22,10 +22,10 @@ module NegSem_050402_actual_parameters_073 {
     testcase TC_NegSem_050402_actual_parameters_073(out template integer p_val) runs on GeneralComp {
         p_val := ?;
         setverdict(pass);
-	}
+    }
 
-	control {
+    control {
         var integer v_val := 5;
-		execute(TC_NegSem_050402_actual_parameters_073(10 + f_ret() - v_val)); // tested parameter passing
-	}
+        execute(TC_NegSem_050402_actual_parameters_073(10 + f_ret() - v_val)); // tested parameter passing
+    }
 }

@@ -9,17 +9,16 @@
  **/
 
 module NegSem_24_toplevel_005 {
-	type component GeneralComp {}
+    type component GeneralComp {}
 
-	testcase TC_NegSem_24_toplevel_005() runs on GeneralComp {
-		setverdict(fail);
-	}
+    testcase TC_NegSem_24_toplevel_005() runs on GeneralComp {
+        setverdict(fail);
+    }
 
-
-	control {
-		// TODO Check with grammar if it is allowed
-		// At least grammar allowes it in compound statements
-		setverdict(pass);
-		execute(TC_NegSem_24_toplevel_005())
-	}
+    control {
+        // TODO Check with grammar if it is allowed
+        // At least grammar allowes it in compound statements
+        setverdict(pass);
+        execute(TC_NegSem_24_toplevel_005())
+    }
 }

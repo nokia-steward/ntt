@@ -11,8 +11,8 @@
 
 module Sem_05040101_parameters_of_kind_value_010 {
 
-	type component GeneralComp {
-	}
+    type component GeneralComp {
+    }
 
     function f(integer p_int1, in integer p_int2){
         if (p_int1 + p_int2 == 5) {
@@ -22,11 +22,11 @@ module Sem_05040101_parameters_of_kind_value_010 {
         }
     }
 
-	testcase TC_Sem_05040101_parameters_of_kind_value_010() runs on GeneralComp {
+    testcase TC_Sem_05040101_parameters_of_kind_value_010() runs on GeneralComp {
         f(2, 3);
-	}
+    }
 
-	control{
-		execute(TC_Sem_05040101_parameters_of_kind_value_010());
-	}
+    control{
+        execute(TC_Sem_05040101_parameters_of_kind_value_010());
+    }
 }

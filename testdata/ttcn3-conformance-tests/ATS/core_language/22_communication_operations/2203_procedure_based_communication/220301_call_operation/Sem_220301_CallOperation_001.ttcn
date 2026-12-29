@@ -43,8 +43,8 @@ module Sem_220301_CallOperation_001 {
     }
 
     function f_ClientQuery() runs on GeneralComp {
-        var integer v_zero:=0;
-        var integer v_one:=1;
+        var integer v_zero := 0;
+        var integer v_one := 1;
 
         PCO.call(p_Sem_220301_CallOperation_001:s_callTemplate, 5.0) {
 
@@ -54,7 +54,7 @@ module Sem_220301_CallOperation_001 {
             [] PCO.getreply(p_Sem_220301_CallOperation_001:s_returnTemplate value 2) {
                 setverdict(fail);
             }
-            [v_one>v_zero] PCO.getreply(p_Sem_220301_CallOperation_001:s_returnTemplate value 1) {		//check that boolean guard is correctly evaluated
+            [v_one>v_zero] PCO.getreply(p_Sem_220301_CallOperation_001:s_returnTemplate value 1) { //check that boolean guard is correctly evaluated
                 setverdict(pass);
             }
             [] PCO.catch (timeout) {
@@ -67,7 +67,7 @@ module Sem_220301_CallOperation_001 {
 
         var integer v_par1;
         var integer v_par3;
-        timer t_timeout:=30.0;
+        timer t_timeout := 30.0;
 
         template p_Sem_220301_CallOperation_001 s_acceptTemplate := {
             p_par1 := ?,
@@ -75,12 +75,11 @@ module Sem_220301_CallOperation_001 {
             p_par3 := ?
         };
 
-
         t_timeout.start;
 
         alt {
             [] PCO.getcall(p_Sem_220301_CallOperation_001:s_acceptTemplate) -> param(v_par1, - , v_par3) {
-                PCO.reply(p_Sem_220301_CallOperation_001:{p_par1 := -, p_par2 := v_par1+v_par3, p_par3 := v_par1+v_par3+1} value v_par1);  	//procedure return values are sent
+                PCO.reply(p_Sem_220301_CallOperation_001:{p_par1 := -, p_par2 := v_par1+v_par3, p_par3 := v_par1+v_par3+1} value v_par1); //procedure return values are sent
                 repeat;
             }
             [] t_timeout.timeout {
@@ -89,7 +88,6 @@ module Sem_220301_CallOperation_001 {
         }
 
     }
-
 
     testcase TC_Sem_220301_CallOperation_001() runs on GeneralComp system GeneralComp {
         var GeneralComp server := GeneralComp.create("RemoteProcedure Service");

@@ -13,26 +13,25 @@ from the parent (i.e. the list is truncated at the last element of the list nota
 
 module Sem_1505_ModifiedTemplates_009 {
 
-type component GeneralComp { }
+    type component GeneralComp { }
 
-type record of charstring MyMessageType;
+    type record of charstring MyMessageType;
 
-template MyMessageType m_templateOne := {"A","AB", "ABC", "ABCD","ABCDE","ABCDEF"};
+    template MyMessageType m_templateOne := {"A", "AB", "ABC", "ABCD", "ABCDE", "ABCDEF"};
 
+    template MyMessageType m_templateTwo modifies m_templateOne := { "-", "AB", "ABC"} //after 3rd element no more elements are inherited from the parent
 
-template MyMessageType m_templateTwo modifies m_templateOne := { "-", "AB",  "ABC"}	//after 3rd element no more elements are inherited from the parent
+    testcase TC_Sem_1505_ModifiedTemplates_009() runs on GeneralComp {
+        if (match(valueof(m_templateTwo), {"-", "AB", "ABC"}))
+        {
+            setverdict(pass, m_templateTwo);
+        } else {
+            setverdict(fail, m_templateTwo);
+        }
+    }
 
-testcase TC_Sem_1505_ModifiedTemplates_009() runs on GeneralComp {
-	if (match(valueof(m_templateTwo),{"-", "AB",  "ABC"}))
-    {
-		setverdict(pass,m_templateTwo);
-	} else {
-		setverdict(fail,m_templateTwo);
-	}
-}
-
-control{
-    execute(TC_Sem_1505_ModifiedTemplates_009());
-}
+    control{
+        execute(TC_Sem_1505_ModifiedTemplates_009());
+    }
 
 }

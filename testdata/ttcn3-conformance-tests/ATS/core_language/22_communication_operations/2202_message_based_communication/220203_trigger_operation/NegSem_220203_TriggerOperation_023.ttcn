@@ -23,18 +23,18 @@ module NegSem_220203_TriggerOperation_023 {
     }
 
     type port P message {
-		inout R;
-	}
+        inout R;
+    }
 
     type component GeneralComp {
-		port P p;
-	}
+        port P p;
+    }
 
     testcase TC_NegSem_220203_TriggerOperation_023() runs on GeneralComp {
         var Wrapped v_res;
         var R v_rec := { id := 0, payload := bit2oct(encvalue(5)) };
-		timer t_tmr := 1.0;
-		t_tmr.start;
+        timer t_tmr := 1.0;
+        t_tmr.start;
         p.send(v_rec);
         alt {
             [] p.trigger(R:{ id := ?, payload := decmatch integer:? }) -> value (v_res := @decoded payload) {}

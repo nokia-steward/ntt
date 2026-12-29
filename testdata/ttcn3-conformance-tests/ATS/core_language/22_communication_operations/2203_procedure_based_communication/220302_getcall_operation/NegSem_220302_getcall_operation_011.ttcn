@@ -16,15 +16,15 @@
 module NegSem_220302_getcall_operation_011 {
     type record of integer RoI (0..255);
 
-	signature S(RoI p_par);
+    signature S(RoI p_par);
 
-	type port P procedure {
-		inout S;
-	}
+    type port P procedure {
+        inout S;
+    }
 
     type component GeneralComp {
-		port P p;
-	}
+        port P p;
+    }
 
     function f_server() runs on GeneralComp {
         var integer v_res with { encode "32bit" };

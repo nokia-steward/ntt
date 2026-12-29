@@ -29,7 +29,7 @@ module Sem_220303_ReplyOperation_004 {
     }
 
     function f_server() runs on GeneralComp {
-		var GeneralComp v_sender;
+        var GeneralComp v_sender;
         p.getcall(S:?) -> sender v_sender;
         p.reply(S:{} value 2) to v_sender;
     }
@@ -40,9 +40,9 @@ module Sem_220303_ReplyOperation_004 {
         v_ptc.start(f_server());
         p.call(S:{}, nowait);
         alt {
-			[] p.getreply {}
-			[] v_ptc.done {}
-		}
+            [] p.getreply {}
+            [] v_ptc.done {}
+        }
         setverdict(pass);
     }
 

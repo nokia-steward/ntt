@@ -14,20 +14,20 @@ module Sem_210310_call_test_component_operation_008 {
 
     type component GeneralComp {}
 
-	function f() runs on GeneralComp return integer {
-		setverdict(pass);
-		return 1;
-	}
+    function f() runs on GeneralComp return integer {
+        setverdict(pass);
+        return 1;
+    }
 
     testcase TC_Sem_210310_call_test_component_operation_008() runs on GeneralComp system GeneralComp {
         var GeneralComp v_ptc := GeneralComp.create;
-		var integer v_int;
+        var integer v_int;
         v_ptc.call(f()) -> value v_int;
-		if (v_int == 1) {
-		    setverdict(pass);
-		} else {
-		    setverdict(fail);
-		}
+        if (v_int == 1) {
+            setverdict(pass);
+        } else {
+            setverdict(fail);
+        }
     }
 
     control {

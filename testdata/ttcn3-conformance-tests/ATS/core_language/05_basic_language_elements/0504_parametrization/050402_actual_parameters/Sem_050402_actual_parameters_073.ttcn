@@ -15,7 +15,7 @@
 module Sem_050402_actual_parameters_073 {
 
     type component GeneralComp {
-	}
+    }
 
     const integer c_val := 3;
 
@@ -27,9 +27,9 @@ module Sem_050402_actual_parameters_073 {
         } else {
             setverdict(fail);
         }
-	}
+    }
 
-	control {
-		execute(TC_Sem_050402_actual_parameters_073());
-	}
+    control {
+        execute(TC_Sem_050402_actual_parameters_073());
+    }
 }

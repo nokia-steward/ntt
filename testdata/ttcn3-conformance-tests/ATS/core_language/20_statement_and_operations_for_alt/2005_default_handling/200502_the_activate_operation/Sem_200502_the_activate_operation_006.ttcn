@@ -15,21 +15,21 @@
 
 module Sem_200502_the_activate_operation_006 {
 
-	type port P message {
-		inout integer;
-	}
+    type port P message {
+        inout integer;
+    }
 
-	type component GeneralComp {
-		port P p;
-	}
+    type component GeneralComp {
+        port P p;
+    }
 
-	altstep a(timer t_tmr) {
-		[] t_tmr.timeout { log ("Timeout in default"); }
-	}
+    altstep a(timer t_tmr) {
+        [] t_tmr.timeout { log ("Timeout in default"); }
+    }
 
-	testcase TC_Sem_200502_the_activate_operation_006() runs on GeneralComp {
+    testcase TC_Sem_200502_the_activate_operation_006() runs on GeneralComp {
         setverdict(pass);
-	}
+    }
 
     function f_test(timer t_tmr) {
         //timer t_tmr2;
@@ -40,9 +40,9 @@ module Sem_200502_the_activate_operation_006 {
         }
     }
 
-	control{
+    control{
         timer t_tmr := 1.0;
         f_test(t_tmr);
-		execute(TC_Sem_200502_the_activate_operation_006());
-	}
+        execute(TC_Sem_200502_the_activate_operation_006());
+    }
 }

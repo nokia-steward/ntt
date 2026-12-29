@@ -10,7 +10,7 @@ module NegSem_1400_procedure_signatures_001 {
     signature p_procedure_signatures_001(out integer p_par1) noblock; // noblock keyword, shall only have in parameters
 
     template p_procedure_signatures_001 s_returnTemplate := {
-        p_par1 := -  }
+        p_par1 := - }
 
     type port remotePort procedure {
         inout p_procedure_signatures_001;
@@ -22,28 +22,27 @@ module NegSem_1400_procedure_signatures_001 {
 
     function f_ClientQuery() runs on GeneralComp { }
 
-	testcase TC_NegSem_1400_procedure_signatures_001() runs on GeneralComp system GeneralComp {
-       var GeneralComp server := GeneralComp.create("RemoteProcedure Service");
-       var GeneralComp client := GeneralComp.create("RemoteProcedure Client");
+    testcase TC_NegSem_1400_procedure_signatures_001() runs on GeneralComp system GeneralComp {
+        var GeneralComp server := GeneralComp.create("RemoteProcedure Service");
+        var GeneralComp client := GeneralComp.create("RemoteProcedure Client");
 
-		// map the PTCs to the system port
-       connect(server:PCO, client:PCO);
+        // map the PTCs to the system port
+        connect(server:PCO, client:PCO);
 
+        client.start(f_ClientQuery());
 
-       client.start(f_ClientQuery());
+        alt {
+            [] client.done {
+                server.stop;
+            }
+        }
 
-       alt {
-           [] client.done {
-               server.stop;
-           }
-       }
+        alt {
+            [] all component.done {}
+        }
 
-       alt {
-           [] all component.done {}
-       }
-
-       disconnect(server:PCO);
-   }
+        disconnect(server:PCO);
+    }
 
     control{
         execute(TC_NegSem_1400_procedure_signatures_001());

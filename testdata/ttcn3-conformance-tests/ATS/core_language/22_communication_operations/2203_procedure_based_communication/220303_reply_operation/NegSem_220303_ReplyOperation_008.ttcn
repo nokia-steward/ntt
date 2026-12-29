@@ -29,7 +29,7 @@ module NegSem_220303_ReplyOperation_008 {
             [] p.catch (timeout) {
             }
         }
-		setverdict(pass);
+        setverdict(pass);
     }
 
     function f_ServerResponses() runs on GeneralComp {
@@ -44,7 +44,7 @@ module NegSem_220303_ReplyOperation_008 {
             }
         }
         p.reply(S:{}); // to clause missing, but there are 2 clients!
-		setverdict(pass);
+        setverdict(pass);
     }
 
     testcase TC_NegSem_220303_ReplyOperation_008() runs on GeneralComp system GeneralComp {

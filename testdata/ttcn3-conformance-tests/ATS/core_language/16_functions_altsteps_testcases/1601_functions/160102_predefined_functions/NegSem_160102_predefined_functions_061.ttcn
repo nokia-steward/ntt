@@ -11,20 +11,19 @@
 module NegSem_160102_predefined_functions_061 {
 
     type component GeneralComp {
-	}
-
+    }
 
     testcase TC_NegSem_160102_predefined_functions_061() runs on GeneralComp {
-	var integer v_i;
-    var anytype anyType;
-    anyType.charstring := "abc";
-    template anytype MyAnytype := anyType;
+        var integer v_i;
+        var anytype anyType;
+        anyType.charstring := "abc";
+        template anytype MyAnytype := anyType;
 
- 	v_i:=sizeof(MyAnytype);		// error: template is an anytype
- 	setverdict(pass);
-	}
+        v_i := sizeof(MyAnytype); // error: template is an anytype
+        setverdict(pass);
+    }
 
-	control {
-		execute(TC_NegSem_160102_predefined_functions_061());
-	}
+    control {
+        execute(TC_NegSem_160102_predefined_functions_061());
+    }
 }

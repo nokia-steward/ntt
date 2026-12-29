@@ -25,30 +25,30 @@ module Sem_07010801_ispresent_operator_001 {
 
     testcase TC_Sem_07010801_ispresent_operator_001 () runs on GeneralComp {
         var MyRecord v_record1 := {
-				field1 := {innerField1 := omit, innerField2 := omit},
-				field2 := 2,
-				field3 := 3,
-				field4 := omit
-			};
+            field1 := {innerField1 := omit, innerField2 := omit},
+            field2 := 2,
+            field3 := 3,
+            field4 := omit
+        };
         var U v_U1 := {f1 := 1};
         template MyRecord template1 := {
-			field1 := {?, *},
-			field2 := 2,
-			field3 := 3,
-			field4 := (e_black, e_white)  ifpresent
-		}
+            field1 := {?, *},
+            field2 := 2,
+            field3 := 3,
+            field4 := (e_black, e_white) ifpresent
+        }
         template U template2 := {f2 := ?}
 
         if( match(ispresent(v_record1.field1), true) and
-            match(ispresent(v_record1.field4), false) and
-            match(ispresent(v_record1.field2), true) and
-            match(ispresent(template1.field1.innerField1), true) and
-            match(ischosen(v_U1.f1), true) and
-            match(ischosen(v_U1.f2), false) and
-            match(ischosen(template2.f2), true) and
-            match(ischosen(template2.f1), false) and
-            match(isvalue(template1.field2), true) and
-            match(isvalue(template2.f2), false)
+                match(ispresent(v_record1.field4), false) and
+                match(ispresent(v_record1.field2), true) and
+                match(ispresent(template1.field1.innerField1), true) and
+                match(ischosen(v_U1.f1), true) and
+                match(ischosen(v_U1.f2), false) and
+                match(ischosen(template2.f2), true) and
+                match(ischosen(template2.f1), false) and
+                match(isvalue(template1.field2), true) and
+                match(isvalue(template2.f2), false)
         ) {
             setverdict(pass);
         }

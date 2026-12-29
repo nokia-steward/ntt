@@ -16,16 +16,16 @@ module Sem_060101_TopLevel_012 {
     type component GeneralComp {}
 
     testcase TC_Sem_060101_TopLevel_012() runs on GeneralComp {
-        var octetstring v_a  := '1234\
+        var octetstring v_a := '1234\
 				56'O;
 
-    	if (match(v_a,'123456'O))
+        if (match(v_a, '123456'O))
         {
-    		setverdict(pass,"v_a:",v_a);
-    	}
-    	else {
-    		setverdict(fail,"v_a:",v_a);
-    	}
+            setverdict(pass, "v_a:", v_a);
+        }
+        else {
+            setverdict(fail, "v_a:", v_a);
+        }
     }
 
     control{

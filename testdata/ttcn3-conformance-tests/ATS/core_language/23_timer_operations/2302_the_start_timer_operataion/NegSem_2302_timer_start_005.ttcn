@@ -17,8 +17,7 @@ module NegSem_2302_timer_start_005 {
     }
     control{
 
-            execute(TC_NegSem_2302_timer_start_005())
-
+        execute(TC_NegSem_2302_timer_start_005())
 
     }
 }

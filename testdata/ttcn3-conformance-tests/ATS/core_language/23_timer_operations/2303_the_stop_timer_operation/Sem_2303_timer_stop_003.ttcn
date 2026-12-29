@@ -23,8 +23,7 @@ module Sem_2303_timer_stop_003 {
     }
     control{
 
-            execute(TC_Sem_2303_timer_stop_003())
-
+        execute(TC_Sem_2303_timer_stop_003())
 
     }
 }

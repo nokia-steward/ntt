@@ -26,9 +26,9 @@ module NegSem_050402_actual_parameters_149 {
     testcase TC_NegSem_050402_actual_parameters_149() runs on GeneralComp {
         f_test(PX_VAL);
         setverdict(pass);
-	}
+    }
 
-	control {
-		execute(TC_NegSem_050402_actual_parameters_149());
-	}
+    control {
+        execute(TC_NegSem_050402_actual_parameters_149());
+    }
 }

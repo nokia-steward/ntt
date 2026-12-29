@@ -11,20 +11,20 @@
 // run-time error.)
 module NegSem_060203_records_and_sets_of_single_types_013 {
 
-	type component GeneralComp {
-	}
+    type component GeneralComp {
+    }
 
-	type record of integer RoI;
+    type record of integer RoI;
 
-	testcase TC_NegSem_060203_records_and_sets_of_single_types_013() runs on GeneralComp {
+    testcase TC_NegSem_060203_records_and_sets_of_single_types_013() runs on GeneralComp {
 
-		var RoI v_rec := { 0, 1, 2 };
-		var integer i := v_rec[3]; // error expected
-		setverdict(pass);
-	}
+        var RoI v_rec := { 0, 1, 2 };
+        var integer i := v_rec[3]; // error expected
+        setverdict(pass);
+    }
 
-	control {
-		execute(TC_NegSem_060203_records_and_sets_of_single_types_013());
-	}
+    control {
+        execute(TC_NegSem_060203_records_and_sets_of_single_types_013());
+    }
 
 }

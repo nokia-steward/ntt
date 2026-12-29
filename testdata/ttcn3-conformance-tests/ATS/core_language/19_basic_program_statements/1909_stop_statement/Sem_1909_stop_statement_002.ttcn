@@ -6,22 +6,21 @@
  *****************************************************************/
 module Sem_1909_stop_statement_002 {
 
-type component GeneralComp {
-}
+    type component GeneralComp {
+    }
 
-testcase TC_Sem_1909_stop_statement_002 () runs on GeneralComp{
-  setverdict(pass);
-}
+    testcase TC_Sem_1909_stop_statement_002 () runs on GeneralComp{
+        setverdict(pass);
+    }
 
-testcase TC_not_to_be_executed () runs on GeneralComp{
-  setverdict(fail);
-}
+    testcase TC_not_to_be_executed () runs on GeneralComp{
+        setverdict(fail);
+    }
 
-
-control{
-    execute(TC_Sem_1909_stop_statement_002());
-    stop;
-    execute(TC_not_to_be_executed());
-}
+    control{
+        execute(TC_Sem_1909_stop_statement_002());
+        stop;
+        execute(TC_not_to_be_executed());
+    }
 
 }

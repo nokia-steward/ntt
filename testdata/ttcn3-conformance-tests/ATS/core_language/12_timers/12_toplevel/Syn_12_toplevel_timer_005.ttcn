@@ -8,7 +8,6 @@
  * #reqname  /Requirements/12 Declaring timers/Timer declaration syntax
  **/
 
-
 module Syn_12_toplevel_timer_006 {
     control {
         var anytype v_any := { float := 1.0 };

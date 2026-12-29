@@ -10,25 +10,24 @@ independent of its actual type, but when its actual type differs from the types 
 
 module Sem_070103_RelationalOperators_035 {
 
-type component GeneralComp {
-}
+    type component GeneralComp {
+    }
 
-type integer address;
+    type integer address;
 
-testcase TC_Sem_070103_RelationalOperators_035() runs on GeneralComp {
+    testcase TC_Sem_070103_RelationalOperators_035() runs on GeneralComp {
 
-    var address My_address:=null;
+        var address My_address := null;
 
+        if (My_address == null) {
+            setverdict(pass, My_address);
+        } else {
+            setverdict(fail, My_address);
+        }
+    }
 
-	if (My_address == null) {
-		setverdict(pass,My_address);
-	} else {
-		setverdict(fail,My_address);
-	}
-}
-
-control{
-    execute(TC_Sem_070103_RelationalOperators_035());
-}
+    control{
+        execute(TC_Sem_070103_RelationalOperators_035());
+    }
 
 }

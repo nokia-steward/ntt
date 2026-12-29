@@ -15,20 +15,20 @@
 // a language specification is defined in the source module.
 
 module NegSem_08020301_GeneralFormatOfImport_039 {
-import from NegSem_08020301_GeneralFormatOfImport_039_import language "TTCN-3:2013" all;
-	type component GeneralComp {}
+    import from NegSem_08020301_GeneralFormatOfImport_039_import language "TTCN-3:2013" all;
+    type component GeneralComp {}
 
-	testcase TC_Sem_08020301_GeneralFormatOfImport_039() runs on GeneralComp {
-		if (c_test == 0) { setverdict(pass); }
-		else { setverdict(fail); }
-	}
+    testcase TC_Sem_08020301_GeneralFormatOfImport_039() runs on GeneralComp {
+        if (c_test == 0) { setverdict(pass); }
+        else { setverdict(fail); }
+    }
 
-	control{
-		// testing if parameter names are imported
-	    execute(TC_Sem_08020301_GeneralFormatOfImport_039());
-	}
+    control{
+        // testing if parameter names are imported
+        execute(TC_Sem_08020301_GeneralFormatOfImport_039());
+    }
 }
 
 module NegSem_08020301_GeneralFormatOfImport_039_import language "TTCN-3:2012" {
-	const integer c_test := 0;
+    const integer c_test := 0;
 }

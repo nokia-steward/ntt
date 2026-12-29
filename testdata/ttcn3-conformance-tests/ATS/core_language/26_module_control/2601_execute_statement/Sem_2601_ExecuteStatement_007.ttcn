@@ -11,7 +11,7 @@ module Sem_2601_ExecuteStatement_007 {
 
     testcase TC_Sem_2601_ExecuteStatement_007() runs on GeneralComp {
         while(true) {
-        // infinite loop
+            // infinite loop
         }
         setverdict(pass);
     }

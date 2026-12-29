@@ -23,9 +23,9 @@ module Sem_050402_actual_parameters_221 {
     testcase TC_Sem_050402_actual_parameters_221() runs on GeneralComp {
         f_test(-); // tested parameter passing
         setverdict(pass);
-	}
+    }
 
-	control {
-		execute(TC_Sem_050402_actual_parameters_221());
-	}
+    control {
+        execute(TC_Sem_050402_actual_parameters_221());
+    }
 }

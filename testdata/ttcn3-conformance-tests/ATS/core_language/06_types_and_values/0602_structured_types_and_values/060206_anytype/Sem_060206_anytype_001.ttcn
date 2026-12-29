@@ -6,31 +6,29 @@
  ***************************************************/
 module Sem_060206_anytype_001 {
 
+    type component GeneralComp {
 
- type component GeneralComp {
+        var anytype Var1, Var2;
+        var integer Var3;
+    }
 
-var anytype Var1, Var2;
-var integer Var3;
-}
+    testcase TC_Sem_060206_anytype_001() runs on GeneralComp {
 
+        Var1.integer := 10;
+        Var2 := {integer := Var1.integer + 3};
+        Var3 := Var2.integer * 2;
 
-testcase TC_Sem_060206_anytype_001() runs on GeneralComp {
+        if (Var3==26) {
+            setverdict(pass);
+        }
+        else {
+            setverdict(fail);
+        }
 
-Var1.integer := 10;
-Var2:= {integer := Var1.integer + 3};
-Var3 := Var2.integer * 2;
+    }
 
-      if (Var3==26) {
-	    setverdict(pass);
-      }
-      else {
-	    setverdict(fail);
-	  }
-
-}
-
-control {
-    execute(TC_Sem_060206_anytype_001());
-}
+    control {
+        execute(TC_Sem_060206_anytype_001());
+    }
 
 }

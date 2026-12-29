@@ -12,31 +12,30 @@
 // attributes.
 
 module NegSem_2702_the_with_statement_006 {
-	type component GeneralComp {
-	}
+    type component GeneralComp {
+    }
 
-	type record R {
-		integer field1
-	} with {
-		encode @local "RuleA";
-		encode override "RuleB"
-	}
+    type record R {
+        integer field1
+    } with {
+        encode @local "RuleA";
+        encode override "RuleB"
+    }
 
-	type record of universal charstring RoUC;
+    type record of universal charstring RoUC;
 
-	testcase TC_NegSem_2702_the_with_statement_006 () runs on GeneralComp {
-		var RoUC v_enc1 := R.encode,
-			v_enc2 := R.field1.encode;
-		if(v_enc1 == { "RuleA", "RuleB" } and
-			lengthof(v_enc2) == 0) {
-			setverdict(pass);
-		} else {
-			setverdict(fail);
-		}
-	}
+    testcase TC_NegSem_2702_the_with_statement_006 () runs on GeneralComp {
+        var RoUC v_enc1 := R.encode,
+            v_enc2 := R.field1.encode;
+        if(v_enc1 == { "RuleA", "RuleB" } and
+                lengthof(v_enc2) == 0) {
+            setverdict(pass);
+        } else {
+            setverdict(fail);
+        }
+    }
 
-
-	control{
-		execute(TC_NegSem_2702_the_with_statement_006());
-	}
+    control{
+        execute(TC_NegSem_2702_the_with_statement_006());
+    }
 }

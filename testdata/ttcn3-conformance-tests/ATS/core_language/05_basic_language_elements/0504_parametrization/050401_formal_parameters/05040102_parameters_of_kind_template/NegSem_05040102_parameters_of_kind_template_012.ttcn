@@ -11,20 +11,20 @@
 
 module NegSem_05040102_parameters_of_kind_template_012 {
 
-	type component GeneralComp {
-	}
+    type component GeneralComp {
+    }
 
     altstep a(template integer p_int := -) {
         []any timer.timeout {}
         [else] {}
     }
 
-	testcase TC_NegSem_05040102_parameters_of_kind_template_012() runs on GeneralComp {
+    testcase TC_NegSem_05040102_parameters_of_kind_template_012() runs on GeneralComp {
         a(1);
         setverdict(pass);
-	}
+    }
 
-	control{
-		execute(TC_NegSem_05040102_parameters_of_kind_template_012());
-	}
+    control{
+        execute(TC_NegSem_05040102_parameters_of_kind_template_012());
+    }
 }

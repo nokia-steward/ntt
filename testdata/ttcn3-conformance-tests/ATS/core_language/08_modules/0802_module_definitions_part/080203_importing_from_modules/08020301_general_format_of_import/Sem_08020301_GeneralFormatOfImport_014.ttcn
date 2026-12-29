@@ -17,20 +17,20 @@
 
 module Sem_08020301_GeneralFormatOfImport_014 {
 
-import from Sem_08020301_GeneralFormatOfImport_014_import { testcase TC_Sem_08020301_GeneralFormatOfImport_014 };
+    import from Sem_08020301_GeneralFormatOfImport_014_import { testcase TC_Sem_08020301_GeneralFormatOfImport_014 };
 
-control{
-	// testing if parameter names are imported
-    // type compatibility is checked during parameter passing: for this check, the type information for
-	// the test case parameters should be available at this point to compile the script correctly
-	execute(TC_Sem_08020301_GeneralFormatOfImport_014(p_param2 := 2, p_param1 := 1));
-}
+    control{
+        // testing if parameter names are imported
+        // type compatibility is checked during parameter passing: for this check, the type information for
+        // the test case parameters should be available at this point to compile the script correctly
+        execute(TC_Sem_08020301_GeneralFormatOfImport_014(p_param2 := 2, p_param1 := 1));
+    }
 }
 
 module Sem_08020301_GeneralFormatOfImport_014_import {
-	type component GeneralComp {}
-	testcase TC_Sem_08020301_GeneralFormatOfImport_014(integer p_param1, integer p_param2) runs on GeneralComp {
-		if ( match(p_param1, 1) and match(p_param2, 2)) { setverdict(pass); }
-		else { setverdict(fail); }
-	}
+    type component GeneralComp {}
+    testcase TC_Sem_08020301_GeneralFormatOfImport_014(integer p_param1, integer p_param2) runs on GeneralComp {
+        if ( match(p_param1, 1) and match(p_param2, 2)) { setverdict(pass); }
+        else { setverdict(fail); }
+    }
 }

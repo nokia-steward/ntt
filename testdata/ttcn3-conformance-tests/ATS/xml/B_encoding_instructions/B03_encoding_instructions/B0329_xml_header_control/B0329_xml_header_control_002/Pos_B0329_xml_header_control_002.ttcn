@@ -10,17 +10,17 @@ module Pos_B0329_xml_header_control_002 {
 
     template Test m_msg := "abc";
 
-	type component C {
-	}
+    type component C {
+    }
 
-	testcase TC_Pos_B0329_xml_header_control_002() runs on C {
-		var universal charstring v_encoded := encvalue_unichar(m_msg, -, "noXmlHeader");
-		// Naive test for XML header presence. If needed, more complicated one should be implemented
-		if (lengthof(v_encoded) >= 5 and substr(v_encoded, 0, 5) == "<?xml") { setverdict(fail, "XML header detected"); }
-		else { setverdict(pass, "XML header not found"); }
-	}
+    testcase TC_Pos_B0329_xml_header_control_002() runs on C {
+        var universal charstring v_encoded := encvalue_unichar(m_msg, -, "noXmlHeader");
+        // Naive test for XML header presence. If needed, more complicated one should be implemented
+        if (lengthof(v_encoded) >= 5 and substr(v_encoded, 0, 5) == "<?xml") { setverdict(fail, "XML header detected"); }
+        else { setverdict(pass, "XML header not found"); }
+    }
 
-	control {
-		execute(TC_Pos_B0329_xml_header_control_002());
-	}
+    control {
+        execute(TC_Pos_B0329_xml_header_control_002());
+    }
 }

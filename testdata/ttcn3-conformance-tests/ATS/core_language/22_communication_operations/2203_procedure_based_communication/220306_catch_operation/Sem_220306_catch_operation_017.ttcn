@@ -13,22 +13,22 @@
 
 module Sem_220306_catch_operation_017 {
 
-	signature S() exception (charstring);
+    signature S() exception (charstring);
 
-	type port P procedure {
-		inout S;
-	}
+    type port P procedure {
+        inout S;
+    }
 
     type component GeneralComp
-	{
-		port P p;
-	}
+    {
+        port P p;
+    }
 
-	function f() runs on GeneralComp
-	{
+    function f() runs on GeneralComp
+    {
         p.getcall(S:{});
         p.raise(S, "exc");
-	}
+    }
 
     const integer c_ptcCount := 3;
 
@@ -38,7 +38,7 @@ module Sem_220306_catch_operation_017 {
             v_ptcs[i] := GeneralComp.create;
             connect(self:p, v_ptcs[i]:p);
             v_ptcs[i].start(f());
-			p.call(S:{}, nowait) to v_ptcs[i];
+            p.call(S:{}, nowait) to v_ptcs[i];
         }
 
         for (var integer i := 0; i < c_ptcCount; i := i + 1) {

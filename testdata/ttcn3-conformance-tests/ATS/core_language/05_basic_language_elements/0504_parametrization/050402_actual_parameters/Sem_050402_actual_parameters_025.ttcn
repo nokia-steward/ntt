@@ -31,9 +31,9 @@ module Sem_050402_actual_parameters_025 {
     testcase TC_Sem_050402_actual_parameters_025() runs on GeneralComp {
         t.start;
         a_test(f_ret()); // tested parameter passing
-	}
+    }
 
-	control {
-		execute(TC_Sem_050402_actual_parameters_025());
-	}
+    control {
+        execute(TC_Sem_050402_actual_parameters_025());
+    }
 }

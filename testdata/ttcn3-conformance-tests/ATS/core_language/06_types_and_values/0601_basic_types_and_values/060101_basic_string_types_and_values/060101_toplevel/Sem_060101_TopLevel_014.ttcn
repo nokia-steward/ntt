@@ -7,17 +7,17 @@
 
 module Sem_060101_TopLevel_014 {
 
- type component GeneralComp {}
+    type component GeneralComp {}
 
     testcase TC_Sem_060101_TopLevel_014() runs on GeneralComp {
         var universal charstring v_a := "ABC\        DEF";
-    	if (match(v_a,"ABC\        DEF"))
+        if (match(v_a, "ABC\        DEF"))
         {
-    		setverdict(pass,"v_a:",v_a);
-    	}
-    	else {
-    		setverdict(fail,"v_a:",v_a);
-    	}
+            setverdict(pass, "v_a:", v_a);
+        }
+        else {
+            setverdict(fail, "v_a:", v_a);
+        }
     }
 
     control{

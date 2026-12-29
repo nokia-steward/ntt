@@ -14,7 +14,6 @@ module Pos_0603_name_conversion_rules_001 {
 
     import from JSON all;
 
-
     type record MyRec {
         integer integer_value_0123,
         charstring char_string_456
@@ -70,7 +69,7 @@ module Pos_0603_name_conversion_rules_001 {
      * @param p_referenceTTCN3File the file of the TTCN-3 test module. This path is used to find the reference JSON file relative to this path, by keeping the TTCN-3 code file system independent.
      * @return true if p_textToMatch and the contents of p_referenceJsonFile represent the same JSON data
      */
-    external function matchFile(Raw p_textToMatch, File p_referenceJsonFile, out universal charstring p_matchError, File p_referenceTTCN3File:= __FILE__) return boolean;
+    external function matchFile(Raw p_textToMatch, File p_referenceJsonFile, out universal charstring p_matchError, File p_referenceTTCN3File := __FILE__) return boolean;
 
     testcase TC_Pos_0603_name_conversion_rules_001() runs on C system C {
         var Raw v_rcv;
@@ -84,25 +83,25 @@ module Pos_0603_name_conversion_rules_001 {
         alt {
             // compare the encoded message with the reference JSON file
             [] p.check(receive(Raw: ? ) -> value v_rcv) {
-                    log("JSON message: ", v_rcv);
-                    if (matchFile(v_rcv, "Pos_0603_name_conversion_rules_001.json", v_matchError)) {
-                        alt {
-                            // match decoded value to pass test
-                            [] p.receive(m_msg) {
-                                    setverdict(pass, "Decoded value matches encoded template and reference JSON");
-                                }
-                                [] p.receive {
-                                    setverdict(fail, "JSON decoding failure");
-                                }
+                log("JSON message: ", v_rcv);
+                if (matchFile(v_rcv, "Pos_0603_name_conversion_rules_001.json", v_matchError)) {
+                    alt {
+                        // match decoded value to pass test
+                        [] p.receive(m_msg) {
+                            setverdict(pass, "Decoded value matches encoded template and reference JSON");
                         }
-                    } else {
-                        setverdict(fail, v_matchError);
+                        [] p.receive {
+                            setverdict(fail, "JSON decoding failure");
+                        }
                     }
+                } else {
+                    setverdict(fail, v_matchError);
+                }
 
-                }
-                [] p.receive {
-                    setverdict(fail, "Raw decoding failure");
-                }
+            }
+            [] p.receive {
+                setverdict(fail, "Raw decoding failure");
+            }
         }
     }
 
@@ -110,4 +109,4 @@ module Pos_0603_name_conversion_rules_001 {
         execute(TC_Pos_0603_name_conversion_rules_001(), PX_TC_EXECUTION_TIMEOUT);
     }
 
-} //end module
+}   //end module

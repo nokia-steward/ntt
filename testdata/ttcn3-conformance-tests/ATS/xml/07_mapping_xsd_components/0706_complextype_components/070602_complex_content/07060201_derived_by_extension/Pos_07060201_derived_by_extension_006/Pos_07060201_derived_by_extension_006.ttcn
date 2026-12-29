@@ -36,12 +36,10 @@ module Pos_07060201_derived_by_extension_006 {
         choice := {
             surnameElemBase := "surnameElemBase"
         },
-        choice_1 :={
+        choice_1 := {
             ageElemExt := 10
         }
     };
-
-
 
     /**
      * @desc The timeout given in seconds after which the test case will be stopped.
@@ -82,7 +80,7 @@ module Pos_07060201_derived_by_extension_006 {
 
         alt {
             // compare the encoded message with the reference XML file
-            []    p.check(receive(Raw:?) -> value v_rcv) {
+            [] p.check(receive(Raw:?) -> value v_rcv) {
                 log("XML message ", v_rcv);
                 if (matchFile(v_rcv, "Pos_07060201_derived_by_extension_006.xml", { "Pos_07060201_derived_by_extension_006.xsd" }, v_matchError)) {
                     alt {

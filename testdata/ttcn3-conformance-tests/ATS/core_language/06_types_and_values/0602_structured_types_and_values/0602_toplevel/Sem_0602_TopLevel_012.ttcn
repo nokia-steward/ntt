@@ -13,12 +13,12 @@ module Sem_0602_TopLevel_012 {
 
     testcase TC_Sem_0602_TopLevel_012() runs on GeneralComp {
 
-        var MyRecordOf v_allRecords := {1,2,3};
-        var integer Integer1 :=3;
+        var MyRecordOf v_allRecords := {1, 2, 3};
+        var integer Integer1 := 3;
         v_allRecords[0] := Integer1;
         Integer1 := v_allRecords[1];
 
-        if ( match(v_allRecords, {3,2,3}) and match(Integer1, 2)) {
+        if ( match(v_allRecords, {3, 2, 3}) and match(Integer1, 2)) {
             setverdict(pass);
         }
         else {

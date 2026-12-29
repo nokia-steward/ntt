@@ -19,7 +19,7 @@
 module NegSem_060204_enumerated_type_and_values_004 {
 
     type component GeneralComp {
-	}
+    }
 
     type enumerated EDays {
         Monday, Tuesday, Wednesday, Thursday, Friday
@@ -27,11 +27,11 @@ module NegSem_060204_enumerated_type_and_values_004 {
 
     testcase TC_NegSem_060204_enumerated_type_and_values_004() runs on GeneralComp {
         var EDays v_day0 := Monday;
-		var integer v_int := v_day0;
-		setverdict(pass);
-	}
+        var integer v_int := v_day0;
+        setverdict(pass);
+    }
 
-	control {
-		execute(TC_NegSem_060204_enumerated_type_and_values_004());
-	}
+    control {
+        execute(TC_NegSem_060204_enumerated_type_and_values_004());
+    }
 }

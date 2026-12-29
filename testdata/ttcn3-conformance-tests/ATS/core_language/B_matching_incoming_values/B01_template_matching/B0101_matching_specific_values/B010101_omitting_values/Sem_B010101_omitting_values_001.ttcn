@@ -7,61 +7,60 @@
 
 module Sem_B010101_omitting_values_001 {
 
-	type record RecordType {
- 	 integer  a optional,
- 	 integer  b optional,
- 	 boolean  c
-	}
+    type record RecordType {
+        integer a optional,
+        integer b optional,
+        boolean c
+    }
 
-	type set SetType {
- 	 integer  a optional,
- 	 integer  b optional,
- 	 boolean  c
-	}
+    type set SetType {
+        integer a optional,
+        integer b optional,
+        boolean c
+    }
 
-	type record MessageType {
-  	 RecordType		field1,
-  	 SetType		field2
-	}
+    type record MessageType {
+        RecordType field1,
+        SetType field2
+    }
 
     type port loopbackPort message {
-	  inout MessageType
-	}
-
-
-type component GeneralComp {
-	  port loopbackPort messagePort
-}
-
-testcase TC_Sem_B010101_omitting_values_001() runs on GeneralComp {
-
-    var MessageType v_testMessage;
-
- template MessageType mw_matchingTemplate:=
- {
-  field1 := {a:=1,b:=omit,c:=true},
-  field2 := {a:=1,b:=omit,c:=true}
- }
-
- v_testMessage:=  {
-  field1 := {a:=1,b:=omit,c:=true},
-  field2 := {a:=1,b:=omit,c:=true}
- }
-
- messagePort.send(v_testMessage);
-
-    alt {
-     [] messagePort.receive(mw_matchingTemplate) {
-        setverdict(pass);
-     }
-     [] messagePort.receive {
-        setverdict(fail);
-     }
+        inout MessageType
     }
-}
 
-control{
-    execute(TC_Sem_B010101_omitting_values_001());
-}
+    type component GeneralComp {
+        port loopbackPort messagePort
+    }
+
+    testcase TC_Sem_B010101_omitting_values_001() runs on GeneralComp {
+
+        var MessageType v_testMessage;
+
+        template MessageType mw_matchingTemplate :=
+        {
+            field1 := {a := 1, b := omit, c := true},
+            field2 := {a := 1, b := omit, c := true}
+        }
+
+        v_testMessage := {
+            field1 := {a := 1, b := omit, c := true},
+            field2 := {a := 1, b := omit, c := true}
+        }
+
+        messagePort.send(v_testMessage);
+
+        alt {
+            [] messagePort.receive(mw_matchingTemplate) {
+                setverdict(pass);
+            }
+            [] messagePort.receive {
+                setverdict(fail);
+            }
+        }
+    }
+
+    control{
+        execute(TC_Sem_B010101_omitting_values_001());
+    }
 
 }

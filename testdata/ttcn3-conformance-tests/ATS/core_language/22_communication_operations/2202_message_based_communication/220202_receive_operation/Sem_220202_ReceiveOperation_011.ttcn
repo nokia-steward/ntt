@@ -14,20 +14,20 @@
 // side of the assignment.
 
 module Sem_220202_ReceiveOperation_011 {
-	type record R
+    type record R
     {
         integer id,
         bitstring payload
     }
 
-	type port P message {
-		inout R;
-	}
+    type port P message {
+        inout R;
+    }
 
     type component GeneralComp
-	{
-		port P p;
-	}
+    {
+        port P p;
+    }
 
     testcase TC_Sem_220202_ReceiveOperation_011() runs on GeneralComp {
         var charstring v_src := "abc", v_res;

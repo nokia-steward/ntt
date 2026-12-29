@@ -13,10 +13,10 @@ module Pos_070202_binary_strings_005 {
     import from JSON all;
 
     type octetstring MyOctetstring;
-    const MyOctetstring m_msg := '57060516'O with { encode "JSON" };    // encoding octetstring as JSON.String
-     /*
-     * { "Pos_070202_binary_strings_005.MyOctetstring" : "57060516"}
-     */
+    const MyOctetstring m_msg := '57060516'O with { encode "JSON" }; // encoding octetstring as JSON.String
+    /*
+    * { "Pos_070202_binary_strings_005.MyOctetstring" : "57060516"}
+    */
 
     /**
      * @desc The timeout given in seconds after which the test case will be stopped.
@@ -57,7 +57,7 @@ module Pos_070202_binary_strings_005 {
 
         alt {
             // compare the encoded message with the reference JSON file
-            []  p.check(receive(Raw:?) -> value v_rcv) {
+            [] p.check(receive(Raw:?) -> value v_rcv) {
                 log("JSON message: ", v_rcv);
                 if (matchFile(v_rcv, "Pos_070202_binary_strings_005.json", v_matchError)) {
                     alt {

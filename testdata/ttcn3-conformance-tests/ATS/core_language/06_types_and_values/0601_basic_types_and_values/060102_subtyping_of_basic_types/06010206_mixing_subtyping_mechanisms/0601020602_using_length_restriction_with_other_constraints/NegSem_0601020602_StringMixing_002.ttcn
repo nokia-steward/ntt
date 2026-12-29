@@ -11,7 +11,7 @@ module NegSem_0601020602_StringMixing_002 {
 
     testcase TC_NegSem_0601020602_StringMixing_002() runs on GeneralComp {
         var MyString v_c := "abc123xyz"; // value length 9 exceeds 8
-		setverdict(pass);
+        setverdict(pass);
     }
 
     control{

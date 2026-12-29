@@ -20,7 +20,7 @@ module Pos_B313_error_behaviour_004{
 
     }
 
-   template charstring m_msg := "abc" with { encode "JSON"; variant "errorbehavior(ET_INVAL MSG:EB_IGNORE)"};
+    template charstring m_msg := "abc" with { encode "JSON"; variant "errorbehavior(ET_INVAL MSG:EB_IGNORE)"};
 
     /**
      * @desc The timeout given in seconds after which the test case will be stopped.
@@ -29,24 +29,24 @@ module Pos_B313_error_behaviour_004{
 
     testcase TC_Pos_B313_error_behaviour_004() runs on C system C {
 
- //  var octetstring v_enc := encvalue_o(m_msg, "errorbehavior(ET_INVAL MSG:EB_IGNORE)" , "JSON");
-    var octetstring v_enc := '7B22696E7465676572223A317D'O;    // invalid message {"integer":1}
-log(v_enc);
-    // Decoding.
-    var charstring v_dec;
-    var integer v_decresult := decvalue_o(v_enc, v_dec, "errorbehavior(ET_INVAL MSG:EB_IGNORE)" , "JSON");
+        //  var octetstring v_enc := encvalue_o(m_msg, "errorbehavior(ET_INVAL MSG:EB_IGNORE)" , "JSON");
+        var octetstring v_enc := '7B22696E7465676572223A317D'O; // invalid message {"integer":1}
+        log(v_enc);
+        // Decoding.
+        var charstring v_dec;
+        var integer v_decresult := decvalue_o(v_enc, v_dec, "errorbehavior(ET_INVAL MSG:EB_IGNORE)" , "JSON");
 
-    if(match(v_dec, "{" & char(U022) & "integer" & char(U022) & ":1}")){
-           setverdict(pass);
+        if(match(v_dec, "{" & char(U022) & "integer" & char(U022) & ":1}")){
+            setverdict(pass);
         }
         else {
-             setverdict(fail, v_dec);
+            setverdict(fail, v_dec);
         }
 
     }
 
     control {
-      //  execute(TC_Pos_B313_error_behaviour_004(), PX_TC_EXECUTION_TIMEOUT);
+        //  execute(TC_Pos_B313_error_behaviour_004(), PX_TC_EXECUTION_TIMEOUT);
     }
 
 }

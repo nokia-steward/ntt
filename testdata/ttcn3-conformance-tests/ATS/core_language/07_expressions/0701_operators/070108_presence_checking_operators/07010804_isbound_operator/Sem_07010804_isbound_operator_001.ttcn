@@ -6,31 +6,30 @@
  ***************************************************/
 module Sem_07010804_isbound_operator_001 {
 
-	type component GeneralComp {
-	}
+    type component GeneralComp {
+    }
 
+    testcase TC_Sem_07010804_isbound_operator_001() runs on GeneralComp {
 
-	testcase TC_Sem_07010804_isbound_operator_001() runs on GeneralComp {
+        var charstring v_char;
+        var boolean checkResult := isbound(v_char); // yields false as v_char is uninitialized
+        if(checkResult == false) {
+            setverdict(pass);
+        } else {
+            setverdict(fail, "isbound should yield false as v_char is uninitialized");
+        }
 
-		var charstring v_char;
-		var boolean checkResult := isbound(v_char); // yields false as v_char is uninitialized
-		if(checkResult == false) {
-			setverdict(pass);
-		} else {
-			setverdict(fail, "isbound should yield false as v_char is uninitialized");
-		}
+        v_char := "ABCD";               // initialized with a specific value
+        checkResult := isbound(v_char); // yields true
+        if(checkResult) {
+            setverdict(pass);
+        } else {
+            setverdict(fail, "isbound should yield true as v_char is initialized");
+        }
 
-		v_char := "ABCD";                           // initialized with a specific value
-		checkResult := isbound(v_char);             // yields true
-		if(checkResult) {
-			setverdict(pass);
-		} else {
-			setverdict(fail, "isbound should yield true as v_char is initialized");
-		}
+    }
 
-	}
-
-	control {
-		execute(TC_Sem_07010804_isbound_operator_001());
-	}
+    control {
+        execute(TC_Sem_07010804_isbound_operator_001());
+    }
 }

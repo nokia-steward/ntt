@@ -8,31 +8,29 @@
 
 module Sem_160102_predefined_functions_096 {
 
-type component GeneralComp {
-}
+    type component GeneralComp {
+    }
 
-type union U { integer f1, charstring f2 };
+    type union U { integer f1, charstring f2 };
 
+    testcase TC_Sem_160102_predefined_functions_096 () runs on GeneralComp {
 
-testcase TC_Sem_160102_predefined_functions_096 () runs on GeneralComp {
+        template anytype mw_anytype := { U.f1 := 1};
+        var boolean v_i, v_j;
 
-    template anytype mw_anytype := { U.f1:=1};
-	var boolean v_i, v_j;
+        v_i := ischosen(mw_anytype.integer); //function returns false
 
- 	v_i:=ischosen(mw_anytype.integer);	//function returns false
+        if(match(v_i, false)) {
+            setverdict(pass);
+        } else {
+            setverdict(fail, "Unexpected result for ischosen()");
+        }
+    }
 
-		if(match(v_i,false)) {
-			setverdict(pass);
-		} else {
-			setverdict(fail, "Unexpected result for ischosen()");
-		}
-}
+    control{
 
+        execute(TC_Sem_160102_predefined_functions_096());
 
-control{
-
-    execute(TC_Sem_160102_predefined_functions_096());
-
-}
+    }
 
 }

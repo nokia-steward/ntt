@@ -9,24 +9,24 @@
  **/
 
 module Syn_24_toplevel_001 {
-	function f_test_setverdict()  {
-		setverdict(none);
-		setverdict(pass);
-		setverdict(inconc);
-		setverdict(fail);
-	}
+    function f_test_setverdict() {
+        setverdict(none);
+        setverdict(pass);
+        setverdict(inconc);
+        setverdict(fail);
+    }
 
-	function f_test_variable_assignment()  {
-		var verdicttype v_verdict;
+    function f_test_variable_assignment() {
+        var verdicttype v_verdict;
 
-		v_verdict := getverdict;
-	}
+        v_verdict := getverdict;
+    }
 
-	function f_test_return_getverdict() return verdicttype {
-		return getverdict;
-	}
+    function f_test_return_getverdict() return verdicttype {
+        return getverdict;
+    }
 
-	function f_test_const_init() {
-		const verdicttype c_v := getverdict;
-	}
+    function f_test_const_init() {
+        const verdicttype c_v := getverdict;
+    }
 }

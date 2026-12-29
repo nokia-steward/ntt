@@ -5,31 +5,31 @@
  ** @verdict  pass reject
  ***************************************************/
 
- /* The following requirements are tested:
- * omiut restriction:
- * A template with the omit restriction shall cause an error if the operand not fulfils
- * conditions of the omit template restriction
- */
+/* The following requirements are tested:
+* omiut restriction:
+* A template with the omit restriction shall cause an error if the operand not fulfils
+* conditions of the omit template restriction
+*/
 
 module NegSem_1512_ThePresentOperation_002 {
-	type component GeneralComp {
+    type component GeneralComp {
     }
 
-	type record ExampleType {
-		integer a,
-		boolean b optional
-	}
+    type record ExampleType {
+        integer a,
+        boolean b optional
+    }
 
-	testcase TC_NegSem_1512_ThePresentOperation_002()	runs on GeneralComp {
+    testcase TC_NegSem_1512_ThePresentOperation_002() runs on GeneralComp {
 
-		template ExampleType m_originalAnyOrNone := *;
+        template ExampleType m_originalAnyOrNone := *;
 
-		template (omit) ExampleType m_targetAny := present(m_originalAnyOrNone); // causes error
+        template (omit) ExampleType m_targetAny := present(m_originalAnyOrNone); // causes error
 
-		setverdict(fail);
-	}
+        setverdict(fail);
+    }
 
-	control {
-		execute(TC_NegSem_1512_ThePresentOperation_002());
-	};
+    control {
+        execute(TC_NegSem_1512_ThePresentOperation_002());
+    };
 }

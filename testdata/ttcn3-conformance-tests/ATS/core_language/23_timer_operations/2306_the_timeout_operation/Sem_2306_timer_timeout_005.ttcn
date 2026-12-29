@@ -19,7 +19,7 @@ module Sem_2306_timer_timeout_005 {
     }
 
     type component PTC {
-    	port MyPort signalPort;
+        port MyPort signalPort;
     }
     function f_wait_for_mtc_timeout() runs on PTC
     {
@@ -58,8 +58,7 @@ module Sem_2306_timer_timeout_005 {
     }
     control{
 
-            execute(TC_Sem_2306_timer_timeout_005())
-
+        execute(TC_Sem_2306_timer_timeout_005())
 
     }
 }

@@ -13,13 +13,13 @@
 
 module Sem_060210_ReuseofComponentTypes_001 {
 
- //MyComp has a port
- type component MyComp {
-       port loopbackPort pt_myPort;
+    //MyComp has a port
+    type component MyComp {
+        port loopbackPort pt_myPort;
     }
 
-//Component GeneralComp has a timer and a port extended from MyComp
- type component GeneralComp extends MyComp {
+    //Component GeneralComp has a timer and a port extended from MyComp
+    type component GeneralComp extends MyComp {
         timer t;
     }
 
@@ -27,22 +27,21 @@ module Sem_060210_ReuseofComponentTypes_001 {
         inout integer;
     }
 
-
     testcase TC_Sem_060210_ReuseofComponentTypes_001() runs on GeneralComp {
 
-  //Send an integer:
-     pt_myPort.send(2);
+        //Send an integer:
+        pt_myPort.send(2);
 
-    alt {
-     [] pt_myPort.receive(2) {
-        setverdict(pass, "Receive successful");
-     }
-     [] pt_myPort.receive {
-        setverdict(fail, "Unexpected result");
-     }
+        alt {
+            [] pt_myPort.receive(2) {
+                setverdict(pass, "Receive successful");
+            }
+            [] pt_myPort.receive {
+                setverdict(fail, "Unexpected result");
+            }
+        }
+
     }
-
-  }
 
     control{
         execute(TC_Sem_060210_ReuseofComponentTypes_001());

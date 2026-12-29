@@ -10,27 +10,24 @@
 
 module Sem_160102_predefined_functions_032 {
 
-
     type component GeneralComp {
     }
 
-
     testcase TC_Sem_160102_predefined_functions_032 () runs on GeneralComp {
 
-    // universal charstring:
+        // universal charstring:
         var universal charstring v_0 := "AB";
 
-    // predefined function for universal charstring to octetstring conversion:
-        var octetstring v_encoded := unichar2oct(v_0, "UTF-16BE");      //"UTF-16" Big endian, expected value:'00410042'O;
+        // predefined function for universal charstring to octetstring conversion:
+        var octetstring v_encoded := unichar2oct(v_0, "UTF-16BE"); //"UTF-16" Big endian, expected value:'00410042'O;
         var octetstring v_1 := '00410042'O;
 
-
-        if( match(v_encoded,v_1)
+        if( match(v_encoded, v_1)
         ) {
-            setverdict(pass,"Encoded value for: ",v_0, " is ", v_encoded);
+            setverdict(pass, "Encoded value for: ", v_0, " is ", v_encoded);
         }
         else {
-            setverdict(fail,"encoded value is: ", v_encoded, " expected ", v_1);
+            setverdict(fail, "encoded value is: ", v_encoded, " expected ", v_1);
         }
     }
 

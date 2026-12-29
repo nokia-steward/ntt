@@ -21,28 +21,28 @@ module NegSem_160104_invoking_functions_from_specific_places_210 {
 
     type component GeneralComp {
         port P p;
-	}
+    }
 
-	altstep a_anyTimer() runs on GeneralComp {
-		[] any timer.timeout {}
-	}
+    altstep a_anyTimer() runs on GeneralComp {
+        [] any timer.timeout {}
+    }
 
-	function f_test() runs on GeneralComp return boolean {
-		deactivate;
-		return true;
-	}
+    function f_test() runs on GeneralComp return boolean {
+        deactivate;
+        return true;
+    }
 
     testcase TC_NegSem_160104_invoking_functions_from_specific_places_210() runs on GeneralComp system GeneralComp {
-		activate(a_anyTimer());
+        activate(a_anyTimer());
         connect(mtc:p, mtc:p);
         p.send(1);
-		alt {
+        alt {
             [f_test()] p.receive(integer:?) {}
         }
-		setverdict(pass);
-	}
+        setverdict(pass);
+    }
 
-	control {
-		execute(TC_NegSem_160104_invoking_functions_from_specific_places_210());
-	}
+    control {
+        execute(TC_NegSem_160104_invoking_functions_from_specific_places_210());
+    }
 }

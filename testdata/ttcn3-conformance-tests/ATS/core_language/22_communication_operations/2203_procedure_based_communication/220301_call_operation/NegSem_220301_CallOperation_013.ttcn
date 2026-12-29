@@ -10,30 +10,30 @@
 
 module NegSem_220301_CallOperation_013 {
 
-	signature S();
+    signature S();
 
-	type port P procedure {
-		inout S;
-	}
+    type port P procedure {
+        inout S;
+    }
 
     type component GeneralComp {
-		port P p;
-	}
+        port P p;
+    }
 
-	function f_called() runs on GeneralComp {
-		p.getcall(S:?);
-		p.reply(S:{});
-	}
+    function f_called() runs on GeneralComp {
+        p.getcall(S:?);
+        p.reply(S:{});
+    }
 
     testcase TC_NegSem_220301_CallOperation_013() runs on GeneralComp system GeneralComp {
         var GeneralComp v_ptc := GeneralComp.create;
-		connect(self:p, v_ptc:p);
-		v_ptc.start(f_called());
-		p.call(S:{}, 2) {  // error expected as 2 is an integer literal
-			[] p.getreply(S:?) {}
-			[] p.catch(timeout) {}
-		}
-		setverdict(pass);
+        connect(self:p, v_ptc:p);
+        v_ptc.start(f_called());
+        p.call(S:{}, 2) { // error expected as 2 is an integer literal
+            [] p.getreply(S:?) {}
+            [] p.catch(timeout) {}
+        }
+        setverdict(pass);
     }
 
     control {

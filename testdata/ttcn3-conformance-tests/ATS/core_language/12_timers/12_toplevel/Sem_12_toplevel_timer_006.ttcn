@@ -8,26 +8,25 @@
  * #reqname  /Requirements/12 Declaring timers/Timer value is non-neg float
  **/
 
-
 module Sem_12_toplevel_timer_006 {
     type component TComp{
-        timer t_timer1:=1.05;
-        timer t_timer2:=1.0;
-        timer t_timer3:=0.95;
+        timer t_timer1 := 1.05;
+        timer t_timer2 := 1.0;
+        timer t_timer3 := 0.95;
     }
     altstep a_step() runs on TComp{
-                []t_timer2.timeout{
-                    if (match(t_timer3.running, false) and t_timer1.running){
-                        setverdict(pass);
-                    }
-                    else {
-                        setverdict(fail);
-                    }
-                }
-                []t_timer1.timeout{
-                    setverdict(fail);
-                }
+        []t_timer2.timeout{
+            if (match(t_timer3.running, false) and t_timer1.running){
+                setverdict(pass);
             }
+            else {
+                setverdict(fail);
+            }
+        }
+        []t_timer1.timeout{
+            setverdict(fail);
+        }
+    }
     testcase TC_Sem_12_toplevel_timer_006() runs on TComp{
 
         t_timer1.start;
@@ -37,6 +36,6 @@ module Sem_12_toplevel_timer_006 {
 
     }
     control{
-       execute(TC_Sem_12_toplevel_timer_006())
+        execute(TC_Sem_12_toplevel_timer_006())
     }
 }

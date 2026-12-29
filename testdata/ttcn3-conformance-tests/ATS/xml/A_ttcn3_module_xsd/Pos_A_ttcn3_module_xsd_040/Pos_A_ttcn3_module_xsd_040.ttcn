@@ -6,11 +6,9 @@
  ***************************************************/
 module Pos_A_ttcn3_module_xsd_040 {
 
-	import from XSD all;
+    import from XSD all;
 
-	template GMonth m_msg := "--12";
-
-
+    template GMonth m_msg := "--12";
 
     /**
      * @desc The timeout given in seconds after which the test case will be stopped.

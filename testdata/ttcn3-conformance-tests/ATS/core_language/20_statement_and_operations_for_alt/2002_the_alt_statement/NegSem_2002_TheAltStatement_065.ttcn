@@ -17,24 +17,24 @@ module NegSem_2002_TheAltStatement_065 {
     }
 
     type component GeneralComp {
-	    port MyPort p;
+        port MyPort p;
     }
 
     altstep a_receive(boolean p_bool) runs on GeneralComp {
         [] p.receive(p_bool) {
-			setverdict(pass);
-		}
+            setverdict(pass);
+        }
     }
 
     testcase TC_NegSem_2002_TheAltStatement_065() runs on GeneralComp system GeneralComp {
         map(self:p, system: p);
-	    p.send(true);
-	    alt {
-		    [] a_receive(p.checkstate("Started"));
-	    }
+        p.send(true);
+        alt {
+            [] a_receive(p.checkstate("Started"));
+        }
     }
 
     control {
-	    execute(TC_NegSem_2002_TheAltStatement_065());
+        execute(TC_NegSem_2002_TheAltStatement_065());
     }
 }

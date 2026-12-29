@@ -7,28 +7,28 @@
 
 module Syn_0803_ModuleControlPart_002 {
 
-type component GeneralComp {}
+    type component GeneralComp {}
 
-type record MyRecordType {
-	integer field1,
-	charstring field2
-}
+    type record MyRecordType {
+        integer field1,
+        charstring field2
+    }
 
-testcase TC_Syn_0803_ModuleControlPart_002() runs on GeneralComp {
-	setverdict(pass);
-}
+    testcase TC_Syn_0803_ModuleControlPart_002() runs on GeneralComp {
+        setverdict(pass);
+    }
 
-control {
-	var integer v_i := 1;
-	const charstring v_hello := "Hello World";
-	timer t_mytimer;
-	t_mytimer.start(1.0);
-	if (v_i == 1) {
-		execute(TC_Syn_0803_ModuleControlPart_002(), 5.0);
-	} else {
-		log("something went wrong");
-	}
-	t_mytimer.stop;
-}
+    control {
+        var integer v_i := 1;
+        const charstring v_hello := "Hello World";
+        timer t_mytimer;
+        t_mytimer.start(1.0);
+        if (v_i == 1) {
+            execute(TC_Syn_0803_ModuleControlPart_002(), 5.0);
+        } else {
+            log("something went wrong");
+        }
+        t_mytimer.stop;
+    }
 
 }

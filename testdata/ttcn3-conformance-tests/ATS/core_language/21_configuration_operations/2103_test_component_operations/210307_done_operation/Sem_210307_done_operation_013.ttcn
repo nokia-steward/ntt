@@ -10,20 +10,20 @@
 
 module Sem_210307_done_operation_013 {
 
-       type component GeneralComp {}
-       function f1 ( ) runs on GeneralComp {}
+    type component GeneralComp {}
+    function f1 ( ) runs on GeneralComp {}
 
     testcase TC_Sem_210307_done_operation_013() runs on GeneralComp system GeneralComp {
         var GeneralComp ptc;
         var GeneralComp ptc2;
-		ptc:=GeneralComp.create alive;
-		ptc2:=GeneralComp.create alive;
+        ptc := GeneralComp.create alive;
+        ptc2 := GeneralComp.create alive;
 
-		ptc.start(f1());
-		ptc2.start(f1());
+        ptc.start(f1());
+        ptc2.start(f1());
 
-		// done as stand-alone statement:
-	    @nodefault all component.done;
+        // done as stand-alone statement:
+        @nodefault all component.done;
 
         setverdict(pass);
 

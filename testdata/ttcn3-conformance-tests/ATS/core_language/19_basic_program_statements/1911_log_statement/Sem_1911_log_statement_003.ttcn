@@ -6,23 +6,22 @@
  ***************************************************/
 module Sem_1911_log_statement_003 {
 
-type component GeneralComp {
-}
+    type component GeneralComp {
+    }
 
-testcase TC_Sem_1911_log_statement_003 () runs on GeneralComp{
- const integer c_i:=1;
+    testcase TC_Sem_1911_log_statement_003 () runs on GeneralComp{
+        const integer c_i := 1;
 
-  log("Actual value of c_i: ", c_i);	//expected to print 1 for c_i constant value, log output is not validated by the script
+        log("Actual value of c_i: ", c_i); //expected to print 1 for c_i constant value, log output is not validated by the script
 
- setverdict(pass)
+        setverdict(pass)
 
-}
+    }
 
+    control{
 
-control{
+        execute(TC_Sem_1911_log_statement_003());
 
-    execute(TC_Sem_1911_log_statement_003());
-
-}
+    }
 
 }

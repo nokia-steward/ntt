@@ -11,19 +11,17 @@
 shall cause a semantic or runtime error. Referencing an identified element of an uninitialized or omitted record of or set
 of field or value on the right hand side of an assignment shall cause an error.*/
 
-
 module NegSem_150603_ReferencingRecordOfAndSetElements_013{
 
     type component GeneralComp { }
 
-
     testcase TC_NegSem_150603_ReferencingRecordOfAndSetElements_013() runs on GeneralComp {
 
-	var integer m_one[2];
-	var integer m_two[2];
+        var integer m_one[2];
+        var integer m_two[2];
 
-        m_one := {1,-};		// {1,-}
-        m_two := {m_one[1],2};	// {-,2} error not allowed referencing
+        m_one := {1, -};        // {1,-}
+        m_two := {m_one[1], 2}; // {-,2} error not allowed referencing
 
         if (not isvalue(m_two)) {
             setverdict(pass);
@@ -34,7 +32,5 @@ module NegSem_150603_ReferencingRecordOfAndSetElements_013{
     control{
         execute(TC_NegSem_150603_ReferencingRecordOfAndSetElements_013());
     }
-
-
 
 }

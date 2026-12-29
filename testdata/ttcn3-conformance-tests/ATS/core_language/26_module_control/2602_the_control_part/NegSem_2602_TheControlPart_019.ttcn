@@ -15,14 +15,14 @@ module NegSem_2602_TheControlPart_019 {
         port MyPort p;
     }
 
-	type charstring Exception;
+    type charstring Exception;
 
     signature MyProcedure(integer p_value, boolean p_bool) exception (Exception);
 
     template Exception s_exception := "Thrown exception";
 
     function f_createComp() return MTCComp {
-        return  MTCComp.create;
+        return MTCComp.create;
     }
 
     control {

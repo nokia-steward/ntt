@@ -19,23 +19,23 @@ module NegSem_050402_actual_parameters_213 {
 
     type component GeneralComp {
         port P p;
-	}
+    }
 
-	function f_test() runs on GeneralComp system GeneralComp return template integer {
-		map(mtc:p, system:p);
+    function f_test() runs on GeneralComp system GeneralComp return template integer {
+        map(mtc:p, system:p);
         return ?;
-	}
+    }
 
-    function f_param(template @fuzzy @deterministic integer p_param) runs on GeneralComp  {
+    function f_param(template @fuzzy @deterministic integer p_param) runs on GeneralComp {
         log(p_param); // causes validation
     }
 
     testcase TC_NegSem_050402_actual_parameters_213() runs on GeneralComp system GeneralComp {
         f_param(f_test());
-		setverdict(pass);
-	}
+        setverdict(pass);
+    }
 
-	control {
-		execute(TC_NegSem_050402_actual_parameters_213());
-	}
+    control {
+        execute(TC_NegSem_050402_actual_parameters_213());
+    }
 }

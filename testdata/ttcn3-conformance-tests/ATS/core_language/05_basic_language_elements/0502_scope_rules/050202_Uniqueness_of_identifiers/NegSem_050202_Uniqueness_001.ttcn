@@ -5,14 +5,14 @@
  ** @verdict  pass reject
  ***************************************************/
 module NegSem_050202_Uniqueness_001 {
-	type component GeneralComp {
-		const integer cl_int := 0;
-	}
+    type component GeneralComp {
+        const integer cl_int := 0;
+    }
 
-	testcase TC_NegSem_050202_Uniqueness_001() runs on GeneralComp {
-		const integer cl_int := 0;
-	}
-	control {
-		execute(TC_NegSem_050202_Uniqueness_001());
-	}
+    testcase TC_NegSem_050202_Uniqueness_001() runs on GeneralComp {
+        const integer cl_int := 0;
+    }
+    control {
+        execute(TC_NegSem_050202_Uniqueness_001());
+    }
 }

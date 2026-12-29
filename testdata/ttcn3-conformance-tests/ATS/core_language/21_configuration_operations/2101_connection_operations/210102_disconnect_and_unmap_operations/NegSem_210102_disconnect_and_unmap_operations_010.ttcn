@@ -13,29 +13,29 @@
 
 module NegSem_210102_disconnect_and_unmap_operations_010 {
 
-	type port P message {
-		inout integer;
-	}
+    type port P message {
+        inout integer;
+    }
 
-	type component GeneralComp {
-		port P p;
-	}
+    type component GeneralComp {
+        port P p;
+    }
 
     type component GeneralCompEx extends GeneralComp {
         port P p2;
     }
 
-	testcase TC_NegSem_210102_disconnect_and_unmap_operations_010() runs on GeneralComp system GeneralComp {
+    testcase TC_NegSem_210102_disconnect_and_unmap_operations_010() runs on GeneralComp system GeneralComp {
         var GeneralCompEx v_ptc := GeneralCompEx.create;
         var GeneralComp v_ptcAlias := v_ptc;
-		connect(self:p, v_ptc:p2);
-        disconnect(self:p, v_ptcAlias:p2);// although the actual PTC instance contains the p2 port,
-          // it cannot be referenced as the variable v_ptc is of the GeneralComp type and
-          // not GeneralCompEx
-		setverdict(pass);
-	}
+        connect(self:p, v_ptc:p2);
+        disconnect(self:p, v_ptcAlias:p2); // although the actual PTC instance contains the p2 port,
+        // it cannot be referenced as the variable v_ptc is of the GeneralComp type and
+        // not GeneralCompEx
+        setverdict(pass);
+    }
 
-	control{
-	    execute(TC_NegSem_210102_disconnect_and_unmap_operations_010());
-	}
+    control{
+        execute(TC_NegSem_210102_disconnect_and_unmap_operations_010());
+    }
 }

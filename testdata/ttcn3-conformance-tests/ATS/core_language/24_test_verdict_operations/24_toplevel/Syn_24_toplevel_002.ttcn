@@ -9,22 +9,22 @@
  **/
 
 module Syn_24_toplevel_002 {
-	type component GeneralComp {};
+    type component GeneralComp {};
 
-	testcase TC_Syn_24_toplevel_002_setverdict() runs on GeneralComp {
-		setverdict(none);
-		setverdict(pass);
-		setverdict(inconc);
-		setverdict(fail);
-	}
+    testcase TC_Syn_24_toplevel_002_setverdict() runs on GeneralComp {
+        setverdict(none);
+        setverdict(pass);
+        setverdict(inconc);
+        setverdict(fail);
+    }
 
-	testcase TC_Syn_24_toplevel_002_getverdict() runs on GeneralComp {
-		var verdicttype v_verdict;
+    testcase TC_Syn_24_toplevel_002_getverdict() runs on GeneralComp {
+        var verdicttype v_verdict;
 
-		v_verdict := getverdict;
-	}
+        v_verdict := getverdict;
+    }
 
-	testcase TC_Syn_24_toplevel_002_return_getverdict() runs on GeneralComp {
-		const verdicttype c_v := getverdict;
-	}
+    testcase TC_Syn_24_toplevel_002_return_getverdict() runs on GeneralComp {
+        const verdicttype c_v := getverdict;
+    }
 }

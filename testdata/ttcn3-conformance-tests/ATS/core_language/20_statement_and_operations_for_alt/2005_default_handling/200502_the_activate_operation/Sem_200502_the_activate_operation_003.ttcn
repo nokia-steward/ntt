@@ -10,22 +10,22 @@
 
 module Sem_200502_the_activate_operation_003 {
 
-	type component GeneralComp {
-		timer tc_tmr := 0.5;
-	}
+    type component GeneralComp {
+        timer tc_tmr := 0.5;
+    }
 
-	altstep a(timer t_tmr) runs on GeneralComp {
-		[] t_tmr.timeout {}
-	}
+    altstep a(timer t_tmr) runs on GeneralComp {
+        [] t_tmr.timeout {}
+    }
 
-	testcase TC_Sem_200502_the_activate_operation_003() runs on GeneralComp {
-		tc_tmr.start;
-		activate(a(tc_tmr));
-		any port.receive;
-		setverdict(pass);
-	}
+    testcase TC_Sem_200502_the_activate_operation_003() runs on GeneralComp {
+        tc_tmr.start;
+        activate(a(tc_tmr));
+        any port.receive;
+        setverdict(pass);
+    }
 
-	control{
-		execute(TC_Sem_200502_the_activate_operation_003());
-	}
+    control{
+        execute(TC_Sem_200502_the_activate_operation_003());
+    }
 }

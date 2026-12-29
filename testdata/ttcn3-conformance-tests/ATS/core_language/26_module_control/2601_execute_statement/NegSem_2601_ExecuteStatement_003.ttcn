@@ -7,16 +7,16 @@
 
 module NegSem_2601_ExecuteStatement_003 {
 
-type component GeneralComp { }
+    type component GeneralComp { }
 
-testcase TC_NegSem_2601_ExecuteStatement_003(integer p_value, charstring p_string, boolean p_bool) runs on GeneralComp {
-		setverdict(pass);
-}
+    testcase TC_NegSem_2601_ExecuteStatement_003(integer p_value, charstring p_string, boolean p_bool) runs on GeneralComp {
+        setverdict(pass);
+    }
 
-control {
-	var integer v_test := 20;
-	var octetstring v_host := '4469707379'O;	//not allowed host type
-	execute(TC_NegSem_2601_ExecuteStatement_003(v_test, "hello", true), -, v_host);
-}
+    control {
+        var integer v_test := 20;
+        var octetstring v_host := '4469707379'O; //not allowed host type
+        execute(TC_NegSem_2601_ExecuteStatement_003(v_test, "hello", true), -, v_host);
+    }
 
 }

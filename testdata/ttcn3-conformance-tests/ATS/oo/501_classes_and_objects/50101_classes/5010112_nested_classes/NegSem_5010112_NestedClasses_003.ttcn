@@ -9,26 +9,25 @@ module NegSem_5010112_ConstructorInvocation_003 language "TTCN-3:2018 Object-Ori
     type component GeneralComp {
     }
 
-
     type class MySuperClass {
-    	var charstring v_id;
+        var charstring v_id;
     }
 
-	type class MyClass extends MySuperClass {
-	}
+    type class MyClass extends MySuperClass {
+    }
 
     type class Grandparent extends MyClass{
-		type class Parent {
-			type class Child {
-				var charstring v_id; // not allowed
-			}
-		}
+        type class Parent {
+            type class Child {
+                var charstring v_id; // not allowed
+            }
+        }
     }
 
-	testcase TC_NegSem_5010112_ConstructorInvocation_003 () runs on GeneralComp {
-		//empy testcase
-		setverdict(pass);
-	}
+    testcase TC_NegSem_5010112_ConstructorInvocation_003 () runs on GeneralComp {
+        //empy testcase
+        setverdict(pass);
+    }
 
     control {
         execute(TC_NegSem_5010112_ConstructorInvocation_003());

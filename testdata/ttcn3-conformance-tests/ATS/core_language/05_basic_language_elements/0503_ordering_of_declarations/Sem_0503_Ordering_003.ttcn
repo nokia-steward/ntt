@@ -15,7 +15,7 @@ module Sem_0503_Ordering_003 {
         var integer v_function := 0;
     }
 
-    testcase TC_Sem_0503_Ordering_003() runs on GeneralComp  {
+    testcase TC_Sem_0503_Ordering_003() runs on GeneralComp {
         if(true) {
             var integer v_int := 0;
             if (v_int == 0) {

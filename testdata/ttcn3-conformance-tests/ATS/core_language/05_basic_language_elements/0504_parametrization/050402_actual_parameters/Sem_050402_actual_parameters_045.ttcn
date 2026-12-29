@@ -27,9 +27,9 @@ module Sem_050402_actual_parameters_045 {
         var integer v_val := 4;
         t.start;
         a_test(v_val); // tested parameter passing
-	}
+    }
 
-	control {
-		execute(TC_Sem_050402_actual_parameters_045());
-	}
+    control {
+        execute(TC_Sem_050402_actual_parameters_045());
+    }
 }

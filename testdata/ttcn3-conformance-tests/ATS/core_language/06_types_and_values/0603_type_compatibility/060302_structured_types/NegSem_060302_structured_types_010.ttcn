@@ -7,36 +7,35 @@
 
 module NegSem_060302_structured_types_010 {
 
-	type enumerated EnumeratedType {e_black, e_white};
-	type EnumeratedType EnumeratedSynonym;
+    type enumerated EnumeratedType {e_black, e_white};
+    type EnumeratedType EnumeratedSynonym;
 
-	type union UnionType {
- 	 integer  a,
- 	 EnumeratedType  b,
- 	 boolean  c
-	}
-	type union ModifiedUnion {
- 	 integer  aa,
- 	 boolean  cc,
- 	 EnumeratedSynonym  bb
-	}
+    type union UnionType {
+        integer a,
+        EnumeratedType b,
+        boolean c
+    }
+    type union ModifiedUnion {
+        integer aa,
+        boolean cc,
+        EnumeratedSynonym bb
+    }
 
+    type component GeneralComp {
+    }
 
-type component GeneralComp {
-}
+    testcase TC_NegSem_060302_structured_types_010() runs on GeneralComp {
 
-testcase TC_NegSem_060302_structured_types_010() runs on GeneralComp {
+        var ModifiedUnion v_union1 := {aa := 1};
+        var UnionType v_union2;
 
-	var ModifiedUnion v_union1:={aa:=1};
-	var UnionType v_union2;
+        v_union2 := v_union1; //element naming  mismatch
+        setverdict(pass);
 
-    v_union2:=v_union1;	//element naming  mismatch
-	setverdict(pass);
+    }
 
-}
-
-control{
-    execute(TC_NegSem_060302_structured_types_010());
-}
+    control{
+        execute(TC_NegSem_060302_structured_types_010());
+    }
 
 }

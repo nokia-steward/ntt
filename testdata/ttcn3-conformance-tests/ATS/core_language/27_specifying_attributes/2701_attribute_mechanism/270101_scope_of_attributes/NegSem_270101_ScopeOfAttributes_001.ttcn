@@ -12,9 +12,9 @@ module NegSem_270101_ScopeOfAttributes_001 {
 
     type record of integer IntegerList
     with {
-     display "Blue"
-	 display "Bold"
-     extension "MyRule"
+        display "Blue"
+        display "Bold"
+        extension "MyRule"
     }
 
 }

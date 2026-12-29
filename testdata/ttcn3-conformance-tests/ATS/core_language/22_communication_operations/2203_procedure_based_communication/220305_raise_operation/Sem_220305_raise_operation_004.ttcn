@@ -12,26 +12,25 @@
 // unicast exceptions the address of one receiving entity, for multicast exceptions a list of
 // addresses of a set of receivers and for broadcast exceptions the all component keywords.
 
-
 module Sem_220305_raise_operation_004 {
-	signature S() exception(integer);
+    signature S() exception(integer);
 
-	type port P procedure {
-		inout S;
-	}
+    type port P procedure {
+        inout S;
+    }
 
     type component GeneralComp
-	{
-		port P p;
-	}
+    {
+        port P p;
+    }
 
-	function f(integer p_expected) runs on GeneralComp
-	{
+    function f(integer p_expected) runs on GeneralComp
+    {
         p.call(S:{}) {
             [] p.catch(S, p_expected) { setverdict(pass); }
             [] p.catch { setverdict(fail); }
         }
-	}
+    }
 
     const integer c_ptcCount := 4;
 
@@ -44,7 +43,7 @@ module Sem_220305_raise_operation_004 {
             else { v_ptcs[i].start(f(2)); }
             p.getcall(S:?);
         }
-		p.raise(S, 1) to (v_ptcs[0], v_ptcs[2] );
+        p.raise(S, 1) to (v_ptcs[0], v_ptcs[2] );
         p.raise(S, 2) to (v_ptcs[1], v_ptcs[3] );
         all component.done;
         setverdict(pass);

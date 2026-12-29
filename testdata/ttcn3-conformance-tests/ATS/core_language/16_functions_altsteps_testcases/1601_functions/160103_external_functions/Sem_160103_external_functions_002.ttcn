@@ -19,9 +19,9 @@ module Sem_160103_external_functions_002 {
 
     type component GeneralComp {
     }
-	/**
-	 * @return p_in + 1
-	 */
+    /**
+     * @return p_in + 1
+     */
     external function xf_Sem_160103_external_functions_002(inout integer p_in) return integer;
 
     testcase TC_Sem_160103_external_functions_002 () runs on GeneralComp {

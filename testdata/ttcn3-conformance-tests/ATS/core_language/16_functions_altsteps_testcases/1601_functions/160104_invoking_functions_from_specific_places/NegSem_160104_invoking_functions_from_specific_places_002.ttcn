@@ -10,7 +10,6 @@ module NegSem_160104_invoking_functions_from_specific_places_002 {
         inout integer
     }
 
-
     type component GeneralComp {
         port loopbackPort messagePort
     }
@@ -28,8 +27,8 @@ module NegSem_160104_invoking_functions_from_specific_places_002 {
 
         messagePort.send(1);
         alt {
-            [f_test()] messagePort.receive { v_i:=0; }
-            [] messagePort.receive { v_i:=1; }
+            [f_test()] messagePort.receive { v_i := 0; }
+            [] messagePort.receive { v_i := 1; }
         }
 
     }

@@ -20,27 +20,25 @@
 
 module Pos_07060606_effect_of_minoccurs_and_maxoccurs_005 {
 
-   import from schema_Pos_07060606_effect_of_minoccurs_and_maxoccurs_005 language "XSD" all;
+    import from schema_Pos_07060606_effect_of_minoccurs_and_maxoccurs_005 language "XSD" all;
 
-   template Optionals_in_optional m_msg := {
-       sequence := {
-           elem1 := omit,
-           elem2 := omit,
-           elem3 := omit,
-           elem4 := omit,
-           elem5 := omit
-       }
-   };
+    template Optionals_in_optional m_msg := {
+        sequence := {
+            elem1 := omit,
+            elem2 := omit,
+            elem3 := omit,
+            elem4 := omit,
+            elem5 := omit
+        }
+    };
 
-   template Optionals_in_optional m_rcv := {
-       sequence := omit
-   }
+    template Optionals_in_optional m_rcv := {
+        sequence := omit
+    }
 
-
-
-	/**
-	 * @desc The timeout given in seconds after which the test case will be stopped.
-	 */
+    /**
+     * @desc The timeout given in seconds after which the test case will be stopped.
+     */
     modulepar float PX_TC_EXECUTION_TIMEOUT := 5.0;
 
     type universal charstring Raw;
@@ -55,16 +53,16 @@ module Pos_07060606_effect_of_minoccurs_and_maxoccurs_005 {
         port P p;
     }
 
-	/**
-	 * @desc lexical compare the charstring p_textToMatch with the contents of the reference XML file and returns true if they represent the same XML structure
-	 * @param p_textToMatch text to be compared with the UTF-8 contents of the XML file
-	 * @param p_referenceXmlFile the XML file
-	 * @param p_xsdFileList the list of XSD files
-	 * @param p_matchError the error result in case it did not match
-	 * @param p_referenceTTCN3File the file of the TTCN-3 test module. This path is used to find the reference XML file relative to this path, by keeping the TTCN-3 code file system independent.
-	 * @return true if p_textToMatch and the contents of p_referenceXmlFile represent the same XML structure
-	 */
- 	external function matchFile(Raw p_textToMatch, File p_referenceXmlFile, FileList p_xsdFileList, out universal charstring p_matchError, File p_referenceTTCN3File := __FILE__) return boolean;
+    /**
+     * @desc lexical compare the charstring p_textToMatch with the contents of the reference XML file and returns true if they represent the same XML structure
+     * @param p_textToMatch text to be compared with the UTF-8 contents of the XML file
+     * @param p_referenceXmlFile the XML file
+     * @param p_xsdFileList the list of XSD files
+     * @param p_matchError the error result in case it did not match
+     * @param p_referenceTTCN3File the file of the TTCN-3 test module. This path is used to find the reference XML file relative to this path, by keeping the TTCN-3 code file system independent.
+     * @return true if p_textToMatch and the contents of p_referenceXmlFile represent the same XML structure
+     */
+    external function matchFile(Raw p_textToMatch, File p_referenceXmlFile, FileList p_xsdFileList, out universal charstring p_matchError, File p_referenceTTCN3File := __FILE__) return boolean;
 
     testcase TC_Pos_07060606_effect_of_minoccurs_and_maxoccurs_005() runs on C system C {
         var Raw v_rcv;
@@ -72,18 +70,18 @@ module Pos_07060606_effect_of_minoccurs_and_maxoccurs_005 {
 
         map(self:p, system:p);
 
-		// encode the message
+        // encode the message
         p.send(m_msg);
 
         alt {
-        	// compare the encoded message with the reference XML file
-            []	p.check(receive(Raw:?) -> value v_rcv) {
-            	log("XML message ", v_rcv);
+            // compare the encoded message with the reference XML file
+            [] p.check(receive(Raw:?) -> value v_rcv) {
+                log("XML message ", v_rcv);
                 if (matchFile(v_rcv, "Pos_07060606_effect_of_minoccurs_and_maxoccurs_005.xml", { "Pos_07060606_effect_of_minoccurs_and_maxoccurs_005.xsd" }, v_matchError)) {
                     alt {
-                    	// match decoded value to pass test
+                        // match decoded value to pass test
                         [] p.receive(m_rcv) { // The value has been changed by the encoder or decoder (in a predictable way)
-                        	setverdict(pass, "Decoded value matches encoded template and reference XML");
+                            setverdict(pass, "Decoded value matches encoded template and reference XML");
                         }
                         [] p.receive {
                             setverdict(fail, "XML decoding failure");
@@ -102,6 +100,5 @@ module Pos_07060606_effect_of_minoccurs_and_maxoccurs_005 {
     control {
         execute(TC_Pos_07060606_effect_of_minoccurs_and_maxoccurs_005(), PX_TC_EXECUTION_TIMEOUT);
     }
-
 
 }

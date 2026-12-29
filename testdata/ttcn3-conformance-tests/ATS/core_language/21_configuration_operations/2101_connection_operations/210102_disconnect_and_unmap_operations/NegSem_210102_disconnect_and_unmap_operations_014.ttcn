@@ -13,13 +13,13 @@
 
 module NegSem_210102_disconnect_and_unmap_operations_014 {
 
-	type port P message {
-		inout integer;
-	}
+    type port P message {
+        inout integer;
+    }
 
-	type component GeneralComp {
-		port P p;
-	}
+    type component GeneralComp {
+        port P p;
+    }
 
     type component GeneralCompEx extends GeneralComp {
         port P p2;
@@ -27,17 +27,17 @@ module NegSem_210102_disconnect_and_unmap_operations_014 {
 
     function f_unmap() runs on GeneralComp system GeneralComp {
         unmap(self:p, system:p2); // although the actual instance of TSI contains the p2 port,
-          // it cannot be referenced as the system clause contains the GeneralComp type and
-          // not GeneralCompEx
+        // it cannot be referenced as the system clause contains the GeneralComp type and
+        // not GeneralCompEx
     }
 
-	testcase TC_NegSem_210102_disconnect_and_unmap_operations_014() runs on GeneralComp system GeneralCompEx {
+    testcase TC_NegSem_210102_disconnect_and_unmap_operations_014() runs on GeneralComp system GeneralCompEx {
         map(self:p, system:p2);
-		f_unmap();
-		setverdict(pass);
-	}
+        f_unmap();
+        setverdict(pass);
+    }
 
-	control{
-	    execute(TC_NegSem_210102_disconnect_and_unmap_operations_014());
-	}
+    control{
+        execute(TC_NegSem_210102_disconnect_and_unmap_operations_014());
+    }
 }

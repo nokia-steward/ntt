@@ -19,18 +19,18 @@ module Sem_210303_Stop_test_component_004 {
     type component GeneralComp {
     }
 
-	function f() runs on GeneralComp {
+    function f() runs on GeneralComp {
         timer t_tmr := 2.0;
         t_tmr.start;
         t_tmr.timeout;
         setverdict(fail); // in case the stop operation doesn't work
-	}
+    }
 
     testcase TC_Sem_210303_Stop_test_component_004() runs on GeneralComp system GeneralComp {
         var boolean v_cond := true;
         var GeneralComp v_ptc := GeneralComp.create;
-		v_ptc.start(f());
-		if (v_cond) { // to prevent "unreachable statement" errors
+        v_ptc.start(f());
+        if (v_cond) { // to prevent "unreachable statement" errors
             setverdict(pass);
             self.stop; // stops the MTC and as a consequence the PTC is stopped too
         }

@@ -12,24 +12,24 @@
 
 module Sem_060203_records_and_sets_of_single_types_033 {
 
-	type component GeneralComp {
-	}
+    type component GeneralComp {
+    }
 
-	type set of set of set of integer SoSoSoI;
+    type set of set of set of integer SoSoSoI;
 
-	testcase TC_Sem_060203_records_and_sets_of_single_types_033() runs on GeneralComp {
+    testcase TC_Sem_060203_records_and_sets_of_single_types_033() runs on GeneralComp {
 
-		var SoSoSoI v_set := {{{0, 1}, {2, 3}}, {{4, 5, 6}, {7, 8}}};
+        var SoSoSoI v_set := {{{0, 1}, {2, 3}}, {{4, 5, 6}, {7, 8}}};
         var integer v_index[2] := { 1, 0 }
-		if (v_set[v_index] == {4, 5, 6}) {
-			setverdict(pass);
-		} else {
-			setverdict(fail);
-		}
-	}
+        if (v_set[v_index] == {4, 5, 6}) {
+            setverdict(pass);
+        } else {
+            setverdict(fail);
+        }
+    }
 
-	control {
-		execute(TC_Sem_060203_records_and_sets_of_single_types_033());
-	}
+    control {
+        execute(TC_Sem_060203_records_and_sets_of_single_types_033());
+    }
 
 }

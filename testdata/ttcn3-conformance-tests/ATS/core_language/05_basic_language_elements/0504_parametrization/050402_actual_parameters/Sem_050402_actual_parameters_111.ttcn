@@ -20,15 +20,15 @@ module Sem_050402_actual_parameters_111 {
     testcase TC_Sem_050402_actual_parameters_111(in template integer p_val) runs on GeneralComp {
         if (match(4, p_val)) { setverdict(pass); }
         else { setverdict(fail); }
-	}
+    }
 
     function f_caller(out template integer p_val) {
-        p_val := 4; // out parameter shall have a value before we can pass it to a function
+        p_val := 4;                                          // out parameter shall have a value before we can pass it to a function
         execute(TC_Sem_050402_actual_parameters_111(p_val)); // tested parameter passing
     }
 
-	control {
+    control {
         var template integer vm_val;
         f_caller(vm_val);
-	}
+    }
 }

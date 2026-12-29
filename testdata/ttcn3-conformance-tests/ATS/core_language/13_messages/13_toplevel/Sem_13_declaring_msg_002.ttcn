@@ -8,7 +8,6 @@
  * #reqname  /Requirements/13 Declaring messages/Received messages can also be declared as a combination of value and matching mechanisms
  **/
 
-
 module Sem_13_declaring_msg_002 {
     type record CompositeType{
         integer i
@@ -18,7 +17,7 @@ module Sem_13_declaring_msg_002 {
         charstring str1
     }
     type enumerated MyEnum{
-        Perl,Bash,Python
+        Perl, Bash, Python
     }
     type integer MyArray[3];
     type union MyUnion{
@@ -42,7 +41,7 @@ module Sem_13_declaring_msg_002 {
         MyArray arr1
     }
     type record MsgType2{
-            integer j
+        integer j
     }
 
     type port MyPort1 message{
@@ -79,11 +78,11 @@ module Sem_13_declaring_msg_002 {
         os := 'FF96'O,
         cs := """ab""",
         ucs := "the",
-        rec1 := {i:=1},
-        set1 := {int1:=1, str1:="the"},
-       union1 := make_union(),
+        rec1 := {i := 1},
+        set1 := {int1 := 1, str1 := "the"},
+        union1 := make_union(),
         enum1 := Bash,
-        arr1 := {1,2,3}
+        arr1 := {1, 2, 3}
     };
 
     function f_sender() runs on Sender
@@ -92,26 +91,26 @@ module Sem_13_declaring_msg_002 {
         src.send(msg1);
     }
 
-	function f_receiver() runs on Receiver
-	{
-	    // Mismatch in fields i and k
-	    template MsgType1 t_msg := {i := 2, k:=1.3, b:=true, v:=pass, bs:='0101'B, hs:='123ABD'H,
-	         os:='FF96'O, cs:="""ab""", ucs:="the", rec1:={i:=1}, set1:={int1:=1, str1:="the"},
-	         enum1:=Bash, union1 := ?, arr1:={1,2,3}};
-		var MsgType1 v_message;
-	    timer t_timer := 3.0;
-	    t_timer.start;
-	    alt
-	    {
-	        [] dst.receive(t_msg) -> value v_message { setverdict(fail, "The template must not match the message"); }
-	        [] t_timer.timeout { setverdict(pass); }
-	    }
-	}
+    function f_receiver() runs on Receiver
+    {
+        // Mismatch in fields i and k
+        template MsgType1 t_msg := {i := 2, k := 1.3, b := true, v := pass, bs := '0101'B, hs := '123ABD'H,
+            os := 'FF96'O, cs := """ab""", ucs := "the", rec1 := {i := 1}, set1 := {int1 := 1, str1 := "the"},
+            enum1 := Bash, union1 := ?, arr1 := {1, 2, 3}};
+        var MsgType1 v_message;
+        timer t_timer := 3.0;
+        t_timer.start;
+        alt
+        {
+            [] dst.receive(t_msg) -> value v_message { setverdict(fail, "The template must not match the message"); }
+            [] t_timer.timeout { setverdict(pass); }
+        }
+    }
 
     testcase TC_Sem_13_declaring_msg_002() runs on MTC system MTC
     {
-		var Sender c_sender := Sender.create;
-		var Receiver c_receiver := Receiver.create;
+        var Sender c_sender := Sender.create;
+        var Receiver c_receiver := Receiver.create;
         connect(c_sender:src, c_receiver:dst);
         c_sender.start(f_sender());
         c_receiver.start(f_receiver());
@@ -120,8 +119,7 @@ module Sem_13_declaring_msg_002 {
     }
     control{
 
-            execute(TC_Sem_13_declaring_msg_002())
-
+        execute(TC_Sem_13_declaring_msg_002())
 
     }
 }

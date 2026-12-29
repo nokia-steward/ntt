@@ -11,20 +11,20 @@
 
 module NegSem_060207_arrays_020 {
 
-	type component GeneralComp {
-	}
+    type component GeneralComp {
+    }
 
-	testcase TC_NegSem_060207_arrays_020() runs on GeneralComp {
+    testcase TC_NegSem_060207_arrays_020() runs on GeneralComp {
         var integer v_rhindexes[3] := { 0, 1, 0 }, v_lhindexes[3] := { 1, 2, 0 }
         var integer v_arr[2][3] := { { 1, 2, 3 }, { 4, 5, 6 } };
         // testing both RH and LH side:
         v_arr[v_lhindexes] := v_arr[v_rhindexes];
         if (v_arr == { { 1, 2, 3 }, { 4, 5, 2} }) { setverdict(pass); }
         else { setverdict(fail); }
-	}
+    }
 
-	control {
-		execute(TC_NegSem_060207_arrays_020());
-	}
+    control {
+        execute(TC_NegSem_060207_arrays_020());
+    }
 
 }

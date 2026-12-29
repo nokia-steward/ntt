@@ -6,11 +6,9 @@
  ***************************************************/
 module Pos_A_ttcn3_module_xsd_046 {
 
-	import from XSD all;
+    import from XSD all;
 
-	template XMLCompatibleString m_msg := "x";
-
-
+    template XMLCompatibleString m_msg := "x";
 
     /**
      * @desc The timeout given in seconds after which the test case will be stopped.

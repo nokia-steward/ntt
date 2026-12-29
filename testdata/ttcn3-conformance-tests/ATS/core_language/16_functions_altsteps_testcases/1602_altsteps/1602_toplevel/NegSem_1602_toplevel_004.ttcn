@@ -7,8 +7,8 @@
 module NegSem_1602_toplevel_004 {
 
     type record MessageType {
-        integer  		field1,
-        charstring  	field2
+        integer field1,
+        charstring field2
     }
 
     type port loopbackPort message {
@@ -24,7 +24,6 @@ module NegSem_1602_toplevel_004 {
         return p_int+1;
     }
 
-
     altstep AltSet1() runs on GeneralComp {
         var integer v_LocalVar1 := 1;
         var integer v_LocalVar2 := f_test(v_LocalVar1); // call of functions with inout params forbidden by 16.1.4 j) + 16.2.b)
@@ -37,7 +36,7 @@ module NegSem_1602_toplevel_004 {
 
     testcase TC_NegSem_1602_toplevel_004 () runs on GeneralComp {
         var MessageType v_testMessage;
-        v_testMessage:=  {
+        v_testMessage := {
             field1 := 1,
             field2 := "test string"
         }

@@ -10,24 +10,23 @@
   * value declaration.
 */
 
-
 module Sem_060207_arrays_024 {
 
- type component GeneralComp {
- }
-
-    function getArray() return integer[3]{ // array definition in function return type declaration
-        return {3,2,1};
+    type component GeneralComp {
     }
 
-testcase TC_Sem_060207_arrays_024() runs on GeneralComp {
+    function getArray() return integer[3]{ // array definition in function return type declaration
+        return {3, 2, 1};
+    }
 
-      var integer v_res[3] := getArray();
-	  setverdict(pass, v_res);
-}
+    testcase TC_Sem_060207_arrays_024() runs on GeneralComp {
 
-control {
-    execute(TC_Sem_060207_arrays_024());
-}
+        var integer v_res[3] := getArray();
+        setverdict(pass, v_res);
+    }
+
+    control {
+        execute(TC_Sem_060207_arrays_024());
+    }
 
 }

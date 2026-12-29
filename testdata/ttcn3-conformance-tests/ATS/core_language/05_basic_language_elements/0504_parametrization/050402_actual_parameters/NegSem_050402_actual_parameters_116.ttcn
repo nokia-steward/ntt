@@ -14,13 +14,13 @@
 module NegSem_050402_actual_parameters_116 {
 
     type component GeneralComp {
-	}
+    }
 
     testcase TC_NegSem_050402_actual_parameters_116() runs on GeneralComp {
         setverdict(pass);
-	}
+    }
 
-	control {
-		execute(TC_NegSem_050402_actual_parameters_116);
-	}
+    control {
+        execute(TC_NegSem_050402_actual_parameters_116);
+    }
 }

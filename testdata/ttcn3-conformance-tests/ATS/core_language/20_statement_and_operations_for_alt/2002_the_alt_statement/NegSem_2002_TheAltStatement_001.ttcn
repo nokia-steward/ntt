@@ -19,25 +19,25 @@ module NegSem_2002_TheAltStatement_001 {
     }
 
     type component GeneralComp {
-	    port MyPort p;
+        port MyPort p;
     }
 
     template charstring m_test := "ping";
 
     testcase TC_NegSem_2002_TheAltStatement_001() runs on GeneralComp {
         timer t_tmr1;
-	    p.send(m_test);
-	    alt {
-		    [] p.receive("abc") {
-			    setverdict(pass);
-		    }
+        p.send(m_test);
+        alt {
+            [] p.receive("abc") {
+                setverdict(pass);
+            }
             [] t_tmr1.timeout {
                 setverdict(pass);
             }
-	    }
+        }
     }
 
     control {
-	    execute(TC_NegSem_2002_TheAltStatement_001());
+        execute(TC_NegSem_2002_TheAltStatement_001());
     }
 }

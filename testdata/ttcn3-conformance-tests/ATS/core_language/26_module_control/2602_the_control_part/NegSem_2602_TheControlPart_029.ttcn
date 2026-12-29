@@ -16,7 +16,7 @@ module NegSem_2602_TheControlPart_029 {
     }
 
     function f_createComp() return MTCComp {
-        return  MTCComp.create;
+        return MTCComp.create;
     }
 
     control {

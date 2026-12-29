@@ -24,10 +24,10 @@ module Sem_050402_actual_parameters_107 {
     testcase TC_Sem_050402_actual_parameters_107(in template integer p_val) runs on GeneralComp {
         if (match(9, p_val)) { setverdict(pass); }
         else { setverdict(fail); }
-	}
+    }
 
-	control {
+    control {
         var integer v_val := 5;
-		execute(TC_Sem_050402_actual_parameters_107(10 + f_ret() - v_val)); // tested parameter passing
-	}
+        execute(TC_Sem_050402_actual_parameters_107(10 + f_ret() - v_val)); // tested parameter passing
+    }
 }

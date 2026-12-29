@@ -10,8 +10,6 @@
 
  * this test focuses on the predefined functions encvalue_unichar (utf-16 little endian)*/
 
-
-
 module Sem_160102_predefined_functions_066 {
 
     type component GeneralComp {
@@ -20,12 +18,12 @@ module Sem_160102_predefined_functions_066 {
 
     testcase TC_Sem_160102_predefined_functions_066 () runs on GeneralComp {
 
-    var charstring v_test := "abc";
+        var charstring v_test := "abc";
 
-     //Encoding:
+        //Encoding:
 
-    var universal charstring v_test_enc_16LE := encvalue_unichar(v_test,"UTF-16LE"); //encode to universal charstring UTF-16 little endian
-    setverdict(pass,"Encoded value: ", v_test_enc_16LE);
+        var universal charstring v_test_enc_16LE := encvalue_unichar(v_test, "UTF-16LE"); //encode to universal charstring UTF-16 little endian
+        setverdict(pass, "Encoded value: ", v_test_enc_16LE);
 
     }
 

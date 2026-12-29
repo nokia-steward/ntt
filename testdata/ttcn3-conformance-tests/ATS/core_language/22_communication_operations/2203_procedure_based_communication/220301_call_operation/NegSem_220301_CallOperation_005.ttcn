@@ -12,21 +12,21 @@
 
 module NegSem_220301_CallOperation_005 {
 
-	signature S() return integer;
+    signature S() return integer;
 
-	type port P procedure {
-		inout S;
-	}
+    type port P procedure {
+        inout S;
+    }
 
     type component GeneralComp {
-		port P p;
-	}
+        port P p;
+    }
 
     testcase TC_NegSem_220301_CallOperation_005() runs on GeneralComp system GeneralComp {
         var charstring v_addr := "addr";
         var GeneralComp v_ptc := GeneralComp.create;
-		connect(self:p, v_ptc:p);
-		p.call(S:{}, nowait) to v_addr;
+        connect(self:p, v_ptc:p);
+        p.call(S:{}, nowait) to v_addr;
         setverdict(pass);
     }
 

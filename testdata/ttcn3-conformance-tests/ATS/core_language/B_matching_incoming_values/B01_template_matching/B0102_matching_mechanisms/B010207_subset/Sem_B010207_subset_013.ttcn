@@ -9,48 +9,45 @@
 
 module Sem_B010207_subset_013 {
 
-
-	type record MessageType {
-  	 set of charstring  field1
-	}
+    type record MessageType {
+        set of charstring field1
+    }
 
     type port loopbackPort message {
-	  inout MessageType
-	}
-
-
-type component GeneralComp {
-	  port loopbackPort messagePort
-}
-
-testcase TC_Sem_B010207_subset_013() runs on GeneralComp {
-
-    var MessageType v_testMessage;
-
-
- template MessageType mw_matchingTemplate:=
- {
-  field1 := subset(pattern "[a-z]", pattern "[A-Z]")	// pattern
- }
-
- v_testMessage:=  {
-  field1 := {"2", "3"}	// does not match
- }
-
- messagePort.send(v_testMessage);
-
-    alt {
-     [] messagePort.receive(mw_matchingTemplate) {
-        setverdict(fail);
-     }
-     [] messagePort.receive {
-        setverdict(pass);
-     }
+        inout MessageType
     }
-}
 
-control{
-    execute(TC_Sem_B010207_subset_013());
-}
+    type component GeneralComp {
+        port loopbackPort messagePort
+    }
+
+    testcase TC_Sem_B010207_subset_013() runs on GeneralComp {
+
+        var MessageType v_testMessage;
+
+        template MessageType mw_matchingTemplate :=
+        {
+            field1 := subset(pattern "[a-z]", pattern "[A-Z]") // pattern
+        }
+
+        v_testMessage := {
+            field1 := {"2", "3"} // does not match
+        }
+
+        messagePort.send(v_testMessage);
+
+        alt {
+            [] messagePort.receive(mw_matchingTemplate) {
+                setverdict(fail);
+            }
+            [] messagePort.receive {
+                setverdict(pass);
+            }
+        }
+    }
+
+    control{
+        execute(TC_Sem_B010207_subset_013());
+    }
 
 }

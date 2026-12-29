@@ -13,24 +13,24 @@
 
 module Sem_220302_getcall_operation_020 {
 
-	signature S() return integer;
+    signature S() return integer;
 
-	type port P procedure {
-		inout S;
-	}
+    type port P procedure {
+        inout S;
+    }
 
     type component GeneralComp {
-		port P p;
-	}
+        port P p;
+    }
 
-	function f() runs on GeneralComp {
+    function f() runs on GeneralComp {
         p.call(S:{}, nowait);
-	}
+    }
 
-	const integer c_ptcCount := 3;
+    const integer c_ptcCount := 3;
 
     testcase TC_Sem_220302_getcall_operation_020() runs on GeneralComp system GeneralComp {
-	    var GeneralComp v_ptcs[c_ptcCount];
+        var GeneralComp v_ptcs[c_ptcCount];
         var integer v_receiveCounter := 0;
         for (var integer i := 0; i < c_ptcCount; i := i + 1) {
             v_ptcs[i] := GeneralComp.create;
@@ -40,7 +40,7 @@ module Sem_220302_getcall_operation_020 {
 
         for (var integer i := 0; i < c_ptcCount; i := i + 1) {
             alt {
-                [] p.getcall(S:?) from v_ptcs[0] { setverdict(pass); } // expected 1 from match
+                [] p.getcall(S:?) from v_ptcs[0] { setverdict(pass); }          // expected 1 from match
                 [] p.getcall(S:?) { v_receiveCounter := v_receiveCounter + 1; } // expected 2 other received exceptions
             }
         }

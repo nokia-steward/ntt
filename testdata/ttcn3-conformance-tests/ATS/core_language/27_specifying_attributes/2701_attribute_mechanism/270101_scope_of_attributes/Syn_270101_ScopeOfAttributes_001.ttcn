@@ -9,8 +9,8 @@ module Syn_270101_ScopeOfAttributes_001 {
 
     type record of integer IntegerList
     with {
-     display "colour red";
-     extension "MyRule"
+        display "colour red";
+        extension "MyRule"
     }
 
 }

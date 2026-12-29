@@ -7,53 +7,51 @@
 
 module Sem_B010302_any_number_of_elements_or_none_003 {
 
-
-	type record MessageType {
-  	 record of integer  	field1,
-  	 record of integer 		field2,
-  	 record of integer 		field3
-	}
+    type record MessageType {
+        record of integer field1,
+        record of integer field2,
+        record of integer field3
+    }
 
     type port loopbackPort message {
-	  inout MessageType
-	}
-
-
-type component GeneralComp {
-	  port loopbackPort messagePort
-}
-
-testcase TC_Sem_B010302_any_number_of_elements_or_none_003() runs on GeneralComp {
-
-    var MessageType v_testMessage;
-
- template MessageType mw_matchingTemplate:=
- {
-  field1 := {8,*,10,*,12},
-  field2 := {8,*,10,*,12},
-  field3 := {8,*,10,*,12}
- }
-
- v_testMessage:=  {
-  field1 := {8,9,10,11,12},
-  field2 := {8,9,10,12},
-  field3 := {8,9,9,10,10,11,12}
- }
-
- messagePort.send(v_testMessage);
-
-    alt {
-     [] messagePort.receive(mw_matchingTemplate) {
-        setverdict(pass);
-     }
-     [] messagePort.receive {
-        setverdict(fail);
-     }
+        inout MessageType
     }
-}
 
-control{
-    execute(TC_Sem_B010302_any_number_of_elements_or_none_003());
-}
+    type component GeneralComp {
+        port loopbackPort messagePort
+    }
+
+    testcase TC_Sem_B010302_any_number_of_elements_or_none_003() runs on GeneralComp {
+
+        var MessageType v_testMessage;
+
+        template MessageType mw_matchingTemplate :=
+        {
+            field1 := {8, *, 10, *, 12},
+            field2 := {8, *, 10, *, 12},
+            field3 := {8, *, 10, *, 12}
+        }
+
+        v_testMessage := {
+            field1 := {8, 9, 10, 11, 12},
+            field2 := {8, 9, 10, 12},
+            field3 := {8, 9, 9, 10, 10, 11, 12}
+        }
+
+        messagePort.send(v_testMessage);
+
+        alt {
+            [] messagePort.receive(mw_matchingTemplate) {
+                setverdict(pass);
+            }
+            [] messagePort.receive {
+                setverdict(fail);
+            }
+        }
+    }
+
+    control{
+        execute(TC_Sem_B010302_any_number_of_elements_or_none_003());
+    }
 
 }

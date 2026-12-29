@@ -21,7 +21,7 @@ module Sem_160102_predefined_functions_013 {
         var EnumeratedTypeWithLabels3 vl_enum3_yellow := e_yellow;
 
         if( match(enum2int(vl_enum2_black), -1) and
-            match(enum2int(vl_enum2_white), 0)
+                match(enum2int(vl_enum2_white), 0)
         ) {
             setverdict(pass);
         }
@@ -30,7 +30,7 @@ module Sem_160102_predefined_functions_013 {
         }
 
         if( match(enum2int(vl_enum3_black), -1) and
-            match(enum2int(vl_enum3_white), 1)
+                match(enum2int(vl_enum3_white), 1)
         ) {
             setverdict(pass);
         }

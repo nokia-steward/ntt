@@ -12,9 +12,9 @@ module Syn_060209_CommunicationPortTypes_001 {
         octetstring f2
     }
 
-	type boolean MsgType2;
+    type boolean MsgType2;
 
-	type charstring MsgType3;
+    type charstring MsgType3;
 
     // Message-based port which allows types MsgType1 and MsgType2 to be received at, MsgType3 to be
     // sent via and any integer value to be send and received over the port

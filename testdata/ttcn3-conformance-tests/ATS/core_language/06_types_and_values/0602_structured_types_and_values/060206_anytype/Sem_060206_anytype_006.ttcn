@@ -6,32 +6,32 @@
  ***************************************************/
 module Sem_060206_anytype_006 {
 
- type component GeneralComp {
+    type component GeneralComp {
 
-var anytype MyVarOne, MyVarTwo;
-var octetstring MyVarThree;
-var charstring MyString1;
-}
+        var anytype MyVarOne, MyVarTwo;
+        var octetstring MyVarThree;
+        var charstring MyString1;
+    }
 
-testcase TC_Sem_060206_anytype_006() runs on GeneralComp {
+    testcase TC_Sem_060206_anytype_006() runs on GeneralComp {
 
-MyVarOne.octetstring := 'FF70'O;		//a float in anytype
-MyVarTwo.charstring :="abc";	// a charstring in the same anytype
+        MyVarOne.octetstring := 'FF70'O; //a float in anytype
+        MyVarTwo.charstring := "abc";    // a charstring in the same anytype
 
-MyVarThree:=MyVarOne.octetstring;
-MyString1:=MyVarTwo.charstring&"def"; // "abc" & "def" =>"abcdef"
+        MyVarThree := MyVarOne.octetstring;
+        MyString1 := MyVarTwo.charstring&"def"; // "abc" & "def" =>"abcdef"
 
-      if ( match(MyVarThree, 'FF70'O) and match(MyString1, "abcdef") ) {
-	    setverdict(pass);
-      }
-      else {
-	    setverdict(fail);
-	  }
+        if ( match(MyVarThree, 'FF70'O) and match(MyString1, "abcdef") ) {
+            setverdict(pass);
+        }
+        else {
+            setverdict(fail);
+        }
 
-}
+    }
 
-control {
-    execute(TC_Sem_060206_anytype_006());
-}
+    control {
+        execute(TC_Sem_060206_anytype_006());
+    }
 
 }

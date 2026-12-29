@@ -12,7 +12,7 @@
 
 module NegSem_0602_TopLevel_007 {
 
-     type record MyRecord {
+    type record MyRecord {
         integer field1,
         charstring field2,
         float field3
@@ -20,17 +20,17 @@ module NegSem_0602_TopLevel_007 {
 
     type record of MyRecord MyRo;
 
-        type component GeneralComp {
+    type component GeneralComp {
     }
 
-testcase TC_NegSem_0602_TopLevel_007() runs on GeneralComp {
+    testcase TC_NegSem_0602_TopLevel_007() runs on GeneralComp {
 
-     var MyRo v_myRecordOf := {
-                {5, field3 := 3.14, field2 := "ABCD"},
-                {6, field3 := 6.28, field2 := "EFGH"},
-                [1] := {7, field3 := 12.56, field2 := "IJKL"}    // error: already given
-                };    // mixed notation (assignment + list)
-}
+        var MyRo v_myRecordOf := {
+            {5, field3 := 3.14, field2 := "ABCD"},
+            {6, field3 := 6.28, field2 := "EFGH"},
+            [1] := {7, field3 := 12.56, field2 := "IJKL"} // error: already given
+        };                                                // mixed notation (assignment + list)
+    }
     control {
         execute(TC_NegSem_0602_TopLevel_007());
     }

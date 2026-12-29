@@ -30,7 +30,7 @@ module NegSem_2003_the_repeat_statement_001 {
                 setverdict(pass);
             }
         }
-        repeat;		//repeat statement is used outside of an alt or call structure
+        repeat; //repeat statement is used outside of an alt or call structure
     }
 
     control {

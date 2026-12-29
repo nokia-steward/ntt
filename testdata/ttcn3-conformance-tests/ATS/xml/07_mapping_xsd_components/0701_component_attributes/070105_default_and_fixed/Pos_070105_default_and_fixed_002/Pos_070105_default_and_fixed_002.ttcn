@@ -10,13 +10,11 @@
 
 module Pos_070105_default_and_fixed_002 {
 
-   import from schema_Pos_070105_default_and_fixed_002 language "XSD" all;
+    import from schema_Pos_070105_default_and_fixed_002 language "XSD" all;
 
-   template MyType m_msg := {
-       foo := "foo"
-   };
-
-
+    template MyType m_msg := {
+        foo := "foo"
+    };
 
     /**
      * @desc The timeout given in seconds after which the test case will be stopped.
@@ -57,7 +55,7 @@ module Pos_070105_default_and_fixed_002 {
 
         alt {
             // compare the encoded message with the reference XML file
-            []    p.check(receive(Raw:?) -> value v_rcv) {
+            [] p.check(receive(Raw:?) -> value v_rcv) {
                 log("XML message ", v_rcv);
                 if (matchFile(v_rcv, "Pos_070105_default_and_fixed_002.xml", { "Pos_070105_default_and_fixed_002.xsd" }, v_matchError)) {
                     alt {
@@ -82,6 +80,5 @@ module Pos_070105_default_and_fixed_002 {
     control {
         execute(TC_Pos_070105_default_and_fixed_002(), PX_TC_EXECUTION_TIMEOUT);
     }
-
 
 }

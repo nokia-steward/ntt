@@ -8,21 +8,20 @@
 module NegSem_060301_non_structured_types_002 {
     type float ConstrainedFloat(1.0 .. 1E1);
 
-type component GeneralComp {
-}
+    type component GeneralComp {
+    }
 
-testcase TC_NegSem_060301_non_structured_types_002() runs on GeneralComp {
+    testcase TC_NegSem_060301_non_structured_types_002() runs on GeneralComp {
 
-    var integer v_float:=15.0;
-    var ConstrainedFloat v_constrainedFloat;
+        var integer v_float := 15.0;
+        var ConstrainedFloat v_constrainedFloat;
 
+        v_constrainedFloat := v_float;
 
-    v_constrainedFloat:=v_float;
+    }
 
-}
-
-control{
-    execute(TC_NegSem_060301_non_structured_types_002());
-}
+    control{
+        execute(TC_NegSem_060301_non_structured_types_002());
+    }
 
 }

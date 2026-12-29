@@ -6,29 +6,28 @@
  ***************************************************/
 
 module Sem_06020501_referencing_fields_of_union_type_001 {
-	type union MyUnionType
-	{
-		integer 		number,
-		charstring 		string
-	};
+    type union MyUnionType
+    {
+        integer number,
+        charstring string
+    };
 
-	type component GeneralComp {
-	};
+    type component GeneralComp {
+    };
 
+    testcase TC_Sem_06020501_referencing_fields_of_union_type_001 () runs on GeneralComp {
+        var MyUnionType v_mut ;
+        v_mut.number := 0;
 
-	testcase TC_Sem_06020501_referencing_fields_of_union_type_001 () runs on GeneralComp {
-		var MyUnionType v_mut ;
-		v_mut.number := 0;
+        if (v_mut.number == 0) {
+            setverdict(pass);
+        }
+        else {
+            setverdict(fail);
+        }
+    }
 
-		if (v_mut.number == 0) {
-			setverdict(pass);
-		}
-		else {
-			setverdict(fail);
-		}
-	}
-
-	control {
-		execute(TC_Sem_06020501_referencing_fields_of_union_type_001());
-	}
+    control {
+        execute(TC_Sem_06020501_referencing_fields_of_union_type_001());
+    }
 }

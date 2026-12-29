@@ -5,10 +5,10 @@
  ** @verdict  pass accept, noexecution
  ***************************************************/
 module Syn_06021301_LengthSubtyping_001 {
-   type record length(10) of integer RecordOfLength10;					//direct subtyping
-   type record length(0..10) of integer RecordOfLengthLessThan10;		//direct subtyping
+    type record length(10) of integer RecordOfLength10;            //direct subtyping
+    type record length(0..10) of integer RecordOfLengthLessThan10; //direct subtyping
 
-   type RecordOfLengthLessThan10 RecordOfLength6 length(6);				//referenced subtyping
-   type RecordOfLengthLessThan10 RecordOfLength4To5 length(4..5);		//referenced subtyping
+    type RecordOfLengthLessThan10 RecordOfLength6 length(6);       //referenced subtyping
+    type RecordOfLengthLessThan10 RecordOfLength4To5 length(4..5); //referenced subtyping
 
 }

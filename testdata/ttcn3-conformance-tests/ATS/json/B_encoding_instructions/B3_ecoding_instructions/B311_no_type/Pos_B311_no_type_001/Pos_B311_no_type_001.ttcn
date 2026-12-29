@@ -14,7 +14,7 @@ module Pos_B311_no_type_001 {
 
     import from JSON all;
 
-   template charstring m_msg :=  "Hello World!" with { encode "JSON"; variant "noType"};
+    template charstring m_msg := "Hello World!" with { encode "JSON"; variant "noType"};
     /*"Hello World!" */
 
     /**
@@ -55,7 +55,7 @@ module Pos_B311_no_type_001 {
 
         alt {
             // compare the encoded message with the reference JSON file
-            []  p.check(receive(Raw:?) -> value v_rcv) {
+            [] p.check(receive(Raw:?) -> value v_rcv) {
                 log("JSON message: ", v_rcv);
                 if (matchFile(v_rcv, "Pos_B311_no_type_001.json", v_matchError)) {
                     alt {

@@ -7,11 +7,11 @@
 
 module Syn_26_ModuleControl_005 {
 
-control{
-	var integer v_i:=0;
-	while (v_i < 10) {
-		v_i := v_i + 1;
-	}
-}
+    control{
+        var integer v_i := 0;
+        while (v_i < 10) {
+            v_i := v_i + 1;
+        }
+    }
 
 }

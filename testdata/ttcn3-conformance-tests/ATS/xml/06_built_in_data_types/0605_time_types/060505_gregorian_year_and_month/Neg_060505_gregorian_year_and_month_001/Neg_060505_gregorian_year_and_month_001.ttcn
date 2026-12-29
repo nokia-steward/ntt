@@ -10,7 +10,6 @@ module Neg_060505_gregorian_year_and_month_001 {
 
     template E1 m_msg := "99-04"; //wrong format
 
-
     /**
      * @desc The timeout given in seconds after which the test case will be stopped.
      */
@@ -43,4 +42,3 @@ module Neg_060505_gregorian_year_and_month_001 {
     }
 
 }
-

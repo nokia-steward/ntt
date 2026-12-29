@@ -8,33 +8,30 @@
 // Loopback test: messagePort is a loopback port and sends (2). If receives(2) pass, else failed.
 module Sem_0901_Communication_ports_001{
 
-
     type port loopbackPort message {
-	  inout integer
-	}
-
-
-type component GeneralComp {
-	  port loopbackPort messagePort
-}
-
-testcase TC_Sem_0901_Communication_ports_001() runs on GeneralComp {
-
-
- messagePort.send(2);  //can send also in-line template
-
-    alt {
-     [] messagePort.receive(2) {
-        setverdict(pass);
-     }
-     [] messagePort.receive {
-        setverdict(fail);
-     }
+        inout integer
     }
-}
 
-control{
-    execute(TC_Sem_0901_Communication_ports_001());
-}
+    type component GeneralComp {
+        port loopbackPort messagePort
+    }
+
+    testcase TC_Sem_0901_Communication_ports_001() runs on GeneralComp {
+
+        messagePort.send(2); //can send also in-line template
+
+        alt {
+            [] messagePort.receive(2) {
+                setverdict(pass);
+            }
+            [] messagePort.receive {
+                setverdict(fail);
+            }
+        }
+    }
+
+    control{
+        execute(TC_Sem_0901_Communication_ports_001());
+    }
 
 }

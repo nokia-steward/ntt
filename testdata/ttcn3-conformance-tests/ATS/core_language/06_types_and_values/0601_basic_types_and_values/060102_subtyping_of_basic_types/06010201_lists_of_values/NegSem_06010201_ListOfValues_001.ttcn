@@ -11,7 +11,7 @@ module NegSem_06010201_ListOfValues_001 {
 
     testcase TC_NegSem_06010201_ListOfValues_001() runs on GeneralComp {
         var MyListOfBitStrings v_b := '00'B; // value is not defined by the type
-		setverdict(pass);
+        setverdict(pass);
     }
 
     control{

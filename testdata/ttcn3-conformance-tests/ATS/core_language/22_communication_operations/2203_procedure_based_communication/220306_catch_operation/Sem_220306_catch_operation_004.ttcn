@@ -12,46 +12,46 @@ module Sem_220306_catch_operation_004 {
 
     signature S() exception(integer);
 
-	type port P procedure {
-		inout S;
-	}
+    type port P procedure {
+        inout S;
+    }
 
-	const integer c_portCount := 4;
+    const integer c_portCount := 4;
     type component GeneralComp
-	{
-		port P p[c_portCount];
-	}
+    {
+        port P p[c_portCount];
+    }
 
-	function f() runs on GeneralComp
-	{
-		for(var integer i := 0; i < c_portCount; i := i + 1) {
-			p[i].getcall;
-			if (i mod 2 == 1) { p[i].raise(S, i + 100) };
-		}
-	}
+    function f() runs on GeneralComp
+    {
+        for(var integer i := 0; i < c_portCount; i := i + 1) {
+            p[i].getcall;
+            if (i mod 2 == 1) { p[i].raise(S, i + 100) };
+        }
+    }
 
     testcase TC_Sem_220306_catch_operation_004() runs on GeneralComp system GeneralComp {
-		var GeneralComp v_ptc := GeneralComp.create;
-		var integer v_index := 99;
-		for(var integer i := 0; i < c_portCount; i := i + 1) {
-			connect(self:p[i], v_ptc:p[i]);
-			p[i].call(S:{}, nowait);
-		}
-		v_ptc.start(f());
-		v_ptc.done;
+        var GeneralComp v_ptc := GeneralComp.create;
+        var integer v_index := 99;
+        for(var integer i := 0; i < c_portCount; i := i + 1) {
+            connect(self:p[i], v_ptc:p[i]);
+            p[i].call(S:{}, nowait);
+        }
+        v_ptc.start(f());
+        v_ptc.done;
         alt
-		{
-        	[] any from p.catch(S, integer:(1..10)) -> @index value v_index {
-				setverdict(fail, "The any from catch operation produced incorrect match");
-			}
-			[else] { setverdict(pass); }
-		}
+        {
+            [] any from p.catch(S, integer:(1..10)) -> @index value v_index {
+                setverdict(fail, "The any from catch operation produced incorrect match");
+            }
+            [else] { setverdict(pass); }
+        }
         if(v_index == 99){
             setverdict(pass);
         } else {
             setverdict(fail, "Index incorrectly assigned");
         }
-	}
+    }
 
     control {
         execute(TC_Sem_220306_catch_operation_004(), 5000.0);

@@ -14,7 +14,7 @@ module Pos_B311_no_type_010 {
 
     import from JSON all;
 
-   template float m_msg := not_a_number with { encode "JSON"; variant "noType"};
+    template float m_msg := not_a_number with { encode "JSON"; variant "noType"};
 
     /**
      * @desc The timeout given in seconds after which the test case will be stopped.
@@ -53,7 +53,7 @@ module Pos_B311_no_type_010 {
 
         alt {
             // compare the encoded message with the reference JSON file
-            []  p.check(receive(Raw:?) -> value v_rcv) {
+            [] p.check(receive(Raw:?) -> value v_rcv) {
                 log("JSON message: ", v_rcv);
                 if (matchFile(v_rcv, "Pos_B311_no_type_010.json", v_matchError)) {
                     alt {

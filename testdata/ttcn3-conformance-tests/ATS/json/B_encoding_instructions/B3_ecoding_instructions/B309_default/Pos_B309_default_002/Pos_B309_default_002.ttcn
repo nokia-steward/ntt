@@ -20,12 +20,12 @@ module Pos_B309_default_002 {
     } with { encode "JSON"; variant(int) "default (15)"};
 
     template MySet m_msg := {omit, "abcdef"}; // encoding record as JSON.Object with omitted parameter
-    template MySet m_rec := {15, "abcdef"}; // encoding record as JSON.Object with default parameter
+    template MySet m_rec := {15, "abcdef"};   // encoding record as JSON.Object with default parameter
     /* { "Pos_B309_default_002.MySet":
-						{
-                      	    "MyCharString" : "abcdef"
-						     "int" : 15,
-						}
+                        {
+                            "MyCharString" : "abcdef"
+                             "int" : 15,
+                        }
      * }
     */
 
@@ -67,7 +67,7 @@ module Pos_B309_default_002 {
 
         alt {
             // compare the encoded message with the reference JSON file
-            []  p.check(receive(Raw:?) -> value v_rcv) {
+            [] p.check(receive(Raw:?) -> value v_rcv) {
                 log("JSON message: ", v_rcv);
                 if (matchFile(v_rcv, "Pos_B309_default_002.json", v_matchError)) {
                     alt {

@@ -10,8 +10,6 @@ module Pos_050203_order_of_the_mapping_005 {
 
     template MyType m_msg := {test1 := 1, test2 := 2};
 
-
-
     /**
      * @desc The timeout given in seconds after which the test case will be stopped.
      */
@@ -51,7 +49,7 @@ module Pos_050203_order_of_the_mapping_005 {
 
         alt {
             // compare the encoded message with the reference XML file
-            []    p.check(receive(Raw:?) -> value v_rcv) {
+            [] p.check(receive(Raw:?) -> value v_rcv) {
                 log("XML message ", v_rcv);
                 if (matchFile(v_rcv, "Pos_050203_order_of_the_mapping_005.xml", { "Pos_050203_order_of_the_mapping_005.xsd", "Pos_050203_order_of_the_mapping_005_1.xsd", "Pos_050203_order_of_the_mapping_005_2.xsd" }, v_matchError)) {
                     alt {

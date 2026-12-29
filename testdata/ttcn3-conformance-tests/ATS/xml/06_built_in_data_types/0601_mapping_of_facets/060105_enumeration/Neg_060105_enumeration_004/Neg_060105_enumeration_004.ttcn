@@ -10,8 +10,6 @@ module Neg_060105_enumeration_004 {
 
     template C2 m_msg := uNKNOWN;
 
-
-
     /**
      * @desc The timeout given in seconds after which the test case will be stopped.
      */

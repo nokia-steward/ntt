@@ -9,7 +9,7 @@
 module Pos_07060201_derived_by_extension_004 {
 
     import from schema_Pos_07060201_derived_by_extension_004 language "XSD" all;
-//  template for EXAMPLE 2: type element e26seqReccurrence and two records of sequence_list
+    //  template for EXAMPLE 2: type element e26seqReccurrence and two records of sequence_list
     // and following type system shall be generated from xsd file:
     /*
     type record E1 {
@@ -36,31 +36,29 @@ module Pos_07060201_derived_by_extension_004 {
       */
 
     template E1 m_msg := {
-      genderAttrBase := omit,
-      jobPositionAttrGroup  := omit,
-      unitOfAge := omit,
-      titleElemBase := "titleElemBase",
-      forenameElemBase := "forenameElemBase",
-      surnameElemBase := "surnameElemBase",
-      sequence_list := {
-          {
-              g25seq :={
-                  familyStatusElemInGroup :="familyStatusElemInGroup",
-                  spouseElemInGroup := omit
-              },
-              ageElemExt := 1
-          },
-          {
-              g25seq :={
-                  familyStatusElemInGroup :="familyStatusElemInGroup2",
-                  spouseElemInGroup := omit
-              },
-              ageElemExt := 2
-          }
-      }
+        genderAttrBase := omit,
+        jobPositionAttrGroup := omit,
+        unitOfAge := omit,
+        titleElemBase := "titleElemBase",
+        forenameElemBase := "forenameElemBase",
+        surnameElemBase := "surnameElemBase",
+        sequence_list := {
+            {
+                g25seq := {
+                    familyStatusElemInGroup := "familyStatusElemInGroup",
+                    spouseElemInGroup := omit
+                },
+                ageElemExt := 1
+            },
+            {
+                g25seq := {
+                    familyStatusElemInGroup := "familyStatusElemInGroup2",
+                    spouseElemInGroup := omit
+                },
+                ageElemExt := 2
+            }
+        }
     }
-
-
 
     /**
      * @desc The timeout given in seconds after which the test case will be stopped.
@@ -101,7 +99,7 @@ module Pos_07060201_derived_by_extension_004 {
 
         alt {
             // compare the encoded message with the reference XML file
-            []    p.check(receive(Raw:?) -> value v_rcv) {
+            [] p.check(receive(Raw:?) -> value v_rcv) {
                 log("XML message ", v_rcv);
                 if (matchFile(v_rcv, "Pos_07060201_derived_by_extension_004.xml", { "Pos_07060201_derived_by_extension_004.xsd" }, v_matchError)) {
                     alt {

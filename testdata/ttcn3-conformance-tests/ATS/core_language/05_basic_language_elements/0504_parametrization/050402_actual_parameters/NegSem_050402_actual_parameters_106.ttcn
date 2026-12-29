@@ -11,7 +11,7 @@
 module NegSem_050402_actual_parameters_106 {
 
     type component GeneralComp {
-	}
+    }
 
     function f_test (integer p_val1, charstring p_val2, integer p_val3) {
         if (match(p_val1, 1) and match(p_val2, "test") and match(p_val3, 3)) { setverdict(pass); }
@@ -20,9 +20,9 @@ module NegSem_050402_actual_parameters_106 {
 
     testcase TC_NegSem_050402_actual_parameters_106() runs on GeneralComp {
         f_test(p_val2 := "test", p_val3 := 3);
-	}
+    }
 
-	control {
-		execute(TC_NegSem_050402_actual_parameters_106());
-	}
+    control {
+        execute(TC_NegSem_050402_actual_parameters_106());
+    }
 }

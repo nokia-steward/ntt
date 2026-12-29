@@ -12,30 +12,30 @@
 module Sem_27010200_general_012 {
 
     type component GeneralComp {
-	}
+    }
 
-	type record MyRecordA {
-		integer field1
-	} with { encode "RuleA" }
+    type record MyRecordA {
+        integer field1
+    } with { encode "RuleA" }
 
-	// In the following, fieldA of a MyRecordB instance is encoded according to RuleB
-	type record MyRecordB {
-		MyRecordA fieldA
-	} with { encode override "RuleB" }
+    // In the following, fieldA of a MyRecordB instance is encoded according to RuleB
+    type record MyRecordB {
+        MyRecordA fieldA
+    } with { encode override "RuleB" }
 
-	type record of universal charstring RoUC;
+    type record of universal charstring RoUC;
 
-	testcase TC_Sem_27010200_general_012 () runs on GeneralComp {
-		var RoUC v_enc1 := MyRecordB.fieldA.encode;
-		if(lengthof(v_enc1) == 1 and v_enc1[0] == "RuleB") {
-			setverdict(pass);
-		} else {
-			setverdict(fail);
-		}
-	}
+    testcase TC_Sem_27010200_general_012 () runs on GeneralComp {
+        var RoUC v_enc1 := MyRecordB.fieldA.encode;
+        if(lengthof(v_enc1) == 1 and v_enc1[0] == "RuleB") {
+            setverdict(pass);
+        } else {
+            setverdict(fail);
+        }
+    }
 
-	control {
-		execute(TC_Sem_27010200_general_012());
-	}
+    control {
+        execute(TC_Sem_27010200_general_012());
+    }
 
 }

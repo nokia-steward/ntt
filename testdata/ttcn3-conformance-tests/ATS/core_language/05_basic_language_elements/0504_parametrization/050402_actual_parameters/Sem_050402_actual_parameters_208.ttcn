@@ -32,9 +32,9 @@ module Sem_050402_actual_parameters_208 {
 
     testcase TC_Sem_050402_actual_parameters_208() runs on GeneralComp {
         f_caller(?);
-	}
+    }
 
-	control {
-		execute(TC_Sem_050402_actual_parameters_208());
-	}
+    control {
+        execute(TC_Sem_050402_actual_parameters_208());
+    }
 }

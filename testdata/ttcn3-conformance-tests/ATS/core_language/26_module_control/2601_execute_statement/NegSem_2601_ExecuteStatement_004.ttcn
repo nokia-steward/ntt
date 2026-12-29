@@ -7,15 +7,15 @@
 
 module NegSem_2601_ExecuteStatement_004 {
 
-type component GeneralComp { }
+    type component GeneralComp { }
 
-testcase TC_NegSem_2601_ExecuteStatement_004(integer p_value, charstring p_string, boolean p_bool) runs on GeneralComp {
-		setverdict(pass);
-}
+    testcase TC_NegSem_2601_ExecuteStatement_004(integer p_value, charstring p_string, boolean p_bool) runs on GeneralComp {
+        setverdict(pass);
+    }
 
-control {
-	var integer v_test := 20;
-	execute(TC_NegSem_2601_ExecuteStatement_004(v_test, "hello", true), infinity); //not allowed to explicitly assign infinite timer
-}
+    control {
+        var integer v_test := 20;
+        execute(TC_NegSem_2601_ExecuteStatement_004(v_test, "hello", true), infinity); //not allowed to explicitly assign infinite timer
+    }
 
 }

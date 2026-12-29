@@ -13,7 +13,7 @@
 module NegSem_050402_actual_parameters_094 {
 
     type component GeneralComp {
-	}
+    }
 
     type record R {
         integer field1,
@@ -35,9 +35,9 @@ module NegSem_050402_actual_parameters_094 {
 
     testcase TC_NegSem_050402_actual_parameters_094() runs on GeneralComp {
         f_test(mw_rec.field2.subfield1); // tested parameter passing (using referencing rules specified at 15.6.2)
-	}
+    }
 
-	control {
-		execute(TC_NegSem_050402_actual_parameters_094());
-	}
+    control {
+        execute(TC_NegSem_050402_actual_parameters_094());
+    }
 }

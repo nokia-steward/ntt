@@ -6,29 +6,29 @@
  ***************************************************/
 
 module NegSem_060216_the_open_type_008 {
-	type port P message {
-		inout integer;
-	}
+    type port P message {
+        inout integer;
+    }
 
-	type component GeneralComp {
-		port P p;
-	}
+    type component GeneralComp {
+        port P p;
+    }
 
-	altstep a_test(any p_any) runs on GeneralComp{  //not allowed
-		[] any port.receive {
-			setverdict(pass);
-		}
-	}
+    altstep a_test(any p_any) runs on GeneralComp{ //not allowed
+        [] any port.receive {
+            setverdict(pass);
+        }
+    }
 
-	testcase TC_Sem_060216_the_open_type_008() runs on GeneralComp system GeneralComp {
-		var GeneralComp v_ptc := GeneralComp.create;
-		connect(mtc:p, v_ptc:p);
-		p.send(1);
-		v_ptc.start(a_test(p));
-		v_ptc.done;
-	}
+    testcase TC_Sem_060216_the_open_type_008() runs on GeneralComp system GeneralComp {
+        var GeneralComp v_ptc := GeneralComp.create;
+        connect(mtc:p, v_ptc:p);
+        p.send(1);
+        v_ptc.start(a_test(p));
+        v_ptc.done;
+    }
 
-	control {
-		execute(TC_Sem_060216_the_open_type_007());
-	};
+    control {
+        execute(TC_Sem_060216_the_open_type_007());
+    };
 }

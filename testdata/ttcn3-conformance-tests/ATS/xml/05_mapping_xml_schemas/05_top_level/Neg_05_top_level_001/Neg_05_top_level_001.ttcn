@@ -10,11 +10,9 @@
 
 module Neg_05_top_level_001 {
 
-   import from schema_Neg_05_top_level_001 all;
+    import from schema_Neg_05_top_level_001 all;
 
-   template MyType m_msg := 1;
-
-
+    template MyType m_msg := 1;
 
     /**
      * @desc The timeout given in seconds after which the test case will be stopped.
@@ -46,6 +44,5 @@ module Neg_05_top_level_001 {
     control {
         execute(TC_Neg_05_top_level_001(), PX_TC_EXECUTION_TIMEOUT);
     }
-
 
 }

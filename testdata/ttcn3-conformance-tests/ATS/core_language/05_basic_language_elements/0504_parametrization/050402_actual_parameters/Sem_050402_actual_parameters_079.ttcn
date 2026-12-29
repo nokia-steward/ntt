@@ -15,7 +15,7 @@
 module Sem_050402_actual_parameters_079 {
 
     type component GeneralComp {
-	}
+    }
 
     function f_ret() return integer {
         return 4;
@@ -30,9 +30,9 @@ module Sem_050402_actual_parameters_079 {
         } else {
             setverdict(fail);
         }
-	}
+    }
 
-	control {
-		execute(TC_Sem_050402_actual_parameters_079());
-	}
+    control {
+        execute(TC_Sem_050402_actual_parameters_079());
+    }
 }

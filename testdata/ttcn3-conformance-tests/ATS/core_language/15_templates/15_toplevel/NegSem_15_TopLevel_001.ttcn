@@ -7,17 +7,17 @@
 
 module NegSem_15_TopLevel_001 {
 
-type record MyRecord {
-	default def
-}
+    type record MyRecord {
+        default def
+    }
 
-type union MyUnion {
-	integer choice1,
-	MyRecord choice2
-}
+    type union MyUnion {
+        integer choice1,
+        MyRecord choice2
+    }
 
-template MyUnion m_integerChosen := {
-	choice1 := 5
-}
+    template MyUnion m_integerChosen := {
+        choice1 := 5
+    }
 
 }

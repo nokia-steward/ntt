@@ -11,17 +11,17 @@
 
 module NegSem_220201_SendOperation_011 {
 
-	type port P message {
-		inout integer;
-	}
+    type port P message {
+        inout integer;
+    }
 
     type component GeneralComp
-	{
-		port P p;
-	}
+    {
+        port P p;
+    }
 
     testcase TC_NegSem_220201_SendOperation_011() runs on GeneralComp system GeneralComp {
-		p.send(0);
+        p.send(0);
         setverdict(pass);
     }
 

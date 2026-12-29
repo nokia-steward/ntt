@@ -8,21 +8,20 @@
 module NegSem_060301_non_structured_types_001 {
     type integer ConstrainedInt(1..10);
 
-type component GeneralComp {
-}
+    type component GeneralComp {
+    }
 
-testcase TC_NegSem_060301_non_structured_types_001() runs on GeneralComp {
+    testcase TC_NegSem_060301_non_structured_types_001() runs on GeneralComp {
 
-    var integer v_int:=15;
-    var ConstrainedInt v_constrainedInt;
+        var integer v_int := 15;
+        var ConstrainedInt v_constrainedInt;
 
+        v_constrainedInt := v_int; // 15 not in range 1..10
 
-    v_constrainedInt:=v_int; // 15 not in range 1..10
+    }
 
-}
-
-control{
-    execute(TC_NegSem_060301_non_structured_types_001());
-}
+    control{
+        execute(TC_NegSem_060301_non_structured_types_001());
+    }
 
 }

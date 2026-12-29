@@ -12,7 +12,7 @@
 module Sem_050402_actual_parameters_158 {
 
     type component GeneralComp {
-	}
+    }
 
     function f_test(timer t_par) {
         t_par.stop;
@@ -24,9 +24,9 @@ module Sem_050402_actual_parameters_158 {
         f_test(t_tmr); // tested parameter passing
         if (not t_tmr.running) { setverdict(pass); }
         else { setverdict(fail); }
-	}
+    }
 
-	control {
-		execute(TC_Sem_050402_actual_parameters_158());
-	}
+    control {
+        execute(TC_Sem_050402_actual_parameters_158());
+    }
 }

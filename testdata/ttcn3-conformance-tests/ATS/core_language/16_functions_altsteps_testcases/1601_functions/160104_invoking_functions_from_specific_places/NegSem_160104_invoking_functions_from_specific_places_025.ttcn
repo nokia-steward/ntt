@@ -20,39 +20,39 @@ module NegSem_160104_invoking_functions_from_specific_places_025 {
         inout integer;
     }
 
-	signature S() exception (charstring);
+    signature S() exception (charstring);
 
-	type port PSig procedure {
+    type port PSig procedure {
         inout S;
     }
 
     type component GeneralComp {
         port P p;
-		port PSig psig;
-	}
+        port PSig psig;
+    }
 
-	function f_ptcBehaviour() runs on GeneralComp {
-		psig.call(S:{}, nowait);
-	}
+    function f_ptcBehaviour() runs on GeneralComp {
+        psig.call(S:{}, nowait);
+    }
 
-	function f_test() runs on GeneralComp return template integer {
-		psig.raise(S, "UserException");
+    function f_test() runs on GeneralComp return template integer {
+        psig.raise(S, "UserException");
         return ?;
-	}
+    }
 
     testcase TC_NegSem_160104_invoking_functions_from_specific_places_025() runs on GeneralComp system GeneralComp {
         template @fuzzy integer mw_test := f_test();
-		var GeneralComp v_ptc := GeneralComp.create;
+        var GeneralComp v_ptc := GeneralComp.create;
         connect(mtc:p, mtc:p);
-		connect(mtc:psig, v_ptc:psig);
-		v_ptc.start(f_ptcBehaviour());
+        connect(mtc:psig, v_ptc:psig);
+        v_ptc.start(f_ptcBehaviour());
         p.send(1);
-		psig.getcall(S:?);
-		p.receive(mw_test);
-		setverdict(pass);
-	}
+        psig.getcall(S:?);
+        p.receive(mw_test);
+        setverdict(pass);
+    }
 
-	control {
-		execute(TC_NegSem_160104_invoking_functions_from_specific_places_025());
-	}
+    control {
+        execute(TC_NegSem_160104_invoking_functions_from_specific_places_025());
+    }
 }

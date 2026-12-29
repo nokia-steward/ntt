@@ -7,33 +7,32 @@
 
 module Sem_1901_assignments_003{
 
-type component GeneralComp {
-}
+    type component GeneralComp {
+    }
 
- type record Myrec{
-     integer field1,
-     float   field2
- };
+    type record Myrec{
+        integer field1,
+        float field2
+    };
 
-testcase TC_Sem_1901_assignments_003 () runs on GeneralComp system GeneralComp {
- var Myrec v_j :={11,1.1};    //fully initialized variable
- var Myrec v_i;
+    testcase TC_Sem_1901_assignments_003 () runs on GeneralComp system GeneralComp {
+        var Myrec v_j := {11, 1.1}; //fully initialized variable
+        var Myrec v_i;
 
-   v_i:=v_j;	//assignment
+        v_i := v_j; //assignment
 
- if (match(v_i,v_j)) {
-  setverdict(pass,v_i);
- }
- else {
-  setverdict(fail,v_i);
- }
-}
+        if (match(v_i, v_j)) {
+            setverdict(pass, v_i);
+        }
+        else {
+            setverdict(fail, v_i);
+        }
+    }
 
+    control{
 
-control{
+        execute(TC_Sem_1901_assignments_003());
 
-    execute(TC_Sem_1901_assignments_003());
-
-}
+    }
 
 }

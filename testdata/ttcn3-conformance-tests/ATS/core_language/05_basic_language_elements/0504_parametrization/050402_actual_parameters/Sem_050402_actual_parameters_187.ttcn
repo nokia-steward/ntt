@@ -12,7 +12,7 @@
 module Sem_050402_actual_parameters_187 {
 
     type component GeneralComp {
-	}
+    }
 
     function f_test (template(present) integer p_val) {
         if (match(1, p_val)) { setverdict(pass); }
@@ -21,9 +21,9 @@ module Sem_050402_actual_parameters_187 {
 
     testcase TC_Sem_050402_actual_parameters_187() runs on GeneralComp {
         f_test((0..10));
-	}
+    }
 
-	control {
-		execute(TC_Sem_050402_actual_parameters_187());
-	}
+    control {
+        execute(TC_Sem_050402_actual_parameters_187());
+    }
 }

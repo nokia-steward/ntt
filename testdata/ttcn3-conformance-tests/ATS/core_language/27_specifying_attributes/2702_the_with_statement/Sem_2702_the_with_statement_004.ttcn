@@ -13,26 +13,25 @@
 module Sem_2702_the_with_statement_004 {
 
     type component GeneralComp {
-	}
+    }
 
-	const integer c_int := 1;
-	modulepar integer PX_INT := 1;
+    const integer c_int := 1;
+    modulepar integer PX_INT := 1;
 
-	type record of universal charstring RoUC;
+    type record of universal charstring RoUC;
 
-	testcase TC_Sem_2702_the_with_statement_004 () runs on GeneralComp {
-		var RoUC v_enc1 := c_int.encode,
-			v_enc2 := PX_INT.encode;
-		if(v_enc1[0] == "RuleA" and lengthof(v_enc2) == 0) {
-			setverdict(pass);
-		} else {
-			setverdict(fail);
-		}
-	}
+    testcase TC_Sem_2702_the_with_statement_004 () runs on GeneralComp {
+        var RoUC v_enc1 := c_int.encode,
+            v_enc2 := PX_INT.encode;
+        if(v_enc1[0] == "RuleA" and lengthof(v_enc2) == 0) {
+            setverdict(pass);
+        } else {
+            setverdict(fail);
+        }
+    }
 
-
-	control{
-		execute(TC_Sem_2702_the_with_statement_004());
-	}
+    control{
+        execute(TC_Sem_2702_the_with_statement_004());
+    }
 
 } with { encode(const all) "RuleA" }

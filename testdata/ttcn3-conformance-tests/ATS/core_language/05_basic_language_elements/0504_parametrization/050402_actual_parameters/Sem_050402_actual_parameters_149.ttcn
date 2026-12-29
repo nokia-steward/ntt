@@ -13,7 +13,7 @@
 module Sem_050402_actual_parameters_149 {
 
     type component GeneralComp {
-	}
+    }
 
     type record R {
         integer field1,
@@ -37,9 +37,9 @@ module Sem_050402_actual_parameters_149 {
             }
         }
         f_test(v_rec.field2.subfield1); // tested parameter passing
-	}
+    }
 
-	control {
-		execute(TC_Sem_050402_actual_parameters_149());
-	}
+    control {
+        execute(TC_Sem_050402_actual_parameters_149());
+    }
 }

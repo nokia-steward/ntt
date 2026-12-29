@@ -12,28 +12,28 @@
 // uninitialized.
 module Sem_060203_records_and_sets_of_single_types_005 {
 
-	type component GeneralComp {
-	}
+    type component GeneralComp {
+    }
 
-	type set of integer SoI;
+    type set of integer SoI;
 
-	testcase TC_Sem_060203_records_and_sets_of_single_types_005() runs on GeneralComp {
+    testcase TC_Sem_060203_records_and_sets_of_single_types_005() runs on GeneralComp {
 
-		var SoI v_set := {
-			[1] := 1
-		};
+        var SoI v_set := {
+            [1] := 1
+        };
 
-		if (not isbound(v_set[0]) and match(v_set[1], 1)) {
-			setverdict(pass);
-		}
-		else {
-			setverdict(fail);
-		}
+        if (not isbound(v_set[0]) and match(v_set[1], 1)) {
+            setverdict(pass);
+        }
+        else {
+            setverdict(fail);
+        }
 
-	}
+    }
 
-	control {
-		execute(TC_Sem_060203_records_and_sets_of_single_types_005());
-	}
+    control {
+        execute(TC_Sem_060203_records_and_sets_of_single_types_005());
+    }
 
 }

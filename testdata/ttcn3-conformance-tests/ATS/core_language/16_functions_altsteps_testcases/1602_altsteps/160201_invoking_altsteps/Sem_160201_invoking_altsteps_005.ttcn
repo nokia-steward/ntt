@@ -31,29 +31,29 @@ module Sem_160201_invoking_altsteps_005 {
 
     }
 
-   function f1 ( ) runs on GeneralComp {
+    function f1 ( ) runs on GeneralComp {
 
         var MessageType v_testMessage;
-        v_testMessage:= {
+        v_testMessage := {
             field1 := 1,
-            field2:= "test string"
+            field2 := "test string"
         }
 
-       messagePort.send(v_testMessage) to mtc;
+        messagePort.send(v_testMessage) to mtc;
     }
 
     testcase TC_Sem_160201_invoking_altsteps_005() runs on GeneralComp system GeneralComp {
 
         // create PTC
         var GeneralComp ptc;
-        ptc:=GeneralComp.create;
-        connect(self:messagePort,ptc:messagePort);
+        ptc := GeneralComp.create;
+        connect(self:messagePort, ptc:messagePort);
         ptc.start(f1());
 
-        @nodefault AltSet1();    // invoking altstep with @nodefault modifier
+        @nodefault AltSet1(); // invoking altstep with @nodefault modifier
 
         //remove PTC
-        disconnect(self:messagePort,ptc:messagePort);
+        disconnect(self:messagePort, ptc:messagePort);
         ptc.stop;
 
     }

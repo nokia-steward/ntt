@@ -6,11 +6,9 @@
  ***************************************************/
 module Pos_A_ttcn3_module_xsd_007 {
 
-	import from XSD all;
+    import from XSD all;
 
-	template NMTOKEN m_msg := "NMToken";
-
-
+    template NMTOKEN m_msg := "NMToken";
 
     /**
      * @desc The timeout given in seconds after which the test case will be stopped.

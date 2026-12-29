@@ -37,7 +37,6 @@ module Sem_150602_ReferencingRecordAndSetFields_004 {
         // match against {?, *} - use dotted notation to cover other expansion thread
         var boolean v_matchRes := match(m_value, MyRecordTwo:{m_R1.f2.g1, m_R1.f2.g2});
 
-
         if (v_matchRes) {
             setverdict(pass);
         } else {
@@ -48,6 +47,5 @@ module Sem_150602_ReferencingRecordAndSetFields_004 {
     control{
         execute(TC_Sem_150602_ReferencingRecordAndSetFields_004());
     }
-
 
 }

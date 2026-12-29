@@ -1,9 +1,9 @@
- /***************************************************
- ** @author   STF 572
- ** @version  0.0.1
- ** @purpose  1:15.5, verify that matching mechanisms can be modified in inline templates
- ** @verdict  pass accept, ttcn3verdict:pass
- ***************************************************/
+/***************************************************
+** @author   STF 572
+** @version  0.0.1
+** @purpose  1:15.5, verify that matching mechanisms can be modified in inline templates
+** @verdict  pass accept, ttcn3verdict:pass
+***************************************************/
 
 // The following requirement is tested:
 // The modifies keyword denotes the parent template from which the new modified template shall be derived.
@@ -15,7 +15,7 @@ module Sem_1505_ModifiedTemplates_012 {
     }
     type component GeneralComp {
         port P p;
-	}
+    }
 
     type record R {
         integer field1,
@@ -28,16 +28,16 @@ module Sem_1505_ModifiedTemplates_012 {
         map(self:p, system:p);
         p.send(R:{ field1 := 5, field2 := 10 });
         alt {
-		    [] p.receive(R:modifies ? := { field1 := 5}) {
-		        setverdict(pass);
+            [] p.receive(R:modifies ? := { field1 := 5}) {
+                setverdict(pass);
             }
             [] p.receive {
                 setverdict(fail);
             }
         }
-	}
+    }
 
-	control {
-		execute(TC_Sem_1505_ModifiedTemplates_012());
-	}
+    control {
+        execute(TC_Sem_1505_ModifiedTemplates_012());
+    }
 }

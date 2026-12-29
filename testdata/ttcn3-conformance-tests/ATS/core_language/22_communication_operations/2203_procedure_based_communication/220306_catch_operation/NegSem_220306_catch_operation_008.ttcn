@@ -19,15 +19,15 @@ module NegSem_220306_catch_operation_008 {
         record of integer payload(0..255)
     }
 
-	signature S() exception (R);
+    signature S() exception (R);
 
-	type port P procedure {
-		inout S;
-	}
+    type port P procedure {
+        inout S;
+    }
 
     type component GeneralComp {
-		port P p;
-	}
+        port P p;
+    }
 
     function f_server() runs on GeneralComp {
         var R v_rec := { id := 6, payload := { 0, 0, 0, 0 }}

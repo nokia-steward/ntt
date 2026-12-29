@@ -19,14 +19,14 @@ module NegSem_050402_actual_parameters_020 {
     testcase TC_NegSem_050402_actual_parameters_020(in integer p_val) runs on GeneralComp {
         if (p_val == 5) { setverdict(pass); }
         else { setverdict(fail); }
-	}
+    }
 
     function f_caller(inout template integer p_val) {
         execute(TC_NegSem_050402_actual_parameters_020(p_val)); // tested parameter passing
     }
 
-	control {
+    control {
         var template integer vm_val := 5;
-		f_caller(vm_val);
-	}
+        f_caller(vm_val);
+    }
 }

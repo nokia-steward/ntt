@@ -5,31 +5,31 @@
  ** @verdict  pass reject
  ***************************************************/
 
- /* The following requirements are tested:
- * present operation:
- * A template with the present operationn shall cause an error if the operand not fulfils
- * conditions of the present template restriction.
- */
+/* The following requirements are tested:
+* present operation:
+* A template with the present operationn shall cause an error if the operand not fulfils
+* conditions of the present template restriction.
+*/
 
 module NegSem_1512_ThePresentOperation_001 {
 
-	type component GeneralComp {}
+    type component GeneralComp {}
 
-	type record ExampleType {
-		integer a,
-		boolean b optional
-	}
+    type record ExampleType {
+        integer a,
+        boolean b optional
+    }
 
-	testcase TC_NegSem_1512_ThePresentOperation_001()	runs on GeneralComp {
+    testcase TC_NegSem_1512_ThePresentOperation_001() runs on GeneralComp {
 
-		template ExampleType m_originalOmit := omit;
+        template ExampleType m_originalOmit := omit;
 
-		template(present) ExampleType m_targetOmit := present(m_originalOmit); // causes error
+        template(present) ExampleType m_targetOmit := present(m_originalOmit); // causes error
 
-		setverdict(fail);
-	}
+        setverdict(fail);
+    }
 
-	control {
-		execute(TC_NegSem_1512_ThePresentOperation_001());
-	};
+    control {
+        execute(TC_NegSem_1512_ThePresentOperation_001());
+    };
 }

@@ -5,18 +5,18 @@
  ** @verdict  pass reject
  ***************************************************/
 module NegSem_050202_Uniqueness_009 {
-	const integer repeatedIdentifier := 0;
+    const integer repeatedIdentifier := 0;
 
-	type component GeneralComp {
-	}
+    type component GeneralComp {
+    }
 
-	function f_funcScope() {}
+    function f_funcScope() {}
 
-	testcase TC_NegSem_050202_Uniqueness_009() runs on GeneralComp {
-		var boolean repeatedIdentifier := true;
-		f_funcScope();
-	}
-	control {
-		execute(TC_NegSem_050202_Uniqueness_009());
-	}
+    testcase TC_NegSem_050202_Uniqueness_009() runs on GeneralComp {
+        var boolean repeatedIdentifier := true;
+        f_funcScope();
+    }
+    control {
+        execute(TC_NegSem_050202_Uniqueness_009());
+    }
 }

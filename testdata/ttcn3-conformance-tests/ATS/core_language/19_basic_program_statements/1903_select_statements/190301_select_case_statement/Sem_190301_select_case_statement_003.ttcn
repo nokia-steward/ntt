@@ -6,31 +6,30 @@
  ***************************************************/
 module Sem_190301_select_case_statement_003 {
 
-type component GeneralComp {
-}
+    type component GeneralComp {
+    }
 
-testcase TC_Sem_190301_select_case_statement_003 () runs on GeneralComp{
- var integer v_i:=5;
+    testcase TC_Sem_190301_select_case_statement_003 () runs on GeneralComp{
+        var integer v_i := 5;
 
- setverdict(pass);
- select (v_i) {
-  case(1) {
-   setverdict(fail);
-  }
-  case(2) {
-   setverdict(fail);
-  }
-  case(3) {
-   setverdict(fail);
-  }
- }
-}
+        setverdict(pass);
+        select (v_i) {
+            case(1) {
+                setverdict(fail);
+            }
+            case(2) {
+                setverdict(fail);
+            }
+            case(3) {
+                setverdict(fail);
+            }
+        }
+    }
 
+    control{
 
-control{
+        execute(TC_Sem_190301_select_case_statement_003());
 
-    execute(TC_Sem_190301_select_case_statement_003());
-
-}
+    }
 
 }

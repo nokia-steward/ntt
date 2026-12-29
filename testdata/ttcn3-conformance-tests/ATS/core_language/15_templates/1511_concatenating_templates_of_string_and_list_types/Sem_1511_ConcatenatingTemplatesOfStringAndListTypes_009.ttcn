@@ -8,23 +8,23 @@
 
 module Sem_1511_ConcatenatingTemplatesOfStringAndListTypes_009 {
 
-type component GeneralComp { }
+    type component GeneralComp { }
 
-type set of integer SetOfInt;
+    type set of integer SetOfInt;
 
-testcase TC_Sem_1511_ConcatenatingTemplatesOfStringAndListTypes_009() runs on GeneralComp {
-	var template SetOfInt m_concatenation := {1, 2} & * length(2) & {3, 4};
+    testcase TC_Sem_1511_ConcatenatingTemplatesOfStringAndListTypes_009() runs on GeneralComp {
+        var template SetOfInt m_concatenation := {1, 2} & * length(2) & {3, 4};
 
-	var SetOfInt m_reference := {1,2, 20, 21, 3, 4};
-	if (match(m_reference,m_concatenation)) {
-		setverdict(pass);
-	} else {
-		setverdict(fail);
-	}
-}
+        var SetOfInt m_reference := {1, 2, 20, 21, 3, 4};
+        if (match(m_reference, m_concatenation)) {
+            setverdict(pass);
+        } else {
+            setverdict(fail);
+        }
+    }
 
-control{
-    execute(TC_Sem_1511_ConcatenatingTemplatesOfStringAndListTypes_009());
-}
+    control{
+        execute(TC_Sem_1511_ConcatenatingTemplatesOfStringAndListTypes_009());
+    }
 
 }

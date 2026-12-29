@@ -6,7 +6,6 @@
  ***************************************************/
 // #reqname  /Requirements/23 Timer operations/23.2 The start timer operation/Timer with the timer value 0.0 times out immediately.
 
-
 module Sem_2302_timer_start_004 {
     type component TComp{
         timer t_timer := 0.0;
@@ -34,12 +33,10 @@ module Sem_2302_timer_start_004 {
             setverdict(pass);
         }
 
-
     }
     control{
 
-            execute(TC_Sem_2302_timer_start_004())
-
+        execute(TC_Sem_2302_timer_start_004())
 
     }
 }

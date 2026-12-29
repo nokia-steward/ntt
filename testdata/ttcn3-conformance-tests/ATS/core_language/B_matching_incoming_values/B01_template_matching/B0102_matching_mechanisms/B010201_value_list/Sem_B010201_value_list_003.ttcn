@@ -9,43 +9,42 @@
 //A template list may contain values, templates obeying the template(present) restriction, and members added by all from clauses.
 module Sem_B010201_value_list_003 {
 
-	type set of integer SoI;
+    type set of integer SoI;
 
-	type record MessageType {
-  	 integer  		field1,
-  	 charstring  	field2
-	}
-    template SoI m_SoI := {1,2,3,4};
+    type record MessageType {
+        integer field1,
+        charstring field2
+    }
+    template SoI m_SoI := {1, 2, 3, 4};
     template integer mw_SoI := (all from m_SoI);
 
     type port loopbackPort message {
-	  inout integer
-	}
-
-
-type component GeneralComp {
-	  port loopbackPort messagePort
-}
-
-testcase TC_Sem_B010201_value_list_003() runs on GeneralComp {
-
-    var integer v_testMessage;
-     v_testMessage:= 2;
-
- messagePort.send(v_testMessage);
-
-    alt {
-     [] messagePort.receive(mw_SoI) {
-        setverdict(pass);
-     }
-     [] messagePort.receive {
-        setverdict(fail);
-     }
+        inout integer
     }
-}
 
-control{
-    execute(TC_Sem_B010201_value_list_003());
-}
+    type component GeneralComp {
+        port loopbackPort messagePort
+    }
+
+    testcase TC_Sem_B010201_value_list_003() runs on GeneralComp {
+
+        var integer v_testMessage;
+        v_testMessage := 2;
+
+        messagePort.send(v_testMessage);
+
+        alt {
+            [] messagePort.receive(mw_SoI) {
+                setverdict(pass);
+            }
+            [] messagePort.receive {
+                setverdict(fail);
+            }
+        }
+    }
+
+    control{
+        execute(TC_Sem_B010201_value_list_003());
+    }
 
 }

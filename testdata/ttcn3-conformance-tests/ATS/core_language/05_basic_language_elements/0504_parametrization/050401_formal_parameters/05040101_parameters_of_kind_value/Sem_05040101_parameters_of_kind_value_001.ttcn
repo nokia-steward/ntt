@@ -9,10 +9,8 @@ module Sem_05040101_parameters_of_kind_value_001 {
     // the following module parameters must not be set externally, as their default values are being checked
     modulepar integer INTEGER_MODULE_PARAMETER := 1;
 
-
     type component GeneralComp {
     }
-
 
     testcase TC_Sem_05040101_parameters_of_kind_value_001() runs on GeneralComp {
         if ( (INTEGER_MODULE_PARAMETER == 1)) {
@@ -23,7 +21,6 @@ module Sem_05040101_parameters_of_kind_value_001 {
         }
 
     }
-
 
     control{
         execute(TC_Sem_05040101_parameters_of_kind_value_001());

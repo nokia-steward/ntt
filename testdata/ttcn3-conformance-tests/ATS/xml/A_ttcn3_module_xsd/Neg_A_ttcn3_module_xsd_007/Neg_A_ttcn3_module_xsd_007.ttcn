@@ -6,11 +6,9 @@
  ***************************************************/
 module Neg_A_ttcn3_module_xsd_007 {
 
-	import from XSD all;
+    import from XSD all;
 
-	template NMTOKEN m_msg := "string with whitespace";
-
-
+    template NMTOKEN m_msg := "string with whitespace";
 
     /**
      * @desc The timeout given in seconds after which the test case will be stopped.

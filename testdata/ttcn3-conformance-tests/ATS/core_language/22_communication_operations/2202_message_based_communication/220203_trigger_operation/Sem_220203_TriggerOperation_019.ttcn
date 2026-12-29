@@ -12,15 +12,15 @@
 
 module Sem_220203_TriggerOperation_019 {
 
-	type port P message {
-		inout integer;
-	}
+    type port P message {
+        inout integer;
+    }
 
     type component GeneralComp
-	{
-		port P p [3];
+    {
+        port P p [3];
         port P altP;
-	}
+    }
 
     testcase TC_Sem_220203_TriggerOperation_019() runs on GeneralComp {
         p[2].send(10);

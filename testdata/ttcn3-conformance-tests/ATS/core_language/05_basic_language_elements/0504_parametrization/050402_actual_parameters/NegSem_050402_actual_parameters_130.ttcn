@@ -16,7 +16,7 @@
 module NegSem_050402_actual_parameters_130 {
 
     type component GeneralComp {
-	}
+    }
 
     type set S {
         integer field1
@@ -31,9 +31,9 @@ module NegSem_050402_actual_parameters_130 {
     testcase TC_NegSem_050402_actual_parameters_130() runs on GeneralComp {
         var S v_val := { field1 := 1 };
         f_test(v_val.field1, v_val);
-	}
+    }
 
-	control {
-		execute(TC_NegSem_050402_actual_parameters_130());
-	}
+    control {
+        execute(TC_NegSem_050402_actual_parameters_130());
+    }
 }

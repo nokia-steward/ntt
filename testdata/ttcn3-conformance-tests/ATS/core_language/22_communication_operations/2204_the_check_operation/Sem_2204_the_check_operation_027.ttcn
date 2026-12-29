@@ -6,28 +6,28 @@
  *****************************************************************/
 module Sem_2204_the_check_operation_027 {
 
-	signature S();
-	type port P procedure {
-		inout S;
-	}
+    signature S();
+    type port P procedure {
+        inout S;
+    }
 
     type component GeneralComp {
-		port P p;
-	}
+        port P p;
+    }
 
-	function f() runs on GeneralComp {
+    function f() runs on GeneralComp {
         p.check(getcall);
-		setverdict(pass, "Check operation successful");
-		p.getcall;
-		setverdict(pass, "Call still on the top of the queue");
-	}
+        setverdict(pass, "Check operation successful");
+        p.getcall;
+        setverdict(pass, "Call still on the top of the queue");
+    }
 
-	testcase TC_Sem_2204_the_check_operation_027() runs on GeneralComp system GeneralComp{
-		var GeneralComp v_ptc := GeneralComp.create;
-		connect(self:p, v_ptc:p);
-		p.call(S:{}, nowait);
-		v_ptc.start(f());
-		v_ptc.done;
+    testcase TC_Sem_2204_the_check_operation_027() runs on GeneralComp system GeneralComp{
+        var GeneralComp v_ptc := GeneralComp.create;
+        connect(self:p, v_ptc:p);
+        p.call(S:{}, nowait);
+        v_ptc.start(f());
+        v_ptc.done;
     }
 
     control {

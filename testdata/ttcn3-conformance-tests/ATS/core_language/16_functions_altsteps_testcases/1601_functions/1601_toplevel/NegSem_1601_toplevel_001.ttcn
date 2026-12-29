@@ -6,32 +6,30 @@
  ***************************************************/
 module NegSem_1601_toplevel_001 {
 
-
-type component GeneralComp {
-}
-
-function f_test ( integer p_integer := 0 ) return float {
-
- return p_integer+1;		// mismatch between return type and argument type
- return p_integer+2;
-}
-
-testcase TC_NegSem_1601_toplevel_001 () runs on GeneralComp {
-
- 	if(f_test(1)==2) {
-        setverdict(pass);
-    }
-    else {
-        setverdict(fail);
+    type component GeneralComp {
     }
 
-}
+    function f_test ( integer p_integer := 0 ) return float {
 
+        return p_integer+1; // mismatch between return type and argument type
+        return p_integer+2;
+    }
 
-control{
+    testcase TC_NegSem_1601_toplevel_001 () runs on GeneralComp {
 
-    execute(TC_NegSem_1601_toplevel_001());
+        if(f_test(1)==2) {
+            setverdict(pass);
+        }
+        else {
+            setverdict(fail);
+        }
 
-}
+    }
+
+    control{
+
+        execute(TC_NegSem_1601_toplevel_001());
+
+    }
 
 }

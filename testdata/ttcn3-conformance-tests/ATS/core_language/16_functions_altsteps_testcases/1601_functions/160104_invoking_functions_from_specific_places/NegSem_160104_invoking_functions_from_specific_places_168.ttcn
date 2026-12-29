@@ -15,9 +15,9 @@
 // h) Calling the setverdict operation (see notes 4 and 6).
 
 module NegSem_160104_invoking_functions_from_specific_places_168 {
-	type record R {
-		integer field1
-	}
+    type record R {
+        integer field1
+    }
 
     type port P message {
         inout R;
@@ -25,24 +25,24 @@ module NegSem_160104_invoking_functions_from_specific_places_168 {
 
     type component GeneralComp {
         port P p;
-	}
+    }
 
-	function f_test() runs on GeneralComp return template integer {
-		setverdict(pass);
-		return ?;
-	}
+    function f_test() runs on GeneralComp return template integer {
+        setverdict(pass);
+        return ?;
+    }
 
-	template R m_msg (template integer p_par) := {
-		field1 := p_par
-	}
+    template R m_msg (template integer p_par) := {
+        field1 := p_par
+    }
 
     testcase TC_NegSem_160104_invoking_functions_from_specific_places_168() runs on GeneralComp system GeneralComp {
         connect(mtc:p, mtc:p);
         p.send(R:{ field1 := 1 });
-		p.receive(m_msg(f_test()));
-	}
+        p.receive(m_msg(f_test()));
+    }
 
-	control {
-		execute(TC_NegSem_160104_invoking_functions_from_specific_places_168());
-	}
+    control {
+        execute(TC_NegSem_160104_invoking_functions_from_specific_places_168());
+    }
 }

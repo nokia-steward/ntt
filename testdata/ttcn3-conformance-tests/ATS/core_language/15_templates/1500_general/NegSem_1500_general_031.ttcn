@@ -19,22 +19,22 @@ module NegSem_1500_general_031 {
 
     type component GeneralComp {
         port P p;
-	}
+    }
 
-	function f_test() runs on GeneralComp system GeneralComp return template integer {
-		unmap(mtc:p, system:p);
+    function f_test() runs on GeneralComp system GeneralComp return template integer {
+        unmap(mtc:p, system:p);
         return ?;
-	}
+    }
 
     testcase TC_NegSem_1500_general_031() runs on GeneralComp system GeneralComp {
         template @fuzzy @deterministic integer mw_test := f_test();
-		map(mtc:p, system:p);
-		log(mw_test); // causes evaluation
-		setverdict(pass);
+        map(mtc:p, system:p);
+        log(mw_test); // causes evaluation
+        setverdict(pass);
 
-	}
+    }
 
-	control {
-		execute(TC_NegSem_1500_general_031());
-	}
+    control {
+        execute(TC_NegSem_1500_general_031());
+    }
 }

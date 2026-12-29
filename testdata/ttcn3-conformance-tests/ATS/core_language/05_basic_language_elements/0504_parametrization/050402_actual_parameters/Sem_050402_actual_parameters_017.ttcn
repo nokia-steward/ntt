@@ -26,12 +26,11 @@ module Sem_050402_actual_parameters_017 {
         }
     }
 
-
     testcase TC_Sem_050402_actual_parameters_017() runs on GeneralComp {
         f_caller(6); // this parameter passing is not a subject of the test
-	}
+    }
 
-	control {
-		execute(TC_Sem_050402_actual_parameters_017());
-	}
+    control {
+        execute(TC_Sem_050402_actual_parameters_017());
+    }
 }

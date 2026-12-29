@@ -7,19 +7,19 @@
 
 module Syn_26_ModuleControl_003 {
 
-control{
-	var integer v_test := 1;
-	select(v_test) {
-		case(1) {
-			// do something
-		}
-		case(2) {
-			// do something else
-		}
-		case else {
-			// do something else
-		}
-	}
-}
+    control{
+        var integer v_test := 1;
+        select(v_test) {
+            case(1) {
+                // do something
+            }
+            case(2) {
+                // do something else
+            }
+            case else {
+                // do something else
+            }
+        }
+    }
 
 }

@@ -8,10 +8,9 @@
  * #reqname  /Requirements/12 Declaring timers/Timers can be declared in component type
  **/
 
-
 module Sem_12_toplevel_timer_001 {
     type component TComp{
-    	timer t_timer:=10.0;
+        timer t_timer := 10.0;
     }
     testcase TC_Sem_12_toplevel_timer_001() runs on TComp{
         t_timer.start;

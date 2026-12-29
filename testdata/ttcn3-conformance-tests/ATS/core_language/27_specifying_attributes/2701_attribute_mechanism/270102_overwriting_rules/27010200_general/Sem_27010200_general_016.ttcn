@@ -13,37 +13,37 @@
 module Sem_27010200_general_016 {
 
     type component GeneralComp {
-	}
+    }
 
-	// MyRecordG and its "field1" member will be encoded with "RuleB", but its field2 member
-	// will be encoded with "RuleA", because there's an encode attribute explicitly declared
-	// for this field.
-	type record MyRecordF {
-		integer field1,
-		integer field2
-	} with { encode "RuleA" }
+    // MyRecordG and its "field1" member will be encoded with "RuleB", but its field2 member
+    // will be encoded with "RuleA", because there's an encode attribute explicitly declared
+    // for this field.
+    type record MyRecordF {
+        integer field1,
+        integer field2
+    } with { encode "RuleA" }
 
-	type MyRecordF MyRecordG with {
-		encode override "RuleB";
-		encode(field2) "RuleA"
-	}
+    type MyRecordF MyRecordG with {
+        encode override "RuleB";
+        encode(field2) "RuleA"
+    }
 
-	type record of universal charstring RoUC;
+    type record of universal charstring RoUC;
 
-	testcase TC_Sem_27010200_general_016 () runs on GeneralComp {
-		var RoUC v_enc1 := MyRecordG.encode,
-			v_enc2 := MyRecordG.field1.encode,
-			v_enc3 := MyRecordG.field2.encode;
-		if(lengthof(v_enc1) == 1 and v_enc1[0] == "RuleB" and
-			lengthof(v_enc2) == 1 and v_enc2[0] == "RuleB" and
-			lengthof(v_enc3) == 1 and v_enc3[0] == "RuleA") {
-			setverdict(pass);
-		} else {
-			setverdict(fail);
-		}
-	}
+    testcase TC_Sem_27010200_general_016 () runs on GeneralComp {
+        var RoUC v_enc1 := MyRecordG.encode,
+            v_enc2 := MyRecordG.field1.encode,
+            v_enc3 := MyRecordG.field2.encode;
+        if(lengthof(v_enc1) == 1 and v_enc1[0] == "RuleB" and
+                lengthof(v_enc2) == 1 and v_enc2[0] == "RuleB" and
+                lengthof(v_enc3) == 1 and v_enc3[0] == "RuleA") {
+            setverdict(pass);
+        } else {
+            setverdict(fail);
+        }
+    }
 
-	control {
-		execute(TC_Sem_27010200_general_016());
-	}
+    control {
+        execute(TC_Sem_27010200_general_016());
+    }
 }

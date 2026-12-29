@@ -11,7 +11,7 @@
 module Sem_07_toplevel_001
 {
     type component GeneralComp {
-	}
+    }
 
     function f() return integer
     {
@@ -23,9 +23,9 @@ module Sem_07_toplevel_001
         var integer v_res := -v_num + f() * 2 - 3;
         if (v_res == 4) { setverdict(pass); }
         else { setverdict(fail); }
-	}
+    }
 
-	control {
-		execute(TC_Sem_07_toplevel_001());
-	}
+    control {
+        execute(TC_Sem_07_toplevel_001());
+    }
 }

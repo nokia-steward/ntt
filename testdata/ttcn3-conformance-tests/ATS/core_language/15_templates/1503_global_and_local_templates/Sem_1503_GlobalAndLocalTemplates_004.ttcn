@@ -22,7 +22,7 @@ module Sem_1503_GlobalAndLocalTemplates_004 {
     }
 
     testcase TC_Sem_1503_GlobalAndLocalTemplates_004() runs on GeneralComp {
-        template MyMessageType m_myTemplate(integer p_myFormalParam):= {
+        template MyMessageType m_myTemplate(integer p_myFormalParam) := {
             field1 := p_myFormalParam,
             field2 := "abcxyz",
             field3 := true
@@ -35,6 +35,5 @@ module Sem_1503_GlobalAndLocalTemplates_004 {
     control{
         execute(TC_Sem_1503_GlobalAndLocalTemplates_004());
     }
-
 
 }

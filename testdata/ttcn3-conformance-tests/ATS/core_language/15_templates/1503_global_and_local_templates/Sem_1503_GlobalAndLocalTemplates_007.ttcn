@@ -26,14 +26,14 @@ module Sem_1503_GlobalAndLocalTemplates_007 {
     type MyMessageType m_myTemplate;
 
     testcase TC_Sem_1503_GlobalAndLocalTemplates_007() runs on GeneralComp {
-        template @abstract m_myTemplate m_myAbstractTemplate :={
-        field1 := 2    // field2 and field3 is missing, but @abstract modifier allows this
+        template @abstract m_myTemplate m_myAbstractTemplate := {
+            field1 := 2 // field2 and field3 is missing, but @abstract modifier allows this
         };
 
         if(ispresent(m_myAbstractTemplate.field1) and not ispresent(m_myAbstractTemplate.field2) and not ispresent(m_myAbstractTemplate.field3)){
-         setverdict(pass);
+            setverdict(pass);
         }else{
-         setverdict(fail);
+            setverdict(fail);
         }
 
     }
@@ -41,6 +41,5 @@ module Sem_1503_GlobalAndLocalTemplates_007 {
     control{
         execute(TC_Sem_1503_GlobalAndLocalTemplates_007());
     }
-
 
 }

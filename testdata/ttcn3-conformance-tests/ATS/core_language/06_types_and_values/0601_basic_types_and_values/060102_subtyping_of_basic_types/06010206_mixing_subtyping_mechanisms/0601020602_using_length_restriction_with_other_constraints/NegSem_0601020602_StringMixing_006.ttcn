@@ -11,7 +11,7 @@ module NegSem_0601020602_StringMixing_006 {
 
     testcase TC_NegSem_0601020602_StringMixing_006() runs on GeneralComp {
         var MyString v_c := 'FF1111'O; // value lenght 3 not allowed
-		setverdict(pass);
+        setverdict(pass);
     }
 
     control{

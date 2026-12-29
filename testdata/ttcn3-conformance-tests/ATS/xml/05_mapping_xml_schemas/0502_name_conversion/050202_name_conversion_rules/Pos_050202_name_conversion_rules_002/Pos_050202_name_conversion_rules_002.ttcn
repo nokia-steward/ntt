@@ -10,16 +10,14 @@
 // "a" to "z" (LATIN SMALL LETTER A to LATIN SMALL LETTER Z), "0" to "9" (DIGIT ZERO
 // to DIGIT NINE), and "_" (LOW LINE) shall be removed;
 module Pos_050202_name_conversion_rules_002 {
-   import from schema_Pos_050202_name_conversion_rules_002 language "XSD" all;
+    import from schema_Pos_050202_name_conversion_rules_002 language "XSD" all;
 
-   template Xx m_src :=
-	{
-		aa := 1,
-		bb := 2
-	};
-   template MyType m_msg := m_src;
-
-
+    template Xx m_src :=
+    {
+        aa := 1,
+        bb := 2
+    };
+    template MyType m_msg := m_src;
 
     /**
      * @desc The timeout given in seconds after which the test case will be stopped.
@@ -60,7 +58,7 @@ module Pos_050202_name_conversion_rules_002 {
 
         alt {
             // compare the encoded message with the reference XML file
-            []    p.check(receive(Raw:?) -> value v_rcv) {
+            [] p.check(receive(Raw:?) -> value v_rcv) {
                 log("XML message ", v_rcv);
                 if (matchFile(v_rcv, "Pos_050202_name_conversion_rules_002.xml", { "Pos_050202_name_conversion_rules_002.xsd" }, v_matchError)) {
                     alt {
@@ -85,6 +83,5 @@ module Pos_050202_name_conversion_rules_002 {
     control {
         execute(TC_Pos_050202_name_conversion_rules_002(), PX_TC_EXECUTION_TIMEOUT);
     }
-
 
 }

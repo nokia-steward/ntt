@@ -7,13 +7,13 @@
 
 module NegSem_1505_ModifiedTemplates_001 {
 
-type record of integer MyMessageType;
+    type record of integer MyMessageType;
 
-template MyMessageType m_myBaseTemplate := { 0, 1, 2, 3, 4 };
+    template MyMessageType m_myBaseTemplate := { 0, 1, 2, 3, 4 };
 
-template MyMessageType m_myOtherTemplate modifies m_myOtherTemplate := {
-	[2]:=3, // switch the positions of 2 and 3
-	[3]:=2
-}
+    template MyMessageType m_myOtherTemplate modifies m_myOtherTemplate := {
+        [2] := 3, // switch the positions of 2 and 3
+        [3] := 2
+    }
 
 }

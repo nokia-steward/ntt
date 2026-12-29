@@ -7,23 +7,23 @@
 
 module NegSem_1505_ModifiedTemplates_005 {
 
-type component GeneralComp { }
+    type component GeneralComp { }
 
-type record MyMessageType {
-	integer field1,
-	charstring field2,
-	boolean field3
-}
+    type record MyMessageType {
+        integer field1,
+        charstring field2,
+        boolean field3
+    }
 
-template MyMessageType m_templateOne(integer p_intValue) := {
-	field1 := p_intValue,
-	field2 := "Hello World",
-	field3 := true
-}
+    template MyMessageType m_templateOne(integer p_intValue) := {
+        field1 := p_intValue,
+        field2 := "Hello World",
+        field3 := true
+    }
 
-// illegal as p_intValue does not have a default value that can be referred to with the "-".
-template MyMessageType m_templateTwo(integer p_intValue := -) modifies m_templateOne := {
-	field1 := p_intValue
-}
+    // illegal as p_intValue does not have a default value that can be referred to with the "-".
+    template MyMessageType m_templateTwo(integer p_intValue := -) modifies m_templateOne := {
+        field1 := p_intValue
+    }
 
 }

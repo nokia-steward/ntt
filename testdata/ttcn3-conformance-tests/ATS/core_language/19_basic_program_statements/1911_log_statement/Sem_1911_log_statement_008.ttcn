@@ -6,26 +6,26 @@
  ***************************************************/
 
 // The following requirements are tested:
- /*
-  * activate operation -> The actual state is always set to activated.
-  */
+/*
+ * activate operation -> The actual state is always set to activated.
+ */
 
 module Sem_1911_log_statement_008 {
 
-	type component GeneralComp {
-	}
+    type component GeneralComp {
+    }
 
-	altstep a() runs on GeneralComp
-	{
-		[] any port.receive {}
-	}
+    altstep a() runs on GeneralComp
+    {
+        [] any port.receive {}
+    }
 
-	testcase TC_Sem_1911_log_statement_008() runs on GeneralComp {
+    testcase TC_Sem_1911_log_statement_008() runs on GeneralComp {
         log("Activate: ", activate(a()));
-		setverdict(pass);
-	}
+        setverdict(pass);
+    }
 
-	control{
-		execute(TC_Sem_1911_log_statement_008());
-	}
+    control{
+        execute(TC_Sem_1911_log_statement_008());
+    }
 }

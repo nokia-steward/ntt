@@ -7,10 +7,10 @@
 
 module Syn_26_ModuleControl_008 {
 
-control{
-	for (var integer v_i:=0; v_i < 10; v_i := v_i + 1) {
-		break;
-	}
-}
+    control{
+        for (var integer v_i := 0; v_i < 10; v_i := v_i + 1) {
+            break;
+        }
+    }
 
 }

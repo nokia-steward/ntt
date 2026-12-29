@@ -37,9 +37,9 @@ module Sem_050402_actual_parameters_218 {
     testcase TC_Sem_050402_actual_parameters_218() runs on GeneralComp {
         var template integer v_val;
         f_caller(v_val);
-	}
+    }
 
-	control {
-		execute(TC_Sem_050402_actual_parameters_218());
-	}
+    control {
+        execute(TC_Sem_050402_actual_parameters_218());
+    }
 }

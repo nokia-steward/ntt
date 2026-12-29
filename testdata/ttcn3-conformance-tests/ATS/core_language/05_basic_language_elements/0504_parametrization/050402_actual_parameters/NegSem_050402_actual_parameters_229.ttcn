@@ -18,27 +18,27 @@ module NegSem_050402_actual_parameters_229 {
 
     type component GeneralComp {
         port P p;
-	}
+    }
 
-	function f_test(@fuzzy integer p_par) return template integer {
-		return (0..5);
-	}
+    function f_test(@fuzzy integer p_par) return template integer {
+        return (0..5);
+    }
 
     function f_eval() return integer {
         return 10;
     }
 
-    function f_param(template @fuzzy @deterministic integer p_param) runs on GeneralComp  {
+    function f_param(template @fuzzy @deterministic integer p_param) runs on GeneralComp {
         log(p_param); // causes validation
     }
 
     testcase TC_NegSem_050402_actual_parameters_229() runs on GeneralComp system GeneralComp {
         var @fuzzy integer v_int := f_eval();
         f_param(f_test(v_int));
-		setverdict(pass);
-	}
+        setverdict(pass);
+    }
 
-	control {
-		execute(TC_NegSem_050402_actual_parameters_229());
-	}
+    control {
+        execute(TC_NegSem_050402_actual_parameters_229());
+    }
 }

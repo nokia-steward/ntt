@@ -13,17 +13,17 @@ module Sem_210307_done_operation_002 {
 
     type component GeneralComp {}
 
-	testcase TC_Sem_210307_done_operation_002() runs on GeneralComp system GeneralComp {
-		const integer c_size := 4;
+    testcase TC_Sem_210307_done_operation_002() runs on GeneralComp system GeneralComp {
+        const integer c_size := 4;
         var GeneralComp v_ptc[c_size];
-		for (var integer i := 0; i < c_size; i := i + 1) {
-			v_ptc[i] := GeneralComp.create;
-		}
+        for (var integer i := 0; i < c_size; i := i + 1) {
+            v_ptc[i] := GeneralComp.create;
+        }
         alt
-		{
-        	[] any from v_ptc.done { setverdict(fail, "The any from done operation found stopped or killed component"); }
-			[else] { setverdict(pass); }
-		}
+        {
+            [] any from v_ptc.done { setverdict(fail, "The any from done operation found stopped or killed component"); }
+            [else] { setverdict(pass); }
+        }
     }
 
     control {

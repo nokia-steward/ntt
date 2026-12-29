@@ -12,7 +12,7 @@ module NegSem_24_toplevel_001 {
     // This should be syntactically correct since BNF does not restrict initialization expression
     const verdicttype c_verdict := getverdict;
 
-    type component GeneralComp  {}
+    type component GeneralComp {}
 
     testcase TC_NegSem_24_toplevel_001 (verdicttype v_verdict) runs on GeneralComp{
         setverdict(pass)

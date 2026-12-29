@@ -13,9 +13,9 @@
 
 module Sem_050401_top_level_029 {
 
-	type component GeneralComp {
+    type component GeneralComp {
         var integer vc_int := 20;
-	}
+    }
 
     function fx(@lazy integer p_int) runs on GeneralComp {
         vc_int := 0; // p_int hasn't been evaluated yet - this change will have impact on evaluation
@@ -25,15 +25,15 @@ module Sem_050401_top_level_029 {
         if (p_int == 1) { setverdict(pass); }
         else { setverdict(fail); }
     }
-	function f(@fuzzy integer p_int) runs on GeneralComp {
+    function f(@fuzzy integer p_int) runs on GeneralComp {
         fx(p_int); // no evaluation of the value yet
-	}
+    }
 
-	testcase TC_Sem_050401_top_level_029() runs on GeneralComp {
-		f(vc_int + 1); // vc_int is equal to 20 at the time of function call
-	}
+    testcase TC_Sem_050401_top_level_029() runs on GeneralComp {
+        f(vc_int + 1); // vc_int is equal to 20 at the time of function call
+    }
 
-	control{
-		execute(TC_Sem_050401_top_level_029());
-	}
+    control{
+        execute(TC_Sem_050401_top_level_029());
+    }
 }

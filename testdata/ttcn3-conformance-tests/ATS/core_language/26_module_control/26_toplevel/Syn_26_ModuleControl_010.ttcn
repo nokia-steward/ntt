@@ -7,8 +7,8 @@
 
 module Syn_26_ModuleControl_010 {
 
-control{
-	log("Hello World");
-}
+    control{
+        log("Hello World");
+    }
 
 }

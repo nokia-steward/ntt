@@ -23,7 +23,7 @@ module NegSem_220303_ReplyOperation_009 {
     }
 
     function f_server() runs on GeneralComp {
-		var integer v_addr := 10;
+        var integer v_addr := 10;
         p.getcall(S:?);
         p.reply(S:{}) to v_addr;
     }
@@ -34,9 +34,9 @@ module NegSem_220303_ReplyOperation_009 {
         v_ptc.start(f_server());
         p.call(S:{}, nowait);
         alt {
-			[] p.getreply {}
-			[] v_ptc.done {}
-		}
+            [] p.getreply {}
+            [] v_ptc.done {}
+        }
         setverdict(pass);
     }
 

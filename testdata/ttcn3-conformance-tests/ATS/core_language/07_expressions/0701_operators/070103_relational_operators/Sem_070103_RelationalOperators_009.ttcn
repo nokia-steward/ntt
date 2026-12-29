@@ -7,19 +7,19 @@
 
 module Sem_070103_RelationalOperators_009 {
 
-type component GeneralComp {
-}
+    type component GeneralComp {
+    }
 
-testcase TC_Sem_070103_RelationalOperators_009() runs on GeneralComp {
-	if (2.3 <= 3.2) {
-		setverdict(pass);
-	} else {
-		setverdict(fail);
-	}
-}
+    testcase TC_Sem_070103_RelationalOperators_009() runs on GeneralComp {
+        if (2.3 <= 3.2) {
+            setverdict(pass);
+        } else {
+            setverdict(fail);
+        }
+    }
 
-control{
-    execute(TC_Sem_070103_RelationalOperators_009());
-}
+    control{
+        execute(TC_Sem_070103_RelationalOperators_009());
+    }
 
 }

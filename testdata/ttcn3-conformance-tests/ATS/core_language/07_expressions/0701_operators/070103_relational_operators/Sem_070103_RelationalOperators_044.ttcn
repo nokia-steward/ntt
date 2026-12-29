@@ -7,24 +7,22 @@
 
 module Sem_070103_RelationalOperators_044 {
 
-type component GeneralComp {
-}
+    type component GeneralComp {
+    }
 
+    testcase TC_Sem_070103_RelationalOperators_044() runs on GeneralComp {
 
+        var float My_val := 1.0 * -infinity; // My_val= -infinity
 
-testcase TC_Sem_070103_RelationalOperators_044() runs on GeneralComp {
+        if (infinity != My_val) {
+            setverdict(pass, My_val);
+        } else {
+            setverdict(fail, My_val);
+        }
+    }
 
-    var float My_val := 1.0 * -infinity;    // My_val= -infinity
-
-	if (infinity != My_val) {
-		setverdict(pass, My_val);
-	} else {
-		setverdict(fail, My_val);
-	}
-}
-
-control{
-    execute(TC_Sem_070103_RelationalOperators_044());
-}
+    control{
+        execute(TC_Sem_070103_RelationalOperators_044());
+    }
 
 }

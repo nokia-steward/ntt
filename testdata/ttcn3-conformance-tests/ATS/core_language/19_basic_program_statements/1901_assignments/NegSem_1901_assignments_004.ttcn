@@ -11,29 +11,28 @@
 
 module NegSem_1901_assignments_004{
 
-type component GeneralComp {
-}
+    type component GeneralComp {
+    }
 
- type record Myrec{
-     integer field1,
-     float   field2
- };
+    type record Myrec{
+        integer field1,
+        float field2
+    };
 
-testcase TC_NegSem_1901_assignments_004 () runs on GeneralComp system GeneralComp {
+    testcase TC_NegSem_1901_assignments_004 () runs on GeneralComp system GeneralComp {
 
- var Myrec v_i;
+        var Myrec v_i;
 
-   v_i:={11,omit};	//assignment not allowed
+        v_i := {11, omit}; //assignment not allowed
 
-    setverdict(pass,v_i);
+        setverdict(pass, v_i);
 
-}
+    }
 
+    control{
 
-control{
+        execute(TC_NegSem_1901_assignments_004());
 
-    execute(TC_NegSem_1901_assignments_004());
-
-}
+    }
 
 }

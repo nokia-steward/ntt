@@ -20,21 +20,19 @@
 
 module Pos_07060606_effect_of_minoccurs_and_maxoccurs_003 {
 
-   import from schema_Pos_07060606_effect_of_minoccurs_and_maxoccurs_003 language "XSD" all;
+    import from schema_Pos_07060606_effect_of_minoccurs_and_maxoccurs_003 language "XSD" all;
 
-   template MyType m_msg := {
-       sequence_list := {
-           {
-               foo := "foo1",
-               bar := "bar1"
-           }, {
-               foo := "foo2",
-               bar := "bar2"
-           }
-       }
-   };
-
-
+    template MyType m_msg := {
+        sequence_list := {
+            {
+                foo := "foo1",
+                bar := "bar1"
+            }, {
+                foo := "foo2",
+                bar := "bar2"
+            }
+        }
+    };
 
     /**
      * @desc The timeout given in seconds after which the test case will be stopped.
@@ -75,7 +73,7 @@ module Pos_07060606_effect_of_minoccurs_and_maxoccurs_003 {
 
         alt {
             // compare the encoded message with the reference XML file
-            []    p.check(receive(Raw:?) -> value v_rcv) {
+            [] p.check(receive(Raw:?) -> value v_rcv) {
                 log("XML message ", v_rcv);
                 if (matchFile(v_rcv, "Pos_07060606_effect_of_minoccurs_and_maxoccurs_003.xml", { "Pos_07060606_effect_of_minoccurs_and_maxoccurs_003.xsd" }, v_matchError)) {
                     alt {
@@ -100,6 +98,5 @@ module Pos_07060606_effect_of_minoccurs_and_maxoccurs_003 {
     control {
         execute(TC_Pos_07060606_effect_of_minoccurs_and_maxoccurs_003(), PX_TC_EXECUTION_TIMEOUT);
     }
-
 
 }

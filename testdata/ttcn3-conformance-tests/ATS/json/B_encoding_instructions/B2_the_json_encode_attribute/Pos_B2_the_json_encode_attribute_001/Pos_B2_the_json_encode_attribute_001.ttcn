@@ -16,9 +16,9 @@ module Pos_B2_the_json_encode_attribute_001{
 
     template charstring m_msg := "abcd" with { encode "JSON" };
 
-     /**
-     * @desc The timeout given in seconds after which the test case will be stopped.
-     */
+    /**
+    * @desc The timeout given in seconds after which the test case will be stopped.
+    */
     modulepar float PX_TC_EXECUTION_TIMEOUT := 5.0;
 
     type universal charstring Raw with { encode "Text"};
@@ -55,7 +55,7 @@ module Pos_B2_the_json_encode_attribute_001{
 
         alt {
             // compare the encoded message with the reference JSON file
-            []  p.check(receive(Raw:?) -> value v_rcv) {
+            [] p.check(receive(Raw:?) -> value v_rcv) {
                 log("JSON message: ", v_rcv);
                 if (matchFile(v_rcv, "Pos_B2_the_json_encode_attribute_001.json", v_matchError)) {
                     alt {

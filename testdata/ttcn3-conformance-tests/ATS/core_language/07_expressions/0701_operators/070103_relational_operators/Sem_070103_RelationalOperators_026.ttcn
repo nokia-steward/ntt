@@ -7,27 +7,27 @@
 
 module Sem_070103_RelationalOperators_026 {
 
-type component GeneralComp {
-}
+    type component GeneralComp {
+    }
 
- type set IntegerSet {
-  integer a1 optional,
-  integer a2 optional,
-  integer a3 optional
- };
+    type set IntegerSet {
+        integer a1 optional,
+        integer a2 optional,
+        integer a3 optional
+    };
 
-testcase TC_Sem_070103_RelationalOperators_026() runs on GeneralComp {
-	var IntegerSet v_set := {a1:=0,a2:=omit,a3:=2};
+    testcase TC_Sem_070103_RelationalOperators_026() runs on GeneralComp {
+        var IntegerSet v_set := {a1 := 0, a2 := omit, a3 := 2};
 
-	if ( v_set == { a1:=0, a2:=omit, a3:=2 } ) {
-		setverdict(pass);
-	} else {
-		setverdict(fail);
-	}
-}
+        if ( v_set == { a1 := 0, a2 := omit, a3 := 2 } ) {
+            setverdict(pass);
+        } else {
+            setverdict(fail);
+        }
+    }
 
-control{
-    execute(TC_Sem_070103_RelationalOperators_026());
-}
+    control{
+        execute(TC_Sem_070103_RelationalOperators_026());
+    }
 
 }

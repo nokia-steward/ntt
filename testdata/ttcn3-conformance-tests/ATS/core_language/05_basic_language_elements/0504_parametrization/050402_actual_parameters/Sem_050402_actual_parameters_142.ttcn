@@ -23,8 +23,8 @@ module Sem_050402_actual_parameters_142 {
 
     altstep a_test(inout template(present) integer p_val) runs on GeneralComp {
         []t.timeout {
-           if (match(11, p_val)) { setverdict(pass); }
-           else { setverdict(fail); }
+            if (match(11, p_val)) { setverdict(pass); }
+            else { setverdict(fail); }
         }
     }
 
@@ -35,9 +35,9 @@ module Sem_050402_actual_parameters_142 {
     testcase TC_Sem_050402_actual_parameters_142() runs on GeneralComp {
         t.start;
         f_caller({field1 := 11 });
-	}
+    }
 
-	control {
-		execute(TC_Sem_050402_actual_parameters_142());
-	}
+    control {
+        execute(TC_Sem_050402_actual_parameters_142());
+    }
 }

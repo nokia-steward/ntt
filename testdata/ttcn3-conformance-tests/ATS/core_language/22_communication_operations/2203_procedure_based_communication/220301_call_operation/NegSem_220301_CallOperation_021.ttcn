@@ -10,17 +10,17 @@
 
 module NegSem_220301_CallOperation_021 {
 
-	signature S();
+    signature S();
 
     type component GeneralComp {
-		var anytype p;
-	}
+        var anytype p;
+    }
 
     testcase TC_NegSem_220301_CallOperation_021() runs on GeneralComp system GeneralComp {
 
-		p.call(S:{}) {    // error: non port type
-			[] p.getreply(S:?) { setverdict(pass); }    // error: non port type
-		}
+        p.call(S:{}) {                               // error: non port type
+            [] p.getreply(S:?) { setverdict(pass); } // error: non port type
+        }
     }
 
     control {

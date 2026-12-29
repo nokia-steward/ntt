@@ -19,26 +19,26 @@ module Sem_1505_ModifiedTemplates_015 {
         boolean field3
     }
 
-	template MyRecordType m_myUnrestrictedRecTemplate1 :=
-	{
-		field1 := 123,
-		field2 := "A string",
-		field3 := true
-	}
+    template MyRecordType m_myUnrestrictedRecTemplate1 :=
+    {
+        field1 := 123,
+        field2 := "A string",
+        field3 := true
+    }
 
     testcase TC_Sem_1505_ModifiedTemplates_015() runs on GeneralComp {
-		template MyRecordType m_myUnrestrictedRecTemplate2 modifies m_myUnrestrictedRecTemplate1 :=	{
-			field2 := "A modified string" // field1, field3 is unchanged
-		}
+        template MyRecordType m_myUnrestrictedRecTemplate2 modifies m_myUnrestrictedRecTemplate1 := {
+            field2 := "A modified string" // field1, field3 is unchanged
+        }
 
         if(
-	        valueof(m_myUnrestrictedRecTemplate2.field1) == valueof(m_myUnrestrictedRecTemplate1.field1) and
-			valueof(m_myUnrestrictedRecTemplate2.field2) == "A modified string" and
-			valueof(m_myUnrestrictedRecTemplate2.field3) == valueof(m_myUnrestrictedRecTemplate1.field3)
-		){
-         setverdict(pass);
+            valueof(m_myUnrestrictedRecTemplate2.field1) == valueof(m_myUnrestrictedRecTemplate1.field1) and
+                valueof(m_myUnrestrictedRecTemplate2.field2) == "A modified string" and
+                valueof(m_myUnrestrictedRecTemplate2.field3) == valueof(m_myUnrestrictedRecTemplate1.field3)
+        ){
+            setverdict(pass);
         }else{
-         setverdict(fail);
+            setverdict(fail);
         }
 
     }
@@ -46,6 +46,5 @@ module Sem_1505_ModifiedTemplates_015 {
     control{
         execute(TC_Sem_1505_ModifiedTemplates_015());
     }
-
 
 }

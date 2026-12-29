@@ -27,9 +27,9 @@ module NegSem_050402_actual_parameters_025 {
     testcase TC_NegSem_050402_actual_parameters_025() runs on GeneralComp {
         var integer v_val := 5;
         f_test(10 + f_ret() - v_val); // tested parameter passing
-	}
+    }
 
-	control {
-		execute(TC_NegSem_050402_actual_parameters_025());
-	}
+    control {
+        execute(TC_NegSem_050402_actual_parameters_025());
+    }
 }

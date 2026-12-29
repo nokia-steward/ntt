@@ -10,31 +10,31 @@
 // in the raise operation.
 
 module NegSem_220305_raise_operation_007 {
-	signature S() exception(integer);
+    signature S() exception(integer);
 
-	type port P procedure {
-		inout S;
-	}
+    type port P procedure {
+        inout S;
+    }
 
     type component GeneralComp
-	{
-		port P p;
-	}
+    {
+        port P p;
+    }
 
     const charstring c_ptcName := "PTC";
 
-	function f() runs on GeneralComp
-	{
-		p.getcall(S:?);
-		p.raise(S, 1) to c_ptcName;
+    function f() runs on GeneralComp
+    {
+        p.getcall(S:?);
+        p.raise(S, 1) to c_ptcName;
         setverdict(pass);
-	}
+    }
 
     testcase TC_NegSem_220305_raise_operation_007() runs on GeneralComp system GeneralComp {
         var GeneralComp v_ptc := GeneralComp.create(c_ptcName);
-		connect(self:p, v_ptc:p);
+        connect(self:p, v_ptc:p);
         v_ptc.start(f());
-	    p.call(S:{}, nowait); // no processing of the exception to avoid possible errors in the catch operation
+        p.call(S:{}, nowait); // no processing of the exception to avoid possible errors in the catch operation
         v_ptc.done;
     }
 

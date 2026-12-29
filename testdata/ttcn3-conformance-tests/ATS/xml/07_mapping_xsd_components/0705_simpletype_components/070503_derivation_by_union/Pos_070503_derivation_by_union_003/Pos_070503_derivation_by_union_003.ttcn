@@ -16,12 +16,10 @@
 // of unnamed member types).
 module Pos_070503_derivation_by_union_003 {
 
-   import from schema_Pos_070503_derivation_by_union_003 language "XSD" all;
+    import from schema_Pos_070503_derivation_by_union_003 language "XSD" all;
 
-   template MyType m_msgTest := { time := "14:35:21" };
-   template MyType m_msg := { alt_ := "2014-04-24" };
-
-
+    template MyType m_msgTest := { time := "14:35:21" };
+    template MyType m_msg := { alt_ := "2014-04-24" };
 
     /**
      * @desc The timeout given in seconds after which the test case will be stopped.
@@ -62,7 +60,7 @@ module Pos_070503_derivation_by_union_003 {
 
         alt {
             // compare the encoded message with the reference XML file
-            []    p.check(receive(Raw:?) -> value v_rcv) {
+            [] p.check(receive(Raw:?) -> value v_rcv) {
                 log("XML message ", v_rcv);
                 if (matchFile(v_rcv, "Pos_070503_derivation_by_union_003.xml", { "Pos_070503_derivation_by_union_003.xsd" }, v_matchError)) {
                     alt {
@@ -87,6 +85,5 @@ module Pos_070503_derivation_by_union_003 {
     control {
         execute(TC_Pos_070503_derivation_by_union_003(), PX_TC_EXECUTION_TIMEOUT);
     }
-
 
 }

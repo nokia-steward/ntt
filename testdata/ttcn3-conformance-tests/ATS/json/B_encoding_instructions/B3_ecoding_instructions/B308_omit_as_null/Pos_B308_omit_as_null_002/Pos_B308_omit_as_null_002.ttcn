@@ -21,10 +21,10 @@ module Pos_B308_omit_as_null_002 {
 
     template MySet m_msg := {omit, "abcdef"}; // encoding set as JSON.Object
     /* { "Pos_B308_omit_as_null_002.MySet":
-						{
-							"int": null,
-							"MyCharString" : "abcdef"
-						}
+                        {
+                            "int": null,
+                            "MyCharString" : "abcdef"
+                        }
      * }
     */
 
@@ -66,7 +66,7 @@ module Pos_B308_omit_as_null_002 {
 
         alt {
             // compare the encoded message with the reference JSON file
-            []  p.check(receive(Raw:?) -> value v_rcv) {
+            [] p.check(receive(Raw:?) -> value v_rcv) {
                 log("JSON message: ", v_rcv);
                 if (matchFile(v_rcv, "Pos_B308_omit_as_null_002.json", v_matchError)) {
                     alt {

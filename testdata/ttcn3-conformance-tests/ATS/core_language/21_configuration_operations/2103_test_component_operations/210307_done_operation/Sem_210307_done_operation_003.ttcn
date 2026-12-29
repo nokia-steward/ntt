@@ -13,28 +13,28 @@ module Sem_210307_done_operation_003 {
 
     type component GeneralComp {}
 
-	function f(float p_time) runs on GeneralComp {
-		timer t := p_time;
-		t.start;
-		t.timeout;
-	}
+    function f(float p_time) runs on GeneralComp {
+        timer t := p_time;
+        t.start;
+        t.timeout;
+    }
 
     testcase TC_Sem_210307_done_operation_003() runs on GeneralComp system GeneralComp {
-		const integer c_size := 4;
+        const integer c_size := 4;
         var GeneralComp v_ptc[c_size];
-		timer t := 2.0;
-		for (var integer i := 0; i < c_size; i := i + 1) {
-			v_ptc[i] := GeneralComp.create; // created components are inactive
-			if (i == 3) { v_ptc[i].start(f(1.0)); }
-			else { v_ptc[i].start(f(100.0)); }
-		}
-		t.start;
-		t.timeout;
+        timer t := 2.0;
+        for (var integer i := 0; i < c_size; i := i + 1) {
+            v_ptc[i] := GeneralComp.create; // created components are inactive
+            if (i == 3) { v_ptc[i].start(f(1.0)); }
+            else { v_ptc[i].start(f(100.0)); }
+        }
+        t.start;
+        t.timeout;
         alt
-		{
-        	[] any from v_ptc.done { setverdict(pass); }
-			[else] { setverdict(fail, "The any from done operation didn't found stopped or killed component"); }
-		}
+        {
+            [] any from v_ptc.done { setverdict(pass); }
+            [else] { setverdict(fail, "The any from done operation didn't found stopped or killed component"); }
+        }
     }
 
     control {

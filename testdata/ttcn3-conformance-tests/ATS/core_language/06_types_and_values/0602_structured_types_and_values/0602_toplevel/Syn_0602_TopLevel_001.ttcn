@@ -6,8 +6,8 @@
  ***************************************************/
 module Syn_0602_TopLevel_001 {
     // In case of union types, to avoid infinite recursion, at least one of the alternatives shall not reference its own type.
-	type union MyUnion {
-		MyUnion choice1,
+    type union MyUnion {
+        MyUnion choice1,
         charstring choice2
-	}
+    }
 }

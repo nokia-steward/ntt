@@ -14,13 +14,13 @@ module Sem_2305_timer_running_004 {
     testcase TC_Sem_2305_timer_running_004() runs on TComp{
         t_timer.start;
         if (any timer.running){
-	        setverdict(pass);
+            setverdict(pass);
         } else {
             setverdict(fail, "no timer running");
         }
         t_timer.stop;
     }
     control{
-            execute(TC_Sem_2305_timer_running_004())
+        execute(TC_Sem_2305_timer_running_004())
     }
 }

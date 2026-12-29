@@ -5,19 +5,17 @@
  ** @verdict  pass reject
  *****************************************************************/
 
-
 module NegSem_08020301_GeneralFormatOfImport_001 {
-	import from NegSem_08020301_GeneralFormatOfImport_001_import all;
+    import from NegSem_08020301_GeneralFormatOfImport_001_import all;
 
-
-	//according to CR5607 the following definitions are not allowed, name conflict must be detected
-	const EnumType2 enumX := enumX;
-	const EnumType  enumY := enumX;
+    //according to CR5607 the following definitions are not allowed, name conflict must be detected
+    const EnumType2 enumX := enumX;
+    const EnumType enumY := enumX;
 
 }
 
 module NegSem_08020301_GeneralFormatOfImport_001_import {
-	type enumerated EnumType {enumX, enumY, enumZ};
-	type enumerated EnumType2 {enumX, enumY, enumZ};
+    type enumerated EnumType {enumX, enumY, enumZ};
+    type enumerated EnumType2 {enumX, enumY, enumZ};
 
 }

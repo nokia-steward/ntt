@@ -12,29 +12,29 @@
 
 module NegSem_220306_catch_operation_015 {
 
-	signature S() exception (charstring);
+    signature S() exception (charstring);
 
-	type port P procedure {
-		inout S;
-	}
+    type port P procedure {
+        inout S;
+    }
 
     type component GeneralComp
-	{
-		port P p;
-	}
+    {
+        port P p;
+    }
 
-	function f() runs on GeneralComp
-	{
+    function f() runs on GeneralComp
+    {
         p.getcall(S:{});
         p.raise(S, "exc");
-	}
+    }
 
     testcase TC_NegSem_220306_catch_operation_015() runs on GeneralComp system GeneralComp {
         var charstring v_addr := "addr";
         var GeneralComp v_ptc := GeneralComp.create;
-		connect(self:p, v_ptc:p);
-		v_ptc.start(f());
-		p.call(S:{}) {
+        connect(self:p, v_ptc:p);
+        v_ptc.start(f());
+        p.call(S:{}) {
             [] p.catch(S, charstring:?) from v_addr {} // error expected
             [] p.catch {}
         }

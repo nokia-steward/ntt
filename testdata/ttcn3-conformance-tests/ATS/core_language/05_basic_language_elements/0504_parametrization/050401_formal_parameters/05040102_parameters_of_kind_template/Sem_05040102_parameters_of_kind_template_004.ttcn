@@ -17,25 +17,25 @@
 
 module Sem_05040102_parameters_of_kind_template_004 {
 
-	type component GeneralComp {
-	}
+    type component GeneralComp {
+    }
 
     type record R
     {
-        integer field1,
-        integer field2
+        integer field1 optional,
+        integer field2 optional
     }
 
-	testcase TC_Sem_05040102_parameters_of_kind_template_004() runs on GeneralComp {
+    testcase TC_Sem_05040102_parameters_of_kind_template_004() runs on GeneralComp {
         template R m_t(template integer p_int1, in template integer p_int2) := {
             field1 := p_int1,
             field2 := p_int2
         }
         log(m_t(3, ?));
         setverdict(pass);
-	}
+    }
 
-	control{
-		execute(TC_Sem_05040102_parameters_of_kind_template_004());
-	}
+    control{
+        execute(TC_Sem_05040102_parameters_of_kind_template_004());
+    }
 }

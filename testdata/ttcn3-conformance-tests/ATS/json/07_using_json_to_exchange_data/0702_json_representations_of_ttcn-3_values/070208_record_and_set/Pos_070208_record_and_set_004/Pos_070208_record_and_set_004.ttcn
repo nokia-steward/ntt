@@ -15,7 +15,6 @@ module Pos_070208_record_and_set_004 {
 
     import from JSON all;
 
-
     type record MySetType{
         integer int optional,
         charstring MyCharString
@@ -23,9 +22,9 @@ module Pos_070208_record_and_set_004 {
 
     template MySetType m_msg := {omit, "abcdef"}; // encoding set as JSON.Object,optional fields that do not appear in the JSON value.
     /* { "Pos_070208_record_and_set_004.MySetType":
-						{
-							"MyCharString" : "abcdef"
-						}
+                        {
+                            "MyCharString" : "abcdef"
+                        }
      * }
     */
 
@@ -68,7 +67,7 @@ module Pos_070208_record_and_set_004 {
 
         alt {
             // compare the encoded message with the reference JSON file
-            []  p.check(receive(Raw:?) -> value v_rcv) {
+            [] p.check(receive(Raw:?) -> value v_rcv) {
                 log("JSON message: ", v_rcv);
                 if (matchFile(v_rcv, "Pos_070208_record_and_set_004.json", v_matchError)) {
                     alt {

@@ -16,7 +16,7 @@ module Sem_050402_actual_parameters_094 {
 
     type component GeneralComp {
         timer t := 0.0;
-	}
+    }
 
     template integer m_msg := 1;
 
@@ -30,9 +30,9 @@ module Sem_050402_actual_parameters_094 {
     testcase TC_Sem_050402_actual_parameters_094() runs on GeneralComp {
         t.start;
         a_test(m_msg); // tested parameter passing
-	}
+    }
 
-	control {
-		execute(TC_Sem_050402_actual_parameters_094());
-	}
+    control {
+        execute(TC_Sem_050402_actual_parameters_094());
+    }
 }

@@ -8,20 +8,20 @@
 module NegSem_060301_non_structured_types_006 {
     type hexstring ConstrainedHexString ('1A'H, '1B'H, '1C'H);
 
-type component GeneralComp {
-}
+    type component GeneralComp {
+    }
 
-testcase TC_NegSem_060301_non_structured_types_006() runs on GeneralComp {
+    testcase TC_NegSem_060301_non_structured_types_006() runs on GeneralComp {
 
-    var hexstring v_hexstr := '2B'H;
-    var ConstrainedHexString v_constrainedHexstr;
+        var hexstring v_hexstr := '2B'H;
+        var ConstrainedHexString v_constrainedHexstr;
 
-    v_constrainedHexstr:=v_hexstr; // value '2B'H not in ConstrainedHexString type
+        v_constrainedHexstr := v_hexstr; // value '2B'H not in ConstrainedHexString type
 
-}
+    }
 
-control{
-    execute(TC_NegSem_060301_non_structured_types_006());
-}
+    control{
+        execute(TC_NegSem_060301_non_structured_types_006());
+    }
 
 }

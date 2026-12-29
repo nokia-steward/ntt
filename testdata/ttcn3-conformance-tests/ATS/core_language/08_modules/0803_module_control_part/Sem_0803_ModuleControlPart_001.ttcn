@@ -7,25 +7,24 @@
 
 module Sem_0803_ModuleControlPart_001 {
 
-type component GeneralComp {}
+    type component GeneralComp {}
 
-testcase TC_Sem_0803_ModuleControlPart_001() runs on GeneralComp {
-	setverdict(pass);
-}
+    testcase TC_Sem_0803_ModuleControlPart_001() runs on GeneralComp {
+        setverdict(pass);
+    }
 
-testcase TC_Sem_0803_ModuleControlPart_001_second(verdicttype p_passthroughVerdict) runs on GeneralComp {
-	if (match(p_passthroughVerdict, getverdict) and match(getverdict, none) ) { // verdict should be none.
-		setverdict(fail);
-	} else {
-		setverdict(pass);
-	}
-}
+    testcase TC_Sem_0803_ModuleControlPart_001_second(verdicttype p_passthroughVerdict) runs on GeneralComp {
+        if (match(p_passthroughVerdict, getverdict) and match(getverdict, none) ) { // verdict should be none.
+            setverdict(fail);
+        } else {
+            setverdict(pass);
+        }
+    }
 
-
-control {
-	var verdicttype v_myverdict;
-	v_myverdict := execute(TC_Sem_0803_ModuleControlPart_001());
-	execute(TC_Sem_0803_ModuleControlPart_001_second(v_myverdict));
-}
+    control {
+        var verdicttype v_myverdict;
+        v_myverdict := execute(TC_Sem_0803_ModuleControlPart_001());
+        execute(TC_Sem_0803_ModuleControlPart_001_second(v_myverdict));
+    }
 
 }

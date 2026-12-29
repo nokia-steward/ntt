@@ -20,7 +20,7 @@ module NegSem_05040103_parameters_of_kind_timer_003 {
     }
 
     control {
-		timer t_tmr := 0.1;
+        timer t_tmr := 0.1;
         t_tmr.start;
         execute(TC_NegSem_05040103_parameters_of_kind_timer_003(t_tmr));
     }

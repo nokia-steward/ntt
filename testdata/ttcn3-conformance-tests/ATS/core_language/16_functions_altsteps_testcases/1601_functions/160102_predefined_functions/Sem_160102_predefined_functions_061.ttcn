@@ -10,18 +10,17 @@
 
 module Sem_160102_predefined_functions_061 {
 
-
     type component GeneralComp {
     }
-     /*Type definitions:*/
+    /*Type definitions:*/
     type record of integer MyRecofInt;
 
     testcase TC_Sem_160102_predefined_functions_061() runs on GeneralComp {
 
-   var template charstring v_11 := pattern "abc";    //pattern template
+        var template charstring v_11 := pattern "abc"; //pattern template
 
-    if ( match(istemplatekind(v_11, "pattern"), true)) {setverdict(pass," pattern: ", istemplatekind(v_11, "pattern"));}
-           else{setverdict(fail," pattern:",istemplatekind(v_11, "pattern"), " expected result: true");}
+        if ( match(istemplatekind(v_11, "pattern"), true)) {setverdict(pass, " pattern: ", istemplatekind(v_11, "pattern"));}
+        else{setverdict(fail, " pattern:", istemplatekind(v_11, "pattern"), " expected result: true");}
 
     }
     control{

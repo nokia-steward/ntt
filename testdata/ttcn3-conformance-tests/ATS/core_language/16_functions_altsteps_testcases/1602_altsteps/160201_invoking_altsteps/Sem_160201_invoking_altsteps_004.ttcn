@@ -9,47 +9,45 @@
 module Sem_160201_invoking_altsteps_004{
 
     type port loopbackPort message {
-	  inout integer
-	}
-
-	type port IntegerOutputPortType message {
-	  inout integer
-	}
-
-type component GeneralComp
-	{
-      timer tc_timer := 0.1;
-	  port IntegerOutputPortType MycomportA
-	}
-
-type component MyTestSystemInterface
-	{
- 		port loopbackPort messagePort
-	}
-
-altstep AltStep1() runs on GeneralComp {
-
-     [] tc_timer.timeout {
-        MycomportA.clear;
-        setverdict(pass);
-     }
-}
-
-
-// MyTestSystemInterface is the test system interface
-testcase TC_Sem_160201_invoking_altsteps_004() runs on GeneralComp system MyTestSystemInterface {
- map(mtc:MycomportA, system:messagePort);
-
-
- MycomportA.send(2);
- tc_timer.start;
- unmap(mtc:MycomportA);
-
-    alt {
-     [] AltStep1();
+        inout integer
     }
-}
-control{
-    execute(TC_Sem_160201_invoking_altsteps_004());
-}
+
+    type port IntegerOutputPortType message {
+        inout integer
+    }
+
+    type component GeneralComp
+    {
+        timer tc_timer := 0.1;
+        port IntegerOutputPortType MycomportA
+    }
+
+    type component MyTestSystemInterface
+    {
+        port loopbackPort messagePort
+    }
+
+    altstep AltStep1() runs on GeneralComp {
+
+        [] tc_timer.timeout {
+            MycomportA.clear;
+            setverdict(pass);
+        }
+    }
+
+    // MyTestSystemInterface is the test system interface
+    testcase TC_Sem_160201_invoking_altsteps_004() runs on GeneralComp system MyTestSystemInterface {
+        map(mtc:MycomportA, system:messagePort);
+
+        MycomportA.send(2);
+        tc_timer.start;
+        unmap(mtc:MycomportA);
+
+        alt {
+            [] AltStep1();
+        }
+    }
+    control{
+        execute(TC_Sem_160201_invoking_altsteps_004());
+    }
 }

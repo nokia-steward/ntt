@@ -9,7 +9,7 @@ module Sem_5010109_MethodInvocation_002 language "TTCN-3:2018 Object-Oriented" {
     type component GeneralComp {
     }
 
-	type class MySuperClass {
+    type class MySuperClass {
         var hexstring v_h;
 
         public function f_super_hex() return bitstring {

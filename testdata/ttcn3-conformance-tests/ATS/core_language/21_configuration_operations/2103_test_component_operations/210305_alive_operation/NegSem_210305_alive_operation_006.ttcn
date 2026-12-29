@@ -18,17 +18,17 @@ module NegSem_210305_alive_operation_006 {
         port P p;
     }
 
-	function f() runs on GeneralComp {
-		p.receive(integer:?);
-	}
+    function f() runs on GeneralComp {
+        p.receive(integer:?);
+    }
 
     testcase TC_NegSem_210305_alive_operation_006() runs on GeneralComp system GeneralComp {
         var GeneralComp v_ptcs[2];
         v_ptcs[0] := GeneralComp.create alive;
         v_ptcs[0].start(f());
-		if (any from v_ptcs.alive) {
+        if (any from v_ptcs.alive) {
             setverdict(pass);
-		}
+        }
     }
 
     control {

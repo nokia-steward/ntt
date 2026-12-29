@@ -12,7 +12,7 @@
 module NegSem_07_toplevel_005
 {
     type component GeneralComp {
-	}
+    }
 
     type integer address;
 
@@ -20,9 +20,9 @@ module NegSem_07_toplevel_005
         var address v_addr := null;
         if (10 + v_addr != -1) { setverdict(pass); }
         else { setverdict(fail); }
-	}
+    }
 
-	control {
-		execute(TC_NegSem_07_toplevel_005());
-	}
+    control {
+        execute(TC_NegSem_07_toplevel_005());
+    }
 }

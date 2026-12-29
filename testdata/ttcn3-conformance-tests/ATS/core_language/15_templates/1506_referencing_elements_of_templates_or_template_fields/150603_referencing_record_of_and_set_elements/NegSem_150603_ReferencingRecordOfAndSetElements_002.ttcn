@@ -26,6 +26,4 @@ module NegSem_150603_ReferencingRecordOfAndSetElements_002 {
         execute(TC_NegSem_150603_ReferencingRecordOfAndSetElements_002());
     }
 
-
-
 }

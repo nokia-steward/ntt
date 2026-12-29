@@ -7,25 +7,24 @@
 
 module Sem_1509_MatchOperation_014 {
 
-type component GeneralComp { }
+    type component GeneralComp { }
 
-type enumerated A_enum { A, B, C, D, E };
-type enumerated B_enum { A, F, G };
+    type enumerated A_enum { A, B, C, D, E };
+    type enumerated B_enum { A, F, G };
 
-testcase TC_Sem_1509_MatchOperation_014() runs on GeneralComp {
+    testcase TC_Sem_1509_MatchOperation_014() runs on GeneralComp {
 
-    	var A_enum v_value := A;
+        var A_enum v_value := A;
 
+        if (match(v_value, B_enum:G)) {
+            setverdict(fail);
+        } else {
+            setverdict(pass);
+        }
+    }
 
-	if (match(v_value, B_enum:G)) {
-		setverdict(fail);
-	} else {
-		setverdict(pass);
-	}
-}
-
-control{
-    execute(TC_Sem_1509_MatchOperation_014());
-}
+    control{
+        execute(TC_Sem_1509_MatchOperation_014());
+    }
 
 }

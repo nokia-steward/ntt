@@ -8,12 +8,12 @@ module Syn_060201_RecordTypeValues_001 {
     const integer field2 := 4; // do not edit the name
 
     type record MyRecordType {
-		integer field1,
-		MyOtherRecordType field2 optional,
-		charstring field3
-	}
+        integer field1,
+        MyOtherRecordType field2 optional,
+        charstring field3
+    }
     type record MyOtherRecordType {
-    	bitstring field1,
-    	boolean field2
+        bitstring field1,
+        boolean field2
     }
 }

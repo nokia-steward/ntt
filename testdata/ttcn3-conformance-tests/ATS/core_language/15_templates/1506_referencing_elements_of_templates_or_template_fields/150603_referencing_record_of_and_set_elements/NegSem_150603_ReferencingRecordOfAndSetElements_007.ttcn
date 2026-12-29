@@ -15,7 +15,7 @@ module NegSem_150603_ReferencingRecordOfAndSetElements_007 {
         var template RoI m_one;
         var integer v_test;
 
-        m_one := {permutation(0,1,3,?),2,*};
+        m_one := {permutation(0, 1, 3, ?), 2, *};
         v_test := valueof(m_one[2]); // shall cause an error as the third element (index 2) will be inside the permutation
 
         setverdict(fail);

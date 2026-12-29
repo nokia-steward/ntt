@@ -17,24 +17,24 @@ module Sem_160102_predefined_functions_080 {
 
     testcase TC_Sem_160102_predefined_functions_080 () runs on GeneralComp {
 
-        var bitstring v_test;    // uninitialized value for encoded_value parameter decvalue() input
+        var bitstring v_test;                  // uninitialized value for encoded_value parameter decvalue() input
         var universal charstring v_test_enc_8; // uninitialized value encoded_value parameter for decvalue_unichar() input
-		var E v_decoded;
+        var E v_decoded;
         var E v_decoded_8;
 
-		var integer v_res := decvalue(v_test, v_decoded);
+        var integer v_res := decvalue(v_test, v_decoded);
         var integer v_res_8 := decvalue_unichar(v_test_enc_8, v_decoded_8, "UTF-8");
 
-        if(match(v_res,1)){
-            setverdict(pass,"Decoded ", v_decoded , " with result ", v_res);
+        if(match(v_res, 1)){
+            setverdict(pass, "Decoded ", v_decoded , " with result ", v_res);
         }else{
-             setverdict(fail,"Decode failed ", v_decoded , " with result ", v_res);
+            setverdict(fail, "Decode failed ", v_decoded , " with result ", v_res);
         }
 
-        if(match(v_res_8,1)){
-            setverdict(pass,"Decoded ", v_decoded_8 , " with result ", v_res_8);
+        if(match(v_res_8, 1)){
+            setverdict(pass, "Decoded ", v_decoded_8 , " with result ", v_res_8);
         }else{
-             setverdict(fail,"Decode failed ", v_decoded_8 , " with result ", v_res_8);
+            setverdict(fail, "Decode failed ", v_decoded_8 , " with result ", v_res_8);
         }
     }
     control{

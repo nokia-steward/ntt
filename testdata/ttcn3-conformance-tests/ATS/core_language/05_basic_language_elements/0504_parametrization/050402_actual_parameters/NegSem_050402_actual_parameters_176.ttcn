@@ -22,7 +22,7 @@ module NegSem_050402_actual_parameters_176 {
 
     altstep a_test(out template integer p_val) runs on GeneralComp {
         []t.timeout {
-           p_val := 5;
+            p_val := 5;
         }
     }
 
@@ -35,9 +35,9 @@ module NegSem_050402_actual_parameters_176 {
     testcase TC_NegSem_050402_actual_parameters_176() runs on GeneralComp {
         t.start;
         f_caller({field1 := 11 });
-	}
+    }
 
-	control {
-		execute(TC_NegSem_050402_actual_parameters_176());
-	}
+    control {
+        execute(TC_NegSem_050402_actual_parameters_176());
+    }
 }

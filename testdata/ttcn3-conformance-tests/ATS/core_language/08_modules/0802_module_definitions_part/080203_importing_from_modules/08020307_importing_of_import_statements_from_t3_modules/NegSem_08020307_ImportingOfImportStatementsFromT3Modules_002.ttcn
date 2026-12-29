@@ -7,30 +7,30 @@
 
 module NegSem_08020307_ImportingOfImportStatementsFromT3Modules_002 {
 
-import from Sem_08020307_ImportingOfImportStatementsFromT3Modules_002_importA {
-	import all;
-};
+    import from Sem_08020307_ImportingOfImportStatementsFromT3Modules_002_importA {
+        import all;
+    };
 
-type component GeneralComp {}
+    type component GeneralComp {}
 
-testcase TC_NegSem_08020307_ImportingOfImportStatementsFromT3Modules_002() runs on GeneralComp {
-	if (c_myconst == 43532) { // c_myconst shall not be accessible as the import in the importA module is private.
-		setverdict(fail);
-	} else {
-		setverdict(pass);
-	}
-}
+    testcase TC_NegSem_08020307_ImportingOfImportStatementsFromT3Modules_002() runs on GeneralComp {
+        if (c_myconst == 43532) { // c_myconst shall not be accessible as the import in the importA module is private.
+            setverdict(fail);
+        } else {
+            setverdict(pass);
+        }
+    }
 
-control{
-    execute(TC_NegSem_08020307_ImportingOfImportStatementsFromT3Modules_002());
-}
+    control{
+        execute(TC_NegSem_08020307_ImportingOfImportStatementsFromT3Modules_002());
+    }
 }
 
 module Sem_08020307_ImportingOfImportStatementsFromT3Modules_002_importA {
     // imports are private by default
-	import from NegSem_08020307_ImportingOfImportStatementsFromT3Modules_002_importB all;
+    import from NegSem_08020307_ImportingOfImportStatementsFromT3Modules_002_importB all;
 }
 
 module NegSem_08020307_ImportingOfImportStatementsFromT3Modules_002_importB {
-	const integer c_myconst := 43532;
+    const integer c_myconst := 43532;
 }

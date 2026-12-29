@@ -18,21 +18,21 @@ module NegSem_1500_general_004 {
 
     type component GeneralComp {
         port P p;
-		template @fuzzy integer m_int := 1;
-	}
+        template @fuzzy integer m_int := 1;
+    }
 
-	function f_test() runs on GeneralComp return template integer {
-		log(m_int); // forbidden reference
+    function f_test() runs on GeneralComp return template integer {
+        log(m_int); // forbidden reference
         return ?;
-	}
+    }
 
     testcase TC_NegSem_1500_general_004() runs on GeneralComp system GeneralComp {
         template @fuzzy @deterministic integer mw_test := f_test();
-		log(mw_test); // causes evaluation
-		setverdict(pass);
-	}
+        log(mw_test); // causes evaluation
+        setverdict(pass);
+    }
 
-	control {
-		execute(TC_NegSem_1500_general_004());
-	}
+    control {
+        execute(TC_NegSem_1500_general_004());
+    }
 }

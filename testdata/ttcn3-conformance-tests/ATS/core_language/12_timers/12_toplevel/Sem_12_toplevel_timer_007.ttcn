@@ -8,10 +8,9 @@
  * #reqname  /Requirements/12 Declaring timers/Timers can be declared in component and used in test cases, functions, altsteps on this component
  **/
 
-
 module Sem_12_toplevel_timer_007 {
     type component TComp{
-        timer t_timer:=10.0;
+        timer t_timer := 10.0;
     }
     testcase TC_Sem_12_toplevel_timer_007() runs on TComp{
 
@@ -24,6 +23,6 @@ module Sem_12_toplevel_timer_007 {
         }
     }
     control{
-       execute(TC_Sem_12_toplevel_timer_007())
+        execute(TC_Sem_12_toplevel_timer_007())
     }
 }

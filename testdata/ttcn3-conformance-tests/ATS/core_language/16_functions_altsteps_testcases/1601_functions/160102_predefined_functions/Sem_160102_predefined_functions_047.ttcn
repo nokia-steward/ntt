@@ -10,7 +10,6 @@
 
 module Sem_160102_predefined_functions_047 {
 
-
     type component GeneralComp {
     }
 
@@ -19,12 +18,10 @@ module Sem_160102_predefined_functions_047 {
 
     testcase TC_Sem_160102_predefined_functions_047 () runs on GeneralComp {
 
-       var template MyRecofInt v_0 := {1,2,3} ifpresent; // ifpresent
+        var template MyRecofInt v_0 := {1, 2, 3} ifpresent; // ifpresent
 
-
-
-        if ( match(istemplatekind(v_0, "ifpresent"), true)) {setverdict(pass," ifpresent: ", istemplatekind(v_0, "ifpresent"));}
-           else{setverdict(fail,"  ifpresent:",istemplatekind(v_0, "ifpresent"), " expected result: true");}
+        if ( match(istemplatekind(v_0, "ifpresent"), true)) {setverdict(pass, " ifpresent: ", istemplatekind(v_0, "ifpresent"));}
+        else{setverdict(fail, "  ifpresent:", istemplatekind(v_0, "ifpresent"), " expected result: true");}
 
     }
     control{

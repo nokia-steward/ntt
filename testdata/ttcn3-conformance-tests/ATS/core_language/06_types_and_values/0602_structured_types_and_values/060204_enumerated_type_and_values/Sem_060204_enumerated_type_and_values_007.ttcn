@@ -15,7 +15,7 @@
 module Sem_060204_enumerated_type_and_values_007 {
 
     type component GeneralComp {
-	}
+    }
 
     type enumerated EDays {
         Monday(1), Tuesday, Wednesday, Thursday(10), Friday(11..30)
@@ -24,14 +24,14 @@ module Sem_060204_enumerated_type_and_values_007 {
     testcase TC_Sem_060204_enumerated_type_and_values_007() runs on GeneralComp {
         var EDays v_day0 := Monday, v_day2 := Wednesday, v_day4 := Friday(15);
 
-		if (enum2int(v_day0) == 1 and enum2int(v_day2) == 2 and enum2int(v_day4) == 15) {
-			setverdict(pass);
-		} else {
-			setverdict(fail);
-		}
-	}
+        if (enum2int(v_day0) == 1 and enum2int(v_day2) == 2 and enum2int(v_day4) == 15) {
+            setverdict(pass);
+        } else {
+            setverdict(fail);
+        }
+    }
 
-	control {
-		execute(TC_Sem_060204_enumerated_type_and_values_007());
-	}
+    control {
+        execute(TC_Sem_060204_enumerated_type_and_values_007());
+    }
 }

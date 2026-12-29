@@ -23,8 +23,8 @@ module NegSem_0602_TopLevel_002 {
             field3 := 3.14
         };
 
-        var integer Integer1 :=3;
-        v_myRecord[0] := Integer1;//not possible to use index notation on a record type
+        var integer Integer1 := 3;
+        v_myRecord[0] := Integer1; //not possible to use index notation on a record type
 
     }
 

@@ -16,12 +16,12 @@ module NegSem_05040101_parameters_of_kind_value_023 {
 
     altstep f_test(inout timer p_tmr) runs on C {
         [] p_tmr.timeout {
-			setverdict(pass);
-		}
+            setverdict(pass);
+        }
     }
 
     testcase TC_NegSem_05040101_parameters_of_kind_value_023() runs on C system C {
-    	timer t_tmr := 0.1;
+        timer t_tmr := 0.1;
         var C v_ptc := C.create;
         t_tmr.start;
         v_ptc.start(f_test(t_tmr));

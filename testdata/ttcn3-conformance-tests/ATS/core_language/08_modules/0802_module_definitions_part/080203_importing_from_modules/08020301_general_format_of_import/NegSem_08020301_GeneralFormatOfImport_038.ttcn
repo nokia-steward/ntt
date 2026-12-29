@@ -12,13 +12,13 @@
 // remain invisible for the importing module.
 
 module NegSem_08020301_GeneralFormatOfImport_038 {
-import from NegSem_08020301_GeneralFormatOfImport_038_import { function f_test };
-	// c_test should be undefined, because it is invisible for the importing module
-	const integer c_test2 := c_test;
+    import from NegSem_08020301_GeneralFormatOfImport_038_import { function f_test };
+    // c_test should be undefined, because it is invisible for the importing module
+    const integer c_test2 := c_test;
 }
 
 module NegSem_08020301_GeneralFormatOfImport_038_import {
-	function f_test() {
-		const integer c_test := 1;
-	}
+    function f_test() {
+        const integer c_test := 1;
+    }
 }

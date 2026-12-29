@@ -7,33 +7,33 @@
 
 module NegSem_1511_ConcatenatingTemplatesOfStringAndListTypes_004 {
 
-type component GeneralComp { }
+    type component GeneralComp { }
 
-type record MyRecord {
-	charstring field1,
-	charstring field2
-}
+    type record MyRecord {
+        charstring field1,
+        charstring field2
+    }
 
-template MyRecord m_receiveTemplate := {
-	field1 := pattern "AB*DE",
-	field2 := "ABCC" & * & "EF"	//AnyValueOrNone without a length restriction is not allowed in charstring concatenation
-}
+    template MyRecord m_receiveTemplate := {
+        field1 := pattern "AB*DE",
+        field2 := "ABCC" & * & "EF" //AnyValueOrNone without a length restriction is not allowed in charstring concatenation
+    }
 
-testcase TC_NegSem_1511_ConcatenatingTemplatesOfStringAndListTypes_004() runs on GeneralComp {
-	var MyRecord v_value := {
-		field1 := "AB*DE",
-		field2 := "ABCCDE*EF"
-	}
+    testcase TC_NegSem_1511_ConcatenatingTemplatesOfStringAndListTypes_004() runs on GeneralComp {
+        var MyRecord v_value := {
+            field1 := "AB*DE",
+            field2 := "ABCCDE*EF"
+        }
 
-	if (match(v_value, m_receiveTemplate)) {
-		setverdict(pass);
-	} else {
-		setverdict(fail);
-	}
-}
+        if (match(v_value, m_receiveTemplate)) {
+            setverdict(pass);
+        } else {
+            setverdict(fail);
+        }
+    }
 
-control{
-    execute(TC_NegSem_1511_ConcatenatingTemplatesOfStringAndListTypes_004());
-}
+    control{
+        execute(TC_NegSem_1511_ConcatenatingTemplatesOfStringAndListTypes_004());
+    }
 
 }

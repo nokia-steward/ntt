@@ -12,14 +12,14 @@
 module Sem_050402_actual_parameters_159 {
 
     type component GeneralComp {
-	}
+    }
 
     function f_test(timer t_par) {
         t_par.stop;
     }
 
     function f_caller(timer t_par) {
-        f_test(t_par);  // tested parameter passing
+        f_test(t_par); // tested parameter passing
     }
 
     testcase TC_Sem_050402_actual_parameters_159() runs on GeneralComp {
@@ -28,9 +28,9 @@ module Sem_050402_actual_parameters_159 {
         f_caller(t_tmr); // this parameter passing is not a subject of the test
         if (not t_tmr.running) { setverdict(pass); }
         else { setverdict(fail); }
-	}
+    }
 
-	control {
-		execute(TC_Sem_050402_actual_parameters_159());
-	}
+    control {
+        execute(TC_Sem_050402_actual_parameters_159());
+    }
 }

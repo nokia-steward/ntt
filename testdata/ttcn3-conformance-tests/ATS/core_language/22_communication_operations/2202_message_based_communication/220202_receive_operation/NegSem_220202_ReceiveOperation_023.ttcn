@@ -23,12 +23,12 @@ module NegSem_220202_ReceiveOperation_023 {
     }
 
     type port P message {
-		inout R;
-	}
+        inout R;
+    }
 
     type component GeneralComp {
-		port P p;
-	}
+        port P p;
+    }
 
     testcase TC_NegSem_220202_ReceiveOperation_023() runs on GeneralComp {
         var Wrapped v_res;

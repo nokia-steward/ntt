@@ -6,7 +6,6 @@
  ***************************************************/
 // #reqname  /Requirements/23 Timer operations/23.4 The Read timer operation/Read returns elapsed time that is non-neg float
 
-
 module Sem_2304_timer_read_003 {
     type component TComp{
         timer t_aux := 1.0;
@@ -20,28 +19,27 @@ module Sem_2304_timer_read_003 {
 
         t_timer.start;
 
-		// wait for 1 second
+        // wait for 1 second
         t_aux.start;
-		t_aux.timeout;
+        t_aux.timeout;
 
-        v_elapsed:=t_timer.read;
+        v_elapsed := t_timer.read;
         if (v_elapsed < 1.0){
             setverdict(fail);
         } else {
-			setverdict(pass);
+            setverdict(pass);
         }
         if (t_aux2.running) {
             if (v_elapsed <= 1.05) {
                 setverdict(pass);
             } else {
-            	setverdict(fail);
+                setverdict(fail);
             }
         }
     }
     control{
 
-            execute(TC_Sem_2304_timer_read_003())
-
+        execute(TC_Sem_2304_timer_read_003())
 
     }
 }

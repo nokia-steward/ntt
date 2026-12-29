@@ -16,7 +16,7 @@
 module NegSem_050402_actual_parameters_141 {
 
     type component GeneralComp {
-	}
+    }
 
     type record Sub {
         integer subfield1
@@ -33,9 +33,9 @@ module NegSem_050402_actual_parameters_141 {
     testcase TC_NegSem_050402_actual_parameters_141() runs on GeneralComp {
         var A v_val := { { subfield1 := 1 }, { subfield1 := 2 } };
         f_test(v_val[0].subfield1, v_val);
-	}
+    }
 
-	control {
-		execute(TC_NegSem_050402_actual_parameters_141());
-	}
+    control {
+        execute(TC_NegSem_050402_actual_parameters_141());
+    }
 }

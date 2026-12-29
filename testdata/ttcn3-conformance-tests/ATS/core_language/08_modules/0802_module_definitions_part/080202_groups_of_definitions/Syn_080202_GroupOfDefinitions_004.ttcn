@@ -5,14 +5,13 @@
  ** @verdict  pass accept, noexecution
  *****************************************************************/
 
-
 module Syn_080202_GroupOfDefinitions_004 {
-	public group TYPEDEF_GROUP {
-		public type record MyRecord1 {
-			integer      field1,
-			charstring   field2
-		}
-	} with {
-		encode "Encoding 3";
-	}
+    public group TYPEDEF_GROUP {
+        public type record MyRecord1 {
+            integer field1,
+            charstring field2
+        }
+    } with {
+        encode "Encoding 3";
+    }
 }

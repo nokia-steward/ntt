@@ -9,17 +9,17 @@
 module NegSem_210307_done_operation_001 {
 
     type component GeneralComp {}
-	function f1 ( ) runs on GeneralComp {}
+    function f1 ( ) runs on GeneralComp {}
 
     testcase TC_NegSem_210307_done_operation_001() runs on GeneralComp system GeneralComp {
         var GeneralComp ptc;
         var GeneralComp ptc2;
-		ptc:=GeneralComp.create alive;
-		ptc2:=GeneralComp.create alive;
+        ptc := GeneralComp.create alive;
+        ptc2 := GeneralComp.create alive;
 
-		ptc.start(f1());
+        ptc.start(f1());
 
-		GeneralComp.done; // not allowed. Done only allowed for ptcs.
+        GeneralComp.done; // not allowed. Done only allowed for ptcs.
 
     }
 

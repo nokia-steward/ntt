@@ -20,11 +20,11 @@ module Sem_150603_ReferencingRecordOfAndSetElements_003 {
         m_one[4] := 3;
         // assignment should yield {?,?,2,?,3,*}
 
-        if (match(5,m_one[0]) and
-            match(5,m_one[1]) and
-            match(2,m_one[2]) and
-            match(5,m_one[3]) and
-            match(3,m_one[4])
+        if (match(5, m_one[0]) and
+                match(5, m_one[1]) and
+                match(2, m_one[2]) and
+                match(5, m_one[3]) and
+                match(3, m_one[4])
         ) {
             setverdict(pass);
         } else {
@@ -35,7 +35,5 @@ module Sem_150603_ReferencingRecordOfAndSetElements_003 {
     control{
         execute(TC_Sem_150603_ReferencingRecordOfAndSetElements_003());
     }
-
-
 
 }

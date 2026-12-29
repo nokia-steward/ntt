@@ -8,8 +8,8 @@
  * In case of the range syntax the upper bound shall not be lesser than the lower bound value.
  */
 module NegSem_06021301_LengthSubtyping_005 {
-   type set length(0..10) of integer SetOfLengthLessThan10;
+    type set length(0..10) of integer SetOfLengthLessThan10;
 
-   type SetOfLengthLessThan10 SetOfLength5 length(5..2);	//Error: In case of the range syntax the upper bound shall not be lesser than the lower bound value.
+    type SetOfLengthLessThan10 SetOfLength5 length(5..2); //Error: In case of the range syntax the upper bound shall not be lesser than the lower bound value.
 
 }

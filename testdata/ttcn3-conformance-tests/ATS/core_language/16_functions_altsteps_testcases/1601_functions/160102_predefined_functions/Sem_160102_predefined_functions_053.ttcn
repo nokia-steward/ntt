@@ -10,16 +10,15 @@
 
 module Sem_160102_predefined_functions_053 {
 
-
     type component GeneralComp {
     }
 
     testcase TC_Sem_160102_predefined_functions_053 () runs on GeneralComp {
 
-     var template integer v_6 := (-100 .. -1);  // tamplate with ranged values
+        var template integer v_6 := (-100 .. -1); // tamplate with ranged values
 
-       if ( match(istemplatekind(v_6, "range"), true)) {setverdict(pass," range: ", istemplatekind(v_6, "range"));}
-           else{setverdict(fail," range:",istemplatekind(v_6, "range"), " expected result: true");}
+        if ( match(istemplatekind(v_6, "range"), true)) {setverdict(pass, " range: ", istemplatekind(v_6, "range"));}
+        else{setverdict(fail, " range:", istemplatekind(v_6, "range"), " expected result: true");}
     }
     control{
 

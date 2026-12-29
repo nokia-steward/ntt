@@ -20,7 +20,7 @@ module Pos_B313_error_behaviour_003 {
 
     }
 
-   template charstring m_msg := "firstItem" with { encode "JSON"; variant "errorbehavior(ET_INCOMPL_MSG:EB_IGNORE)"};
+    template charstring m_msg := "firstItem" with { encode "JSON"; variant "errorbehavior(ET_INCOMPL_MSG:EB_IGNORE)"};
 
     /**
      * @desc The timeout given in seconds after which the test case will be stopped.
@@ -29,24 +29,24 @@ module Pos_B313_error_behaviour_003 {
 
     testcase TC_Pos_B313_error_behaviour_003() runs on C system C {
 
-   // var octetstring v_enc := encvalue_o(m_msg, "errorbehavior(ET_INCOMPL_MSG:EB_ERROR)" , "JSON");
-      var octetstring v_enc := '7B2263686172737472696E6722'O;    // incomplete encoded JSON
+        // var octetstring v_enc := encvalue_o(m_msg, "errorbehavior(ET_INCOMPL_MSG:EB_ERROR)" , "JSON");
+        var octetstring v_enc := '7B2263686172737472696E6722'O; // incomplete encoded JSON
 
-    // Decoding.
-    var charstring v_dec;
-    var integer v_decresult := decvalue_o(v_enc, v_dec, "errorbehavior(ET_INCOMPL_MSG:EB_IGNORE)" , "JSON");
+        // Decoding.
+        var charstring v_dec;
+        var integer v_decresult := decvalue_o(v_enc, v_dec, "errorbehavior(ET_INCOMPL_MSG:EB_IGNORE)" , "JSON");
 
-    if(match(v_dec, "{" & char(U022)& "charstring" & char(U022))){
-           setverdict(pass);
+        if(match(v_dec, "{" & char(U022)& "charstring" & char(U022))){
+            setverdict(pass);
         }
         else {
-             setverdict(fail);
+            setverdict(fail);
         }
 
     }
 
     control {
-     //   execute(TC_Pos_B313_error_behaviour_003(), PX_TC_EXECUTION_TIMEOUT);
+        //   execute(TC_Pos_B313_error_behaviour_003(), PX_TC_EXECUTION_TIMEOUT);
     }
 
 }

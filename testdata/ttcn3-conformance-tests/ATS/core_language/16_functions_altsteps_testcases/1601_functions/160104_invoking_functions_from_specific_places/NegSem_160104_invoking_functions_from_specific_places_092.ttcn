@@ -16,9 +16,9 @@
 // alive, done and killed (see notes 1, 3, 4 and 6).
 
 module NegSem_160104_invoking_functions_from_specific_places_092 {
-	type record R {
-		integer field1
-	}
+    type record R {
+        integer field1
+    }
 
     type port P message {
         inout R;
@@ -26,29 +26,29 @@ module NegSem_160104_invoking_functions_from_specific_places_092 {
 
     type component GeneralComp {
         port P p;
-	}
+    }
 
     function f_ptcBehaviour() runs on GeneralComp {
         timer t_tmr := 10.0;
-		t_tmr.start;
-		t_tmr.timeout;
+        t_tmr.start;
+        t_tmr.timeout;
     }
 
-	function f_test(GeneralComp p_ptc) return template integer {
-		if (p_ptc.alive) { return ?; }
-		else { return 1; }
-	}
+    function f_test(GeneralComp p_ptc) return template integer {
+        if (p_ptc.alive) { return ?; }
+        else { return 1; }
+    }
 
     testcase TC_NegSem_160104_invoking_functions_from_specific_places_092() runs on GeneralComp system GeneralComp {
         var GeneralComp v_ptc := GeneralComp.create;
-		v_ptc.start(f_ptcBehaviour());
+        v_ptc.start(f_ptcBehaviour());
         connect(mtc:p, mtc:p);
         p.send(R:{ field1 := 1 });
         p.receive(R:{ field1 := f_test(v_ptc) });
-		setverdict(pass);
-	}
+        setverdict(pass);
+    }
 
-	control {
-		execute(TC_NegSem_160104_invoking_functions_from_specific_places_092());
-	}
+    control {
+        execute(TC_NegSem_160104_invoking_functions_from_specific_places_092());
+    }
 }

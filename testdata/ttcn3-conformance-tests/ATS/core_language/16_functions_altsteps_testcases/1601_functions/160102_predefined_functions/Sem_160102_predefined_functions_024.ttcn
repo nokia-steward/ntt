@@ -5,28 +5,27 @@
  ** @verdict  pass accept, ttcn3verdict:pass
  ***************************************************/
 module Sem_160102_predefined_functions_024 {
-	type union U {
-		integer f1,
-		octetstring f2
-	}
+    type union U {
+        integer f1,
+        octetstring f2
+    }
 
-	type component GeneralComp {
-	}
+    type component GeneralComp {
+    }
 
+    testcase TC_Sem_160102_predefined_functions_024() runs on GeneralComp {
+        template U template1 := {f2 := ?}
+        var boolean v_i;
 
-	testcase TC_Sem_160102_predefined_functions_024() runs on GeneralComp {
-		template U template1 := {f2 := ?}
-		var boolean v_i;
+        v_i := isvalue(template1.f1); //function returns false value
+        if(v_i==false) {
+            setverdict(pass);
+        } else {
+            setverdict(fail, "Unexpected decoding result");
+        }
+    }
 
-		v_i := isvalue(template1.f1); //function returns false value
-		if(v_i==false) {
-			setverdict(pass);
-		} else {
-			setverdict(fail, "Unexpected decoding result");
-		}
-	}
-
-	control {
-		execute(TC_Sem_160102_predefined_functions_024());
-	}
+    control {
+        execute(TC_Sem_160102_predefined_functions_024());
+    }
 }

@@ -6,33 +6,33 @@
  ***************************************************/
 module Sem_06020101_ReferencingRecordFields_002 {
 
-type component GeneralComp {
-}
+    type component GeneralComp {
+    }
 
- type record R {
-  integer field1 (1 .. 10),
-  charstring field2 optional
- }
+    type record R {
+        integer field1 (1 .. 10),
+        charstring field2 optional
+    }
 
- type R ConstrainedRecord ({1, omit}, {2, "xyz"}, {3, "zyx"}) ;
+    type R ConstrainedRecord ({1, omit}, {2, "xyz"}, {3, "zyx"}) ;
 
- type ConstrainedRecord.field2 MyChar;
+    type ConstrainedRecord.field2 MyChar;
 
-testcase TC_Sem_06020101_ReferencingRecordFields_002() runs on GeneralComp {
+    testcase TC_Sem_06020101_ReferencingRecordFields_002() runs on GeneralComp {
 
- var MyChar v_char := "abc";  // any character string is allowed
+        var MyChar v_char := "abc"; // any character string is allowed
 
-      if (v_char=="abc") {
-	    setverdict(pass);
-      }
-      else {
-	    setverdict(fail);
-	  }
+        if (v_char=="abc") {
+            setverdict(pass);
+        }
+        else {
+            setverdict(fail);
+        }
 
-}
+    }
 
-control {
-    execute(TC_Sem_06020101_ReferencingRecordFields_002());
-}
+    control {
+        execute(TC_Sem_06020101_ReferencingRecordFields_002());
+    }
 
 }

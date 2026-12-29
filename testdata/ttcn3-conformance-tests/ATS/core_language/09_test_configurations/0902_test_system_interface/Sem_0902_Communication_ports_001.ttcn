@@ -9,40 +9,39 @@
 module Sem_0902_Communication_ports_001{
 
     type port loopbackPort message {
-	  inout integer
-		}
-type port IntegerOutputPortType message {
-	  inout integer
-	}
-
-type component GeneralComp
-	{
-
-		port IntegerOutputPortType MycomportA
-	}
-
-type component MyTestSystemInterface
-	{
- 	port loopbackPort messagePort
-	}
-// MyTestSystemInterface is the test system interface
-testcase TC_Sem_0902_Communication_ports_001() runs on GeneralComp system MyTestSystemInterface {
-// establishing the port connections
-map(mtc:MycomportA, system:messagePort);
-
-
- MycomportA.send(2);  //can send also in-line template
-
-    alt {
-     [] MycomportA.receive(2) {
-        setverdict(pass);
-     }
-     [] MycomportA.receive {
-        setverdict(fail);
-     }
+        inout integer
     }
-}
-control{
-    execute(TC_Sem_0902_Communication_ports_001());
-}
+    type port IntegerOutputPortType message {
+        inout integer
+    }
+
+    type component GeneralComp
+    {
+
+        port IntegerOutputPortType MycomportA
+    }
+
+    type component MyTestSystemInterface
+    {
+        port loopbackPort messagePort
+    }
+    // MyTestSystemInterface is the test system interface
+    testcase TC_Sem_0902_Communication_ports_001() runs on GeneralComp system MyTestSystemInterface {
+        // establishing the port connections
+        map(mtc:MycomportA, system:messagePort);
+
+        MycomportA.send(2); //can send also in-line template
+
+        alt {
+            [] MycomportA.receive(2) {
+                setverdict(pass);
+            }
+            [] MycomportA.receive {
+                setverdict(fail);
+            }
+        }
+    }
+    control{
+        execute(TC_Sem_0902_Communication_ports_001());
+    }
 }

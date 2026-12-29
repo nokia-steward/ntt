@@ -10,26 +10,25 @@
 // kill statement or by addressing itself using the self operation in conjunction with
 // the kill operation.
 
-
 module Sem_210304_kill_test_component_006 {
 
     type component GeneralComp {
-    	timer t;
+        timer t;
     }
 
-	function f() runs on GeneralComp {
+    function f() runs on GeneralComp {
         var boolean v_bCond := true;
         setverdict(pass);
         if (v_bCond) { mtc.kill; } // to bypass possible "unreachable statement" errors
-	    setverdict(fail);
-	}
+        setverdict(fail);
+    }
 
     testcase TC_Sem_210304_kill_test_component_006() runs on GeneralComp system GeneralComp {
         var GeneralComp ptc := GeneralComp.create alive;
 
-		ptc.start(f());
-		t.start(5.0);
-		t.timeout;
+        ptc.start(f());
+        t.start(5.0);
+        t.timeout;
         setverdict(fail);
     }
 

@@ -12,35 +12,34 @@
 
 module NegSem_080201_ModuleParameters_002 {
 
-   type port MyMessagePortType message
-	{
-		in		integer;
-		out		integer;
-		inout 	integer
-	}
+    type port MyMessagePortType message
+    {
+        in integer;
+        out integer;
+        inout integer
+    }
 
-   type component My_component_type{
+    type component My_component_type{
         port MyMessagePortType pCO1;
 
-	}
+    }
 
+    modulepar My_component_type MY_COMP; // not allowed
 
-modulepar My_component_type MY_COMP;    // not allowed
+    type component GeneralComp {
+    }
 
-type component GeneralComp {
-}
+    testcase TC_NegSem_080201_ModuleParameters_002() runs on GeneralComp {
 
-testcase TC_NegSem_080201_ModuleParameters_002() runs on GeneralComp {
+        if (MY_COMP.running) {
+            setverdict(pass);
+        } else {
+            setverdict(fail);
+        }
+    }
 
-    if (MY_COMP.running) {
-		setverdict(pass);
-	} else {
-		setverdict(fail);
-	}
-}
-
-control{
-    execute(TC_NegSem_080201_ModuleParameters_002());
-}
+    control{
+        execute(TC_NegSem_080201_ModuleParameters_002());
+    }
 
 }

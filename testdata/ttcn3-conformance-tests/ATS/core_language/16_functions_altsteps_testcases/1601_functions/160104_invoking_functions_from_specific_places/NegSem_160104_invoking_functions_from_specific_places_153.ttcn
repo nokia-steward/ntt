@@ -16,9 +16,9 @@
 // getcall, reply, getreply, raise, catch, check, connect, disconnect, map and unmap (see notes 1, 2, 3, 4 and 6).
 
 module NegSem_160104_invoking_functions_from_specific_places_153 {
-	type record R {
-		integer field1
-	}
+    type record R {
+        integer field1
+    }
 
     type port P message {
         inout R;
@@ -26,25 +26,25 @@ module NegSem_160104_invoking_functions_from_specific_places_153 {
 
     type component GeneralComp {
         port P p;
-	}
+    }
 
-	function f_test() runs on GeneralComp return template integer {
-		connect(mtc:p, mtc:p);
+    function f_test() runs on GeneralComp return template integer {
+        connect(mtc:p, mtc:p);
         return ?;
-	}
+    }
 
-	template R m_msg (template integer p_par) := {
-		field1 := p_par
-	}
+    template R m_msg (template integer p_par) := {
+        field1 := p_par
+    }
 
     testcase TC_NegSem_160104_invoking_functions_from_specific_places_153() runs on GeneralComp system GeneralComp {
         connect(mtc:p, mtc:p);
         p.send(R:{ field1 := 1 });
-		p.receive(m_msg(f_test()));
-		setverdict(pass);
-	}
+        p.receive(m_msg(f_test()));
+        setverdict(pass);
+    }
 
-	control {
-		execute(TC_NegSem_160104_invoking_functions_from_specific_places_153());
-	}
+    control {
+        execute(TC_NegSem_160104_invoking_functions_from_specific_places_153());
+    }
 }

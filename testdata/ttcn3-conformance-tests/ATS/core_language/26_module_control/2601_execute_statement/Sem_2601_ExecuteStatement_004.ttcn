@@ -7,25 +7,25 @@
 
 module Sem_2601_ExecuteStatement_004 {
 
-type component GeneralComp { }
+    type component GeneralComp { }
 
-testcase TC_Sem_2601_ExecuteStatement_004() runs on GeneralComp {
-	setverdict(none);
-}
+    testcase TC_Sem_2601_ExecuteStatement_004() runs on GeneralComp {
+        setverdict(none);
+    }
 
-testcase TC_Sem_2601_ExecuteStatement_004_second(verdicttype p_verdict) runs on GeneralComp {
-	if (p_verdict == none) {
-		setverdict(pass);
-	} else {
-		setverdict(fail);
-	}
-}
+    testcase TC_Sem_2601_ExecuteStatement_004_second(verdicttype p_verdict) runs on GeneralComp {
+        if (p_verdict == none) {
+            setverdict(pass);
+        } else {
+            setverdict(fail);
+        }
+    }
 
-control {
-	var verdicttype v_result;
+    control {
+        var verdicttype v_result;
 
-	v_result := execute(TC_Sem_2601_ExecuteStatement_004());
-	execute(TC_Sem_2601_ExecuteStatement_004_second(v_result));
-}
+        v_result := execute(TC_Sem_2601_ExecuteStatement_004());
+        execute(TC_Sem_2601_ExecuteStatement_004_second(v_result));
+    }
 
 }

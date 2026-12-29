@@ -21,30 +21,29 @@ module Sem_210102_disconnect_and_unmap_operations_006 {
         port P p;
     }
 
-	function checkMapped(boolean p_stateActive) runs on GeneralComp
-	{
-		if(p.checkstate("Mapped") xor not p_stateActive) {
-			setverdict(pass);
-		} else {
-			setverdict(fail);
-		}
-	}
+    function checkMapped(boolean p_stateActive) runs on GeneralComp
+    {
+        if(p.checkstate("Mapped") xor not p_stateActive) {
+            setverdict(pass);
+        } else {
+            setverdict(fail);
+        }
+    }
 
     testcase TC_Sem_210102_disconnect_and_unmap_operations_006() runs on GeneralComp system GeneralComp {
-		var GeneralComp v_ptc1 := GeneralComp.create;
+        var GeneralComp v_ptc1 := GeneralComp.create;
 
-		map(self:p, system:p);
-		map(v_ptc1:p, system:p);
+        map(self:p, system:p);
+        map(v_ptc1:p, system:p);
 
-		unmap(v_ptc1:p);
+        unmap(v_ptc1:p);
 
-		// verity that ports are really unmapped
-        checkMapped(true); // still mapped to system:p
+        // verity that ports are really unmapped
+        checkMapped(true);                // still mapped to system:p
         v_ptc1.start(checkMapped(false)); // no active mapping
-		all component.done;
+        all component.done;
     }
     control{
         execute(TC_Sem_210102_disconnect_and_unmap_operations_006());
     }
 }
-

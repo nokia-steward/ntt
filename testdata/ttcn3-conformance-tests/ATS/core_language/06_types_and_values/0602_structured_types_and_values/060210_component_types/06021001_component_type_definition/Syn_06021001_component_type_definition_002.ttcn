@@ -5,15 +5,14 @@
  ** @verdict  pass accept, noexecution
  ***************************************************/
 module Syn_06021001_component_type_definition_002 {
-	type port MyMessagePortType message {
-		inout 	integer
-	}
+    type port MyMessagePortType message {
+        inout integer
+    }
 
     type component MyMTCType {
-		var integer vc_myLocalInteger;
-		timer tc_myLocalTimer;
-		port MyMessagePortType	pCO1
-	}
-
+        var integer vc_myLocalInteger;
+        timer tc_myLocalTimer;
+        port MyMessagePortType pCO1
+    }
 
 }

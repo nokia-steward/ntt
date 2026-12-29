@@ -6,21 +6,21 @@
  ***************************************************/
 
 module NegSem_050202_Uniqueness_012 {
-	import from NegSem_050202_Uniqueness_012_import { const all; }
+    import from NegSem_050202_Uniqueness_012_import { const all; }
 
-	type component GeneralComp {
-	}
+    type component GeneralComp {
+    }
 
-	function f_funcScope() {
-		var boolean NegSem_050202_Uniqueness_012_import := true;
-	}
+    function f_funcScope() {
+        var boolean NegSem_050202_Uniqueness_012_import := true;
+    }
 
-	testcase TC_NegSem_050202_Uniqueness_012() runs on GeneralComp {
-		f_funcScope();
-	}
-	control {
-		execute(TC_NegSem_050202_Uniqueness_012());
-	}
+    testcase TC_NegSem_050202_Uniqueness_012() runs on GeneralComp {
+        f_funcScope();
+    }
+    control {
+        execute(TC_NegSem_050202_Uniqueness_012());
+    }
 }
 
 module NegSem_050202_Uniqueness_012_import {

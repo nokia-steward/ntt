@@ -12,13 +12,13 @@
  * all out procedure parameters are unitialized.
  */
 module Syn_1503_GlobalAndLocalTemplates_009 {
-	signature p_Syn_1503_SignatureTemplate(in integer p_in,
-										   inout integer p_inout,
-										   out integer p_out) return integer;
+    signature p_Syn_1503_SignatureTemplate(in integer p_in,
+                                           inout integer p_inout,
+                                           out integer p_out) return integer;
 
-	template p_Syn_1503_SignatureTemplate s_myTemplate := {
-		p_in := 1,
-		p_inout := 2
-		// p_out :=    //unitialized
-	}
+    template p_Syn_1503_SignatureTemplate s_myTemplate := {
+        p_in := 1,
+        p_inout := 2
+        // p_out :=    //unitialized
+    }
 }

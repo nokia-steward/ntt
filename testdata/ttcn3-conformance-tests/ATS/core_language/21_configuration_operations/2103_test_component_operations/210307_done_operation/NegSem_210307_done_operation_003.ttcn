@@ -12,34 +12,34 @@ module NegSem_210307_done_operation_003 {
 
     type component GeneralComp {}
 
-	function f() runs on GeneralComp {
-		timer t := 100.0;
-		t.start;
-		t.timeout;
-	}
+    function f() runs on GeneralComp {
+        timer t := 100.0;
+        t.start;
+        t.timeout;
+    }
 
     testcase TC_NegSem_210307_done_operation_003() runs on GeneralComp system GeneralComp {
-		const integer c_size := 4;
+        const integer c_size := 4;
         var GeneralComp v_ptc[c_size];
-		var integer v_index[1];
-		for (var integer i := 0; i < c_size; i := i + 1) {
-			v_ptc[i] := GeneralComp.create; // created components are inactive
-			if (i mod 2 == 0) { v_ptc[i].kill; } // kill components on even indices
-			else { v_ptc[i].start(f());} // activate v_ptc
-		}
-		alt
-		{
-        	[] any from v_ptc.done -> @index value v_index
-			{
-				if(v_index[0] == 1){
-		            setverdict(pass);
-		        } else {
-		            setverdict(fail, "Invalid index value");
-		        }
-				setverdict(pass);
-			}
-			[else] { setverdict(fail, "The any from done operation didn't find done components"); }
-		}
+        var integer v_index[1];
+        for (var integer i := 0; i < c_size; i := i + 1) {
+            v_ptc[i] := GeneralComp.create;      // created components are inactive
+            if (i mod 2 == 0) { v_ptc[i].kill; } // kill components on even indices
+            else { v_ptc[i].start(f());}         // activate v_ptc
+        }
+        alt
+        {
+            [] any from v_ptc.done -> @index value v_index
+            {
+                if(v_index[0] == 1){
+                    setverdict(pass);
+                } else {
+                    setverdict(fail, "Invalid index value");
+                }
+                setverdict(pass);
+            }
+            [else] { setverdict(fail, "The any from done operation didn't find done components"); }
+        }
     }
 
     control {

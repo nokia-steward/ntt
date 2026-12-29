@@ -6,26 +6,25 @@
  ***************************************************/
 module Sem_1901_assignments_001 {
 
-type component GeneralComp {
-}
+    type component GeneralComp {
+    }
 
-testcase TC_Sem_1901_assignments_001 () runs on GeneralComp system GeneralComp {
- var integer v_i;
- v_i:=3*(2+3*3);	//validation of the order of evaluating assignment expressions
+    testcase TC_Sem_1901_assignments_001 () runs on GeneralComp system GeneralComp {
+        var integer v_i;
+        v_i := 3*(2+3*3); //validation of the order of evaluating assignment expressions
 
- if ( v_i==33 ) {
-  setverdict(pass);
- }
- else {
-  setverdict(fail);
- }
-}
+        if ( v_i==33 ) {
+            setverdict(pass);
+        }
+        else {
+            setverdict(fail);
+        }
+    }
 
+    control{
 
-control{
+        execute(TC_Sem_1901_assignments_001());
 
-    execute(TC_Sem_1901_assignments_001());
-
-}
+    }
 
 }

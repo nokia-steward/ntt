@@ -14,9 +14,9 @@ module NegSem_06020101_ReferencingRecordFields_002 {
     }
 
     type record R {
-        integer	field1,
+        integer field1,
         R.field2 field2 optional, // this circular reference is NOT ALLOWED
-        boolean	field3
+        boolean field3
     }
 
     testcase TC_NegSem_06020101_ReferencingRecordFields_002() runs on GeneralComp {

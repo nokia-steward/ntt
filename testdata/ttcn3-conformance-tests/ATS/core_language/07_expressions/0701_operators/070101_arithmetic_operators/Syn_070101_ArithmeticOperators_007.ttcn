@@ -7,6 +7,6 @@
 
 module Syn_070101_ArithmeticOperators_007 {
 
-const integer c_result := (((((100 mod 75)/5)*2)+10)-22) rem 3;
+    const integer c_result := (((((100 mod 75)/5)*2)+10)-22) rem 3;
 
 }

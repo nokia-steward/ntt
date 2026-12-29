@@ -8,20 +8,20 @@
 
 module Sem_1511_ConcatenatingTemplatesOfStringAndListTypes_003 {
 
-type component GeneralComp { }
+    type component GeneralComp { }
 
-testcase TC_Sem_1511_ConcatenatingTemplatesOfStringAndListTypes_003() runs on GeneralComp {
-	var template bitstring v_myBitStr := '010'B & '*'B & '1?1'B;
+    testcase TC_Sem_1511_ConcatenatingTemplatesOfStringAndListTypes_003() runs on GeneralComp {
+        var template bitstring v_myBitStr := '010'B & '*'B & '1?1'B;
 
-	if (match('010010101101'B, v_myBitStr)) {
-		setverdict(pass);
-	} else {
-		setverdict(fail);
-	}
-}
+        if (match('010010101101'B, v_myBitStr)) {
+            setverdict(pass);
+        } else {
+            setverdict(fail);
+        }
+    }
 
-control{
-    execute(TC_Sem_1511_ConcatenatingTemplatesOfStringAndListTypes_003());
-}
+    control{
+        execute(TC_Sem_1511_ConcatenatingTemplatesOfStringAndListTypes_003());
+    }
 
 }

@@ -10,20 +10,20 @@
 // Default values can be provided for in parameters only.
 
 module NegSem_05040101_parameters_of_kind_value_006 {
-	type component GeneralComp {
-	}
+    type component GeneralComp {
+    }
 
     function f(inout integer p_int := 5) {
     }
 
-	testcase TC_NegSem_05040101_parameters_of_kind_value_006() runs on GeneralComp {
+    testcase TC_NegSem_05040101_parameters_of_kind_value_006() runs on GeneralComp {
         var integer v_int := 0;
         f(v_int);
         log(v_int);
         setverdict(pass);
-	}
+    }
 
-	control{
-		execute(TC_NegSem_05040101_parameters_of_kind_value_006());
-	}
+    control{
+        execute(TC_NegSem_05040101_parameters_of_kind_value_006());
+    }
 }

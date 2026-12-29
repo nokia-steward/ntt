@@ -9,7 +9,6 @@
  * ERROR: Port p1 is connected to p1 (self), therefore connection between p1 and p2 gives an error
  * */
 
-
 module NegSem_0901_Communication_ports_005 {
 
     type port P message {
@@ -23,13 +22,12 @@ module NegSem_0901_Communication_ports_005 {
 
     testcase TC_NegSem_0901_Communication_ports_005() runs on GeneralComp system GeneralComp {
 
-		connect(self:p1, self:p1);
+        connect(self:p1, self:p1);
         connect(self:p1, self:p2); // error expected here, since p1 is already connected to p1.
-		setverdict(pass);
+        setverdict(pass);
     }
 
     control{
         execute(TC_NegSem_0901_Communication_ports_005());
     }
 }
-

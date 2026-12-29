@@ -6,5 +6,5 @@
  ***************************************************/
 module Syn_060202_SetTypeValues_002 {
     type set MySetType {
-	}
+    }
 }

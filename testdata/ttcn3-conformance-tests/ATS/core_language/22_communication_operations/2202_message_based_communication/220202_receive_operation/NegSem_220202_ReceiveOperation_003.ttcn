@@ -10,14 +10,14 @@
 
 module NegSem_220202_ReceiveOperation_003 {
 
-	type port P message {
-		inout integer, charstring;
-	}
+    type port P message {
+        inout integer, charstring;
+    }
 
     type component GeneralComp
-	{
-		port P p;
-	}
+    {
+        port P p;
+    }
 
     testcase TC_NegSem_220202_ReceiveOperation_003() runs on GeneralComp {
         var charstring v_str;

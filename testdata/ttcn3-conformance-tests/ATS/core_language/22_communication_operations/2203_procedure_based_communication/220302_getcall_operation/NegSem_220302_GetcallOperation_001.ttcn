@@ -7,11 +7,9 @@
 
 module NegSem_220302_GetcallOperation_001 {
 
-
     type port loopbackPort message {
         inout integer
     }
-
 
     type component GeneralComp {
         port loopbackPort messagePort
@@ -22,7 +20,7 @@ module NegSem_220302_GetcallOperation_001 {
         messagePort.send(2);
 
         alt {
-            [] messagePort.getcall {		//cannot use getcall on a message based port
+            [] messagePort.getcall { //cannot use getcall on a message based port
                 setverdict(pass);
             }
             [] messagePort.receive {

@@ -14,14 +14,14 @@
 // Possible referenced definitions for an altstep: component types (runs on)
 
 module NegSem_08020301_GeneralFormatOfImport_034 {
-import from NegSem_08020301_GeneralFormatOfImport_034_import { altstep a_test };
-	// C should be undefined, because it is not automatically imported
-	testcase TC_01() runs on C { }
+    import from NegSem_08020301_GeneralFormatOfImport_034_import { altstep a_test };
+    // C should be undefined, because it is not automatically imported
+    testcase TC_01() runs on C { }
 }
 
 module NegSem_08020301_GeneralFormatOfImport_034_import {
-	type component C {};
-	altstep a_test() runs on C {
-		[] any port.receive {}
-	}
+    type component C {};
+    altstep a_test() runs on C {
+        [] any port.receive {}
+    }
 }

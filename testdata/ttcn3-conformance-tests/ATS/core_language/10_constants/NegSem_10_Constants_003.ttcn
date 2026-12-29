@@ -8,17 +8,16 @@ module NegSem_10_Constants_003 {
 
     //only for negSyn constant shall not be of port  type
     type port MyMessagePortType message
-	{
-		inout 	integer
-	}
-
+    {
+        inout integer
+    }
 
     type component GeneralComp {
     }
 
     testcase TC_NegSem_10_Constants_003() runs on GeneralComp {
-        const MyMessagePortType c_port:= 5;//error -  constant shall not be of port type
-    }//end testcase
+        const MyMessagePortType c_port := 5; //error -  constant shall not be of port type
+    }                                        //end testcase
 
     control{
         execute(TC_NegSem_10_Constants_003());

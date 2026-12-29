@@ -16,7 +16,7 @@
 module NegSem_050402_actual_parameters_144 {
 
     type component GeneralComp {
-	}
+    }
 
     function f_test (inout integer p_val, inout charstring p_char) {
         setverdict(pass);
@@ -25,9 +25,9 @@ module NegSem_050402_actual_parameters_144 {
     testcase TC_NegSem_050402_actual_parameters_144() runs on GeneralComp {
         var anytype v_val := { integer := 1 };
         f_test(v_val.integer, v_val.charstring);
-	}
+    }
 
-	control {
-		execute(TC_NegSem_050402_actual_parameters_144());
-	}
+    control {
+        execute(TC_NegSem_050402_actual_parameters_144());
+    }
 }

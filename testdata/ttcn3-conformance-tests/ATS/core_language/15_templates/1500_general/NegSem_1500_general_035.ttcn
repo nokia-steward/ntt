@@ -18,22 +18,22 @@ module NegSem_1500_general_035 {
 
     type component GeneralComp {
         port P p;
-		timer tc_tmr := 0.1;
-	}
+        timer tc_tmr := 0.1;
+    }
 
-	function f_test() runs on GeneralComp return template integer {
-		if (tc_tmr.running) { return ?; }
-		else { return 1; }
-	}
+    function f_test() runs on GeneralComp return template integer {
+        if (tc_tmr.running) { return ?; }
+        else { return 1; }
+    }
 
     testcase TC_NegSem_1500_general_035() runs on GeneralComp system GeneralComp {
         template @fuzzy @deterministic integer mw_test := f_test();
-		tc_tmr.start;
-		log(mw_test); // causes evaluation
-		setverdict(pass);
-	}
+        tc_tmr.start;
+        log(mw_test); // causes evaluation
+        setverdict(pass);
+    }
 
-	control {
-		execute(TC_NegSem_1500_general_035());
-	}
+    control {
+        execute(TC_NegSem_1500_general_035());
+    }
 }

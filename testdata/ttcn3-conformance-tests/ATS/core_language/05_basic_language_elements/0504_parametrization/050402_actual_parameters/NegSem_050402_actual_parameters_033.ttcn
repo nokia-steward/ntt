@@ -14,7 +14,7 @@ module NegSem_050402_actual_parameters_033 {
 
     type component GeneralComp {
         timer t := 0.0;
-	}
+    }
 
     altstep a_test(inout integer p_val) runs on GeneralComp {
         []t.timeout {
@@ -26,9 +26,9 @@ module NegSem_050402_actual_parameters_033 {
     testcase TC_NegSem_050402_actual_parameters_033() runs on GeneralComp {
         t.start;
         a_test(1); // tested parameter passing
-	}
+    }
 
-	control {
-		execute(TC_NegSem_050402_actual_parameters_033());
-	}
+    control {
+        execute(TC_NegSem_050402_actual_parameters_033());
+    }
 }

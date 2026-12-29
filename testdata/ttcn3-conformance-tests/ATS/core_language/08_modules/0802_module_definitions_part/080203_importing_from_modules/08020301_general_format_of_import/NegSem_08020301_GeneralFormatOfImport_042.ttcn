@@ -12,23 +12,23 @@
 
 module NegSem_08020301_GeneralFormatOfImport_042 {
     type record R {
-	    integer c_int
-	}
-	const R Imported := { c_int := 10 }
+        integer c_int
+    }
+    const R Imported := { c_int := 10 }
     import from NegSem_08020301_GeneralFormatOfImport_042_import -> Imported all;
-	type component GeneralComp {}
+    type component GeneralComp {}
 
-	testcase TC_Sem_08020301_GeneralFormatOfImport_042() runs on GeneralComp {
+    testcase TC_Sem_08020301_GeneralFormatOfImport_042() runs on GeneralComp {
         log(Imported.c_int);
-		setverdict(pass);
-	}
+        setverdict(pass);
+    }
 
-	control{
-		// testing if parameter names are imported
-	    execute(TC_Sem_08020301_GeneralFormatOfImport_042());
-	}
+    control{
+        // testing if parameter names are imported
+        execute(TC_Sem_08020301_GeneralFormatOfImport_042());
+    }
 }
 
 module NegSem_08020301_GeneralFormatOfImport_042_import {
-	const integer c_int := 1;
+    const integer c_int := 1;
 }

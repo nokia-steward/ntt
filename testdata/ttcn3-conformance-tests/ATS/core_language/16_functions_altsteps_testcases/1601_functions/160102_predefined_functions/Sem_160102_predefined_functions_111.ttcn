@@ -20,21 +20,19 @@ module Sem_160102_predefined_functions_111 {
         charstring a1
     }with { encode "PayloadCodec1" };
 
-
-
     testcase TC_Sem_160102_predefined_functions_111 () runs on GeneralComp {
 
-    var MyPDU v_rec := {a1 := "abcd"};
+        var MyPDU v_rec := {a1 := "abcd"};
 
-    //Encoding:
-    var octetstring v_enc := encvalue_o(v_rec, "PayloadCodec1" );
-    if (lengthof (v_enc) > 0) {
-          setverdict(pass, v_enc);
-    } else {
-          setverdict(fail,v_enc);
+        //Encoding:
+        var octetstring v_enc := encvalue_o(v_rec, "PayloadCodec1" );
+        if (lengthof (v_enc) > 0) {
+            setverdict(pass, v_enc);
+        } else {
+            setverdict(fail, v_enc);
+        }
+
     }
-
-   }
 
     control{
         execute(TC_Sem_160102_predefined_functions_111());

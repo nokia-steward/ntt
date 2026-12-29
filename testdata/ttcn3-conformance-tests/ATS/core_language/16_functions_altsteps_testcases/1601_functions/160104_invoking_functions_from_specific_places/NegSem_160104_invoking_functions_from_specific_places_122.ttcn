@@ -16,32 +16,32 @@
 // and in the instantiation of out and inout parameters (see notes 4 and 6).
 
 module NegSem_160104_invoking_functions_from_specific_places_122 {
- 	type record R {
-		integer field1
-	}
+    type record R {
+        integer field1
+    }
 
-   type port P message {
+    type port P message {
         inout R;
     }
 
     type component GeneralComp {
         port P p;
-		var integer vc_int;
-	}
+        var integer vc_int;
+    }
 
-	function f_test() runs on GeneralComp return template integer {
-		vc_int := 1;
-		return ?;
-	}
+    function f_test() runs on GeneralComp return template integer {
+        vc_int := 1;
+        return ?;
+    }
 
     testcase TC_NegSem_160104_invoking_functions_from_specific_places_122() runs on GeneralComp system GeneralComp {
         connect(mtc:p, mtc:p);
         p.send(R:{ field1 := 1 });
-		p.receive(R:{ field1 := f_test() });
-		setverdict(pass);
-	}
+        p.receive(R:{ field1 := f_test() });
+        setverdict(pass);
+    }
 
-	control {
-		execute(TC_NegSem_160104_invoking_functions_from_specific_places_122());
-	}
+    control {
+        execute(TC_NegSem_160104_invoking_functions_from_specific_places_122());
+    }
 }

@@ -8,8 +8,7 @@ module Pos_060106_whitespace_001 {
 
     import from schema_Pos_060106_whitespace_001 language "XSD" all;
 
-    template Test m_msg := "	 abc" & char(0,0,0,13) & char(0,0,0,10);
-
+    template Test m_msg := "	 abc" & char(0, 0, 0, 13) & char(0, 0, 0, 10);
 
     /**
      * @desc The timeout given in seconds after which the test case will be stopped.
@@ -50,7 +49,7 @@ module Pos_060106_whitespace_001 {
 
         alt {
             // compare the encoded message with the reference XML file
-            []    p.check(receive(Raw:?) -> value v_rcv) {
+            [] p.check(receive(Raw:?) -> value v_rcv) {
                 log("XML message ", v_rcv);
                 if (matchFile(v_rcv, "Pos_060106_whitespace_001.xml", { "Pos_060106_whitespace_001.xsd" }, v_matchError)) {
                     alt {

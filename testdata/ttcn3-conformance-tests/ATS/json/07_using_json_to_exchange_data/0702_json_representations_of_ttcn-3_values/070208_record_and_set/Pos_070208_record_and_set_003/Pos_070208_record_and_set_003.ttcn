@@ -13,7 +13,6 @@ module Pos_070208_record_and_set_003 {
 
     import from JSON all;
 
-
     type record MySetType{
         integer int,
         charstring MyCharString
@@ -21,10 +20,10 @@ module Pos_070208_record_and_set_003 {
 
     template MySetType m_msg := {5, "abcdef"}; // encoding set as JSON.Object
     /* { "Pos_070208_record_and_set_001.MySetType":
-						{
-							"int":5,
-							"MyCharString" : "abcdef"
-						}
+                        {
+                            "int":5,
+                            "MyCharString" : "abcdef"
+                        }
      * }
     */
 
@@ -67,7 +66,7 @@ module Pos_070208_record_and_set_003 {
 
         alt {
             // compare the encoded message with the reference JSON file
-            []  p.check(receive(Raw:?) -> value v_rcv) {
+            [] p.check(receive(Raw:?) -> value v_rcv) {
                 log("JSON message: ", v_rcv);
                 if (matchFile(v_rcv, "Pos_070208_record_and_set_003.json", v_matchError)) {
                     alt {

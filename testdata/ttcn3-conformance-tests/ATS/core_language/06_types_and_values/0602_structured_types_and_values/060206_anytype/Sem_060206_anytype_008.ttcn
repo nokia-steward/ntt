@@ -5,31 +5,30 @@
  ** @verdict  pass accept, ttcn3verdict:pass
  ***************************************************/
 module Sem_060206_anytype_008 {
- type component GeneralComp {
-	var anytype c;
-}
+    type component GeneralComp {
+        var anytype c;
+    }
 
-type union R
-	{
-	anytype cs1	//Union type R element is an anytype data
-	}
+    type union R
+    {
+        anytype cs1 //Union type R element is an anytype data
+    }
 
+    testcase TC_Sem_060206_anytype_008() runs on GeneralComp {
 
-testcase TC_Sem_060206_anytype_008() runs on GeneralComp {
+        c.R.cs1.charstring := "abc"; // The element of Uninon R becomes a charstring
 
-c.R.cs1.charstring := "abc";		// The element of Uninon R becomes a charstring
+        if (c.R.cs1.charstring =="abc") {
+            setverdict(pass);
+        }
+        else {
+            setverdict(fail);
+        }
 
-      if (c.R.cs1.charstring =="abc") {
-	    setverdict(pass);
-      }
-      else {
-	    setverdict(fail);
-	  }
+    }
 
-}
-
-control {
-    execute(TC_Sem_060206_anytype_008());
-}
+    control {
+        execute(TC_Sem_060206_anytype_008());
+    }
 
 }

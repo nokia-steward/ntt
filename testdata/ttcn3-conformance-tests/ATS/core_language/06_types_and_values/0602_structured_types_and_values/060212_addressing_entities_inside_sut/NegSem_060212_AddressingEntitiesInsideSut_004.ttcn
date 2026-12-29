@@ -10,13 +10,11 @@
  * from and sender parts of receive and send operations of connected ports,
  * i.e, ports used for the communication among test components.*/
 
-
 module NegSem_060212_AddressingEntitiesInsideSut_004 {
 
     type integer MyAddress;
     type integer MyMessType;
     type integer address;
-
 
     type port PortType message {
         address MyAddress;
@@ -28,23 +26,22 @@ module NegSem_060212_AddressingEntitiesInsideSut_004 {
         port PortType p2;
     }
 
-		function CheckConnected() runs on TestCaseComp
-	{
-		if(p1.checkstate("Connected")) {
-	        setverdict(pass,"Connected");
+    function CheckConnected() runs on TestCaseComp
+    {
+        if(p1.checkstate("Connected")) {
+            setverdict(pass, "Connected");
         } else {
-			setverdict(fail,"Not connected");
-		}
-	}
+            setverdict(fail, "Not connected");
+        }
+    }
 
     testcase TC_NegSem_060212_AddressingEntitiesInsideSut_004() runs on TestCaseComp system TestCaseComp {
 
         var PortType.address MySUTentity := 1;
 
-
         connect(mtc:p1, mtc:p2);
 
-        p1.send(MyMessType: 1) to MySUTentity;    //error: address type is allowed in to part send operation
+        p1.send(MyMessType: 1) to MySUTentity; //error: address type is allowed in to part send operation
 
         setverdict(pass);
     }

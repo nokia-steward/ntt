@@ -11,12 +11,12 @@ module Sem_06010201_ListOfValues_001 {
 
     testcase TC_Sem_06010201_ListOfValues_001() runs on GeneralComp {
         var MyListOfBitStrings v_b := '10'B;
-    	if (v_b == '10'B){
-    		setverdict(pass);
-    	}
-    	else {
-    		setverdict(fail);
-    	}
+        if (v_b == '10'B){
+            setverdict(pass);
+        }
+        else {
+            setverdict(fail);
+        }
     }
 
     control{

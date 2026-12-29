@@ -12,31 +12,27 @@
 
 module NegSem_0901_Communication_ports_001{
 
-
     type component GeneralComp{
-        port IntegerInputPortType messagePortA,messagePortB;
+        port IntegerInputPortType messagePortA, messagePortB;
     };
 
     type port IntegerInputPortType message {
-	  inout integer
-	}
+        inout integer
+    }
 
+    testcase TC_NegSem_0901_Communication_ports_001() runs on GeneralComp system GeneralComp {
 
+        // generate test components
+        var GeneralComp MycompA;
+        var GeneralComp MycompB;
+        MycompA := GeneralComp.create;
+        MycompB := GeneralComp.create;
 
-testcase TC_NegSem_0901_Communication_ports_001() runs on GeneralComp system GeneralComp {
-
-// generate test components
-	var GeneralComp MycompA;
-	var GeneralComp MycompB;
-    MycompA := GeneralComp.create;
-    MycompB := GeneralComp.create;
-
-// make the connections between ports
-    connect(MycompA:messagePortA,MycompB:messagePortA);
-    connect(MycompA:messagePortA,MycompB:messagePortB);	//Error: not allowed, MycompA messagePortA is already connected to MycompB messagePortA
+        // make the connections between ports
+        connect(MycompA:messagePortA, MycompB:messagePortA);
+        connect(MycompA:messagePortA, MycompB:messagePortB); //Error: not allowed, MycompA messagePortA is already connected to MycompB messagePortA
+    }
+    control{
+        execute(TC_NegSem_0901_Communication_ports_001());
+    }
 }
-control{
-    execute(TC_NegSem_0901_Communication_ports_001());
-}
-}
-

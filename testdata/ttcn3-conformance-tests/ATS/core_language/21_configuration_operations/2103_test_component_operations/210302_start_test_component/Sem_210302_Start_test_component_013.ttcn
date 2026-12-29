@@ -9,16 +9,16 @@
 module Sem_210302_Start_test_component_013 {
 
     type component GeneralComp { }
-	function f(inout integer v_in) runs on GeneralComp {
-    if(match(v_in,5)){ setverdict(pass); }
+    function f(inout integer v_in) runs on GeneralComp {
+        if(match(v_in, 5)){ setverdict(pass); }
 
     }
 
     testcase TC_Sem_210302_Start_test_component_013() runs on GeneralComp system GeneralComp {
         var GeneralComp ptc;
-        var integer v_var:=5;
-		ptc:=GeneralComp.create alive;
-		ptc.start(f(v_var));
+        var integer v_var := 5;
+        ptc := GeneralComp.create alive;
+        ptc.start(f(v_var));
         setverdict(pass);
     }
 

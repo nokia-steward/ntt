@@ -7,9 +7,9 @@
 module Pos_070607_attribute_definitions_attribute_and_attributegroup_references_002 {
 
     import from NoTargetNamespace language "XSD" all
-        with {
-            extension "File:../Pos_070607_attribute_definitions_attribute_and_attributegroup_references_002.xsd";
-        };
+    with {
+        extension "File:../Pos_070607_attribute_definitions_attribute_and_attributegroup_references_002.xsd";
+    };
 
     template E1 m_msg := {
         barInAgroup := "text",
@@ -23,8 +23,6 @@ module Pos_070607_attribute_definitions_attribute_and_attributegroup_references_
         fooGlobal := omit,
         elem := "text"
     }
-
-
 
     /**
      * @desc The timeout given in seconds after which the test case will be stopped.
@@ -65,7 +63,7 @@ module Pos_070607_attribute_definitions_attribute_and_attributegroup_references_
 
         alt {
             // compare the encoded message with the reference XML file
-            []    p.check(receive(Raw:?) -> value v_rcv) {
+            [] p.check(receive(Raw:?) -> value v_rcv) {
                 log("XML message ", v_rcv);
                 if (matchFile(v_rcv, "Pos_070607_attribute_definitions_attribute_and_attributegroup_references_002.xml", { "Pos_070607_attribute_definitions_attribute_and_attributegroup_references_002.xsd" }, v_matchError)) {
                     alt {

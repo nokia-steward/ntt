@@ -16,16 +16,16 @@ module Sem_060101_TopLevel_010 {
     type component GeneralComp {}
 
     testcase TC_Sem_060101_TopLevel_010() runs on GeneralComp {
-        var hexstring v_a  := 'Ab\
+        var hexstring v_a := 'Ab\
 				cD'H;
 
-    	if (match(v_a,'AbcD'H))
+        if (match(v_a, 'AbcD'H))
         {
-    		setverdict(pass,"v_a:",v_a);
-    	}
-    	else {
-    		setverdict(fail,"v_a:",v_a);
-    	}
+            setverdict(pass, "v_a:", v_a);
+        }
+        else {
+            setverdict(fail, "v_a:", v_a);
+        }
     }
 
     control{

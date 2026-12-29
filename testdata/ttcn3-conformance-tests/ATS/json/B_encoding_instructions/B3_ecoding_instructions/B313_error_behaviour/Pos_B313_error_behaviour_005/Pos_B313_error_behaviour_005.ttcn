@@ -20,8 +20,8 @@ module Pos_B313_error_behaviour_005{
 
     }
 
-   type integer MyInt (3..10) with { encode "JSON"; variant "errorbehavior(ET_CONSTRAINT:EB_IGNORE)"};
-   template MyInt m_msg := 3;
+    type integer MyInt (3..10) with { encode "JSON"; variant "errorbehavior(ET_CONSTRAINT:EB_IGNORE)"};
+    template MyInt m_msg := 3;
 
     /**
      * @desc The timeout given in seconds after which the test case will be stopped.
@@ -30,29 +30,29 @@ module Pos_B313_error_behaviour_005{
 
     testcase TC_Pos_B313_error_behaviour_005() runs on C system C {
 
-    // encoded JSON
-    var octetstring v_enc := '7B22506F735F423331335F6572726F725F6265686176696F75725F3030352E4D79496E74223A327D'O;
+        // encoded JSON
+        var octetstring v_enc := '7B22506F735F423331335F6572726F725F6265686176696F75725F3030352E4D79496E74223A327D'O;
 
-     /**
-     * {"Pos_B313_error_behaviour_005.MyInt":2}
-     */
+        /**
+        * {"Pos_B313_error_behaviour_005.MyInt":2}
+        */
 
-    log(v_enc);
-    // Decoding: MyInt: 2 casuses CONSTRAINT error
-    var MyInt v_dec;
-    var integer v_decresult := decvalue_o(v_enc, v_dec, "errorbehavior(ET_CONSTRAINT:EB_IGNORE)" , "JSON");
+        log(v_enc);
+        // Decoding: MyInt: 2 casuses CONSTRAINT error
+        var MyInt v_dec;
+        var integer v_decresult := decvalue_o(v_enc, v_dec, "errorbehavior(ET_CONSTRAINT:EB_IGNORE)" , "JSON");
 
-    if(match(v_decresult, 0)){
-           setverdict(pass, v_dec);
+        if(match(v_decresult, 0)){
+            setverdict(pass, v_dec);
         }
         else {
-             setverdict(fail, v_dec);
+            setverdict(fail, v_dec);
         }
 
     }
 
     control {
-      // execute(TC_Pos_B313_error_behaviour_005(), PX_TC_EXECUTION_TIMEOUT);
+        // execute(TC_Pos_B313_error_behaviour_005(), PX_TC_EXECUTION_TIMEOUT);
     }
 
 }

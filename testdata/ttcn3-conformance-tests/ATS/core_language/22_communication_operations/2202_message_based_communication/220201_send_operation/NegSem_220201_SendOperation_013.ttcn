@@ -10,27 +10,25 @@
 
 module NegSem_220201_SendOperation_013 {
 
-
-     type port loopbackPort message {
-	      inout anytype
-	   }
-
+    type port loopbackPort message {
+        inout anytype
+    }
 
     type component GeneralComp {
-	      port loopbackPort messagePort
+        port loopbackPort messagePort
     }
 
     testcase TC_NegSem_220201_SendOperation_013() runs on GeneralComp system GeneralComp {
 
         var GeneralComp ptc;
-		ptc:=GeneralComp.create alive;
+        ptc := GeneralComp.create alive;
 
-        messagePort.send(ptc);  //error: template instance shall be of a data type, not component
+        messagePort.send(ptc); //error: template instance shall be of a data type, not component
         setverdict(pass);
 
     }
 
     control {
-       // execute(TC_NegSem_220201_SendOperation_013());
+        // execute(TC_NegSem_220201_SendOperation_013());
     }
 }

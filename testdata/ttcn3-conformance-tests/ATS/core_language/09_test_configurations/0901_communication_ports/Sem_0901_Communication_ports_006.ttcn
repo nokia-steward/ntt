@@ -20,16 +20,15 @@ module Sem_0901_Communication_ports_006 {
     }
 
     testcase TC_Sem_0901_Communication_ports_006() runs on GeneralComp system GeneralComp {
-		connect(self:p, self:p);
-		if(p.checkstate("Connected")) {
-			setverdict(pass);
-		} else {
-			setverdict(fail);
-		}
+        connect(self:p, self:p);
+        if(p.checkstate("Connected")) {
+            setverdict(pass);
+        } else {
+            setverdict(fail);
+        }
     }
 
     control{
         execute(TC_Sem_0901_Communication_ports_006());
     }
 }
-

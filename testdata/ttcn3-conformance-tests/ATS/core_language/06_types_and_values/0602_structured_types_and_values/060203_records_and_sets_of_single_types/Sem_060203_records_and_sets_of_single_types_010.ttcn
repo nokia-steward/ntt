@@ -13,32 +13,32 @@
 // made empty by using the empty value list notation ("{}").
 module Sem_060203_records_and_sets_of_single_types_010 {
 
-	type component GeneralComp {
-	}
+    type component GeneralComp {
+    }
 
-	type record of integer RoI;
+    type record of integer RoI;
 
-	testcase TC_Sem_060203_records_and_sets_of_single_types_010() runs on GeneralComp {
+    testcase TC_Sem_060203_records_and_sets_of_single_types_010() runs on GeneralComp {
 
-		var RoI v_rec := { 0, 1, 2 };
-		v_rec := { 10, - };
-		if (v_rec == { 10, 1 } ) {
-			setverdict(pass);
-		}
-		else {
-			setverdict(fail);
-		}
-		v_rec := {};
-		if (lengthof(v_rec) == 0 ) {
-			setverdict(pass);
-		}
-		else {
-			setverdict(fail);
-		}
-	}
+        var RoI v_rec := { 0, 1, 2 };
+        v_rec := { 10, - };
+        if (v_rec == { 10, 1 } ) {
+            setverdict(pass);
+        }
+        else {
+            setverdict(fail);
+        }
+        v_rec := {};
+        if (lengthof(v_rec) == 0 ) {
+            setverdict(pass);
+        }
+        else {
+            setverdict(fail);
+        }
+    }
 
-	control {
-		execute(TC_Sem_060203_records_and_sets_of_single_types_010());
-	}
+    control {
+        execute(TC_Sem_060203_records_and_sets_of_single_types_010());
+    }
 
 }

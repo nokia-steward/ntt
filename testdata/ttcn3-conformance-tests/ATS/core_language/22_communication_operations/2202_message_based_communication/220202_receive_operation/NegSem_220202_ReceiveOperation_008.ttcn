@@ -9,20 +9,20 @@
 // Any other value shall cause an error.
 
 module NegSem_220202_ReceiveOperation_008 {
-	type record R
+    type record R
     {
         integer id,
         universal charstring payload
     }
 
-	type port P message {
-		inout R;
-	}
+    type port P message {
+        inout R;
+    }
 
     type component GeneralComp
-	{
-		port P p;
-	}
+    {
+        port P p;
+    }
 
     testcase TC_NegSem_220202_ReceiveOperation_008() runs on GeneralComp {
         var integer v_src := 1953719668, v_res with { encode "32bit" };

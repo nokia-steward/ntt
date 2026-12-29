@@ -6,37 +6,37 @@
  *****************************************************************/
 module Sem_2204_the_check_operation_111 {
 
-	signature S(out integer p_par1) return integer;
-	type port P procedure {
-		inout S;
-	}
+    signature S(out integer p_par1) return integer;
+    type port P procedure {
+        inout S;
+    }
 
     type component GeneralComp {
-		port P p1, p2;
-	}
+        port P p1, p2;
+    }
 
-	function f() runs on GeneralComp {
-		p2.getcall;
-		setverdict(pass, "Call received");
-		p2.reply(S:{ p_par1 := 1} value 5);
-	}
+    function f() runs on GeneralComp {
+        p2.getcall;
+        setverdict(pass, "Call received");
+        p2.reply(S:{ p_par1 := 1} value 5);
+    }
 
-	altstep a() runs on GeneralComp {
-		[] any port.getreply {
-			setverdict(pass, "As expected, the check operation didn't match");
-			stop;
-		}
-	}
+    altstep a() runs on GeneralComp {
+        [] any port.getreply {
+            setverdict(pass, "As expected, the check operation didn't match");
+            stop;
+        }
+    }
 
-	testcase TC_Sem_2204_the_check_operation_111() runs on GeneralComp system GeneralComp{
-		var GeneralComp v_ptc := GeneralComp.create;
-		activate(a());
-		connect(self:p1, v_ptc:p1);
-		connect(self:p2, v_ptc:p2);
-		p2.call(S:{ p_par1 := - }, nowait);
-		v_ptc.start(f());
+    testcase TC_Sem_2204_the_check_operation_111() runs on GeneralComp system GeneralComp{
+        var GeneralComp v_ptc := GeneralComp.create;
+        activate(a());
+        connect(self:p1, v_ptc:p1);
+        connect(self:p2, v_ptc:p2);
+        p2.call(S:{ p_par1 := - }, nowait);
+        v_ptc.start(f());
         any port.check(from self);
-		setverdict(fail, "Incorrect match");
+        setverdict(fail, "Incorrect match");
     }
 
     control {

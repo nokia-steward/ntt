@@ -11,29 +11,28 @@
  */
 
 module Sem_06020501_referencing_fields_of_union_type_007 {
-	type union MyUnionType
-	{
-		integer 		number,
-		anytype 		string
-	};
+    type union MyUnionType
+    {
+        integer number,
+        anytype string
+    };
 
-	type component GeneralComp {
-	};
+    type component GeneralComp {
+    };
 
+    testcase TC_Sem_06020501_referencing_fields_of_union_type_007 () runs on GeneralComp {
+        var MyUnionType v_mut ;
+        v_mut.string.integer := 3; // AlternativeID shall resolve type e.g. integer
 
-	testcase TC_Sem_06020501_referencing_fields_of_union_type_007 () runs on GeneralComp {
-		var MyUnionType v_mut ;
-		v_mut.string.integer := 3;    // AlternativeID shall resolve type e.g. integer
+        if (v_mut.string.integer == 3) {
+            setverdict(pass);
+        }
+        else {
+            setverdict(fail);
+        }
+    }
 
-		if (v_mut.string.integer == 3) {
-			setverdict(pass);
-		}
-		else {
-			setverdict(fail);
-		}
-	}
-
-	control {
-		execute(TC_Sem_06020501_referencing_fields_of_union_type_007());
-	}
+    control {
+        execute(TC_Sem_06020501_referencing_fields_of_union_type_007());
+    }
 }

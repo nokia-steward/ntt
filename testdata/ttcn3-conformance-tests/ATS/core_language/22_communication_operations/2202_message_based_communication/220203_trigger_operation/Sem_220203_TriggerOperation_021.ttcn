@@ -19,15 +19,15 @@
 
 module Sem_220203_TriggerOperation_021 {
 
-	type port P message {
-		inout integer;
-	}
+    type port P message {
+        inout integer;
+    }
 
     type component GeneralComp
-	{
-		port P p [2][3];
+    {
+        port P p [2][3];
         port P altP;
-	}
+    }
 
     type record of integer RoI;
 

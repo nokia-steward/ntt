@@ -6,24 +6,24 @@
  ***************************************************/
 
 module NegSem_060216_the_open_type_010 {
-	type component GeneralComp {
-	}
+    type component GeneralComp {
+    }
 
-	function f_my_function(in integer p_int) return any{
-		return p_int;
-	};
+    function f_my_function(in integer p_int) return any{
+        return p_int;
+    };
 
-	testcase TC_Sem_060216_the_open_type_010() runs on GeneralComp {
-		var integer v_i := 123;
+    testcase TC_Sem_060216_the_open_type_010() runs on GeneralComp {
+        var integer v_i := 123;
 
-		if (f_my_function(v_i) == 123) {
-			setverdict(pass);
-		} else {
-			setverdict(fail);
-		}
-	}
+        if (f_my_function(v_i) == 123) {
+            setverdict(pass);
+        } else {
+            setverdict(fail);
+        }
+    }
 
-	control {
-		execute(TC_Sem_060216_the_open_type_007());
-	};
+    control {
+        execute(TC_Sem_060216_the_open_type_007());
+    };
 }

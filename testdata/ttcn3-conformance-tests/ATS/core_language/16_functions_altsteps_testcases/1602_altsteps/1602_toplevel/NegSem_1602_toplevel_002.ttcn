@@ -7,8 +7,8 @@
 module NegSem_1602_toplevel_002 {
 
     type record MessageType {
-        integer  		field1,
-        charstring  	field2
+        integer field1,
+        charstring field2
     }
 
     type port loopbackPort message {
@@ -19,9 +19,8 @@ module NegSem_1602_toplevel_002 {
         port loopbackPort messagePort
     }
 
-
     altstep AltSet1() runs on GeneralComp {
-        var float v_LocalVar := rnd();   //calling rnd for local variable initialization
+        var float v_LocalVar := rnd(); //calling rnd for local variable initialization
 
         [] messagePort.receive {
             setverdict(pass);
@@ -31,7 +30,7 @@ module NegSem_1602_toplevel_002 {
 
     testcase TC_NegSem_1602_toplevel_002 () runs on GeneralComp {
         var MessageType v_testMessage;
-        v_testMessage:=  {
+        v_testMessage := {
             field1 := 1,
             field2 := "test string"
         }

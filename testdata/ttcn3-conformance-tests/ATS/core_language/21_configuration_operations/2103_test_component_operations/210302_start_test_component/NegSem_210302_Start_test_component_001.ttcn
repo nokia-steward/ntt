@@ -8,16 +8,16 @@
 module NegSem_210302_Start_test_component_001 {
 
     type component GeneralComp { }
-	function f() runs on GeneralComp {}
-	function f2() runs on GeneralComp {}
+    function f() runs on GeneralComp {}
+    function f2() runs on GeneralComp {}
 
     testcase TC_NegSem_210302_Start_test_component_001() runs on GeneralComp system GeneralComp {
         var GeneralComp ptc;
-		ptc:=GeneralComp.create;
+        ptc := GeneralComp.create;
 
-		ptc.start(f());
-		ptc.done;
-		ptc.start(f2()); // test case error, ptc is non-alive
+        ptc.start(f());
+        ptc.done;
+        ptc.start(f2()); // test case error, ptc is non-alive
 
         setverdict(pass);
     }

@@ -11,16 +11,16 @@ module NegSem_210305_alive_operation_001 {
 
     type component GeneralComp {}
 
-	function f() runs on GeneralComp {
-		timer t := 100.0;
-		t.start;
-		t.timeout;
-	}
+    function f() runs on GeneralComp {
+        timer t := 100.0;
+        t.start;
+        t.timeout;
+    }
 
     testcase TC_NegSem_210305_alive_operation_001() runs on GeneralComp system GeneralComp {
-		var boolean v_isAlive;
+        var boolean v_isAlive;
         var GeneralComp v_ptc := GeneralComp.create;
-		v_ptc.start(f());
+        v_ptc.start(f());
         v_isAlive := any from v_ptc.alive;
         if(v_isAlive){
             setverdict(pass);

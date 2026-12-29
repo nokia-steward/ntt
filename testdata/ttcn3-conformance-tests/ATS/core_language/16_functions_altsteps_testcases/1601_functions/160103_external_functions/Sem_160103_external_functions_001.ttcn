@@ -10,9 +10,9 @@ module Sem_160103_external_functions_001 {
     type component GeneralComp {
     }
 
-	/**
-	 * @return always 1
-	 */
+    /**
+     * @return always 1
+     */
     external function xf_Sem_160103_external_functions_001() return integer;
 
     testcase TC_Sem_160103_external_functions_001 () runs on GeneralComp {
@@ -21,7 +21,7 @@ module Sem_160103_external_functions_001 {
         v_i := xf_Sem_160103_external_functions_001();
 
         if (v_i == 1) {
-	        setverdict(pass);
+            setverdict(pass);
         } else {
             setverdict(fail);
         }

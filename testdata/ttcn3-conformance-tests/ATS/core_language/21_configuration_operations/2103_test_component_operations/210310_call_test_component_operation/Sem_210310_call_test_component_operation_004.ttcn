@@ -14,21 +14,21 @@ module Sem_210310_call_test_component_operation_004 {
 
     type component GeneralComp {}
 
-	function f() runs on GeneralComp {
-	    stop;
-	}
+    function f() runs on GeneralComp {
+        stop;
+    }
 
     testcase TC_Sem_210310_call_test_component_operation_004() runs on GeneralComp system GeneralComp {
         var GeneralComp v_ptc := GeneralComp.create;
-		var boolean v_stopped := false;
+        var boolean v_stopped := false;
         v_ptc.call(f()) catch (stop) {
-		    v_stopped := true;
-		}
-		if (v_stopped) {
-		    setverdict(pass);
-		} else {
-		    setverdict(fail);
-		}
+            v_stopped := true;
+        }
+        if (v_stopped) {
+            setverdict(pass);
+        } else {
+            setverdict(fail);
+        }
     }
 
     control {

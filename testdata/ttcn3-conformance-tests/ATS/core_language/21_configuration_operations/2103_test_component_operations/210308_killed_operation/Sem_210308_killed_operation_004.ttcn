@@ -13,17 +13,17 @@ module Sem_210308_killed_operation_004 {
 
     type component GeneralComp {}
 
-	testcase TC_Sem_210308_killed_operation_004() runs on GeneralComp system GeneralComp {
-		const integer c_size := 4;
+    testcase TC_Sem_210308_killed_operation_004() runs on GeneralComp system GeneralComp {
+        const integer c_size := 4;
         var GeneralComp v_ptc[c_size];
-		for (var integer i := 0; i < c_size; i := i + 1) {
-			v_ptc[i] := GeneralComp.create;
-		}
+        for (var integer i := 0; i < c_size; i := i + 1) {
+            v_ptc[i] := GeneralComp.create;
+        }
         alt
-		{
-        	[] any from v_ptc.killed { setverdict(fail, "The any from killed operation found killed component"); }
-			[else] { setverdict(pass); }
-		}
+        {
+            [] any from v_ptc.killed { setverdict(fail, "The any from killed operation found killed component"); }
+            [else] { setverdict(pass); }
+        }
     }
 
     control {

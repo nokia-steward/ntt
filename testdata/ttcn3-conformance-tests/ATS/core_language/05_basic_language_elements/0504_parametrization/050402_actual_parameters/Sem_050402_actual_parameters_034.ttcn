@@ -23,9 +23,9 @@ module Sem_050402_actual_parameters_034 {
     testcase TC_Sem_050402_actual_parameters_034(in integer p_val) runs on GeneralComp {
         if (p_val == 5) { setverdict(pass); }
         else { setverdict(fail); }
-	}
+    }
 
-	control {
-		execute(TC_Sem_050402_actual_parameters_034(f_ret())); // tested parameter passing
-	}
+    control {
+        execute(TC_Sem_050402_actual_parameters_034(f_ret())); // tested parameter passing
+    }
 }

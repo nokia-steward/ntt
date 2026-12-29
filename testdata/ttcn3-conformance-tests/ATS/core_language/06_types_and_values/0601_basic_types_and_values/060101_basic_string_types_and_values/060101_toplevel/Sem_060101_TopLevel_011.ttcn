@@ -16,18 +16,18 @@ module Sem_060101_TopLevel_011 {
     type component GeneralComp {}
 
     testcase TC_Sem_060101_TopLevel_011() runs on GeneralComp {
-        var hexstring v_a  :=   '12\
+        var hexstring v_a := '12\
 				34\
                                 Ab\
 				Cd'H;
 
-    	if (match(lengthof(v_a), 8))
+        if (match(lengthof(v_a), 8))
         {
-    		setverdict(pass,"Size of v_a is:",lengthof(v_a));
-    	}
-    	else {
-    		setverdict(fail,"Size of v_a is:",lengthof(v_a));
-    	}
+            setverdict(pass, "Size of v_a is:", lengthof(v_a));
+        }
+        else {
+            setverdict(fail, "Size of v_a is:", lengthof(v_a));
+        }
     }
 
     control{

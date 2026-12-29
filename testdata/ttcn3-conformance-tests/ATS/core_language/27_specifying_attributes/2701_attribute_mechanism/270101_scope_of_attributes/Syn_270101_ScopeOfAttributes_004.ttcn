@@ -8,21 +8,20 @@
 module Syn_270101_ScopeOfAttributes_004 {
 
     type record MyRecord {
-     integer field1,
-     record {
-	  integer innerField1,
-	  boolean innerField2
-     } field2
+        integer field1,
+        record {
+            integer innerField1,
+            boolean innerField2
+        } field2
     }
     with {
-     display "colour red";
-     extension "MyRule"
+        display "colour red";
+        extension "MyRule"
     }
 
-   const MyRecord c_record := {0,{1,true}}
+    const MyRecord c_record := {0, {1, true}}
     with {
-     display (field2.innerField1) "colour green"
+        display (field2.innerField1) "colour green"
     }
-
 
 }

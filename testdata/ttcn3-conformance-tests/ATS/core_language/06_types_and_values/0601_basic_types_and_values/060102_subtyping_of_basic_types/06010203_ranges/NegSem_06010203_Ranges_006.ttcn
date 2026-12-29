@@ -14,7 +14,7 @@ module NegSem_06010203_Ranges_006 {
         var MyBooleanRange v_b1;
         v_b1 := true;
         v_b1 := false;
-		setverdict(pass);
+        setverdict(pass);
     }
 
     control{

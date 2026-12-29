@@ -18,16 +18,16 @@ module NegSem_150603_ReferencingRecordOfAndSetElements_010 {
         m_one[2] := 2;
         // assignment should yield {?,?,2,*}
 
-        if (not match(5,m_one[0])) {
+        if (not match(5, m_one[0])) {
             setverdict(fail);
         }
-        if (not match(5,m_one[1])) {
+        if (not match(5, m_one[1])) {
             setverdict(fail);
         }
-        if (not match(2,m_one[2])) {
+        if (not match(2, m_one[2])) {
             setverdict(fail);
         }
-        if (not match(5,m_one[3])) {  // shall cause an error due to the presence of AnyValueOrNone
+        if (not match(5, m_one[3])) { // shall cause an error due to the presence of AnyValueOrNone
             setverdict(fail);
         }
         setverdict(pass);
@@ -36,7 +36,5 @@ module NegSem_150603_ReferencingRecordOfAndSetElements_010 {
     control{
         execute(TC_NegSem_150603_ReferencingRecordOfAndSetElements_010());
     }
-
-
 
 }

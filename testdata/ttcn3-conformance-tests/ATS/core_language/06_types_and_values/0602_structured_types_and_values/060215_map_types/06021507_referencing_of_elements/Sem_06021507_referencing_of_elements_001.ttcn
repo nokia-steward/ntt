@@ -11,25 +11,25 @@
 // the reference shall recursively be expanded up to and including the depth of the referenced element
 
 module Sem_06021507_referencing_of_elements_001 {
-	type record R {
-		integer field1,
-		integer field2,
-		integer field3 optional
-	}
-	type map from charstring to R TMap1;
-	type component C {}
+    type record R {
+        integer field1,
+        integer field2,
+        integer field3 optional
+    }
+    type map from charstring to R TMap1;
+    type component C {}
 
-	testcase TC_Sem_06021507_referencing_of_elements_001() runs on C {
-		var TMap1 v_map;
-		v_map["test"].field1 := 1;
-		if (not isbound(v_map["test"].field2) and not ispresent(v_map["test"].field3)) {
-			setverdict(pass);
-		} else {
-			setverdict(fail);
-		}
-	}
+    testcase TC_Sem_06021507_referencing_of_elements_001() runs on C {
+        var TMap1 v_map;
+        v_map["test"].field1 := 1;
+        if (not isbound(v_map["test"].field2) and not ispresent(v_map["test"].field3)) {
+            setverdict(pass);
+        } else {
+            setverdict(fail);
+        }
+    }
 
-	control {
-		execute(TC_Sem_06021507_referencing_of_elements_001());
-	}
+    control {
+        execute(TC_Sem_06021507_referencing_of_elements_001());
+    }
 }

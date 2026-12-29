@@ -11,23 +11,23 @@
 
 module NegSem_0901_Communication_ports_003{
 
-	type charstring address;
+    type charstring address;
     type port IntegerInputPortType message {
-	  inout integer
-	}
-
-type component MycompA {	 // MyCompA has 3 ports
-	  port IntegerInputPortType messagePortA1,messagePortA2,messagePortA3
-}
-
-testcase TC_NegSem_0901_Communication_ports_003() runs on MycompA {
-
-connect(mtc:messagePortA1,mtc:messagePortA2);
-connect(mtc:messagePortA2,mtc:messagePortA3); // Error: this is not allowed
+        inout integer
     }
 
-control{
-    execute(TC_NegSem_0901_Communication_ports_003());
-}
+    type component MycompA { // MyCompA has 3 ports
+        port IntegerInputPortType messagePortA1, messagePortA2, messagePortA3
+    }
+
+    testcase TC_NegSem_0901_Communication_ports_003() runs on MycompA {
+
+        connect(mtc:messagePortA1, mtc:messagePortA2);
+        connect(mtc:messagePortA2, mtc:messagePortA3); // Error: this is not allowed
+    }
+
+    control{
+        execute(TC_NegSem_0901_Communication_ports_003());
+    }
 
 }

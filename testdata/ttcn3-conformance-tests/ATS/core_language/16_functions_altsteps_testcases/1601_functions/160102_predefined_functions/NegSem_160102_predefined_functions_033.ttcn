@@ -10,22 +10,21 @@
 
 module NegSem_160102_predefined_functions_033 {
 
-type integer I with { variant "32 bit"};
+    type integer I with { variant "32 bit"};
 
-type component GeneralComp {
-}
+    type component GeneralComp {
+    }
 
+    testcase TC_NegSem_160102_predefined_functions_033 () runs on GeneralComp {
+        var template I v_test;
+        var bitstring v_res := encvalue(v_test);
+        setverdict(fail, "The previous encvalue call should have caused an error");
+    }
 
-testcase TC_NegSem_160102_predefined_functions_033 () runs on GeneralComp {
-	var template I v_test;
-	var bitstring v_res := encvalue(v_test);
-	setverdict(fail, "The previous encvalue call should have caused an error");
-}
+    control{
 
-control{
+        execute(TC_NegSem_160102_predefined_functions_033());
 
-    execute(TC_NegSem_160102_predefined_functions_033());
-
-}
+    }
 
 }

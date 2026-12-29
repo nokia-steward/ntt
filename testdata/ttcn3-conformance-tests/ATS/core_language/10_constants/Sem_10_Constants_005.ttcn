@@ -20,7 +20,7 @@ module Sem_10_Constants_005 {
         else {
             setverdict(fail);
         }
-    }//end testcase
+    } //end testcase
 
     control{
         execute(TC_Sem_10_Constants_005());

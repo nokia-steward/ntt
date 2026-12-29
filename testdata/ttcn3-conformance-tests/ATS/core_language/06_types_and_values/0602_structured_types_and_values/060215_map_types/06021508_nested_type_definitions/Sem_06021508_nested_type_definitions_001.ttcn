@@ -10,8 +10,8 @@
 // of structured types (record, set, enumerated, setof, recordof and map) is allowed.
 
 module Sem_06021508_nested_type_definitions_001 {
-	type map from record {
-		integer field1,
-		charstring field2
-	} to integer TMap1;
+    type map from record {
+        integer field1,
+        charstring field2
+    } to integer TMap1;
 }

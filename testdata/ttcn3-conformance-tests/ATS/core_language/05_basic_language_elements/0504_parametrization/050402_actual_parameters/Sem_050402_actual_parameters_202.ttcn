@@ -8,7 +8,7 @@
 module Sem_050402_actual_parameters_202 {
 
     type component GeneralComp {
-	}
+    }
 
     function f_initValues (out integer p_par1, out integer p_par2) {
         p_par1 := 1;
@@ -23,9 +23,9 @@ module Sem_050402_actual_parameters_202 {
         // assigned first to v_var1 and p_par2 after that ovewriting the previous value.
         if (v_var1 == 2) { setverdict(pass); }
         else { setverdict(fail); }
-	}
+    }
 
-	control {
-		execute(TC_Sem_050402_actual_parameters_202());
-	}
+    control {
+        execute(TC_Sem_050402_actual_parameters_202());
+    }
 }

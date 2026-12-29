@@ -11,10 +11,10 @@
 
 module NegSem_220303_ReplyOperation_006 {
 
-	type record R {
-		integer field1,
-		integer field2
-	}
+    type record R {
+        integer field1,
+        integer field2
+    }
 
     signature S(out R par1);
 
@@ -27,7 +27,7 @@ module NegSem_220303_ReplyOperation_006 {
     }
 
     function f_server() runs on GeneralComp {
-		var template R v_rec := { field1 := 0, field2 := ? }
+        var template R v_rec := { field1 := 0, field2 := ? }
         p.getcall(S:?);
         p.reply(S:{par1 := v_rec});
     }
@@ -38,9 +38,9 @@ module NegSem_220303_ReplyOperation_006 {
         v_ptc.start(f_server());
         p.call(S:{-}, nowait);
         alt {
-			[] p.getreply {}
-			[] v_ptc.done {}
-		}
+            [] p.getreply {}
+            [] v_ptc.done {}
+        }
         setverdict(pass);
     }
 

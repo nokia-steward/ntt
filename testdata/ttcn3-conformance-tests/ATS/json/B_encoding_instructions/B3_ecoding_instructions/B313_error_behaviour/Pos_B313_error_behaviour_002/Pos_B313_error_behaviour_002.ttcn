@@ -17,11 +17,11 @@ module Pos_B313_error_behaviour_002 {
     import from JSON all;
 
     type enumerated MyEnumType {
-		firstItem(0),
-		secondItem(1),
-		thirdItem(3),
-		etc(2, 4..255)
-	} with { encode "JSON"; variant "errorbehavior(ET_DEC_ENUM:EB_ERROR)"};
+        firstItem(0),
+        secondItem(1),
+        thirdItem(3),
+        etc(2, 4..255)
+    } with { encode "JSON"; variant "errorbehavior(ET_DEC_ENUM:EB_ERROR)"};
 
     template MyEnumType myEnum := secondItem;
 
@@ -36,20 +36,20 @@ module Pos_B313_error_behaviour_002 {
 
     testcase TC_Pos_B313_error_behaviour_002() runs on C system C {
 
-     var MyEnumType v_dec := firstItem;
+        var MyEnumType v_dec := firstItem;
 
-    //var octetstring v_enc := encvalue_o(myEnum, - , "JSON"); // result: '7B22506F735F423331335F6572726F725F6265686176696F75725F3030322E4D79456E756D54797065223A227365636F6E644974656D227D'O
+        //var octetstring v_enc := encvalue_o(myEnum, - , "JSON"); // result: '7B22506F735F423331335F6572726F725F6265686176696F75725F3030322E4D79456E756D54797065223A227365636F6E644974656D227D'O
 
-    // note: since the octetstring is incomplete, the decoding should fail, due to an unknown enumerated value.
-    var octetstring v_enc := '7B22506F735F423331335F6572726F725F6265686176696F75725F3030322E4D79456E756D54797065223A227365636F6E64497465227D'O;
-    log(v_enc);
+        // note: since the octetstring is incomplete, the decoding should fail, due to an unknown enumerated value.
+        var octetstring v_enc := '7B22506F735F423331335F6572726F725F6265686176696F75725F3030322E4D79456E756D54797065223A227365636F6E64497465227D'O;
+        log(v_enc);
 
-    // Decoding of an unknown enumerated value.
-    var integer v_decresult := decvalue_o(v_enc, v_dec, "errorbehavior(ET_DEC_ENUM:EB_IGNORE)" , "JSON");
+        // Decoding of an unknown enumerated value.
+        var integer v_decresult := decvalue_o(v_enc, v_dec, "errorbehavior(ET_DEC_ENUM:EB_IGNORE)" , "JSON");
 
-     // encode the message
+        // encode the message
         if (v_decresult == 0) {
-            setverdict(pass,v_decresult, v_dec );
+            setverdict(pass, v_decresult, v_dec );
 
         } else {
             setverdict(fail, v_dec);
@@ -58,7 +58,7 @@ module Pos_B313_error_behaviour_002 {
     }
 
     control {
-      //  execute(TC_Pos_B313_error_behaviour_002(), PX_TC_EXECUTION_TIMEOUT);
+        //  execute(TC_Pos_B313_error_behaviour_002(), PX_TC_EXECUTION_TIMEOUT);
     }
 
 }

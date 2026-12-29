@@ -31,7 +31,6 @@ module Pos_0603_name_conversion_rules_007 {
         record_ := "1"
     }
 
-
     /**
      * @desc The timeout given in seconds after which the test case will be stopped.
      */
@@ -74,25 +73,25 @@ module Pos_0603_name_conversion_rules_007 {
         alt {
             // compare the encoded message with the reference JSON file
             [] p.check(receive(Raw: ? ) -> value v_rcv) {
-                    log("JSON message: ", v_rcv);
-                    if (matchFile(v_rcv, "Pos_0603_name_conversion_rules_007.json", v_matchError)) {
-                        alt {
-                            // match decoded value to pass test
-                            [] p.receive(m_msg) {
-                                    setverdict(pass, "Decoded value matches encoded template and reference JSON");
-                                }
-                                [] p.receive {
-                                    setverdict(fail, "JSON decoding failure");
-                                }
+                log("JSON message: ", v_rcv);
+                if (matchFile(v_rcv, "Pos_0603_name_conversion_rules_007.json", v_matchError)) {
+                    alt {
+                        // match decoded value to pass test
+                        [] p.receive(m_msg) {
+                            setverdict(pass, "Decoded value matches encoded template and reference JSON");
                         }
-                    } else {
-                        setverdict(fail, v_matchError);
+                        [] p.receive {
+                            setverdict(fail, "JSON decoding failure");
+                        }
                     }
+                } else {
+                    setverdict(fail, v_matchError);
+                }
 
-                }
-                [] p.receive {
-                    setverdict(fail, "Raw decoding failure");
-                }
+            }
+            [] p.receive {
+                setverdict(fail, "Raw decoding failure");
+            }
         }
     }
 
@@ -100,4 +99,4 @@ module Pos_0603_name_conversion_rules_007 {
         execute(TC_Pos_0603_name_conversion_rules_007(), PX_TC_EXECUTION_TIMEOUT);
     }
 
-} //end module
+}   //end module

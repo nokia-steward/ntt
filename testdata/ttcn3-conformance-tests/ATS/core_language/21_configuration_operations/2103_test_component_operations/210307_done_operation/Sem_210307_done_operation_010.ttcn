@@ -14,36 +14,36 @@ module Sem_210307_done_operation_010 {
 
     type component GeneralComp {}
 
-	function f(float p_time) runs on GeneralComp {
-		timer t := p_time;
-		t.start;
-		t.timeout;
-	}
+    function f(float p_time) runs on GeneralComp {
+        timer t := p_time;
+        t.start;
+        t.timeout;
+    }
 
     testcase TC_Sem_210307_done_operation_010() runs on GeneralComp system GeneralComp {
-		const integer c_size := 4;
+        const integer c_size := 4;
         var GeneralComp v_ptc[c_size];
-		var @fuzzy integer v_index;
-		timer t := 2.0;
-		for (var integer i := 0; i < c_size; i := i + 1) {
-			v_ptc[i] := GeneralComp.create; // created components are inactive
-			if (i == 2) { v_ptc[i].start(f(1.0)); }
-			else { v_ptc[i].start(f(100.0)); }
-		}
-		t.start;
-		t.timeout;
+        var @fuzzy integer v_index;
+        timer t := 2.0;
+        for (var integer i := 0; i < c_size; i := i + 1) {
+            v_ptc[i] := GeneralComp.create; // created components are inactive
+            if (i == 2) { v_ptc[i].start(f(1.0)); }
+            else { v_ptc[i].start(f(100.0)); }
+        }
+        t.start;
+        t.timeout;
         alt
-		{
-        	[] any from v_ptc.done -> @index value v_index {
-				v_ptc[0].kill; // component at position 0 is killed after the redirect assignment
-				if(v_index == 2){ // no done call during evaluation, v_index remains equal to 2
-		            setverdict(pass);
-		        } else {
-		            setverdict(fail, "Index incorrectly assigned");
-		        }
-			}
-			[else] { setverdict(fail, "The any from done operation didn't found stopped or killed component"); }
-		}
+        {
+            [] any from v_ptc.done -> @index value v_index {
+                v_ptc[0].kill;    // component at position 0 is killed after the redirect assignment
+                if(v_index == 2){ // no done call during evaluation, v_index remains equal to 2
+                    setverdict(pass);
+                } else {
+                    setverdict(fail, "Index incorrectly assigned");
+                }
+            }
+            [else] { setverdict(fail, "The any from done operation didn't found stopped or killed component"); }
+        }
     }
 
     control {

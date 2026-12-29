@@ -15,12 +15,12 @@ module NegSem_2204_the_check_operation_003 {
     type integer address;
 
     type port P message {
-		inout integer;
-	}
+        inout integer;
+    }
 
     type component GeneralComp {
-		port P p;
-	}
+        port P p;
+    }
 
     testcase TC_NegSem_2204_the_check_operation_003() runs on GeneralComp {
         var address v_addr;

@@ -10,15 +10,15 @@
 // are values of the key type of the map type and the right hand sides are values of the value type.
 
 module NegSem_06021502_indexed_assignment_notation_002 {
-	type map from charstring to integer TMap1;
-	type component C {}
+    type map from charstring to integer TMap1;
+    type component C {}
 
-	testcase TC_NegSem_06021502_indexed_assignment_notation_002() runs on C {
-		var TMap1 v_map := { ["test"] := 2.5, ["xyz"] := true }
-		setverdict(pass);
-	}
+    testcase TC_NegSem_06021502_indexed_assignment_notation_002() runs on C {
+        var TMap1 v_map := { ["test"] := 2.5, ["xyz"] := true }
+        setverdict(pass);
+    }
 
-	control {
-		execute(TC_NegSem_06021502_indexed_assignment_notation_002());
-	}
+    control {
+        execute(TC_NegSem_06021502_indexed_assignment_notation_002());
+    }
 }

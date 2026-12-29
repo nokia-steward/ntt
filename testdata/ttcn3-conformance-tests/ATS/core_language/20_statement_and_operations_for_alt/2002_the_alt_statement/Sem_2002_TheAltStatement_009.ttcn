@@ -7,43 +7,43 @@
 
 module Sem_2002_TheAltStatement_009 {
 
-type port MyPort message {
-    inout charstring
-}
+    type port MyPort message {
+        inout charstring
+    }
 
-type component SystemComp {
-    port MyPort p;
-}
+    type component SystemComp {
+        port MyPort p;
+    }
 
-type component MTCComp {
-    port MyPort p;
-}
+    type component MTCComp {
+        port MyPort p;
+    }
 
-type component PTCComp {
-    port MyPort p;
-}
+    type component PTCComp {
+        port MyPort p;
+    }
 
-function f_secondComponent() runs on PTCComp {
-}
+    function f_secondComponent() runs on PTCComp {
+    }
 
-testcase TC_Sem_2002_TheAltStatement_009() runs on MTCComp system SystemComp {
-    var PTCComp v_ptc := PTCComp.create;
-    map(self:p, system:p);
-    v_ptc.start(f_secondComponent());
-    v_ptc.kill;
+    testcase TC_Sem_2002_TheAltStatement_009() runs on MTCComp system SystemComp {
+        var PTCComp v_ptc := PTCComp.create;
+        map(self:p, system:p);
+        v_ptc.start(f_secondComponent());
+        v_ptc.kill;
 
-    alt {
-        [] v_ptc.killed {
-            setverdict(pass);
-        }
-        [else] {
-            setverdict(fail);
+        alt {
+            [] v_ptc.killed {
+                setverdict(pass);
+            }
+            [else] {
+                setverdict(fail);
+            }
         }
     }
-}
 
-control {
-    execute(TC_Sem_2002_TheAltStatement_009());
-}
+    control {
+        execute(TC_Sem_2002_TheAltStatement_009());
+    }
 
 }

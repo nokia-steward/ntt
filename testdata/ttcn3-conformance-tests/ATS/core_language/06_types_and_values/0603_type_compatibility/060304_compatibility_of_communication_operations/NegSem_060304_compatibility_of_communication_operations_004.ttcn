@@ -23,7 +23,7 @@ module NegSem_060304_compatibility_of_communication_operations_004
 
     type component GeneralComp {
         port P p;
-	}
+    }
 
     type charstring MyString; // synonym
 
@@ -40,9 +40,9 @@ module NegSem_060304_compatibility_of_communication_operations_004
             [] p.catch(S, MyString:?) {}
         }
         setverdict(pass);
-	}
+    }
 
-	control {
-		execute(TC_NegSem_060304_compatibility_of_communication_operations_003());
-	}
+    control {
+        execute(TC_NegSem_060304_compatibility_of_communication_operations_003());
+    }
 }

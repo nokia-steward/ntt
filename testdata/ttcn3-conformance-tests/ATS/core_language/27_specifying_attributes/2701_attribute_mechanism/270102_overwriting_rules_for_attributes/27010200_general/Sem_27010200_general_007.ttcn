@@ -11,32 +11,32 @@
 module Sem_27010200_general_007 {
 
     type component GeneralComp {
-	}
+    }
 
-	group myPDUs
-	{
-		type record MyPDU1 { }
-		group mySpecialPDUs	{
-			type record MyPDU2 { }
-		} with { extension "MySpecialRule" }
-	} with {
-		extension "MyRule";
-		extension "MyAdditionalRule"
-	}
+    group myPDUs
+    {
+        type record MyPDU1 { }
+        group mySpecialPDUs {
+            type record MyPDU2 { }
+        } with { extension "MySpecialRule" }
+    } with {
+        extension "MyRule";
+        extension "MyAdditionalRule"
+    }
 
-	type record of universal charstring RoUC;
+    type record of universal charstring RoUC;
 
-	testcase TC_Sem_27010200_general_007 () runs on GeneralComp {
-		var RoUC v_enc := MyPDU2.extension;
-		if(lengthof(v_enc) == 1 and v_enc[0] == "MySpecialRule") {
-			setverdict(pass);
-		} else {
-			setverdict(fail);
-		}
-	}
+    testcase TC_Sem_27010200_general_007 () runs on GeneralComp {
+        var RoUC v_enc := MyPDU2.extension;
+        if(lengthof(v_enc) == 1 and v_enc[0] == "MySpecialRule") {
+            setverdict(pass);
+        } else {
+            setverdict(fail);
+        }
+    }
 
-	control {
-		execute(TC_Sem_27010200_general_007());
-	}
+    control {
+        execute(TC_Sem_27010200_general_007());
+    }
 
 } with { extension "GeneralRule" }

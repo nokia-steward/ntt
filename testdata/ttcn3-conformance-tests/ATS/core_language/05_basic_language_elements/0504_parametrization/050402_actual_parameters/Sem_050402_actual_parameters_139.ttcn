@@ -25,18 +25,17 @@ module Sem_050402_actual_parameters_139 {
     }
 
     function f_caller(out template integer p_val) runs on GeneralComp {
-        p_val := 4; // out parameter shall have a value before we can pass it to a function
+        p_val := 4;    // out parameter shall have a value before we can pass it to a function
         a_test(p_val); // tested parameter passing
     }
-
 
     testcase TC_Sem_050402_actual_parameters_139() runs on GeneralComp {
         var template integer v_val;
         t.start;
         f_caller(v_val); // this parameter passing is not a subject of the test
-	}
+    }
 
-	control {
-		execute(TC_Sem_050402_actual_parameters_139());
-	}
+    control {
+        execute(TC_Sem_050402_actual_parameters_139());
+    }
 }

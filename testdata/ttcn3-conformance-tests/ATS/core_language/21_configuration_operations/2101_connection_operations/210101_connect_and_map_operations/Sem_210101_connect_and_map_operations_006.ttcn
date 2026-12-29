@@ -20,40 +20,40 @@
 // In this test, outlist-PORT1 ⊂ outlist-PORT2 and inlist-PORT2 == inlist-PORT1
 
 module Sem_210101_connect_and_map_operations_006 {
-	type record R {
-		integer field1,
-		charstring field2
-	}
+    type record R {
+        integer field1,
+        charstring field2
+    }
 
-	type port P1 message {
-		inout integer;
-		out R;
-	}
+    type port P1 message {
+        inout integer;
+        out R;
+    }
 
-	type port P2 message {
-	  out charstring, R, integer, bitstring;
-	  in integer;
-	}
+    type port P2 message {
+        out charstring, R, integer, bitstring;
+        in integer;
+    }
 
-	type component GeneralComp {
-		port P1 p
-	}
+    type component GeneralComp {
+        port P1 p
+    }
 
-	type component SystemComp {
-		port P2 p;
-	}
+    type component SystemComp {
+        port P2 p;
+    }
 
-	testcase TC_Sem_210101_connect_and_map_operations_006() runs on GeneralComp system SystemComp {
-		// self:p outlist is (integer, R) and system:p outlist is (charstring, boolean, R, integer)
-		map(self:p, system:p);
-		if(p.checkstate("Mapped")) {
-			setverdict(pass);
-		} else {
-			setverdict(fail);
-		}
-	}
+    testcase TC_Sem_210101_connect_and_map_operations_006() runs on GeneralComp system SystemComp {
+        // self:p outlist is (integer, R) and system:p outlist is (charstring, boolean, R, integer)
+        map(self:p, system:p);
+        if(p.checkstate("Mapped")) {
+            setverdict(pass);
+        } else {
+            setverdict(fail);
+        }
+    }
 
-	control{
-	    execute(TC_Sem_210101_connect_and_map_operations_006());
-	}
+    control{
+        execute(TC_Sem_210101_connect_and_map_operations_006());
+    }
 }

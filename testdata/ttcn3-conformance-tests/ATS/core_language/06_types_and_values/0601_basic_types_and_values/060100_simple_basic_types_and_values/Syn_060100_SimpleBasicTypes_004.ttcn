@@ -5,8 +5,8 @@
  ** @verdict  pass accept, noexecution
  ***************************************************/
 module Syn_060100_SimpleBasicTypes_004 {
-    const float c_f1 := 2E256; // large positive 2^256
-    const float c_f2 := -2E256; // large negative -2^256
-	const float c_f3 := 2E-256; // small positive 2^-256
-	const float c_f4 := -2E-256; // small negative -2^256
+    const float c_f1 := 2E256;   // large positive 2^256
+    const float c_f2 := -2E256;  // large negative -2^256
+    const float c_f3 := 2E-256;  // small positive 2^-256
+    const float c_f4 := -2E-256; // small negative -2^256
 }

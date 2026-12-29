@@ -8,19 +8,19 @@
 
 module Sem_1511_ConcatenatingTemplatesOfStringAndListTypes_011 {
 
-type component GeneralComp { }
+    type component GeneralComp { }
 
-testcase TC_Sem_1511_ConcatenatingTemplatesOfStringAndListTypes_011() runs on GeneralComp {
-    var template octetstring v_myString1 := 'ABCC'O & 'DD*'O & 'EE?FF'O;
-    if (match('ABCCDD22EE11FF'O, v_myString1)) {
-        setverdict(pass);
-    } else {
-        setverdict(fail);
+    testcase TC_Sem_1511_ConcatenatingTemplatesOfStringAndListTypes_011() runs on GeneralComp {
+        var template octetstring v_myString1 := 'ABCC'O & 'DD*'O & 'EE?FF'O;
+        if (match('ABCCDD22EE11FF'O, v_myString1)) {
+            setverdict(pass);
+        } else {
+            setverdict(fail);
+        }
     }
-}
 
-control{
-    execute(TC_Sem_1511_ConcatenatingTemplatesOfStringAndListTypes_011());
-}
+    control{
+        execute(TC_Sem_1511_ConcatenatingTemplatesOfStringAndListTypes_011());
+    }
 
 }

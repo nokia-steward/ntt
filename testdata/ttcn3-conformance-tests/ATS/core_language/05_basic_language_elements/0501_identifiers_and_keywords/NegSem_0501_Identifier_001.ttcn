@@ -6,15 +6,15 @@
  *****************************************************************/
 module NegSem_0501_Identifier_001 {
 
-type component GeneralComp {
-}
+    type component GeneralComp {
+    }
 
-testcase TC_NegSem_0501_Identifier_001() runs on GeneralComp {
-    var integer v_i := "wrong_type";
-}
+    testcase TC_NegSem_0501_Identifier_001() runs on GeneralComp {
+        var integer v_i := "wrong_type";
+    }
 
-control{
-    execute(TC_NegSem_0501_Identifier_001(), 1.0);
-}
+    control{
+        execute(TC_NegSem_0501_Identifier_001(), 1.0);
+    }
 
 }

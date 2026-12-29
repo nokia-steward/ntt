@@ -7,11 +7,9 @@
 
 module NegSem_220301_CallOperation_001 {
 
-
     type port loopbackPort message {
         inout integer
     }
-
 
     type component GeneralComp {
         port loopbackPort messagePort
@@ -19,7 +17,7 @@ module NegSem_220301_CallOperation_001 {
 
     testcase TC_NegSem_220301_CallOperation_001() runs on GeneralComp {
 
-        messagePort.call(2);   //cannot use call on a message based port
+        messagePort.call(2); //cannot use call on a message based port
 
         alt {
             [] messagePort.receive {

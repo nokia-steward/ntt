@@ -7,8 +7,8 @@
 
 module Syn_0803_ModuleControlPart_003 {
 
-control {
+    control {
 
-}
+    }
 
 }

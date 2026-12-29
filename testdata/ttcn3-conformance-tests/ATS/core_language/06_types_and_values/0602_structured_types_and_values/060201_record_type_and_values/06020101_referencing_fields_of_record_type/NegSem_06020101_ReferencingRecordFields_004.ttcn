@@ -26,9 +26,9 @@ module NegSem_06020101_ReferencingRecordFields_004 {
         v_rec.field1 := omit;
         v_rec.field2 := "abc";
         if (v_rec.field1.subfield1 == 5) {
-	        setverdict(fail);
+            setverdict(fail);
         } else {
-	        setverdict(pass);
+            setverdict(pass);
         }
     }
 

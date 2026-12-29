@@ -7,33 +7,33 @@
 
 module Sem_1509_MatchOperation_006 {
 
-type component GeneralComp { }
+    type component GeneralComp { }
 
-type record MyRecord {
-	charstring field1,
-	boolean field2 optional
-}
+    type record MyRecord {
+        charstring field1,
+        boolean field2 optional
+    }
 
-template MyRecord mw_receiveTemplate := {
-	field1 := pattern "ab*de",
-	field2 := *
-}
+    template MyRecord mw_receiveTemplate := {
+        field1 := pattern "ab*de",
+        field2 := *
+    }
 
-testcase TC_Sem_1509_MatchOperation_006() runs on GeneralComp {
-	var MyRecord v_value := {
-		field1 := "abcde",
-		field2 := omit
-	}
+    testcase TC_Sem_1509_MatchOperation_006() runs on GeneralComp {
+        var MyRecord v_value := {
+            field1 := "abcde",
+            field2 := omit
+        }
 
-	if (match(v_value, mw_receiveTemplate)) {
-		setverdict(pass);
-	} else {
-		setverdict(fail);
-	}
-}
+        if (match(v_value, mw_receiveTemplate)) {
+            setverdict(pass);
+        } else {
+            setverdict(fail);
+        }
+    }
 
-control{
-    execute(TC_Sem_1509_MatchOperation_006());
-}
+    control{
+        execute(TC_Sem_1509_MatchOperation_006());
+    }
 
 }

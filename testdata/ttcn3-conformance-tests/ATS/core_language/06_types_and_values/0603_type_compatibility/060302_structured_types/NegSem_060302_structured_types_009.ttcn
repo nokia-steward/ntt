@@ -7,35 +7,34 @@
 
 module NegSem_060302_structured_types_009 language "TTCN-3:2016"{
 
-	type enumerated EnumeratedType {e_black, e_white};
-	type enumerated EnumeratedRedefinition {e_black, e_white};
+    type enumerated EnumeratedType {e_black, e_white};
+    type enumerated EnumeratedRedefinition {e_black, e_white};
 
-	type union UnionType {
- 	 integer  a(0..10),
- 	 EnumeratedType  b,
- 	 boolean  c
-	}
-	type union ModifiedUnion {
- 	 integer  a,
- 	 boolean  c,
- 	 EnumeratedRedefinition  b
-	}
+    type union UnionType {
+        integer a(0..10),
+        EnumeratedType b,
+        boolean c
+    }
+    type union ModifiedUnion {
+        integer a,
+        boolean c,
+        EnumeratedRedefinition b
+    }
 
+    type component GeneralComp {
+    }
 
-type component GeneralComp {
-}
+    testcase TC_NegSem_060302_structured_types_009() runs on GeneralComp {
 
-testcase TC_NegSem_060302_structured_types_009() runs on GeneralComp {
+        var ModifiedUnion v_union1 := {b := e_black};
+        var UnionType v_union2;
 
-	var ModifiedUnion v_union1:={b:=e_black};
-	var UnionType v_union2;
+        v_union2 := v_union1; //enumerated type mismatch
+        setverdict(pass);
+    }
 
-    v_union2:=v_union1;	//enumerated type mismatch
-	setverdict(pass);
-}
-
-control{
-    execute(TC_NegSem_060302_structured_types_009());
-}
+    control{
+        execute(TC_NegSem_060302_structured_types_009());
+    }
 
 }

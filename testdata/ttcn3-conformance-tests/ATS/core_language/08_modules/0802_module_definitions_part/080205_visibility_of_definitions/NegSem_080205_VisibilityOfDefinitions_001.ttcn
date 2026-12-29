@@ -7,23 +7,23 @@
 
 module NegSem_080205_VisibilityOfDefinitions_001 {
 
-import from NegSem_080205_VisibilityOfDefinitions_001_import all;
+    import from NegSem_080205_VisibilityOfDefinitions_001_import all;
 
-type component GeneralComp {}
+    type component GeneralComp {}
 
-testcase TC_NegSem_080205_VisibilityOfDefinitions_001() runs on GeneralComp {
-	if (c_myconst == 32532) { // c_myconst shall not be visible on import as the definition is private.
-		setverdict(fail);
-	} else {
-		setverdict(pass);
-	}
-}
+    testcase TC_NegSem_080205_VisibilityOfDefinitions_001() runs on GeneralComp {
+        if (c_myconst == 32532) { // c_myconst shall not be visible on import as the definition is private.
+            setverdict(fail);
+        } else {
+            setverdict(pass);
+        }
+    }
 
-control{
-    execute(TC_NegSem_080205_VisibilityOfDefinitions_001());
-}
+    control{
+        execute(TC_NegSem_080205_VisibilityOfDefinitions_001());
+    }
 }
 
 module NegSem_080205_VisibilityOfDefinitions_001_import {
-	private const integer c_myconst := 32532;
+    private const integer c_myconst := 32532;
 }

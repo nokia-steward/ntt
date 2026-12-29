@@ -8,7 +8,7 @@
 module Sem_050402_actual_parameters_200 {
 
     type component GeneralComp {
-	}
+    }
 
     modulepar boolean logMessage := true;
     function logMsg(@lazy charstring complex) {
@@ -25,10 +25,10 @@ module Sem_050402_actual_parameters_200 {
 
     testcase TC_Sem_050402_actual_parameters_200() runs on GeneralComp {
         logMsg(computeComplexMessage()); // computeComplexMessage() is only invoked if
-            // logMessage is true
-	}
+        // logMessage is true
+    }
 
-	control {
-		execute(TC_Sem_050402_actual_parameters_200());
-	}
+    control {
+        execute(TC_Sem_050402_actual_parameters_200());
+    }
 }

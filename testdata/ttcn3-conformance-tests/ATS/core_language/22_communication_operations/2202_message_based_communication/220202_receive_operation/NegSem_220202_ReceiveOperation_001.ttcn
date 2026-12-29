@@ -7,57 +7,57 @@
 
 module NegSem_220202_ReceiveOperation_001 {
 
-signature p_NegSem_220202_ReceiveOperation_001(in integer p_par1, out integer p_par2, inout integer p_par3) return integer;
+    signature p_NegSem_220202_ReceiveOperation_001(in integer p_par1, out integer p_par2, inout integer p_par3) return integer;
 
-template p_NegSem_220202_ReceiveOperation_001 s_baseTemplate := {
-	p_par1 := -,
-	p_par2 := 4,
-	p_par3 := ?
-}
+    template p_NegSem_220202_ReceiveOperation_001 s_baseTemplate := {
+        p_par1 := -,
+        p_par2 := 4,
+        p_par3 := ?
+    }
 
-template p_NegSem_220202_ReceiveOperation_001 s_returnTemplate modifies s_baseTemplate := {
-	p_par3 := 5
-}
+    template p_NegSem_220202_ReceiveOperation_001 s_returnTemplate modifies s_baseTemplate := {
+        p_par3 := 5
+    }
 
-template p_NegSem_220202_ReceiveOperation_001 s_wrongTemplate modifies s_baseTemplate := {
-	p_par3 := 3
-}
+    template p_NegSem_220202_ReceiveOperation_001 s_wrongTemplate modifies s_baseTemplate := {
+        p_par3 := 3
+    }
 
-template p_NegSem_220202_ReceiveOperation_001 s_callTemplate := {
-	p_par1 := 1,
-	p_par2 := -,
-	p_par3 := 3
-}
+    template p_NegSem_220202_ReceiveOperation_001 s_callTemplate := {
+        p_par1 := 1,
+        p_par2 := -,
+        p_par3 := 3
+    }
 
     type port remotePort procedure {
-    	out p_NegSem_220202_ReceiveOperation_001;
-	}
+        out p_NegSem_220202_ReceiveOperation_001;
+    }
 
-type component GeneralComp {
-	  port remotePort PCO;
-}
+    type component GeneralComp {
+        port remotePort PCO;
+    }
 
-testcase NegSem_220202_ReceiveOperation_001() runs on GeneralComp {
+    testcase NegSem_220202_ReceiveOperation_001() runs on GeneralComp {
 
- PCO.call(p_NegSem_220202_ReceiveOperation_001:s_callTemplate, 5.0) {
+        PCO.call(p_NegSem_220202_ReceiveOperation_001:s_callTemplate, 5.0) {
 
-	[] PCO.receive(p_NegSem_220202_ReceiveOperation_001:s_wrongTemplate value 1) {	 //cannot receive from procedure based port
-		setverdict(fail);
-	}
-	[] PCO.receive(p_NegSem_220202_ReceiveOperation_001:s_returnTemplate value 2) {
-		setverdict(fail);
-	}
-	[] PCO.receive(p_NegSem_220202_ReceiveOperation_001:s_returnTemplate value 1) {
-		setverdict(pass);
-	}
-	[] PCO.catch (timeout) {
-		setverdict(fail);
-	}
- }
-}
+            [] PCO.receive(p_NegSem_220202_ReceiveOperation_001:s_wrongTemplate value 1) { //cannot receive from procedure based port
+                setverdict(fail);
+            }
+            [] PCO.receive(p_NegSem_220202_ReceiveOperation_001:s_returnTemplate value 2) {
+                setverdict(fail);
+            }
+            [] PCO.receive(p_NegSem_220202_ReceiveOperation_001:s_returnTemplate value 1) {
+                setverdict(pass);
+            }
+            [] PCO.catch (timeout) {
+                setverdict(fail);
+            }
+        }
+    }
 
-control{
-    execute(NegSem_220202_ReceiveOperation_001());
-}
+    control{
+        execute(NegSem_220202_ReceiveOperation_001());
+    }
 
 }

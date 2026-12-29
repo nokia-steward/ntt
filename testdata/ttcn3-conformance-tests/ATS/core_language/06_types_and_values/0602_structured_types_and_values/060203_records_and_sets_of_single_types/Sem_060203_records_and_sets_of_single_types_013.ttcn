@@ -11,25 +11,25 @@
 // the identified element of a record of.
 module Sem_060203_records_and_sets_of_single_types_013 {
 
-	type component GeneralComp {
-	}
+    type component GeneralComp {
+    }
 
-	type set of integer SoI;
+    type set of integer SoI;
 
-	testcase TC_Sem_060203_records_and_sets_of_single_types_013() runs on GeneralComp {
+    testcase TC_Sem_060203_records_and_sets_of_single_types_013() runs on GeneralComp {
 
-		var SoI v_set := { 0, 1, 2 };
-		var integer i := v_set[1];
-		if (i == 1 ) {
-			setverdict(pass);
-		}
-		else {
-			setverdict(fail);
-		}
-	}
+        var SoI v_set := { 0, 1, 2 };
+        var integer i := v_set[1];
+        if (i == 1 ) {
+            setverdict(pass);
+        }
+        else {
+            setverdict(fail);
+        }
+    }
 
-	control {
-		execute(TC_Sem_060203_records_and_sets_of_single_types_013());
-	}
+    control {
+        execute(TC_Sem_060203_records_and_sets_of_single_types_013());
+    }
 
 }

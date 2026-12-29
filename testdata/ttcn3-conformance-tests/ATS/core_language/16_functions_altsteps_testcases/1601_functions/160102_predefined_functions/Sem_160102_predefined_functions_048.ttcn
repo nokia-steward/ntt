@@ -10,7 +10,6 @@
 
 module Sem_160102_predefined_functions_048 {
 
-
     type component GeneralComp {
     }
 
@@ -19,10 +18,10 @@ module Sem_160102_predefined_functions_048 {
 
     testcase TC_Sem_160102_predefined_functions_048 () runs on GeneralComp {
 
-       var template MyRecofInt v_1 := {1,2,3,4,5}; // specific value of integer type
+        var template MyRecofInt v_1 := {1, 2, 3, 4, 5}; // specific value of integer type
 
-       if ( match(istemplatekind(v_1, "value"), true)) {setverdict(pass," value: ", istemplatekind(v_1, "value"));}
-           else{setverdict(fail,"  value:",istemplatekind(v_1, "value"), " expected result: true");}
+        if ( match(istemplatekind(v_1, "value"), true)) {setverdict(pass, " value: ", istemplatekind(v_1, "value"));}
+        else{setverdict(fail, "  value:", istemplatekind(v_1, "value"), " expected result: true");}
 
     }
     control{

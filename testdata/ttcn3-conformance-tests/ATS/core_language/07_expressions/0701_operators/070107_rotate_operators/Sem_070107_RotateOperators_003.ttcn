@@ -7,22 +7,22 @@
 
 module Sem_070107_RotateOperators_003 {
 
-type component GeneralComp {
-}
+    type component GeneralComp {
+    }
 
-testcase TC_Sem_070107_RotateOperators_003() runs on GeneralComp {
-	var bitstring v_test := '100001'B;
-	var bitstring v_result := v_test @> 2;
+    testcase TC_Sem_070107_RotateOperators_003() runs on GeneralComp {
+        var bitstring v_test := '100001'B;
+        var bitstring v_result := v_test @> 2;
 
-	if (v_result == '011000'B) {
-		setverdict(pass);
-	} else {
-		setverdict(fail);
-	}
-}
+        if (v_result == '011000'B) {
+            setverdict(pass);
+        } else {
+            setverdict(fail);
+        }
+    }
 
-control{
-    execute(TC_Sem_070107_RotateOperators_003());
-}
+    control{
+        execute(TC_Sem_070107_RotateOperators_003());
+    }
 
 }

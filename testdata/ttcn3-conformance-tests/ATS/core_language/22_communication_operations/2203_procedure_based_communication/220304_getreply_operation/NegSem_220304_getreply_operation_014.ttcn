@@ -13,15 +13,15 @@
 // variable the decoded field is stored into.
 
 module NegSem_220304_getreply_operation_014 {
-	signature S(out bitstring p_par);
+    signature S(out bitstring p_par);
 
-	type port P procedure {
-		inout S;
-	}
+    type port P procedure {
+        inout S;
+    }
 
     type component GeneralComp {
-		port P p;
-	}
+        port P p;
+    }
 
     type record Wrapped {
         integer num

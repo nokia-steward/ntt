@@ -25,17 +25,17 @@ module Sem_B010401_length_restrictions_005 {
             v_roi4 := { 1, 2, 3, 4, 5, 6, 7, 8, 9 };
 
         if (not match(v_roi1, mw_test) and
-          match(v_roi2, mw_test) and
-          match(v_roi3, mw_test) and
-          not match(v_roi4, mw_test)) {
-          setverdict(pass);
-      } else {
-          setverdict(fail);
-      }
-}
+                match(v_roi2, mw_test) and
+                match(v_roi3, mw_test) and
+                not match(v_roi4, mw_test)) {
+            setverdict(pass);
+        } else {
+            setverdict(fail);
+        }
+    }
 
-control{
-    execute(TC_Sem_B010401_length_restrictions_005());
-}
+    control{
+        execute(TC_Sem_B010401_length_restrictions_005());
+    }
 
 }

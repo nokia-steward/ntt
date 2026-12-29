@@ -16,43 +16,43 @@ operand is not a universalcharstring, the optional parameter shall not be presen
 
 module NegSem_0703_decoded_field_reference_001 {
 
-type component GeneralComp {
-}
+    type component GeneralComp {
+    }
 
-type bitstring PduHeader;
-type integer OuterPayloadHeader;
+    type bitstring PduHeader;
+    type integer OuterPayloadHeader;
 
-type record PDU {
-		PduHeader header,
-		bitstring outerPayload
-}
+    type record PDU {
+        PduHeader header,
+        bitstring outerPayload
+    }
 
-type record OuterPayload {
-		charstring innerPayload,
+    type record OuterPayload {
+        charstring innerPayload,
         integer header
-}
+    }
 
-type integer InnerPayload;
+    type integer InnerPayload;
 
-testcase TC_NegSem_0703_decoded_field_reference_001() runs on GeneralComp {
-    // outerPayload content is "test text"
-    var charstring v_testText := "test text";
-    var bitstring v_test := encvalue(v_testText);
+    testcase TC_NegSem_0703_decoded_field_reference_001() runs on GeneralComp {
+        // outerPayload content is "test text"
+        var charstring v_testText := "test text";
+        var bitstring v_test := encvalue(v_testText);
 
-	var PDU v_packet := {header:= '0110'B, outerPayload := v_test};
-    // log(v_packet.outerPayload);
+        var PDU v_packet := {header := '0110'B, outerPayload := v_test};
+        // log(v_packet.outerPayload);
 
-	var universal charstring v_payload := v_packet.outerPayload => InnerPayload;  // error type mismatch
+        var universal charstring v_payload := v_packet.outerPayload => InnerPayload; // error type mismatch
 
-	if ( match(v_payload,"test text")) {
-		setverdict(pass);
-	} else {
-		setverdict(fail);
-	}
-}
+        if ( match(v_payload, "test text")) {
+            setverdict(pass);
+        } else {
+            setverdict(fail);
+        }
+    }
 
-control{
-    execute(TC_NegSem_0703_decoded_field_reference_001());
-}
+    control{
+        execute(TC_NegSem_0703_decoded_field_reference_001());
+    }
 
 }

@@ -14,12 +14,12 @@
 // Possible referenced definitions for a signature template: signatures
 
 module NegSem_08020301_GeneralFormatOfImport_024 {
-import from NegSem_08020301_GeneralFormatOfImport_024_import { template s_test };
-	// f_test should be undefined, because it is not automatically imported
-	template S s_test2 := { p := ? }
+    import from NegSem_08020301_GeneralFormatOfImport_024_import { template s_test };
+    // f_test should be undefined, because it is not automatically imported
+    template S s_test2 := { p := ? }
 }
 
 module NegSem_08020301_GeneralFormatOfImport_024_import {
-	signature S(integer p);
-	template S s_test := { p := 3 }
+    signature S(integer p);
+    template S s_test := { p := 3 }
 }

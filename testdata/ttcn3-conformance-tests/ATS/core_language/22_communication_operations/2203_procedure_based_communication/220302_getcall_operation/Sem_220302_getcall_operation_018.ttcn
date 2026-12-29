@@ -14,15 +14,15 @@
 // side of the assignment.
 
 module Sem_220302_getcall_operation_018 {
-	signature S(universal charstring p_par);
+    signature S(universal charstring p_par);
 
-	type port P procedure {
-		inout S;
-	}
+    type port P procedure {
+        inout S;
+    }
 
     type component GeneralComp {
-		port P p;
-	}
+        port P p;
+    }
 
     function f_server() runs on GeneralComp {
         var integer v_res with { encode "32bit" };

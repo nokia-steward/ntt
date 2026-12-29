@@ -13,7 +13,7 @@ module NegSem_06010202_ListOfTypes_001 {
 
     testcase TC_NegSem_06010202_ListOfTypes_001() runs on GeneralComp {
         var BitStrings_1_2 v_b := '11'B; // 11 is not defined by the type
-		setverdict(pass);
+        setverdict(pass);
     }
 
     control{

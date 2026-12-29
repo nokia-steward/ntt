@@ -7,12 +7,12 @@
 
 module Syn_26_ModuleControl_002 {
 
-control{
-	if (1 == 1) {
-		// do something
-	} else {
-		// do something else
-	}
-}
+    control{
+        if (1 == 1) {
+            // do something
+        } else {
+            // do something else
+        }
+    }
 
 }

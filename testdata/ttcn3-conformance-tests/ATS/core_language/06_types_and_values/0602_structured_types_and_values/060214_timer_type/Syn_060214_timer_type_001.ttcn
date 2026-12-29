@@ -10,5 +10,5 @@
 // a reference to an existing timer or a special value null.
 
 module Syn_060214_timer_type_001 {
-	const timer c_nullTimer := null;
+    const timer c_nullTimer := null;
 }

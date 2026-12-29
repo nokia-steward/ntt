@@ -7,34 +7,34 @@
 
 module NegSem_08020305_ImportingAllDefinitionsOfAModule_001 {
 
-import from NegSem_08020305_ImportingAllDefinitionsOfAModule_001_import all except {
-// everything is excluded again
-	group all;
-	type all;
-	template all;
-	const all;
-	testcase all;
-	altstep all;
-	function all;
-	signature all;
-	modulepar all;
-};
+    import from NegSem_08020305_ImportingAllDefinitionsOfAModule_001_import all except {
+        // everything is excluded again
+        group all;
+        type all;
+        template all;
+        const all;
+        testcase all;
+        altstep all;
+        function all;
+        signature all;
+        modulepar all;
+    };
 
-type component GeneralComp {}
+    type component GeneralComp {}
 
-testcase TC_NegSem_08020305_ImportingAllDefinitionsOfAModule_001() runs on GeneralComp {
-	if (c_myconst == 43532) { // should not be visible due to the const all exception
-		setverdict(fail);
-	} else {
-		setverdict(pass);
-	}
-}
+    testcase TC_NegSem_08020305_ImportingAllDefinitionsOfAModule_001() runs on GeneralComp {
+        if (c_myconst == 43532) { // should not be visible due to the const all exception
+            setverdict(fail);
+        } else {
+            setverdict(pass);
+        }
+    }
 
-control{
-    execute(TC_NegSem_08020305_ImportingAllDefinitionsOfAModule_001());
-}
+    control{
+        execute(TC_NegSem_08020305_ImportingAllDefinitionsOfAModule_001());
+    }
 }
 
 module NegSem_08020305_ImportingAllDefinitionsOfAModule_001_import {
-	const integer c_myconst := 43532;
+    const integer c_myconst := 43532;
 }

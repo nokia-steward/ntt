@@ -6,11 +6,9 @@
  ***************************************************/
 module Neg_A_ttcn3_module_xsd_012 {
 
-	import from XSD all;
+    import from XSD all;
 
-	template HexBinary m_msg := 11;
-
-
+    template HexBinary m_msg := 11;
 
     /**
      * @desc The timeout given in seconds after which the test case will be stopped.

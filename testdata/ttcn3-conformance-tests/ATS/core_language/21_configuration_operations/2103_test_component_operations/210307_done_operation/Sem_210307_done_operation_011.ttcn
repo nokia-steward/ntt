@@ -16,21 +16,21 @@ module Sem_210307_done_operation_011 {
 
     type component GeneralComp {}
 
-	function f() runs on GeneralComp {
-		timer t := 100.0;
-		t.start;
-		t.timeout;
-	}
+    function f() runs on GeneralComp {
+        timer t := 100.0;
+        t.start;
+        t.timeout;
+    }
 
     testcase TC_Sem_210307_done_operation_011() runs on GeneralComp system GeneralComp {
-		var boolean v_isRunning;
-		const integer c_size := 4;
+        var boolean v_isRunning;
+        const integer c_size := 4;
         var GeneralComp v_ptc := GeneralComp.create;
-		alt {
-			[] v_ptc.done { setverdict(fail, "PTC is not done yet (it actually hasn't been started yet)" )}
-			[] all component.done { setverdict(pass); }
-			[else] { setverdict(fail, "all component.done wasn't triggered"); }
-		}
+        alt {
+            [] v_ptc.done { setverdict(fail, "PTC is not done yet (it actually hasn't been started yet)" )}
+            [] all component.done { setverdict(pass); }
+            [else] { setverdict(fail, "all component.done wasn't triggered"); }
+        }
     }
 
     control {

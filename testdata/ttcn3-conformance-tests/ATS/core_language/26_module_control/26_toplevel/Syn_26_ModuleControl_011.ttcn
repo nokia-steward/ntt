@@ -7,14 +7,14 @@
 
 module Syn_26_ModuleControl_011 {
 
-control{
-	timer t_timer;
-	t_timer.start(20E-3);
-	alt {
-		[] t_timer.timeout {
-			// do something
-		}
-	}
-}
+    control{
+        timer t_timer;
+        t_timer.start(20E-3);
+        alt {
+            [] t_timer.timeout {
+                // do something
+            }
+        }
+    }
 
 }

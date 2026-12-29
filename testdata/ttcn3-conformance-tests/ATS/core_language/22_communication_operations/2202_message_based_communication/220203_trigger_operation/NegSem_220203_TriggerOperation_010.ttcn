@@ -13,14 +13,14 @@
 
 module NegSem_220203_TriggerOperation_010 {
 
-	type port P message {
-		inout integer;
-	}
+    type port P message {
+        inout integer;
+    }
 
     type component GeneralComp
-	{
-		port P p;
-	}
+    {
+        port P p;
+    }
 
     testcase TC_NegSem_220203_TriggerOperation_010() runs on GeneralComp system GeneralComp {
         var charstring v_name;

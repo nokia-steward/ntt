@@ -12,7 +12,7 @@
 module NegSem_050402_actual_parameters_100 {
 
     type component GeneralComp {
-	}
+    }
 
     function f_test (integer p_val1, charstring p_val2) {
         if ( match(p_val1, 1) and match(p_val2, "test")) { setverdict(pass); }
@@ -21,9 +21,9 @@ module NegSem_050402_actual_parameters_100 {
 
     testcase TC_NegSem_050402_actual_parameters_100() runs on GeneralComp {
         f_test("test", 1);
-	}
+    }
 
-	control {
-		execute(TC_NegSem_050402_actual_parameters_100());
-	}
+    control {
+        execute(TC_NegSem_050402_actual_parameters_100());
+    }
 }

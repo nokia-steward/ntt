@@ -17,16 +17,16 @@ module NegSem_2002_TheAltStatement_056 {
 
     type component GeneralComp {
         port P p;
-	}
+    }
 
-	altstep a_anyTimer() runs on GeneralComp {
-		[] any timer.timeout {}
-	}
+    altstep a_anyTimer() runs on GeneralComp {
+        [] any timer.timeout {}
+    }
 
-	function f_test() runs on GeneralComp return boolean {
-		activate(a_anyTimer());
-		return true;
-	}
+    function f_test() runs on GeneralComp return boolean {
+        activate(a_anyTimer());
+        return true;
+    }
 
     altstep a_rcv(boolean p_par) runs on GeneralComp {
         [] p.receive(integer:?) {}
@@ -35,14 +35,14 @@ module NegSem_2002_TheAltStatement_056 {
     testcase TC_NegSem_2002_TheAltStatement_056() runs on GeneralComp system GeneralComp {
         connect(mtc:p, mtc:p);
         p.send(1);
-		alt {
-	        [] a_rcv(f_test());
+        alt {
+            [] a_rcv(f_test());
             [] any timer.timeout {}
         }
-		setverdict(pass);
-	}
+        setverdict(pass);
+    }
 
-	control {
-		execute(TC_NegSem_2002_TheAltStatement_056());
-	}
+    control {
+        execute(TC_NegSem_2002_TheAltStatement_056());
+    }
 }

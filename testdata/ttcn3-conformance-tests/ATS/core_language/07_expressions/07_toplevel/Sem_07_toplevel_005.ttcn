@@ -12,7 +12,7 @@
 module Sem_07_toplevel_005
 {
     type component GeneralComp {
-	}
+    }
 
     type set of integer SI;
 
@@ -22,9 +22,9 @@ module Sem_07_toplevel_005
         v_set[1] := 2;
         if (v_set == { [0] := 1, [1] := 2 }) { setverdict(pass); }
         else { setverdict(fail); }
-	}
+    }
 
-	control {
-		execute(TC_Sem_07_toplevel_005());
-	}
+    control {
+        execute(TC_Sem_07_toplevel_005());
+    }
 }

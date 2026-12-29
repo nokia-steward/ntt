@@ -23,7 +23,7 @@ module Syn_1503_GlobalAndLocalTemplates_006 {
 
     altstep f_testTemplate() runs on GeneralComp {
         [] pt_myPort.receive {
-            template MyMessageType m_myTemplate(integer p_myFormalParam):= {
+            template MyMessageType m_myTemplate(integer p_myFormalParam) := {
                 field1 := p_myFormalParam,
                 field2 := pattern "abc*xyz",
                 field3 := true

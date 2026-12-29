@@ -7,7 +7,7 @@
 module Sem_1101_ValueVars_002 {
     type component GeneralComp {}
 
-	testcase TC_Sem_1101_ValueVars_002() runs on GeneralComp {
+    testcase TC_Sem_1101_ValueVars_002() runs on GeneralComp {
         var boolean v_b := true;
         if (v_b){
             setverdict(pass);
@@ -22,7 +22,7 @@ module Sem_1101_ValueVars_002 {
         else {
             setverdict(fail);
         }
-	}
+    }
 
     control {
         execute(TC_Sem_1101_ValueVars_002());

@@ -17,7 +17,7 @@ module NegSem_050402_actual_parameters_099 {
 
     type component GeneralComp {
         port IntPort p;
-	}
+    }
 
     function f_test(IntPort p_port) {
         p_port.stop;
@@ -27,9 +27,9 @@ module NegSem_050402_actual_parameters_099 {
         var integer v_val := 5;
         f_test(v_val); // tested parameter passing
         setverdict(pass);
-	}
+    }
 
-	control {
-		execute(TC_NegSem_050402_actual_parameters_099());
-	}
+    control {
+        execute(TC_NegSem_050402_actual_parameters_099());
+    }
 }

@@ -6,8 +6,8 @@
  ***************************************************/
 module Sem_10_Constants_003 {
 
-    const float c_p :=3.0;
-    const float c_i :=0.14;
+    const float c_p := 3.0;
+    const float c_i := 0.14;
 
     type component GeneralComp {
     }
@@ -22,7 +22,7 @@ module Sem_10_Constants_003 {
         else {
             setverdict(fail);
         }
-    }//end testcase
+    } //end testcase
 
     control{
         execute(TC_Sem_10_Constants_003());

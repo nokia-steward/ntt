@@ -26,6 +26,11 @@ func PatchBlocks(b []byte) {
 	end := len(b)
 	curr := &block{}
 
+	// The module variables and constants of an image share one array of
+	// globals, so each module numbers its slots after those of the modules
+	// before it.
+	globals := 0
+
 	// Blocks nested in a behaviour body share its local-slot counter, so a
 	// nested VAR never reuses a slot. Blocks directly in the module start at 0.
 	inBehaviour := func(blk *block) bool {
@@ -81,6 +86,8 @@ func PatchBlocks(b []byte) {
 			}
 			if inBehaviour(curr) {
 				blk.NLocals = curr.NLocals
+			} else if inBehaviour(blk) {
+				blk.NLocals = globals // a module
 			}
 			curr = blk
 
@@ -96,6 +103,8 @@ func PatchBlocks(b []byte) {
 			curr.Blocks = append(curr.Blocks, blk)
 			if inBehaviour(curr) {
 				curr.NLocals = blk.NLocals
+			} else if inBehaviour(blk) {
+				globals = blk.NLocals
 			}
 
 			// Clear stack from time to time, because we don't

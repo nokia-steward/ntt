@@ -12,27 +12,27 @@
 
 module NegSem_200502_the_activate_operation_001 {
 
-	type component GeneralComp {
-	}
+    type component GeneralComp {
+    }
 
-	type port P message {
-		inout integer;
-	}
+    type port P message {
+        inout integer;
+    }
 
-	type component TestComp {
-		port P p;
-	}
+    type component TestComp {
+        port P p;
+    }
 
-	altstep a() runs on TestComp {
-		[] p.receive {}
-	}
+    altstep a() runs on TestComp {
+        [] p.receive {}
+    }
 
-	testcase TC_NegSem_200502_the_activate_operation_001() runs on GeneralComp {
-		activate(a());
-		setverdict(pass);
-	}
+    testcase TC_NegSem_200502_the_activate_operation_001() runs on GeneralComp {
+        activate(a());
+        setverdict(pass);
+    }
 
-	control{
-		execute(TC_NegSem_200502_the_activate_operation_001());
-	}
+    control{
+        execute(TC_NegSem_200502_the_activate_operation_001());
+    }
 }

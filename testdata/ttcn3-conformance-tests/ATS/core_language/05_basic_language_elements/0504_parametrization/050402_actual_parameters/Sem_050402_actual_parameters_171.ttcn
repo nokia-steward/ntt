@@ -12,7 +12,7 @@
 module Sem_050402_actual_parameters_171 {
 
     type component GeneralComp {
-	}
+    }
 
     function f_eval1() return integer {
         setverdict(pass);
@@ -29,9 +29,9 @@ module Sem_050402_actual_parameters_171 {
 
     testcase TC_Sem_050402_actual_parameters_171() runs on GeneralComp {
         f_test(p_par2 := 0); // tested feature: f_eval1 shall be called before f_eval2
-	}
+    }
 
-	control {
-		execute(TC_Sem_050402_actual_parameters_171());
-	}
+    control {
+        execute(TC_Sem_050402_actual_parameters_171());
+    }
 }

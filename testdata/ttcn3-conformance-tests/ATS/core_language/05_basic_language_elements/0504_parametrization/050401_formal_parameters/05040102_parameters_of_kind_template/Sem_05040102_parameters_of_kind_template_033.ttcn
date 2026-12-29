@@ -12,21 +12,21 @@
 
 module Sem_05040102_parameters_of_kind_template_033 {
 
-	type component GeneralComp {
-	}
+    type component GeneralComp {
+    }
 
     altstep a(omit integer p_int1, in omit integer p_int2,
-        out omit integer p_int3, inout omit integer p_int4) {
+              out omit integer p_int3, inout omit integer p_int4) {
         [] any timer.timeout { setverdict(fail); }
         [else] { setverdict(pass); }
     }
 
-	testcase TC_Sem_05040102_parameters_of_kind_template_033() runs on GeneralComp {
+    testcase TC_Sem_05040102_parameters_of_kind_template_033() runs on GeneralComp {
         var omit integer v_int1, v_int2 := omit;
         a(0, 2, v_int1, v_int2);
-	}
+    }
 
-	control{
-		execute(TC_Sem_05040102_parameters_of_kind_template_033());
-	}
+    control{
+        execute(TC_Sem_05040102_parameters_of_kind_template_033());
+    }
 }

@@ -23,37 +23,36 @@ module Sem_210102_disconnect_operation_001{
         port P p;
     }
 
-	function f() runs on GeneralComp
-	{
-		timer t := 1.0;
-		t.start;
-		if(not p.checkstate("Connected")) {
-			setverdict(pass);
-		} else {
-			setverdict(fail);
-		}
-		t.timeout; // keep alive for 1 second
-	}
+    function f() runs on GeneralComp
+    {
+        timer t := 1.0;
+        t.start;
+        if(not p.checkstate("Connected")) {
+            setverdict(pass);
+        } else {
+            setverdict(fail);
+        }
+        t.timeout; // keep alive for 1 second
+    }
 
     testcase TC_Sem_210102_disconnect_operation_001() runs on GeneralComp system GeneralComp {
         var GeneralComp v_ptc1 := GeneralComp.create,
-			v_ptc2 := GeneralComp.create,
-			v_ptc3 := GeneralComp.create;
+            v_ptc2 := GeneralComp.create,
+            v_ptc3 := GeneralComp.create;
 
-		connect(v_ptc1:p, v_ptc2:p);
-		connect(v_ptc1:p, v_ptc3:p);
-		connect(v_ptc2:p, v_ptc3:p);
+        connect(v_ptc1:p, v_ptc2:p);
+        connect(v_ptc1:p, v_ptc3:p);
+        connect(v_ptc2:p, v_ptc3:p);
 
-		disconnect(all component:all port);
+        disconnect(all component:all port);
 
-		// verity that ports are really disconnected
+        // verity that ports are really disconnected
         v_ptc1.start(f());
         v_ptc2.start(f());
-		v_ptc3.start(f());
-		all component.done;
+        v_ptc3.start(f());
+        all component.done;
     }
     control{
         execute(TC_Sem_210102_disconnect_operation_001());
     }
 }
-

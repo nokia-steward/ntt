@@ -13,8 +13,8 @@ module Syn_060207_arrays_003 {
     const integer c_arr[2][3] := { { 0, 1, 2}, {3, 4, 5 }};
     modulepar integer PX_ARR[3][2][6];
 
-	control {
-		var integer v_arr[5][3], v_noarr, v_arr2[2][2][10];
-	}
+    control {
+        var integer v_arr[5][3], v_noarr, v_arr2[2][2][10];
+    }
 
 }

@@ -11,16 +11,16 @@ module Sem_5010112_ConstructorInvocation_001 language "TTCN-3:2018 Object-Orient
 
     type class Parent {
 
-		type class Child {
-			//empty class
-		}
+        type class Child {
+            //empty class
+        }
     }
 
     testcase TC_Sem_5010112_ConstructorInvocation_001 () runs on GeneralComp {
-    	var Parent v_parent := Parent.create();
-    	var Parent.Child v_child := v_parent.Child.create();
+        var Parent v_parent := Parent.create();
+        var Parent.Child v_child := v_parent.Child.create();
 
-    	//empty test
+        //empty test
         setverdict(pass);
     }
 

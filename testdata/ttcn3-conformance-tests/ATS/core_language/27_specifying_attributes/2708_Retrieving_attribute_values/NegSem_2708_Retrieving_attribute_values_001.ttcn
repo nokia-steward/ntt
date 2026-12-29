@@ -16,41 +16,39 @@ attributes.
 
 module NegSem_2708_Retrieving_attribute_values_001 {
 
-  type component GeneralComp {}
+    type component GeneralComp {}
 
-// MyPDU1 will be displayed as PDU
-	type record MyPDU1 { integer field1 } with {
-									display "testDisplayValue";
-									encode "Codec1";
-									variant "Codec1"."Rule1A";
-									variant "Codec1"."Rule1B";
-									encode "Codec2";
-									variant "Codec2"."Rule2A";
-									variant "Codec2"."Rule2B";
-									}
+    // MyPDU1 will be displayed as PDU
+    type record MyPDU1 { integer field1 } with {
+        display "testDisplayValue";
+        encode "Codec1";
+        variant "Codec1"."Rule1A";
+        variant "Codec1"."Rule1B";
+        encode "Codec2";
+        variant "Codec2"."Rule2A";
+        variant "Codec2"."Rule2B";
+    }
 
-	type record	of universal charstring RUC;
+    type record of universal charstring RUC;
 
+    testcase TC_NegSem_2708_Retrieving_attribute_values_001() runs on GeneralComp {
 
+        var MyPDU1 v_pdu;
+        var universal charstring v_display;
 
-testcase TC_NegSem_2708_Retrieving_attribute_values_001() runs on GeneralComp {
+        var RUC v_encoding, v_variants;
 
-			var MyPDU1 v_pdu;
-			var universal charstring v_display;
+        v_variants := v_pdu.variant("OtherCodec"); // produces an error as there is no such encode attribute as "OtherCodec"
 
-			var RUC v_encoding, v_variants;
+        if (match(v_variants, {"OtherCodec"}) ) {
+            setverdict(pass);
+        } else {
+            setverdict(fail);
+        }
+    }
 
-			v_variants := v_pdu.variant("OtherCodec"); // produces an error as there is no such encode attribute as "OtherCodec"
-
-  			if (match(v_variants, {"OtherCodec"}) ) {
-          		setverdict(pass);
-		    } else {
-		        setverdict(fail);
-		    }
-}
-
-control{
-    execute(TC_NegSem_2708_Retrieving_attribute_values_001());
-}
+    control{
+        execute(TC_NegSem_2708_Retrieving_attribute_values_001());
+    }
 
 }

@@ -13,15 +13,15 @@
 module NegSem_210310_call_test_component_operation_014 {
     type component GeneralComp {}
 
-	function f() runs on GeneralComp return timer {
-		setverdict(pass);
-		return null;
-	}
+    function f() runs on GeneralComp return timer {
+        setverdict(pass);
+        return null;
+    }
 
     testcase TC_NegSem_210310_call_test_component_operation_014() runs on GeneralComp system GeneralComp {
         var GeneralComp v_ptc := GeneralComp.create;
         v_ptc.call(f());
-		setverdict(pass);
+        setverdict(pass);
     }
 
     control {

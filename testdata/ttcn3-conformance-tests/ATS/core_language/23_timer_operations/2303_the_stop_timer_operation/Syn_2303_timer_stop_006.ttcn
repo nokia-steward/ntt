@@ -17,8 +17,7 @@ module Syn_2303_timer_stop_006 {
     }
     control{
 
-            execute(TC_Syn_2303_timer_stop_006())
-
+        execute(TC_Syn_2303_timer_stop_006())
 
     }
 }

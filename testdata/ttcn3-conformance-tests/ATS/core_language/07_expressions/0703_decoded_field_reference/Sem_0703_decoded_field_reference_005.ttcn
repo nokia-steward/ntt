@@ -5,7 +5,6 @@
  ** @verdict  pass accept, ttcn3verdict:pass
  *****************************************************************/
 
-
 /* The following requirement is tested:
 In case the string operand is of the universal charstring type and
 the extended syntax with parentheses is used, the type operand can be followed by an optional parameter defining the
@@ -15,42 +14,42 @@ the decvalue_unichar function (specified in clause C.5.4).
 
 module Sem_0703_decoded_field_reference_005 {
 
-type component GeneralComp {
-}
+    type component GeneralComp {
+    }
 
-type charstring PduHeader;
-type integer OuterPayloadHeader;
+    type charstring PduHeader;
+    type integer OuterPayloadHeader;
 
-type record PDU {
-		PduHeader header,
-		universal charstring outerPayload        // universal charstring
-}
+    type record PDU {
+        PduHeader header,
+        universal charstring outerPayload // universal charstring
+    }
 
-type record OuterPayload {
-	 charstring innerPayload
-}
+    type record OuterPayload {
+        charstring innerPayload
+    }
 
-type universal charstring InnerPayload;
+    type universal charstring InnerPayload;
 
-testcase TC_Sem_0703_decoded_field_reference_005() runs on GeneralComp {
-    // outerPayload content is "test text"
-    var charstring v_testText := "test text";
-    var universal charstring v_test := encvalue_unichar(v_testText, "UTF-8");
+    testcase TC_Sem_0703_decoded_field_reference_005() runs on GeneralComp {
+        // outerPayload content is "test text"
+        var charstring v_testText := "test text";
+        var universal charstring v_test := encvalue_unichar(v_testText, "UTF-8");
 
-    // convert universal charstring (UTF-8)
-	var PDU v_packet := {header:= "header", outerPayload := v_test};
+        // convert universal charstring (UTF-8)
+        var PDU v_packet := {header := "header", outerPayload := v_test};
 
-	var InnerPayload v_payload := v_packet.outerPayload => (OuterPayload.innerPayload, "UTF-8");
+        var InnerPayload v_payload := v_packet.outerPayload => (OuterPayload.innerPayload, "UTF-8");
 
-	if ( match(v_payload,"test text")) {
-		setverdict(pass);
-	} else {
-		setverdict(fail);
-	}
-}
+        if ( match(v_payload, "test text")) {
+            setverdict(pass);
+        } else {
+            setverdict(fail);
+        }
+    }
 
-control{
-    execute(TC_Sem_0703_decoded_field_reference_005());
-}
+    control{
+        execute(TC_Sem_0703_decoded_field_reference_005());
+    }
 
 }

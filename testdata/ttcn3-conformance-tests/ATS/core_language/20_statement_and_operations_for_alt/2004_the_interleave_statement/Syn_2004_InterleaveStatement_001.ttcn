@@ -29,12 +29,12 @@ module Syn_2004_InterleaveStatement_001 {
         template MyMessageType MySig6 := MySig1;
 
         pt_myPort1
-        .send(MyMessageType:
-              {
-                  2,
-                  "abcxyz",
-                  true
-              });
+            .send(MyMessageType:
+            {
+                2,
+                "abcxyz",
+                true
+            });
 
         interleave {
             [] pt_myPort1.receive(MySig1) {

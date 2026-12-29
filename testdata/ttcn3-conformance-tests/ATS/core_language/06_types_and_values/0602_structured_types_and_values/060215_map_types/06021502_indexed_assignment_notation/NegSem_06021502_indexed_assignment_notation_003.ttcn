@@ -11,16 +11,16 @@
 // all the other ones.
 
 module NegSem_06021502_indexed_assignment_notation_003 {
-	type map from charstring to integer TMap1;
-	type component C {}
+    type map from charstring to integer TMap1;
+    type component C {}
 
-	testcase TC_NegSem_06021502_indexed_assignment_notation_003() runs on C {
-		var charstring v_str := "test";
-		var TMap1 v_map := { ["test"] := 1, [v_str] := 5 }
-		setverdict(pass);
-	}
+    testcase TC_NegSem_06021502_indexed_assignment_notation_003() runs on C {
+        var charstring v_str := "test";
+        var TMap1 v_map := { ["test"] := 1, [v_str] := 5 }
+        setverdict(pass);
+    }
 
-	control {
-		execute(TC_NegSem_06021502_indexed_assignment_notation_003());
-	}
+    control {
+        execute(TC_NegSem_06021502_indexed_assignment_notation_003());
+    }
 }

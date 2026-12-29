@@ -31,7 +31,7 @@ module NegSem_5010108_Methods_003 language "TTCN-3:2018 Object-Oriented" {
 
     testcase TC_NegSem_5010108_Methods_003() runs on GeneralComp {
         var MySubClass v_a := MySubClass.create('AAFF'O);
-        if (v_a.doSomething(1,1) == 1) {
+        if (v_a.doSomething(1, 1) == 1) {
             setverdict(pass);
         } else {
             setverdict(fail);

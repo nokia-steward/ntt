@@ -7,41 +7,39 @@
 
 module Sem_220203_TriggerOperation_001 {
 
-
     type port loopbackPort message {
-      inout integer
+        inout integer
     }
 
-
-type component GeneralComp {
-      port loopbackPort messagePort
-}
-
-testcase TC_Sem_220203_TriggerOperation_001() runs on GeneralComp {
-
-    timer t_timeout := 1.0;
-    t_timeout.start;
-
-    messagePort.send(2);
-
-    alt {
-     [] messagePort.trigger(1) {   //must remove message from queue
-        setverdict(fail);
-     }
-     [] messagePort.trigger(2) {	//this alt is only selected if message not removed from the queue
-        setverdict(fail);
-     }
-     [] messagePort.trigger {
-        setverdict(fail);
-     }
-     [] t_timeout.timeout {
-        setverdict(pass);
-     }
+    type component GeneralComp {
+        port loopbackPort messagePort
     }
-}
 
-control{
-    execute(TC_Sem_220203_TriggerOperation_001());
-}
+    testcase TC_Sem_220203_TriggerOperation_001() runs on GeneralComp {
+
+        timer t_timeout := 1.0;
+        t_timeout.start;
+
+        messagePort.send(2);
+
+        alt {
+            [] messagePort.trigger(1) { //must remove message from queue
+                setverdict(fail);
+            }
+            [] messagePort.trigger(2) { //this alt is only selected if message not removed from the queue
+                setverdict(fail);
+            }
+            [] messagePort.trigger {
+                setverdict(fail);
+            }
+            [] t_timeout.timeout {
+                setverdict(pass);
+            }
+        }
+    }
+
+    control{
+        execute(TC_Sem_220203_TriggerOperation_001());
+    }
 
 }

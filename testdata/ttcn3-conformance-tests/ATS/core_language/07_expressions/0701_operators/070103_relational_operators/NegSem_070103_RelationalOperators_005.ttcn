@@ -7,26 +7,25 @@
 
 module NegSem_070103_RelationalOperators_005 {
 
-type component GeneralComp {
-}
+    type component GeneralComp {
+    }
 
-type integer address;
+    type integer address;
 
-testcase TC_NegSem_070103_RelationalOperators_005() runs on GeneralComp {
+    testcase TC_NegSem_070103_RelationalOperators_005() runs on GeneralComp {
 
-    var address My_address;    //uninitialized address type value
+        var address My_address; //uninitialized address type value
 
+        if (My_address != null) //error
+        {
+            setverdict(pass, My_address);
+        } else {
+            setverdict(fail, My_address);
+        }
+    }
 
-	if (My_address != null) //error
-    {
-		setverdict(pass, My_address);
-	} else {
-		setverdict(fail,My_address);
-	}
-}
-
-control{
-    execute(TC_NegSem_070103_RelationalOperators_005());
-}
+    control{
+        execute(TC_NegSem_070103_RelationalOperators_005());
+    }
 
 }

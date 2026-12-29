@@ -26,12 +26,11 @@ module Sem_050402_actual_parameters_068 {
         f_test(p_val); // tested parameter passing
     }
 
-
     testcase TC_Sem_050402_actual_parameters_068() runs on GeneralComp {
         f_caller(3); // this parameter passing is not a subject of the test
-	}
+    }
 
-	control {
-		execute(TC_Sem_050402_actual_parameters_068());
-	}
+    control {
+        execute(TC_Sem_050402_actual_parameters_068());
+    }
 }

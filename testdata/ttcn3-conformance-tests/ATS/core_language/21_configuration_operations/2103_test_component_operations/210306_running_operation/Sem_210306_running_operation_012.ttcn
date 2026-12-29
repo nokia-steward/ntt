@@ -17,20 +17,20 @@ module Sem_210306_running_operation_012 {
 
     type component GeneralComp {}
 
-	function f() runs on GeneralComp {
-		timer t := 100.0;
-		t.start;
-		t.timeout;
-	}
+    function f() runs on GeneralComp {
+        timer t := 100.0;
+        t.start;
+        t.timeout;
+    }
 
     testcase TC_Sem_210306_running_operation_012() runs on GeneralComp system GeneralComp {
-		var boolean v_isRunning;
-		const integer c_size := 4;
+        var boolean v_isRunning;
+        const integer c_size := 4;
         var GeneralComp v_ptc[c_size];
-		for (var integer i := 0; i < c_size; i := i + 1) {
-			v_ptc[i] := GeneralComp.create; // created components are inactive
-			if (i mod 2 == 1) { v_ptc[i].start(f());} // start only components with odd index
-		}
+        for (var integer i := 0; i < c_size; i := i + 1) {
+            v_ptc[i] := GeneralComp.create;           // created components are inactive
+            if (i mod 2 == 1) { v_ptc[i].start(f());} // start only components with odd index
+        }
         v_isRunning := all component.running; // only once started components shall be considered
         if(v_isRunning){
             setverdict(pass);

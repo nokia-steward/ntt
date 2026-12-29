@@ -9,25 +9,24 @@
 
 module Sem_070103_RelationalOperators_036 {
 
-type component GeneralComp {
-}
+    type component GeneralComp {
+    }
 
-type integer address;
+    type integer address;
 
-testcase TC_Sem_070103_RelationalOperators_036() runs on GeneralComp {
+    testcase TC_Sem_070103_RelationalOperators_036() runs on GeneralComp {
 
-    var address My_address:=2;
+        var address My_address := 2;
 
+        if (My_address == 2) {
+            setverdict(pass, My_address);
+        } else {
+            setverdict(fail, My_address);
+        }
+    }
 
-	if (My_address == 2) {
-		setverdict(pass,My_address);
-	} else {
-		setverdict(fail,My_address);
-	}
-}
-
-control{
-    execute(TC_Sem_070103_RelationalOperators_036());
-}
+    control{
+        execute(TC_Sem_070103_RelationalOperators_036());
+    }
 
 }

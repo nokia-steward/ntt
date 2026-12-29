@@ -15,10 +15,10 @@ module Pos_060403_json_arrays_006{
     const ObjectMember v_rec1 := {name := "string1", value_ := {str := "item1" }};
     const ObjectMember v_rec2 := {name := "string2", value_ := {str := "item2" }};
 
-    const Object v_member1 := { memberList:= {v_rec1} };
-    const Object v_member2 := { memberList:= {v_rec2} };
+    const Object v_member1 := { memberList := {v_rec1} };
+    const Object v_member2 := { memberList := {v_rec2} };
 
-    template ObjArray m_msg := { v_member1, v_member2};     // JSON:Object array
+    template ObjArray m_msg := { v_member1, v_member2}; // JSON:Object array
 
     /**
      * @desc The timeout given in seconds after which the test case will be stopped.
@@ -58,7 +58,7 @@ module Pos_060403_json_arrays_006{
 
         alt {
             // compare the encoded message with the reference JSON file
-            []  p.check(receive(Raw:?) -> value v_rcv) {
+            [] p.check(receive(Raw:?) -> value v_rcv) {
                 log("JSON message: ", v_rcv);
                 if (matchFile(v_rcv, "Pos_060403_json_arrays_006.json", v_matchError)) {
                     alt {

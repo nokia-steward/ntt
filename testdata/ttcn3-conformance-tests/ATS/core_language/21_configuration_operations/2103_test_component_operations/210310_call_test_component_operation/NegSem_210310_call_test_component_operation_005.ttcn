@@ -12,13 +12,13 @@
 module NegSem_210310_call_test_component_operation_005 {
 
     type component GeneralComp {}
-	type component OtherComp {
-	   var integer vc_int;
-	}
+    type component OtherComp {
+        var integer vc_int;
+    }
 
-	function f() runs on OtherComp {
-		setverdict(pass);
-	}
+    function f() runs on OtherComp {
+        setverdict(pass);
+    }
 
     testcase TC_NegSem_210310_call_test_component_operation_005() runs on GeneralComp system GeneralComp {
         var GeneralComp v_ptc := GeneralComp.create;

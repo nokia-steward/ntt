@@ -15,42 +15,42 @@ single identifier can be used. Extended type references shall always use the ext
 
 module Sem_0703_decoded_field_reference_001 {
 
-type component GeneralComp {
-}
+    type component GeneralComp {
+    }
 
-type bitstring PduHeader;
-type integer OuterPayloadHeader;
+    type bitstring PduHeader;
+    type integer OuterPayloadHeader;
 
-type record PDU {
-		PduHeader header,
-		bitstring outerPayload
-}
+    type record PDU {
+        PduHeader header,
+        bitstring outerPayload
+    }
 
-type record OuterPayload {
-		 charstring innerPayload
-}
+    type record OuterPayload {
+        charstring innerPayload
+    }
 
-type charstring InnerPayload;
+    type charstring InnerPayload;
 
-testcase TC_Sem_0703_decoded_field_reference_001() runs on GeneralComp {
-    // outerPayload content is "test text"
-    var OuterPayload v_payload := { innerPayload := "test text" };
-    var bitstring v_test := encvalue(v_payload);
+    testcase TC_Sem_0703_decoded_field_reference_001() runs on GeneralComp {
+        // outerPayload content is "test text"
+        var OuterPayload v_payload := { innerPayload := "test text" };
+        var bitstring v_test := encvalue(v_payload);
 
-	var PDU v_packet := {header:= '0110'B, outerPayload := v_test};
-    // log(v_packet.outerPayload);
+        var PDU v_packet := {header := '0110'B, outerPayload := v_test};
+        // log(v_packet.outerPayload);
 
-	var InnerPayload v_decodedPayload := v_packet.outerPayload => OuterPayload.innerPayload;  // decode bitstring "innerPayload"
+        var InnerPayload v_decodedPayload := v_packet.outerPayload => OuterPayload.innerPayload; // decode bitstring "innerPayload"
 
-	if ( match(v_decodedPayload, "test text")) {
-		setverdict(pass);
-	} else {
-		setverdict(fail);
-	}
-}
+        if ( match(v_decodedPayload, "test text")) {
+            setverdict(pass);
+        } else {
+            setverdict(fail);
+        }
+    }
 
-control{
-    execute(TC_Sem_0703_decoded_field_reference_001());
-}
+    control{
+        execute(TC_Sem_0703_decoded_field_reference_001());
+    }
 
 }

@@ -8,19 +8,19 @@
 // The open type is represented by the keyword any.
 // It shall only be used in formal parameters of external and predefined functions.
 module Sem_060216_the_open_type_001 {
-  type component GeneralComp {
-  }
+    type component GeneralComp {
+    }
 
-  external function xf_my_external_function(in any p_any);
+    external function xf_my_external_function(in any p_any);
 
-  testcase TC_Sem_060216_the_open_type_001() runs on GeneralComp {
-    var integer v_i := 123;
+    testcase TC_Sem_060216_the_open_type_001() runs on GeneralComp {
+        var integer v_i := 123;
 
-    xf_my_external_function(v_i);
-    setverdict(pass);
-  }
+        xf_my_external_function(v_i);
+        setverdict(pass);
+    }
 
-  control {
-    execute(TC_Sem_060216_the_open_type_001());
-  };
+    control {
+        execute(TC_Sem_060216_the_open_type_001());
+    };
 }

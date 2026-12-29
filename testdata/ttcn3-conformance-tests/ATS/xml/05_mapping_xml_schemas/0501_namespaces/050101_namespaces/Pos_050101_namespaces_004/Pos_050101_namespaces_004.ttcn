@@ -16,11 +16,9 @@
 
 module Pos_050101_namespaces_004 {
 
-   import from NoTargetNamespace language "XSD" all;
+    import from NoTargetNamespace language "XSD" all;
 
-   template MyType m_msg := 4;
-
-
+    template MyType m_msg := 4;
 
     /**
      * @desc The timeout given in seconds after which the test case will be stopped.
@@ -61,7 +59,7 @@ module Pos_050101_namespaces_004 {
 
         alt {
             // compare the encoded message with the reference XML file
-            []    p.check(receive(Raw:?) -> value v_rcv) {
+            [] p.check(receive(Raw:?) -> value v_rcv) {
                 log("XML message ", v_rcv);
                 if (matchFile(v_rcv, "Pos_050101_namespaces_004.xml", { "test_data/Pos_050101_namespaces_004_merged.xsd" }, v_matchError)) {
                     alt {
@@ -86,6 +84,5 @@ module Pos_050101_namespaces_004 {
     control {
         execute(TC_Pos_050101_namespaces_004(), PX_TC_EXECUTION_TIMEOUT);
     }
-
 
 }

@@ -14,13 +14,13 @@
 module Sem_220203_TriggerOperation_024 {
     type integer address;
 
-	type port P message {
-		inout integer;
-	}
+    type port P message {
+        inout integer;
+    }
 
     type component GeneralComp {
-		port P p;
-	}
+        port P p;
+    }
 
     testcase TC_Sem_220203_TriggerOperation_024() runs on GeneralComp {
         var @lazy address v_addr;

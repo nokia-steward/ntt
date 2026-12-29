@@ -7,6 +7,6 @@
 
 module Syn_1501_DeclaringMessageTemplates_004 {
 
-template integer m_myTemplate := ?;
+    template integer m_myTemplate := ?;
 
 }

@@ -10,7 +10,7 @@ module NegSem_5010104_finalClasses_002 language "TTCN-3:2018 Object-Oriented" {
     }
 
     type class @final FinalClass {
-        function doSomething() return charstring  {
+        function doSomething() return charstring {
             return "something";
         }
     }

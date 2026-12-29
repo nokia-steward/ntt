@@ -1,0 +1,30 @@
+/***************************************************
+ ** @author   TTF 032
+ ** @version  0.0.1
+ ** @purpose  1:11.1, Ensure that the value of the assigned expression shall be though compatible with the type of the assignee.
+ ** @status  unvalidated
+ ** @verdict pass accept, ttcn3verdict:pass
+ ***************************************************/
+
+module Sem_1101_ValueVars_008 {
+    type component GeneralComp {}
+    type integer positive (0..infinity);
+
+    testcase TC_Sem_1101_ValueVars_008() runs on GeneralComp {
+        var integer v_i1 := 1;
+        var integer v_i2 := 2;
+        var positive v_p := v_i1 + v_i2;
+
+        if(v_p == 3){
+            setverdict(pass);
+        }
+        else{
+            setverdict(fail);
+        }
+
+    }
+
+    control {
+        execute(TC_Sem_1101_ValueVars_008());
+    }
+}

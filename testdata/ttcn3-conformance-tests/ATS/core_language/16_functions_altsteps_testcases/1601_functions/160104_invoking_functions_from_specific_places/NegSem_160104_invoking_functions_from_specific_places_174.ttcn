@@ -22,16 +22,16 @@ module NegSem_160104_invoking_functions_from_specific_places_174 {
 
     type component GeneralComp {
         port P p;
-	}
+    }
 
     function f_ptcBehaviour() runs on GeneralComp {
         log("PTC running");
     }
 
-	function f_test(GeneralComp p_ptc) return boolean {
+    function f_test(GeneralComp p_ptc) return boolean {
         p_ptc.start(f_ptcBehaviour());
         return true;
-	}
+    }
 
     testcase TC_NegSem_160104_invoking_functions_from_specific_places_174() runs on GeneralComp system GeneralComp {
         var GeneralComp v_ptc := GeneralComp.create;
@@ -40,10 +40,10 @@ module NegSem_160104_invoking_functions_from_specific_places_174 {
         alt {
             [f_test(v_ptc)] p.receive(integer:?) {}
         }
-		setverdict(pass);
-	}
+        setverdict(pass);
+    }
 
-	control {
-		execute(TC_NegSem_160104_invoking_functions_from_specific_places_174());
-	}
+    control {
+        execute(TC_NegSem_160104_invoking_functions_from_specific_places_174());
+    }
 }

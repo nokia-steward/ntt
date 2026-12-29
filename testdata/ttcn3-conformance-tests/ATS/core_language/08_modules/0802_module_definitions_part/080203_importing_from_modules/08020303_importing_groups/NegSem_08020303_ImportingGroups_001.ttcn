@@ -7,28 +7,28 @@
 
 module NegSem_08020303_ImportingGroups_001 {
 
-import from NegSem_08020303_ImportingGroups_001 {
-	group CONST_GROUP except {
-		const c_myotherconst;
-	}
-};
-type component GeneralComp {}
-testcase TC_NegSem_08020303_ImportingGroups_001() runs on GeneralComp {
-	if ( match(c_myotherconst, 123456) ) { // c_myotherconst is excluded and shall not be accessible
-		setverdict(fail);
-	} else {
-		setverdict(pass);
-	}
-}
+    import from NegSem_08020303_ImportingGroups_001 {
+        group CONST_GROUP except {
+            const c_myotherconst;
+        }
+    };
+    type component GeneralComp {}
+    testcase TC_NegSem_08020303_ImportingGroups_001() runs on GeneralComp {
+        if ( match(c_myotherconst, 123456) ) { // c_myotherconst is excluded and shall not be accessible
+            setverdict(fail);
+        } else {
+            setverdict(pass);
+        }
+    }
 
-control{
-    execute(TC_NegSem_08020303_ImportingGroups_001());
-}
+    control{
+        execute(TC_NegSem_08020303_ImportingGroups_001());
+    }
 }
 
 module NegSem_08020303_ImportingGroups_001_import {
-	group CONST_GROUP {
-		const integer c_myconst := 43532;
-		const integer c_myotherconst := 123456;
-	}
+    group CONST_GROUP {
+        const integer c_myconst := 43532;
+        const integer c_myotherconst := 123456;
+    }
 }

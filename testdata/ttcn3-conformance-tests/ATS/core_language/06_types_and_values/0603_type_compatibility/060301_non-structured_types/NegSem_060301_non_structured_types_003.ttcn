@@ -8,20 +8,20 @@
 module NegSem_060301_non_structured_types_003 {
     type charstring ConstrainedChar ("a" .. "z");
 
-type component GeneralComp {
-}
+    type component GeneralComp {
+    }
 
-testcase TC_NegSem_060301_non_structured_types_003() runs on GeneralComp {
+    testcase TC_NegSem_060301_non_structured_types_003() runs on GeneralComp {
 
-    var charstring v_char := "j5l";
-    var ConstrainedChar v_constrainedChar;
+        var charstring v_char := "j5l";
+        var ConstrainedChar v_constrainedChar;
 
-    v_constrainedChar:=v_char; // 5 not in dictionary
+        v_constrainedChar := v_char; // 5 not in dictionary
 
-}
+    }
 
-control{
-    execute(TC_NegSem_060301_non_structured_types_003());
-}
+    control{
+        execute(TC_NegSem_060301_non_structured_types_003());
+    }
 
 }

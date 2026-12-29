@@ -11,7 +11,7 @@
 module Sem_190302_select_union_statement_001 {
 
     type component GeneralComp {
-	}
+    }
 
     type union U {
         integer intOption,
@@ -30,9 +30,9 @@ module Sem_190302_select_union_statement_001 {
                 setverdict(fail);
             }
         }
-	}
+    }
 
-	control {
-		execute(TC_Sem_190302_select_union_statement_001());
-	}
+    control {
+        execute(TC_Sem_190302_select_union_statement_001());
+    }
 }

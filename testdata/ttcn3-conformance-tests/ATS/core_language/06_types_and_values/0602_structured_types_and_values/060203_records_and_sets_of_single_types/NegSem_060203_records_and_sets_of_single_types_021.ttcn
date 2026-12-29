@@ -12,26 +12,26 @@
 
 module NegSem_060203_records_and_sets_of_single_types_021 {
 
-	type component GeneralComp {
-	}
+    type component GeneralComp {
+    }
 
     type set length(2) of integer Indexer;
-	type record of record of integer RoRoI;
+    type record of record of integer RoRoI;
 
-	testcase TC_NegSem_060203_records_and_sets_of_single_types_021() runs on GeneralComp {
+    testcase TC_NegSem_060203_records_and_sets_of_single_types_021() runs on GeneralComp {
 
-		var RoRoI v_rec := {{0, 1}, {2, 3}};
+        var RoRoI v_rec := {{0, 1}, {2, 3}};
         var Indexer v_index := { 1, 0 }
         v_rec[v_index] := 10;
-		if (v_rec == {{0, 1}, {10, 3}}) {
-			setverdict(pass);
-		} else {
-			setverdict(fail);
-		}
-	}
+        if (v_rec == {{0, 1}, {10, 3}}) {
+            setverdict(pass);
+        } else {
+            setverdict(fail);
+        }
+    }
 
-	control {
-		execute(TC_NegSem_060203_records_and_sets_of_single_types_021());
-	}
+    control {
+        execute(TC_NegSem_060203_records_and_sets_of_single_types_021());
+    }
 
 }

@@ -11,13 +11,12 @@ module NegSem_B010202_complemented_value_list_004 {
 
     type record MyRec {
         integer field1,
-        float   field2 optional
+        float field2 optional
     }
 
     type port loopbackPort message {
         inout MyRec
     }
-
 
     type component GeneralComp {
         port loopbackPort messagePort
@@ -25,14 +24,14 @@ module NegSem_B010202_complemented_value_list_004 {
 
     testcase TC_NegSem_B010202_complemented_value_list_004() runs on GeneralComp {
         var MyRec v_testMessage := { field1 := 1, field2 := omit};
-        var template MyRec mw_matchingTemplate:= { field1 := ?, field2 := complement(1.0, (2.0 .. 5.0)) };
+        var template MyRec mw_matchingTemplate := { field1 := ?, field2 := complement(1.0, (2.0 .. 5.0)) };
 
         messagePort.send(v_testMessage);
 
         alt {
             [] messagePort.receive(mw_matchingTemplate) { // won't match as complement never matches omit
                 setverdict(pass);
-        }
+            }
             [] messagePort.receive {
                 setverdict(fail);
             }

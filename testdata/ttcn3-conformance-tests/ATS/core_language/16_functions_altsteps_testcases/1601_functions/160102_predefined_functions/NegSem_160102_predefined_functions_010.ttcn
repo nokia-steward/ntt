@@ -5,25 +5,23 @@
  ** @verdict  pass reject
  ***************************************************/
 module NegSem_160102_predefined_functions_010 {
-	type record of integer IntegerList;
+    type record of integer IntegerList;
 
-type component GeneralComp {
-}
+    type component GeneralComp {
+    }
 
+    testcase TC_NegSem_160102_predefined_functions_010 () runs on GeneralComp {
+        template IntegerList template1 := { 1, 2, 3, * } length(1..2) ; //incorrect template length
+        var integer v_i;
 
-testcase TC_NegSem_160102_predefined_functions_010 () runs on GeneralComp {
-	template IntegerList template1 := { 1, 2, 3, * } length(1..2) ; 		//incorrect template length
-	var integer v_i;
+        v_i := lengthof(template1);
 
- 	v_i:=lengthof(template1);
+    }
 
-}
+    control{
 
+        execute(TC_NegSem_160102_predefined_functions_010());
 
-control{
-
-    execute(TC_NegSem_160102_predefined_functions_010());
-
-}
+    }
 
 }

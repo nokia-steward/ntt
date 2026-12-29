@@ -10,17 +10,16 @@
 // value to be received shall be included in the list of incoming types of the port type
 // definition.
 
-
 module NegSem_220202_ReceiveOperation_011 {
 
-	type port P message {
-		inout integer;
-	}
+    type port P message {
+        inout integer;
+    }
 
     type component GeneralComp
-	{
-		port P p;
-	}
+    {
+        port P p;
+    }
 
     testcase TC_NegSem_220202_ReceiveOperation_011() runs on GeneralComp {
         var integer v_index;

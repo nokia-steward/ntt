@@ -16,7 +16,6 @@ module Sem_220303_ReplyOperation_001 {
     */
     signature p_Sem_220303_ReplyOperation_002(in integer p_par1, out integer p_par2, inout integer p_par3) return integer;
 
-
     template p_Sem_220303_ReplyOperation_002 s_returnTemplate := {
         p_par1 := -,
         p_par2 := 4,
@@ -60,7 +59,7 @@ module Sem_220303_ReplyOperation_001 {
         var GeneralComp v_client1 := null, v_client2 := null;
         var integer v_par1;
         var integer v_par3;
-        timer t_timeout:=30.0;
+        timer t_timeout := 30.0;
 
         template p_Sem_220303_ReplyOperation_002 s_acceptTemplate := {
             p_par1 := ?,
@@ -81,7 +80,7 @@ module Sem_220303_ReplyOperation_001 {
                 setverdict(fail);
             }
         }
-        PCO.reply(p_Sem_220303_ReplyOperation_002:{p_par1 := -, p_par2 := v_par1+v_par3, p_par3 := v_par1+v_par3+1} value v_par1) to all component;  	//sent to both connected clients
+        PCO.reply(p_Sem_220303_ReplyOperation_002:{p_par1 := -, p_par2 := v_par1+v_par3, p_par3 := v_par1+v_par3+1} value v_par1) to all component; //sent to both connected clients
 
     }
 

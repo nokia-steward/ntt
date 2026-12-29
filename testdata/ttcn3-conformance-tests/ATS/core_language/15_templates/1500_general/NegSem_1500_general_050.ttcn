@@ -11,16 +11,16 @@
 
 module NegSem_1500_general_050 {
     type component GeneralComp {
-	}
+    }
 
     template timer mw_test := ?;
 
     testcase TC_NegSem_1500_general_050() runs on GeneralComp system GeneralComp {
-		log(mw_test);
-		setverdict(pass);
-	}
+        log(mw_test);
+        setverdict(pass);
+    }
 
-	control {
-		execute(TC_NegSem_1500_general_050());
-	}
+    control {
+        execute(TC_NegSem_1500_general_050());
+    }
 }

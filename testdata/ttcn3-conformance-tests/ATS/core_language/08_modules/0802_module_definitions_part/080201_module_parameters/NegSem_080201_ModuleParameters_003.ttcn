@@ -12,23 +12,22 @@
 
 module NegSem_080201_ModuleParameters_003 {
 
+    modulepar default MY_DEF := null; // not allowed
 
-modulepar default MY_DEF := null;    // not allowed
+    type component GeneralComp {
+    }
 
-type component GeneralComp {
-}
+    testcase TC_NegSem_080201_ModuleParameters_003() runs on GeneralComp {
 
-testcase TC_NegSem_080201_ModuleParameters_003() runs on GeneralComp {
+        if (MY_DEF == null) {
+            setverdict(pass);
+        } else {
+            setverdict(fail);
+        }
+    }
 
-    if (MY_DEF == null) {
-		setverdict(pass);
-	} else {
-		setverdict(fail);
-	}
-}
-
-control{
-    execute(TC_NegSem_080201_ModuleParameters_003());
-}
+    control{
+        execute(TC_NegSem_080201_ModuleParameters_003());
+    }
 
 }

@@ -15,7 +15,7 @@ module Sem_06010202_ListOfTypes_001 {
         var BitStrings_1_2 v_b;
         v_b := '10'B;
         v_b := '1'B;
-		setverdict(pass);
+        setverdict(pass);
     }
 
     control{

@@ -9,19 +9,19 @@
 
 module Syn_1603_testcases_001 {
 
-type component GeneralComp {
-}
+    type component GeneralComp {
+    }
 
-testcase TC_Syn_1603_testcases_001 () runs on GeneralComp system GeneralComp {
-    setverdict(pass);
-}
+    testcase TC_Syn_1603_testcases_001 () runs on GeneralComp system GeneralComp {
+        setverdict(pass);
+    }
 
-function @control f_control() {
-    execute(TC_Syn_1603_testcases_001());
-}
+    function @control f_control() {
+        execute(TC_Syn_1603_testcases_001());
+    }
 
-control{
-    f_control();
-}
+    control{
+        f_control();
+    }
 
 }

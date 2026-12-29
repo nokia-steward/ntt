@@ -14,20 +14,20 @@
 
 module NegSem_08020301_GeneralFormatOfImport_005 {
 
-import from NegSem_08020301_GeneralFormatOfImport_005_import all;
+    import from NegSem_08020301_GeneralFormatOfImport_005_import all;
 
-type component GeneralComp {}
+    type component GeneralComp {}
 
-testcase TC_NegSem_08020301_GeneralFormatOfImport_005() runs on GeneralComp {
-	log(NegSem_08020301_GeneralFormatOfImport_005.c_test);
-	setverdict(pass);
-}
+    testcase TC_NegSem_08020301_GeneralFormatOfImport_005() runs on GeneralComp {
+        log(NegSem_08020301_GeneralFormatOfImport_005.c_test);
+        setverdict(pass);
+    }
 
-control{
-    execute(TC_NegSem_08020301_GeneralFormatOfImport_005());
-}
+    control{
+        execute(TC_NegSem_08020301_GeneralFormatOfImport_005());
+    }
 }
 
 module NegSem_08020301_GeneralFormatOfImport_005_import {
-	const integer c_test := 5;
+    const integer c_test := 5;
 }

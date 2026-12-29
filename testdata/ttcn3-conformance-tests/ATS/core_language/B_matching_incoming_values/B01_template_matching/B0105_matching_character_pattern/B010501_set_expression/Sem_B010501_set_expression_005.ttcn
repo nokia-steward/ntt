@@ -7,53 +7,51 @@
 
 module Sem_B010501_set_expression_005 {
 
-
-	type record MessageType {
-  	 charstring  	field1,
-  	 charstring		field2,
-  	 charstring		field3
-	}
+    type record MessageType {
+        charstring field1,
+        charstring field2,
+        charstring field3
+    }
 
     type port loopbackPort message {
-	  inout MessageType
-	}
-
-
-type component GeneralComp {
-	  port loopbackPort messagePort
-}
-
-testcase TC_Sem_B010501_set_expression_005() runs on GeneralComp {
-
-    var MessageType v_testMessage;
-
- template MessageType mw_matchingTemplate:=
- {
-  field1 := pattern "te[pqrs]t[0-9]",
-  field2 := pattern "test[^a-z]",
-  field3 := pattern "test[-]string" 	//mismatching literal - separator
- }
-
- v_testMessage:=  {
-  field1 := "test1",
-  field2 := "test1",
-  field3 := "test string"
- }
-
- messagePort.send(v_testMessage);
-
-    alt {
-     [] messagePort.receive(mw_matchingTemplate) {
-        setverdict(fail);
-     }
-     [] messagePort.receive {
-        setverdict(pass);
-     }
+        inout MessageType
     }
-}
 
-control{
-    execute(TC_Sem_B010501_set_expression_005());
-}
+    type component GeneralComp {
+        port loopbackPort messagePort
+    }
+
+    testcase TC_Sem_B010501_set_expression_005() runs on GeneralComp {
+
+        var MessageType v_testMessage;
+
+        template MessageType mw_matchingTemplate :=
+        {
+            field1 := pattern "te[pqrs]t[0-9]",
+            field2 := pattern "test[^a-z]",
+            field3 := pattern "test[-]string" //mismatching literal - separator
+        }
+
+        v_testMessage := {
+            field1 := "test1",
+            field2 := "test1",
+            field3 := "test string"
+        }
+
+        messagePort.send(v_testMessage);
+
+        alt {
+            [] messagePort.receive(mw_matchingTemplate) {
+                setverdict(fail);
+            }
+            [] messagePort.receive {
+                setverdict(pass);
+            }
+        }
+    }
+
+    control{
+        execute(TC_Sem_B010501_set_expression_005());
+    }
 
 }

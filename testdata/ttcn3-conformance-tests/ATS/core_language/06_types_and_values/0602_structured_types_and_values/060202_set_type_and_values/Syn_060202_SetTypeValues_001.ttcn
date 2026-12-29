@@ -8,12 +8,12 @@ module Syn_060202_SetTypeValues_001 {
     const integer field2 := 4; // do not edit the name
 
     type set MySetType {
-		integer field1,
-		MyOtherSetType field2 optional,
-		charstring field3
-	}
+        integer field1,
+        MyOtherSetType field2 optional,
+        charstring field3
+    }
     type set MyOtherSetType {
-    	bitstring field1,
-    	boolean field2
+        bitstring field1,
+        boolean field2
     }
 }

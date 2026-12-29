@@ -43,11 +43,11 @@ module Sem_220301_CallOperation_003 {
     }
 
     function f_ClientQuery() runs on GeneralComp {
-        var integer v_zero:=0;
-        var integer v_one:=1;
-        timer t_timer:=5.0;
+        var integer v_zero := 0;
+        var integer v_one := 1;
+        timer t_timer := 5.0;
 
-        PCO.call(p_Sem_220301_CallOperation_003:s_callTemplate, nowait);  //check non-blocking call
+        PCO.call(p_Sem_220301_CallOperation_003:s_callTemplate, nowait); //check non-blocking call
         t_timer.start;
 
         alt {
@@ -71,7 +71,7 @@ module Sem_220301_CallOperation_003 {
 
         var integer v_par1;
         var integer v_par3;
-        timer t_timeout:=30.0;
+        timer t_timeout := 30.0;
 
         template p_Sem_220301_CallOperation_003 s_acceptTemplate := {
             p_par1 := ?,
@@ -79,12 +79,11 @@ module Sem_220301_CallOperation_003 {
             p_par3 := ?
         };
 
-
         t_timeout.start;
 
         alt {
             [] PCO.getcall(p_Sem_220301_CallOperation_003:s_acceptTemplate) -> param(v_par1, - , v_par3) {
-                PCO.reply(p_Sem_220301_CallOperation_003:{p_par1 := -, p_par2 := v_par1+v_par3, p_par3 := v_par1+v_par3+1} value v_par1);  	//procedure return values are sent
+                PCO.reply(p_Sem_220301_CallOperation_003:{p_par1 := -, p_par2 := v_par1+v_par3, p_par3 := v_par1+v_par3+1} value v_par1); //procedure return values are sent
                 repeat;
             }
             [] t_timeout.timeout {
@@ -93,7 +92,6 @@ module Sem_220301_CallOperation_003 {
         }
 
     }
-
 
     testcase TC_Sem_220301_CallOperation_003() runs on GeneralComp system GeneralComp {
         var GeneralComp server := GeneralComp.create("RemoteProcedure Service");

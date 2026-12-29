@@ -15,7 +15,7 @@ module Syn_23_toplevel_001
 
     type component TComp
     {
-    	port MyPort p_port;
+        port MyPort p_port;
     }
 
     function f_function()
@@ -42,9 +42,9 @@ module Syn_23_toplevel_001
             v_float := t_timer.read;
             if (t_timer.running)
             {
-           		t_timer.timeout;
+                t_timer.timeout;
             }
-           	t_timer.stop;
+            t_timer.stop;
         }
     }
 
@@ -60,10 +60,10 @@ module Syn_23_toplevel_001
             t_timer.timeout;
         }
         t_timer.stop;
-	}
+    }
 
-	control
-	{
+    control
+    {
         var float v_float;
         timer t_timer;
 
@@ -74,5 +74,5 @@ module Syn_23_toplevel_001
             t_timer.timeout;
         }
         t_timer.stop;
-	}
+    }
 }

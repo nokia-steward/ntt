@@ -10,16 +10,14 @@
 
 module Neg_070112_use_001 {
 
-   import from schema_Neg_070112_use_001 language "XSD" all;
+    import from schema_Neg_070112_use_001 language "XSD" all;
 
-   template MyType m_msg := {
-       foo := {
-           attr := omit,
-           base := 5
-       }
-   };
-
-
+    template MyType m_msg := {
+        foo := {
+            attr := omit,
+            base := 5
+        }
+    };
 
     /**
      * @desc The timeout given in seconds after which the test case will be stopped.
@@ -51,6 +49,5 @@ module Neg_070112_use_001 {
     control {
         execute(TC_Neg_070112_use_001(), PX_TC_EXECUTION_TIMEOUT);
     }
-
 
 }

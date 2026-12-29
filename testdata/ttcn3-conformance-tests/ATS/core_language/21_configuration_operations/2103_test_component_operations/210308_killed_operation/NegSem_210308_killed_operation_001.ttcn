@@ -9,21 +9,21 @@
 module NegSem_210308_killed_operation_001 {
 
     type component GeneralComp {}
-	function f1 ( ) runs on GeneralComp {}
+    function f1 ( ) runs on GeneralComp {}
 
     testcase TC_NegSem_210308_killed_operation_001() runs on GeneralComp system GeneralComp {
         var GeneralComp ptc;
         var GeneralComp ptc2;
-		ptc:=GeneralComp.create alive;
-		ptc2:=GeneralComp.create alive;
+        ptc := GeneralComp.create alive;
+        ptc2 := GeneralComp.create alive;
 
-		ptc.start(f1());
+        ptc.start(f1());
 
         mtc.kill;
 
-		alt {
-			[] any component killed {setverdict(pass);} // not allowed. killed only allowed for ptcs.
-		}
+        alt {
+            [] any component killed {setverdict(pass);} // not allowed. killed only allowed for ptcs.
+        }
     }
 
     control {

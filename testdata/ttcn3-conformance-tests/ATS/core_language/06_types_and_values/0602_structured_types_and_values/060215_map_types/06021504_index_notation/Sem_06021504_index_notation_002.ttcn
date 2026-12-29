@@ -10,20 +10,20 @@
 // mapped  causes the key to be mapped to the assigned value.
 
 module Sem_06021504_index_notation_001 {
-	type map from charstring to integer TMap1;
-	type component C {}
+    type map from charstring to integer TMap1;
+    type component C {}
 
-	testcase TC_Sem_06021504_index_notation_001() runs on C {
-		var TMap1 v_map := { ["test"] := 1, ["xyz"] := 10 };
-		v_map["xyz"] := 5;
-		if (v_map["test"] == 1 and v_map["xyz"] == 5) {
-			setverdict(pass);
-		} else {
-			setverdict(fail);
-		}
-	}
+    testcase TC_Sem_06021504_index_notation_001() runs on C {
+        var TMap1 v_map := { ["test"] := 1, ["xyz"] := 10 };
+        v_map["xyz"] := 5;
+        if (v_map["test"] == 1 and v_map["xyz"] == 5) {
+            setverdict(pass);
+        } else {
+            setverdict(fail);
+        }
+    }
 
-	control {
-		execute(TC_Sem_06021504_index_notation_001());
-	}
+    control {
+        execute(TC_Sem_06021504_index_notation_001());
+    }
 }

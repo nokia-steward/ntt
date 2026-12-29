@@ -21,25 +21,25 @@ module NegSem_1500_general_038 {
 
     type component GeneralComp {
         port P p;
-	}
+    }
 
-	/**
-	 * @return always true
-	 */
+    /**
+     * @return always true
+     */
     external function xf_NegSem_1500_general_001() return boolean;
 
-	function f_test() runs on GeneralComp return template integer {
-		if (xf_NegSem_1500_general_001()) { return ?; }
-		else { return 1; }
-	}
+    function f_test() runs on GeneralComp return template integer {
+        if (xf_NegSem_1500_general_001()) { return ?; }
+        else { return 1; }
+    }
 
     testcase TC_NegSem_1500_general_038() runs on GeneralComp system GeneralComp {
         template @fuzzy @deterministic integer mw_test := f_test();
-		log(mw_test); // causes evaluation
-		setverdict(pass);
-	}
+        log(mw_test); // causes evaluation
+        setverdict(pass);
+    }
 
-	control {
-		execute(TC_NegSem_1500_general_038());
-	}
+    control {
+        execute(TC_NegSem_1500_general_038());
+    }
 }

@@ -11,23 +11,23 @@
 module Sem_160102_predefined_functions_117 {
 
     type component GeneralComp {
-	}
+    }
     type map from charstring to integer TMap;
 
     testcase TC_Sem_160102_predefined_functions_117() runs on GeneralComp {
-	    var TMap v_map := {
+        var TMap v_map := {
             ["blue"] := 1,
             ["black"] := 2,
             ["white"] := 3
         };
         if (lengthof(v_map) == 3) {
- 	        setverdict(pass);
-	    } else {
+            setverdict(pass);
+        } else {
             setverdict(fail, "Invalid length value");
         }
     }
 
-	control {
-		execute(TC_Sem_160102_predefined_functions_117());
-	}
+    control {
+        execute(TC_Sem_160102_predefined_functions_117());
+    }
 }

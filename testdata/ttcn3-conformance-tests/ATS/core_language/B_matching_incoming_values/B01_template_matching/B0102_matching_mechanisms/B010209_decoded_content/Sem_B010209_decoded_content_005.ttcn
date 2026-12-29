@@ -9,7 +9,6 @@
 /*It can be assigned to templates and template fields of bitstring, hexstring, octetstring,
 charstring and universal charstring types.*/
 
-
 module Sem_B010209_decoded_content_005 {
 
     type record MessageType {
@@ -21,13 +20,13 @@ module Sem_B010209_decoded_content_005 {
     type port loopbackPort message{inout MessageType};
 
     type component GeneralComp {
-	      port loopbackPort messagePort
+        port loopbackPort messagePort
     }
 
     const MyInt c_input := 1633837665;
 
-    template MessageType mw_matchingTemplate:= {
-        payload :=  decmatch MyInt:c_input
+    template MessageType mw_matchingTemplate := {
+        payload := decmatch MyInt:c_input
     }
 
     testcase TC_Sem_B010209_decoded_content_005() runs on GeneralComp {
@@ -42,7 +41,7 @@ module Sem_B010209_decoded_content_005 {
                 setverdict(pass);
             }
             [] messagePort.receive {
-                setverdict(fail,mw_matchingTemplate);
+                setverdict(fail, mw_matchingTemplate);
             }
         }
 

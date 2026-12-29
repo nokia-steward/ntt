@@ -12,42 +12,42 @@ the extended syntax with parentheses is used, the type operand can be followed b
 
 module NegSem_0703_decoded_field_reference_002 {
 
-type component GeneralComp {
-}
+    type component GeneralComp {
+    }
 
-type charstring PduHeader;
-type integer OuterPayloadHeader;
+    type charstring PduHeader;
+    type integer OuterPayloadHeader;
 
-type record PDU {
-		PduHeader header,
-		universal charstring outerPayload        // universal charstring
-}
+    type record PDU {
+        PduHeader header,
+        universal charstring outerPayload // universal charstring
+    }
 
-type record OuterPayload {
-	 charstring innerPayload
-}
+    type record OuterPayload {
+        charstring innerPayload
+    }
 
-type universal charstring InnerPayload;
+    type universal charstring InnerPayload;
 
-testcase TC_NegSem_0703_decoded_field_reference_002() runs on GeneralComp {
-    // outerPayload content is "test text"
-    var charstring v_testText := "test text";
-    var universal charstring v_test := encvalue_unichar(v_testText);
+    testcase TC_NegSem_0703_decoded_field_reference_002() runs on GeneralComp {
+        // outerPayload content is "test text"
+        var charstring v_testText := "test text";
+        var universal charstring v_test := encvalue_unichar(v_testText);
 
-    // convert universal charstring (UTF-8)
-	var PDU v_packet := {header:= "header", outerPayload := v_test};
+        // convert universal charstring (UTF-8)
+        var PDU v_packet := {header := "header", outerPayload := v_test};
 
-	var InnerPayload v_payload := v_packet.outerPayload => (OuterPayload.innerPayload, "incorrect encoding format"); // error: incorrect encoding format
+        var InnerPayload v_payload := v_packet.outerPayload => (OuterPayload.innerPayload, "incorrect encoding format"); // error: incorrect encoding format
 
-	if ( match(v_payload,"test text")) {
-		setverdict(pass);
-	} else {
-		setverdict(fail);
-	}
-}
+        if ( match(v_payload, "test text")) {
+            setverdict(pass);
+        } else {
+            setverdict(fail);
+        }
+    }
 
-control{
-    execute(TC_NegSem_0703_decoded_field_reference_002());
-}
+    control{
+        execute(TC_NegSem_0703_decoded_field_reference_002());
+    }
 
 }

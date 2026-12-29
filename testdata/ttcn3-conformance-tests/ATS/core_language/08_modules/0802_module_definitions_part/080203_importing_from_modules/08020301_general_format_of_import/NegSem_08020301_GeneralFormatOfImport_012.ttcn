@@ -14,15 +14,15 @@
 // Possible referenced definitions for a port type: signatures
 
 module NegSem_08020301_GeneralFormatOfImport_012 {
-import from NegSem_08020301_GeneralFormatOfImport_012_import { type P };
-	// MySignature should be undefined, because it is not automatically imported
-	template MySignature s_test := { p_par1 := 1 };
+    import from NegSem_08020301_GeneralFormatOfImport_012_import { type P };
+    // MySignature should be undefined, because it is not automatically imported
+    template MySignature s_test := { p_par1 := 1 };
 }
 
 module NegSem_08020301_GeneralFormatOfImport_012_import {
-	//type integer MyType;
-	signature MySignature (in integer p_par1) return integer;
-	type port P procedure {
-		inout MySignature
-	}
+    //type integer MyType;
+    signature MySignature (in integer p_par1) return integer;
+    type port P procedure {
+        inout MySignature
+    }
 }

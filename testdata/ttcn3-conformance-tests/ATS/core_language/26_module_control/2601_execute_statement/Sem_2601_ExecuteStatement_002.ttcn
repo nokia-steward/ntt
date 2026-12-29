@@ -7,22 +7,22 @@
 
 module Sem_2601_ExecuteStatement_002 {
 
-type component GeneralComp { }
+    type component GeneralComp { }
 
-testcase TC_Sem_2601_ExecuteStatement_002(integer p_value, charstring p_string, boolean p_bool) runs on GeneralComp {
-	if (match(p_value, 20) and
-	    match(p_string, "hello") and
-	    match(p_bool, true)
-	   ){
-		setverdict(pass);
-	} else {
-		setverdict(fail);
-	}
-}
+    testcase TC_Sem_2601_ExecuteStatement_002(integer p_value, charstring p_string, boolean p_bool) runs on GeneralComp {
+        if (match(p_value, 20) and
+                match(p_string, "hello") and
+                match(p_bool, true)
+        ){
+            setverdict(pass);
+        } else {
+            setverdict(fail);
+        }
+    }
 
-control {
-	var integer v_test := 20;
-	execute(TC_Sem_2601_ExecuteStatement_002(v_test, "hello", true));
-}
+    control {
+        var integer v_test := 20;
+        execute(TC_Sem_2601_ExecuteStatement_002(v_test, "hello", true));
+    }
 
 }

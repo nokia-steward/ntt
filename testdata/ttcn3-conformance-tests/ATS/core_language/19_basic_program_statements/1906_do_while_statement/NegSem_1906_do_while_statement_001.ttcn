@@ -6,26 +6,25 @@
  ***************************************************/
 module NegSem_1906_do_while_statement_001 {
 
-type component GeneralComp {
-}
+    type component GeneralComp {
+    }
 
-testcase TC_NegSem_1906_do_while_statement_001 () runs on GeneralComp{
- var integer v_i:=1;
+    testcase TC_NegSem_1906_do_while_statement_001 () runs on GeneralComp{
+        var integer v_i := 1;
 
- do {
-  var integer v_j:=1;
-  v_i:=v_i+1;
- } while(v_i<10);
+        do {
+            var integer v_j := 1;
+            v_i := v_i+1;
+        } while(v_i<10);
 
-  if(v_j==1) { setverdict(pass); }		//v_j is not accessible from outside the loop
+        if(v_j==1) { setverdict(pass); } //v_j is not accessible from outside the loop
 
-}
+    }
 
+    control{
 
-control{
+        execute(TC_NegSem_1906_do_while_statement_001());
 
-    execute(TC_NegSem_1906_do_while_statement_001());
-
-}
+    }
 
 }

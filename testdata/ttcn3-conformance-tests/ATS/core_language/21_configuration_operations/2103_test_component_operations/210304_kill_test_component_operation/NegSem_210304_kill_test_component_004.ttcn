@@ -20,9 +20,9 @@ module NegSem_210304_kill_test_component_004 {
         port P p;
     }
 
-	function f_behaviour() runs on GeneralComp {
+    function f_behaviour() runs on GeneralComp {
         p.receive(integer:?); // infinite blocking
-	}
+    }
 
     testcase TC_NegSem_210304_kill_test_component_004() runs on GeneralComp system GeneralComp {
         var GeneralComp v_ptc[2];
@@ -30,7 +30,7 @@ module NegSem_210304_kill_test_component_004 {
         v_ptc[1] := GeneralComp.create;
         v_ptc[0].start(f_behaviour());
         v_ptc[1].start(f_behaviour());
-		v_ptc.kill;
+        v_ptc.kill;
         setverdict(pass);
     }
 

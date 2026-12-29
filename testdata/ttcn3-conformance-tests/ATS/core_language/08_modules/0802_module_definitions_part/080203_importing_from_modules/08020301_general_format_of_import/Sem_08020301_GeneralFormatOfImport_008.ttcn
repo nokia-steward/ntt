@@ -17,41 +17,41 @@
 
 module Sem_08020301_GeneralFormatOfImport_008 {
 
-import from Sem_08020301_GeneralFormatOfImport_008_import { type R, U };
+    import from Sem_08020301_GeneralFormatOfImport_008_import { type R, U };
 
-type component GeneralComp {}
+    type component GeneralComp {}
 
-type U.variant1 Test; // test if nested type is imported
+    type U.variant1 Test; // test if nested type is imported
 
-testcase TC_Sem_08020301_GeneralFormatOfImport_008() runs on GeneralComp {
-	var Test v_test1 := { subfield1 := 1, subfield2 := 2 }
-	var R v_test2;
-	// test if field names are imported and type information is avaiable (necessary for
-	// compatibility check during assignment
-	v_test2.field1 := 1;
-	v_test2.field2 := 2;
-	log (v_test1);
-	log (v_test2);
-	setverdict(pass);
-}
+    testcase TC_Sem_08020301_GeneralFormatOfImport_008() runs on GeneralComp {
+        var Test v_test1 := { subfield1 := 1, subfield2 := 2 }
+        var R v_test2;
+        // test if field names are imported and type information is avaiable (necessary for
+        // compatibility check during assignment
+        v_test2.field1 := 1;
+        v_test2.field2 := 2;
+        log (v_test1);
+        log (v_test2);
+        setverdict(pass);
+    }
 
-control{
-    execute(TC_Sem_08020301_GeneralFormatOfImport_008());
-}
+    control{
+        execute(TC_Sem_08020301_GeneralFormatOfImport_008());
+    }
 }
 
 module Sem_08020301_GeneralFormatOfImport_008_import
 {
-	type record R {
-		integer field1,
-		integer field2
-	}
+    type record R {
+        integer field1,
+        integer field2
+    }
 
-	type union U {
-		set {
-			integer subfield1,
-			integer subfield2
-		} variant1,
-		integer variant2
-	}
+    type union U {
+        set {
+            integer subfield1,
+            integer subfield2
+        } variant1,
+        integer variant2
+    }
 }

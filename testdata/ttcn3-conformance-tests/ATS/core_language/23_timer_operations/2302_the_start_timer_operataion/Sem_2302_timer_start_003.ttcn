@@ -67,8 +67,7 @@ module Sem_2302_timer_start_003 {
     }
     control{
 
-            execute(TC_Sem_2302_timer_start_003())
-
+        execute(TC_Sem_2302_timer_start_003())
 
     }
 }

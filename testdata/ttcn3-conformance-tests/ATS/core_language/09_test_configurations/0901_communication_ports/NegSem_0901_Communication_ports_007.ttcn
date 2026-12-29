@@ -20,7 +20,7 @@ module NegSem_0901_Communication_ports_007 {
     }
 
     testcase TC_NegSem_0901_Communication_ports_007() runs on GeneralComp system GeneralComp {
-		    var GeneralComp s := system;
+        var GeneralComp s := system;
         map(s:p2, system:p1); // error: p1 and p2 cannot be connected
 
         setverdict(pass);
@@ -30,4 +30,3 @@ module NegSem_0901_Communication_ports_007 {
         execute(TC_NegSem_0901_Communication_ports_007());
     }
 }
-

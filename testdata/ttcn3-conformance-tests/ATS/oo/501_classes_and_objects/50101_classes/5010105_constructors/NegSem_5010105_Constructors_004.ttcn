@@ -7,9 +7,8 @@
 module NegSem_5010105_Constructors_004 language "TTCN-3:2018 Object-Oriented" {
 
     type component GeneralComp {
-      var integer v_myVar;
+        var integer v_myVar;
     }
-
 
     type class MyClass runs on GeneralComp {
         var integer v_i;

@@ -13,11 +13,9 @@
 
 module Neg_070105_default_and_fixed_001 {
 
-   import from schema_Neg_070105_default_and_fixed_001 language "XSD" all;
+    import from schema_Neg_070105_default_and_fixed_001 language "XSD" all;
 
-   template MyType m_msg := "notFixedValue";
-
-
+    template MyType m_msg := "notFixedValue";
 
     /**
      * @desc The timeout given in seconds after which the test case will be stopped.
@@ -49,6 +47,5 @@ module Neg_070105_default_and_fixed_001 {
     control {
         execute(TC_Neg_070105_default_and_fixed_001(), PX_TC_EXECUTION_TIMEOUT);
     }
-
 
 }

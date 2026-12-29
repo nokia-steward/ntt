@@ -14,38 +14,38 @@ module Sem_210307_done_operation_008 {
 
     type component GeneralComp {}
 
-	function f(float p_time) runs on GeneralComp {
-		timer t := p_time;
-		t.start;
-		t.timeout;
-	}
+    function f(float p_time) runs on GeneralComp {
+        timer t := p_time;
+        t.start;
+        t.timeout;
+    }
 
     testcase TC_Sem_210307_done_operation_008() runs on GeneralComp system GeneralComp {
-		var boolean v_isRunning;
-		const integer c_size := 3;
+        var boolean v_isRunning;
+        const integer c_size := 3;
         var GeneralComp v_ptc[c_size][c_size];
-		var integer v_index[2];
-		timer t := 2.0;
-		for (var integer i := 0; i < c_size; i := i + 1) {
-			for (var integer j := 0; j < c_size; j := j + 1) {
-				v_ptc[i][j] := GeneralComp.create; // created components are inactive
-				if (i == 2 and j == 1) { v_ptc[i][j].start(f(1.0)); }
-				else { v_ptc[i][j].start(f(100.0));} // activate v_ptc
-			}
-		}
+        var integer v_index[2];
+        timer t := 2.0;
+        for (var integer i := 0; i < c_size; i := i + 1) {
+            for (var integer j := 0; j < c_size; j := j + 1) {
+                v_ptc[i][j] := GeneralComp.create; // created components are inactive
+                if (i == 2 and j == 1) { v_ptc[i][j].start(f(1.0)); }
+                else { v_ptc[i][j].start(f(100.0));} // activate v_ptc
+            }
+        }
         t.start;
-		t.timeout;
+        t.timeout;
         alt
-		{
-        	[] any from v_ptc.done -> @index value v_index {
-				if(v_index[0] == 2 and v_index[1] == 1){
-		            setverdict(pass);
-		        } else {
-		            setverdict(fail, "Index incorrectly assigned");
-		        }
-			}
-			[else] { setverdict(fail, "The any from done operation didn't found stopped or killed component"); }
-		}
+        {
+            [] any from v_ptc.done -> @index value v_index {
+                if(v_index[0] == 2 and v_index[1] == 1){
+                    setverdict(pass);
+                } else {
+                    setverdict(fail, "Index incorrectly assigned");
+                }
+            }
+            [else] { setverdict(fail, "The any from done operation didn't found stopped or killed component"); }
+        }
     }
 
     control {

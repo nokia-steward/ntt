@@ -7,8 +7,8 @@
 
 module Syn_26_ModuleControl_016 {
 
-control{
-	action("Send template on lower PCO now!");
-}
+    control{
+        action("Send template on lower PCO now!");
+    }
 
 }

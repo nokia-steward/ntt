@@ -14,24 +14,24 @@ module NegSem_210305_alive_operation_004 {
 
     type component GeneralComp {}
 
-	function f() runs on GeneralComp {
-		timer t := 100.0;
-		t.start;
-		t.timeout;
-	}
+    function f() runs on GeneralComp {
+        timer t := 100.0;
+        t.start;
+        t.timeout;
+    }
 
     testcase TC_NegSem_210305_alive_operation_004() runs on GeneralComp system GeneralComp {
-		var boolean v_isAlive;
-		const integer c_size := 3;
+        var boolean v_isAlive;
+        const integer c_size := 3;
         var GeneralComp v_ptc[c_size][c_size];
-		var integer v_index[1];
-		for (var integer i := 0; i < c_size; i := i + 1) {
-			for (var integer j := 0; j < c_size; j := j + 1) {
-				v_ptc[i][j] := GeneralComp.create; // created components are inactive
-				if (i mod 2 == 0 or j mod 2 == 1) { v_ptc[i][j].kill; } // kill components on even i or odd j
-				else { v_ptc[i][j].start(f());} // activate v_ptc
-			}
-		}
+        var integer v_index[1];
+        for (var integer i := 0; i < c_size; i := i + 1) {
+            for (var integer j := 0; j < c_size; j := j + 1) {
+                v_ptc[i][j] := GeneralComp.create;                      // created components are inactive
+                if (i mod 2 == 0 or j mod 2 == 1) { v_ptc[i][j].kill; } // kill components on even i or odd j
+                else { v_ptc[i][j].start(f());}                         // activate v_ptc
+            }
+        }
         v_isAlive := any from v_ptc.alive -> @index value v_index;
         if(v_index[0] == 1 and v_index[1] == 0){
             setverdict(pass);

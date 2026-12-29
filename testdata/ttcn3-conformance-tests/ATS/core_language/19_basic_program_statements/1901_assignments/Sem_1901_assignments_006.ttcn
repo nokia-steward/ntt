@@ -6,39 +6,37 @@
  ***************************************************/
 
 // The following requirements are tested:
- /* Restriction a) The right-hand side of an assignment shall evaluate to a value, or template, port or timer which is type
- * compatible with the variable at the left-hand side of the assignment.
- * */
+/* Restriction a) The right-hand side of an assignment shall evaluate to a value, or template, port or timer which is type
+* compatible with the variable at the left-hand side of the assignment.
+* */
 
 module Sem_1901_assignments_006{
 
-type component GeneralComp {
-}
+    type component GeneralComp {
+    }
 
- type port MyMessagePortType message
-	{
+    type port MyMessagePortType message
+    {
         address integer;
-		inout integer
-	}
+        inout integer
+    }
 
-testcase TC_Sem_1901_assignments_006 () runs on GeneralComp system GeneralComp {
- var timer v_j := null;
- var timer v_i := v_j;     // assignment
+    testcase TC_Sem_1901_assignments_006 () runs on GeneralComp system GeneralComp {
+        var timer v_j := null;
+        var timer v_i := v_j; // assignment
 
+        if (match(v_i, null)) {
+            setverdict(pass); // v_i is assigned with null
+        }
+        else {
+            setverdict(fail);
+        }
+    }
 
- if (match(v_i, null)) {
-  setverdict(pass);    // v_i is assigned with null
- }
- else {
-  setverdict(fail);
- }
-}
+    control{
 
+        execute(TC_Sem_1901_assignments_006());
 
-control{
-
-    execute(TC_Sem_1901_assignments_006());
-
-}
+    }
 
 }

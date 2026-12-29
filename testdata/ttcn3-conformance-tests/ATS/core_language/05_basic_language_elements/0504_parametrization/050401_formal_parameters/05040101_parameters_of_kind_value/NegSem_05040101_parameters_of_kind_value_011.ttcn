@@ -11,19 +11,19 @@
 
 module NegSem_05040101_parameters_of_kind_value_011 {
 
-	type component GeneralComp {
-	}
+    type component GeneralComp {
+    }
 
     function f (integer p_int := -) {
         log(p_int);
     }
 
-	testcase TC_NegSem_05040102_parameters_of_kind_value_011() runs on GeneralComp {
+    testcase TC_NegSem_05040102_parameters_of_kind_value_011() runs on GeneralComp {
         f(1);
         setverdict(pass);
-	}
+    }
 
-	control{
-		execute(TC_NegSem_05040102_parameters_of_kind_value_011());
-	}
+    control{
+        execute(TC_NegSem_05040102_parameters_of_kind_value_011());
+    }
 }

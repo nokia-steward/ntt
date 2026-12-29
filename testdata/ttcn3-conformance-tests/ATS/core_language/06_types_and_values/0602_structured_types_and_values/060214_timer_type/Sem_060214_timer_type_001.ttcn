@@ -15,14 +15,14 @@ module Sem_060214_timer_type_001 {
 
     testcase TC_Sem_060214_timer_type_001() runs on GeneralComp system GeneralComp {
         timer t1 := 0.5, t2 := 0.2;
-		var timer v_tmr := t1;
-		t2.start;
-		v_tmr := t2;
-		v_tmr.timeout;
-		setverdict(pass);
-	}
+        var timer v_tmr := t1;
+        t2.start;
+        v_tmr := t2;
+        v_tmr.timeout;
+        setverdict(pass);
+    }
 
-	control {
-		execute(TC_Sem_060214_timer_type_001());
-	}
+    control {
+        execute(TC_Sem_060214_timer_type_001());
+    }
 }

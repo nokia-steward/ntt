@@ -24,8 +24,8 @@ module Sem_0602_TopLevel_003 {
         };
 
         if (v_mySet=={field1 := 5,
-                      field2 := "hi",
-                      field3 := 3.14}) {
+                field2 := "hi",
+                field3 := 3.14}) {
             setverdict(pass);
         }
         else {

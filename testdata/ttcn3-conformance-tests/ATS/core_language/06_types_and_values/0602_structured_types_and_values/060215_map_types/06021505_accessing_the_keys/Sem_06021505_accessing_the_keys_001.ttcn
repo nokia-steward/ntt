@@ -11,6 +11,6 @@
 // can also be referenced as MapValueType.from.
 
 module Sem_06021505_accessing_the_keys_001 {
-	type map from charstring to integer TMap1;
-	template TMap1.from m_keys := {"abc", "def" }
+    type map from charstring to integer TMap1;
+    template TMap1.from m_keys := {"abc", "def" }
 }

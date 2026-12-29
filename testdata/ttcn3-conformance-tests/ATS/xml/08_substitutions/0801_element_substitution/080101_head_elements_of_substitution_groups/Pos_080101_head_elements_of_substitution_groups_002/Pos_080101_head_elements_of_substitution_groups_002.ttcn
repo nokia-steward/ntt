@@ -13,15 +13,13 @@ module Pos_080101_head_elements_of_substitution_groups_002 {
     import from schema_Pos_080101_head_elements_of_substitution_groups_002 language "XSD" all;
 
     template Ize m_msg := {
-		head_list := {
-			{ head := "anything" },
-			{ member1 := "any thing" },
-			{ member2 := something },
-			{ member3 := { bar:= 5, foo := omit, base := "anything else" } }
-		}
+        head_list := {
+            { head := "anything" },
+            { member1 := "any thing" },
+            { member2 := something },
+            { member3 := { bar := 5, foo := omit, base := "anything else" } }
+        }
     }
-
-
 
     /**
      * @desc The timeout given in seconds after which the test case will be stopped.
@@ -62,11 +60,11 @@ module Pos_080101_head_elements_of_substitution_groups_002 {
 
         alt {
             // compare the encoded message with the reference XML file
-            []    p.receive(Raw:?) -> value v_rcv {
+            [] p.receive(Raw:?) -> value v_rcv {
                 log("XML message ", v_rcv);
-				// TODO: in order to enable the check, a validation tool update needed so that it can work without schemas
+                // TODO: in order to enable the check, a validation tool update needed so that it can work without schemas
                 //if (matchFile(v_rcv, "Pos_080101_head_elements_of_substitution_groups_002.xml", {}, v_matchError)) {
-                    setverdict(pass, "Decoded value matches reference XML");
+                setverdict(pass, "Decoded value matches reference XML");
                 //} else {
                 //    setverdict(fail, v_matchError);
                 //}

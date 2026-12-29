@@ -13,23 +13,23 @@
 
 module Sem_06020501_referencing_fields_of_union_type_003 {
     type component GeneralComp {
-	}
+    }
 
     type union U {
-		integer option1,
-		charstring option2
-	}
+        integer option1,
+        charstring option2
+    }
 
     type U ConstrainedU ( {option1 := 1 }, { option1 := 2});
     type ConstrainedU.option1 UnionItem;
 
     testcase TC_Sem_06020501_referencing_fields_of_union_type_003() runs on GeneralComp {
-		var UnionItem v_val := 100;
+        var UnionItem v_val := 100;
         if (v_val == 100) { setverdict(pass); }
         else { setverdict(fail); }
-	}
+    }
 
-	control{
-		execute(TC_Sem_06020501_referencing_fields_of_union_type_003());
-	}
+    control{
+        execute(TC_Sem_06020501_referencing_fields_of_union_type_003());
+    }
 }

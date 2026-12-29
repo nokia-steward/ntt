@@ -7,8 +7,8 @@
 module NegSem_1602_toplevel_003 {
 
     type record MessageType {
-        integer  		field1,
-        charstring  	field2
+        integer field1,
+        charstring field2
     }
 
     type port loopbackPort message {
@@ -20,10 +20,9 @@ module NegSem_1602_toplevel_003 {
     }
 
     function f_test() return boolean {
-        setverdict(inconc);		//setting verdict within a function for altstep variable initialization
+        setverdict(inconc); //setting verdict within a function for altstep variable initialization
         return true;
     }
-
 
     altstep AltSet1() runs on GeneralComp {
         var boolean v_LocalVar := f_test();
@@ -36,7 +35,7 @@ module NegSem_1602_toplevel_003 {
 
     testcase TC_NegSem_1602_toplevel_003 () runs on GeneralComp {
         var MessageType v_testMessage;
-        v_testMessage:=  {
+        v_testMessage := {
             field1 := 1,
             field2 := "test string"
         }

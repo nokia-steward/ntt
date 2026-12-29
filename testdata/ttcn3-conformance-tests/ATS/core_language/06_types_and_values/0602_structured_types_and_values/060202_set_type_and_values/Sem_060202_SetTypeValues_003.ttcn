@@ -6,31 +6,31 @@
  ***************************************************/
 module Sem_060202_SetTypeValues_003 {
 
-type component GeneralComp {
-}
+    type component GeneralComp {
+    }
 
- type set S {
-  integer field1 (1 .. 10),
-  charstring field2 optional
- }
+    type set S {
+        integer field1 (1 .. 10),
+        charstring field2 optional
+    }
 
- type S.field1 MyInteger;
+    type S.field1 MyInteger;
 
-testcase TC_Sem_060202_SetTypeValues_003() runs on GeneralComp {
+    testcase TC_Sem_060202_SetTypeValues_003() runs on GeneralComp {
 
- var MyInteger v_int := 9;  // v_int is allowed in (1 .. 10) range
+        var MyInteger v_int := 9; // v_int is allowed in (1 .. 10) range
 
-      if (v_int==9) {
-	    setverdict(pass);
-      }
-      else {
-	    setverdict(fail);
-	  }
+        if (v_int==9) {
+            setverdict(pass);
+        }
+        else {
+            setverdict(fail);
+        }
 
-}
+    }
 
-control {
-    execute(TC_Sem_060202_SetTypeValues_003());
-}
+    control {
+        execute(TC_Sem_060202_SetTypeValues_003());
+    }
 
 }

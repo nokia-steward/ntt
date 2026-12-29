@@ -14,21 +14,21 @@ module Sem_210305_alive_operation_007 {
 
     type component GeneralComp {}
 
-	function f() runs on GeneralComp {
-		timer t := 100.0;
-		t.start;
-		t.timeout;
-	}
+    function f() runs on GeneralComp {
+        timer t := 100.0;
+        t.start;
+        t.timeout;
+    }
 
     testcase TC_Sem_210305_alive_operation_007() runs on GeneralComp system GeneralComp {
-		var boolean v_isAlive;
-		const integer c_size := 4;
+        var boolean v_isAlive;
+        const integer c_size := 4;
         var GeneralComp v_ptc[c_size];
-		for (var integer i := 0; i < c_size; i := i + 1) {
-			v_ptc[i] := GeneralComp.create; // created components are inactive
-			if (i mod 2 == 0) { v_ptc[i].kill; } // kill components on even indices
-			else { v_ptc[i].start(f());} // activate v_ptc
-		}
+        for (var integer i := 0; i < c_size; i := i + 1) {
+            v_ptc[i] := GeneralComp.create;      // created components are inactive
+            if (i mod 2 == 0) { v_ptc[i].kill; } // kill components on even indices
+            else { v_ptc[i].start(f());}         // activate v_ptc
+        }
         v_isAlive := any from v_ptc.alive;
         if(v_isAlive){
             setverdict(pass);

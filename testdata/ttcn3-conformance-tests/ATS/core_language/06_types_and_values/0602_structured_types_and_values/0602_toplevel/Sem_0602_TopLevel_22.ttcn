@@ -23,18 +23,18 @@ module Sem_0602_TopLevel_22
 
     type record of MyRecord MyRo;
 
-testcase TC_Sem_0602_TopLevel_022() runs on GeneralComp {
+    testcase TC_Sem_0602_TopLevel_022() runs on GeneralComp {
 
-		var MyRo v_myRecordOf := {
-                {5, field3 := 3.14, field2 := "ABCD"},
-                {6, field3 := 6.28, field2 := "EFGH"},
-                [2] := {7, field3 := 12.56, field2 := "IJKL"}
-                };    // mixed notation (assignment + list)
+        var MyRo v_myRecordOf := {
+            {5, field3 := 3.14, field2 := "ABCD"},
+            {6, field3 := 6.28, field2 := "EFGH"},
+            [2] := {7, field3 := 12.56, field2 := "IJKL"}
+        }; // mixed notation (assignment + list)
 
         if (match(v_myRecordOf,
                 {{5, field3 := 3.14, field2 := "ABCD"},
-                {6, field3 := 6.28, field2 := "EFGH"},
-                {7, field3 := 12.56, field2 := "IJKL"}})) {
+                    {6, field3 := 6.28, field2 := "EFGH"},
+                    {7, field3 := 12.56, field2 := "IJKL"}})) {
             setverdict(pass);
         }
         else {
@@ -42,7 +42,7 @@ testcase TC_Sem_0602_TopLevel_022() runs on GeneralComp {
         }
     }
 
-  control {
+    control {
         execute(TC_Sem_0602_TopLevel_022());
     }
 }

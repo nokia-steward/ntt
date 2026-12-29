@@ -12,14 +12,14 @@
 // dimensions) of the array.
 
 module NegSem_220202_ReceiveOperation_021 {
-	type integer RestrInt(0..2);
+    type integer RestrInt(0..2);
     type port P message {
-		inout integer;
-	}
+        inout integer;
+    }
 
     type component GeneralComp {
-		port P p[4][2][3];
-	}
+        port P p[4][2][3];
+    }
 
     testcase TC_NegSem_220202_ReceiveOperation_021() runs on GeneralComp {
         var RestrInt v_indices[3];

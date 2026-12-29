@@ -11,26 +11,25 @@
 
 module NegSem_B010303_permutation_005 {
 
-	type record of integer RoI;
+    type record of integer RoI;
 
-	template RoI t_source := ?;
-	// The source template resolves to a matching mechanism. It should cause an error.
-	template RoI t_perm1 := { permutation ( all from t_source, 2 ) };
+    template RoI t_source := ?;
+    // The source template resolves to a matching mechanism. It should cause an error.
+    template RoI t_perm1 := { permutation ( all from t_source, 2 ) };
 
+    type component GeneralComp {
+    }
 
-	type component GeneralComp {
-	}
+    testcase TC_NegSem_B010303_permutation_005() runs on GeneralComp {
+        if (match({ 2, 3 }, t_perm1)) {
+            setverdict(pass);
+        } else {
+            setverdict(fail);
+        }
+    }
 
-	testcase TC_NegSem_B010303_permutation_005() runs on GeneralComp {
-		if (match({ 2, 3 }, t_perm1)) {
-			setverdict(pass);
-		} else {
-			setverdict(fail);
-		}
-	}
-
-	control{
-	    execute(TC_NegSem_B010303_permutation_005());
-	}
+    control{
+        execute(TC_NegSem_B010303_permutation_005());
+    }
 
 }

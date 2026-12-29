@@ -12,7 +12,6 @@ unchanged.When optional fields of variables are not assigned explicitly, they ar
 
 module Sem_0602_TopLevel_019 {
 
-
     type component GeneralComp {
     }
 
@@ -24,11 +23,10 @@ module Sem_0602_TopLevel_019 {
 
     testcase TC_Sem_0602_TopLevel_019() runs on GeneralComp {
 
-		var MyRecord v_myRecord := {
-			            field1 := 5,
-			            field3 := 3.14
-		} with { optional "explicit omit" };
-
+        var MyRecord v_myRecord := {
+            field1 := 5,
+            field3 := 3.14
+        } with { optional "explicit omit" };
 
         if (not ispresent(v_myRecord.field2) and match(v_myRecord.field1, 5) and match(v_myRecord.field3, 3.14)) {
             setverdict(pass);

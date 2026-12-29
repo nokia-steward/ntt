@@ -10,23 +10,23 @@
 
 module Sem_060205_top_level_003 {
     type component GeneralComp {
-	}
+    }
 
     type union U {
-		@default integer option1,
-		charstring option2
-	}
+        @default integer option1,
+        charstring option2
+    }
 
     testcase TC_Sem_060205_top_level_003() runs on GeneralComp {
-		var U v_choice := 12345;	// implicit usage of the default alternative: v_choice := { option1 := 34 }
-		var U v_res := v_choice + 5; // implicit usage of the default of v_choice
+        var U v_choice := 12345;     // implicit usage of the default alternative: v_choice := { option1 := 34 }
+        var U v_res := v_choice + 5; // implicit usage of the default of v_choice
 
         if (ischosen(v_res.option1) and match(v_res.option1, 12350)) { setverdict(pass); }
         else { setverdict(fail); }
 
-	}
+    }
 
-	control{
-		execute(TC_Sem_060205_top_level_003());
-	}
+    control{
+        execute(TC_Sem_060205_top_level_003());
+    }
 }

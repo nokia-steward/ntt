@@ -12,23 +12,23 @@
 
 module NegSem_060207_arrays_013 {
 
-	type component GeneralComp {
-	}
+    type component GeneralComp {
+    }
 
     function f() return integer {
         if (rnd() < 0.5) { return 5; }
         else { return 10; }
     }
 
-	testcase TC_NegSem_060207_arrays_013() runs on GeneralComp {
+    testcase TC_NegSem_060207_arrays_013() runs on GeneralComp {
         var integer v_dimension := f();
         var integer v_arr[v_dimension];
         v_arr[0] := 1;
-		setverdict(pass);
-	}
+        setverdict(pass);
+    }
 
-	control {
-		execute(TC_NegSem_060207_arrays_013());
-	}
+    control {
+        execute(TC_NegSem_060207_arrays_013());
+    }
 
 }

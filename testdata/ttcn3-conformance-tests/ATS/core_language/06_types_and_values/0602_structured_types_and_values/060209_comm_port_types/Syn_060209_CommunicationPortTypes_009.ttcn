@@ -7,11 +7,11 @@
 
 module Syn_060209_CommunicationPortTypes_009 {
 
-	signature S1();
+    signature S1();
 
-	type record MyType {
-	    integer f1
-	}
+    type record MyType {
+        integer f1
+    }
 
     type port MyMessagePortTypeOne procedure {
         inout S1;

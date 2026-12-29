@@ -12,16 +12,16 @@
 
 module Sem_060207_arrays_015 {
 
-	type component GeneralComp {
-	}
+    type component GeneralComp {
+    }
 
-	testcase TC_Sem_060207_arrays_015() runs on GeneralComp {
+    testcase TC_Sem_060207_arrays_015() runs on GeneralComp {
         var integer v_arr[9 - 3 * 2] := { 0, 1, 2 };
-		setverdict(pass);
-	}
+        setverdict(pass);
+    }
 
-	control {
-		execute(TC_Sem_060207_arrays_015());
-	}
+    control {
+        execute(TC_Sem_060207_arrays_015());
+    }
 
 }

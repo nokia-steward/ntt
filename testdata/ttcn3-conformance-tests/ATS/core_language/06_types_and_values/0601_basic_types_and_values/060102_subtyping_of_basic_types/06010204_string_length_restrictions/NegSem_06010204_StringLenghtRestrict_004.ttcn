@@ -12,7 +12,7 @@ module NegSem_06010204_StringLenghtRestrict_004 {
     testcase TC_NegSem_06010204_StringLenghtRestrict_004() runs on GeneralComp {
         var HexStrings1 v_b1;
         v_b1 := 'A'H; //invalid length 1
-		setverdict(pass);
+        setverdict(pass);
     }
 
     control{

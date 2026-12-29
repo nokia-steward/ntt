@@ -12,35 +12,35 @@ function), the referenced port declaration shall be present in this component ty
 
 module Sem_08020301_GeneralFormatOfImport_019 {
 
-import from Sem_08020301_GeneralFormatOfImport_019_import all;
+    import from Sem_08020301_GeneralFormatOfImport_019_import all;
 
-	type component GeneralComp {
-	  port loopbackPort messagePort
-	}
+    type component GeneralComp {
+        port loopbackPort messagePort
+    }
 
-testcase TC_Sem_08020301_GeneralFormatOfImport_019() runs on GeneralComp {
+    testcase TC_Sem_08020301_GeneralFormatOfImport_019() runs on GeneralComp {
 
-    var My_int v_int := 2;	//type reference from other module
-    messagePort.send(v_int);	//send message
+        var My_int v_int := 2;   //type reference from other module
+        messagePort.send(v_int); //send message
 
-    alt {
-     [] messagePort.receive(v_int) {
-        setverdict(pass);
-     }
-     [] messagePort.receive {
-        setverdict(fail);
-     }
+        alt {
+            [] messagePort.receive(v_int) {
+                setverdict(pass);
+            }
+            [] messagePort.receive {
+                setverdict(fail);
+            }
+        }
+    }
+
+    control{
+        // testing if parameter names are imported
+        execute(TC_Sem_08020301_GeneralFormatOfImport_019());
     }
 }
 
-control{
-	// testing if parameter names are imported
-    execute(TC_Sem_08020301_GeneralFormatOfImport_019());
-}
-}
-
 module Sem_08020301_GeneralFormatOfImport_019_import {
-	type integer My_int;
-	type port loopbackPort message{inout My_int};
+    type integer My_int;
+    type port loopbackPort message{inout My_int};
 
 }

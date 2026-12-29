@@ -14,13 +14,13 @@
 // Possible referenced definitions for a structured type: field types
 
 module NegSem_08020301_GeneralFormatOfImport_010 {
-import from NegSem_08020301_GeneralFormatOfImport_010_import { type R };
-	const MyType c_test := 1; // MyType should be undefined, because it is not automatically imported
+    import from NegSem_08020301_GeneralFormatOfImport_010_import { type R };
+    const MyType c_test := 1; // MyType should be undefined, because it is not automatically imported
 }
 
 module NegSem_08020301_GeneralFormatOfImport_010_import {
-	type integer MyType;
-	type record R {
-		MyType field1
-	}
+    type integer MyType;
+    type record R {
+        MyType field1
+    }
 }

@@ -7,22 +7,22 @@
 
 module Sem_070106_ShiftOperators_004 {
 
-type component GeneralComp {
-}
+    type component GeneralComp {
+    }
 
-testcase TC_Sem_070106_ShiftOperators_004() runs on GeneralComp {
-	var hexstring v_test := '12345'H;
-	var hexstring v_result := v_test >> 2;
+    testcase TC_Sem_070106_ShiftOperators_004() runs on GeneralComp {
+        var hexstring v_test := '12345'H;
+        var hexstring v_result := v_test >> 2;
 
-	if (v_result == '00123'H) {
-		setverdict(pass);
-	} else {
-		setverdict(fail);
-	}
-}
+        if (v_result == '00123'H) {
+            setverdict(pass);
+        } else {
+            setverdict(fail);
+        }
+    }
 
-control{
-    execute(TC_Sem_070106_ShiftOperators_004());
-}
+    control{
+        execute(TC_Sem_070106_ShiftOperators_004());
+    }
 
 }

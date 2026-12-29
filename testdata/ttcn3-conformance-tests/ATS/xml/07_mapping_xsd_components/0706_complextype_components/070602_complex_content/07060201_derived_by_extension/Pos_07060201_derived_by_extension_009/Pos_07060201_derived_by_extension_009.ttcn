@@ -31,8 +31,6 @@ module Pos_07060201_derived_by_extension_009 {
         }
     };
 
-
-
     /**
      * @desc The timeout given in seconds after which the test case will be stopped.
      */
@@ -72,7 +70,7 @@ module Pos_07060201_derived_by_extension_009 {
 
         alt {
             // compare the encoded message with the reference XML file
-            []    p.check(receive(Raw:?) -> value v_rcv) {
+            [] p.check(receive(Raw:?) -> value v_rcv) {
                 log("XML message ", v_rcv);
                 if (matchFile(v_rcv, "Pos_07060201_derived_by_extension_009.xml", { "Pos_07060201_derived_by_extension_009.xsd" }, v_matchError)) {
                     alt {

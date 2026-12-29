@@ -26,7 +26,7 @@ module NegSem_05040101_parameters_of_kind_value_030 {
 
     testcase TC_NegSem_05040101_parameters_of_kind_value_030() runs on C system C {
         C myComponentRef;
-		log(m_msg(myComponentRef.start(fun_start())));
+        log(m_msg(myComponentRef.start(fun_start())));
         setverdict(pass);
     }
 

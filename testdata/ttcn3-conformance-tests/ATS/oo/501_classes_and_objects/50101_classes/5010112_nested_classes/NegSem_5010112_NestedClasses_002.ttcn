@@ -9,19 +9,19 @@ module NegSem_5010112_ConstructorInvocation_002 language "TTCN-3:2018 Object-Ori
     type component GeneralComp {
     }
 
-	type class Parent {
-		var charstring v_name;
+    type class Parent {
+        var charstring v_name;
 
-		type class Child {
-			var charstring v_name; // not allowed
+        type class Child {
+            var charstring v_name; // not allowed
 
-		}
-	}
+        }
+    }
 
-	testcase TC_NegSem_5010112_ConstructorInvocation_002 () runs on GeneralComp {
-		//empy testcase
-		setverdict(pass);
-	}
+    testcase TC_NegSem_5010112_ConstructorInvocation_002 () runs on GeneralComp {
+        //empy testcase
+        setverdict(pass);
+    }
 
     control {
         execute(TC_NegSem_5010112_ConstructorInvocation_002());

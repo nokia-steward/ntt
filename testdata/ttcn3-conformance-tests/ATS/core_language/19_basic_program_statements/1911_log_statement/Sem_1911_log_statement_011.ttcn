@@ -10,16 +10,16 @@
 
 module Sem_1911_log_statement_011 {
 
-	type component GeneralComp {
-	}
+    type component GeneralComp {
+    }
 
-	testcase TC_Sem_1911_log_statement_011() runs on GeneralComp {
+    testcase TC_Sem_1911_log_statement_011() runs on GeneralComp {
         setverdict(pass);
         log("getverdict operation: ", getverdict);
 
-	}
+    }
 
-	control{
-		execute(TC_Sem_1911_log_statement_011());
-	}
+    control{
+        execute(TC_Sem_1911_log_statement_011());
+    }
 }

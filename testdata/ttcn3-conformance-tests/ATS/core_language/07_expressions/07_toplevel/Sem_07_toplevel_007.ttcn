@@ -11,7 +11,7 @@
 module Sem_07_toplevel_007
 {
     type component GeneralComp {
-	}
+    }
 
     type anytype Atype;
 
@@ -26,9 +26,9 @@ module Sem_07_toplevel_007
         v_any.R.field2 := omit;
         if (v_any.R == { field1 := 1, field2 := omit }) { setverdict(pass); }
         else { setverdict(fail); }
-	}
+    }
 
-	control {
-		execute(TC_Sem_07_toplevel_007());
-	}
+    control {
+        execute(TC_Sem_07_toplevel_007());
+    }
 }

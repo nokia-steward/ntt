@@ -10,18 +10,17 @@
 
 module Sem_160102_predefined_functions_056 {
 
-
     type component GeneralComp {
     }
-     /*Type definitions:*/
+    /*Type definitions:*/
     type record of integer MyRecofInt;
 
     testcase TC_Sem_160102_predefined_functions_056 () runs on GeneralComp {
 
-    var template MyRecofInt v_9 := omit length (1 .. 6); // omit and length restriction
+        var template MyRecofInt v_9 := omit length (1 .. 6); // omit and length restriction
 
-    if ( match(istemplatekind(v_9, "omit"), true)) {setverdict(pass," omit: ", istemplatekind(v_9, "omit"));}
-           else{setverdict(fail," omit:",istemplatekind(v_9, "omit"), " expected result: true");}
+        if ( match(istemplatekind(v_9, "omit"), true)) {setverdict(pass, " omit: ", istemplatekind(v_9, "omit"));}
+        else{setverdict(fail, " omit:", istemplatekind(v_9, "omit"), " expected result: true");}
     }
     control{
 

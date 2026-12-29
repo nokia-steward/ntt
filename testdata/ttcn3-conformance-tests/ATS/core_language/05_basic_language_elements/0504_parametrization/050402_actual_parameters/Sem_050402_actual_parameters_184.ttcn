@@ -12,7 +12,7 @@
 module Sem_050402_actual_parameters_184 {
 
     type component GeneralComp {
-	}
+    }
 
     type record R1 {
         integer field1,
@@ -34,9 +34,9 @@ module Sem_050402_actual_parameters_184 {
         f_test(v_rec);
         if (v_rec == { elem1 := 1, elem2 := 2 }) { setverdict(pass); }
         else { setverdict(fail); }
-	}
+    }
 
-	control {
-		execute(TC_Sem_050402_actual_parameters_184());
-	}
+    control {
+        execute(TC_Sem_050402_actual_parameters_184());
+    }
 }

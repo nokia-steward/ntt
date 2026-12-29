@@ -6,23 +6,22 @@
  ***************************************************/
 module Sem_1911_log_statement_002 {
 
-type component GeneralComp {
-}
+    type component GeneralComp {
+    }
 
-testcase TC_Sem_1911_log_statement_002 () runs on GeneralComp{
- var integer v_i;
+    testcase TC_Sem_1911_log_statement_002 () runs on GeneralComp{
+        var integer v_i;
 
-  log("Actual value of v_i: ", v_i);	//expected to print "UNINITIALIZED" for the unbounded v_i value, log output is not validated by the script
+        log("Actual value of v_i: ", v_i); //expected to print "UNINITIALIZED" for the unbounded v_i value, log output is not validated by the script
 
- setverdict(pass)
+        setverdict(pass)
 
-}
+    }
 
+    control{
 
-control{
+        execute(TC_Sem_1911_log_statement_002());
 
-    execute(TC_Sem_1911_log_statement_002());
-
-}
+    }
 
 }

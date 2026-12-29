@@ -27,9 +27,9 @@ module Sem_06020101_ReferencingRecordFields_006 {
     testcase TC_Sem_06020101_ReferencingRecordFields_006() runs on GeneralComp {
         var R v_rec := { field1 := { subfield1 := 5 }, field2 := "abc" };
         if (v_rec.field1.subfield1 == 5) {
-	        setverdict(pass);
+            setverdict(pass);
         } else {
-	        setverdict(fail);
+            setverdict(fail);
         }
     }
 

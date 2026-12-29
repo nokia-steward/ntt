@@ -22,20 +22,20 @@ module Sem_050402_actual_parameters_227 {
         } else {
             setverdict(fail);
         }
-	}
+    }
 
     testcase TC_Sem_050402_actual_parameters_227() runs on GeneralComp {
         var integer v := 0;
-		// the following statements all have the same semantics:
-		f_mixed(-,2,v);
-		f_mixed(-,p_par2 := 2, p_par3 := v);
-		f_mixed(-,-,p_par3 := v);
-		f_mixed(-,p_par3 := v, p_par2 := 2);
+        // the following statements all have the same semantics:
+        f_mixed(-, 2, v);
+        f_mixed(-, p_par2 := 2, p_par3 := v);
+        f_mixed(-, -, p_par3 := v);
+        f_mixed(-, p_par3 := v, p_par2 := 2);
 
         setverdict(pass);
-	}
+    }
 
-	control {
-		execute(TC_Sem_050402_actual_parameters_227());
-	}
+    control {
+        execute(TC_Sem_050402_actual_parameters_227());
+    }
 }

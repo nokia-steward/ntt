@@ -12,7 +12,6 @@ information to the codec and, if it is omitted, no additional information is sen
 - C.5.5 The encoding to octetstring function
 */
 
-
 module Sem_160102_predefined_functions_102 {
 
     type component GeneralComp {
@@ -21,19 +20,19 @@ module Sem_160102_predefined_functions_102 {
 
     testcase TC_Sem_160102_predefined_functions_102 () runs on GeneralComp {
 
-    var integer v_int := 10 with { variant "32 bit" };
-    var octetstring v_ref := '0A000000'O ;	// expected encoding
+        var integer v_int := 10 with { variant "32 bit" };
+        var octetstring v_ref := '0A000000'O ; // expected encoding
 
-    //Encoding:
-    var octetstring v_enc := encvalue_o(v_int, "encoding information"); 	//encode to octetstring
+        //Encoding:
+        var octetstring v_enc := encvalue_o(v_int, "encoding information"); //encode to octetstring
 
-    if (match(v_enc, v_ref)) {
-          setverdict(pass);
-    } else {
-          setverdict(fail,v_enc, v_ref);
+        if (match(v_enc, v_ref)) {
+            setverdict(pass);
+        } else {
+            setverdict(fail, v_enc, v_ref);
+        }
+
     }
-
-   }
 
     control{
 

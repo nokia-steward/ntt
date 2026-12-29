@@ -10,12 +10,11 @@
 // Template definitions ... of any structured type containing a field or element of type map
 // ... are not allowed.
 
-
 module NegSem_06021501_map_type_definition_002 {
-  type map from charstring to integer TMap1;
-  type record R {
-    TMap1 field1
-  }
-  template R m_test := ?
+    type map from charstring to integer TMap1;
+    type record R {
+        TMap1 field1
+    }
+    template R m_test := ?
 
 }

@@ -25,9 +25,9 @@ module NegSem_06020101_ReferencingRecordFields_003 {
         var R v_rec;
         v_rec.field2 := "abc";
         if (v_rec.field1.subfield1 == 5) {
-	        setverdict(fail);
+            setverdict(fail);
         } else {
-	        setverdict(pass);
+            setverdict(pass);
         }
     }
 

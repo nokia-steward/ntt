@@ -8,50 +8,43 @@
 module Sem_150605_Referencing_union_alternatives_001 {
 
     type union My_Union {
-        integer   u1,
-        float     u2
+        integer u1,
+        float u2
     }
 
-    type record ExampleType {	// Exampletype record with union
-	    integer a,
-	    My_Union b
-       }
+    type record ExampleType { // Exampletype record with union
+        integer a,
+        My_Union b
+    }
 
     type port loopbackPort message{inout ExampleType};
 
-
     type component GeneralComp {
-	  port loopbackPort messagePort
+        port loopbackPort messagePort
     }
-
 
     testcase TC_Sem_150605_Referencing_union_alternatives_001() runs on GeneralComp {
 
+        var template ExampleType m_template;
 
+        //assign values to template:
 
+        m_template.a := 10;
+        m_template.b.u1 := 1;
+        m_template.b.u2 := 2.0;
 
-    var template ExampleType m_template;
+        messagePort.send(m_template); //send message
 
-    //assign values to template:
+        alt {
+            [] messagePort.receive(m_template) {
+                setverdict(pass);
+            }
+            [] messagePort.receive {
+                setverdict(fail);
+            }
+        }
 
-		m_template.a:=10;
-		m_template.b.u1:=1;
-		m_template.b.u2:=2.0;
-
-
-  messagePort.send(m_template);	//send message
-
-    alt {
-     [] messagePort.receive(m_template) {
-        setverdict(pass);
-     }
-     [] messagePort.receive {
-        setverdict(fail);
-     }
     }
-
-
- }
 
     control{
         execute(TC_Sem_150605_Referencing_union_alternatives_001());

@@ -19,19 +19,18 @@ module NegSem_1505_ModifiedTemplates_008 {
         boolean field3
     }
 
-	template MyRecordType m_myUnrestrictedRecTemplate :=
-	{
-		field1 := 123,
-		field2 := "A string",
-		field3 := true
-	}
+    template MyRecordType m_myUnrestrictedRecTemplate :=
+    {
+        field1 := 123,
+        field2 := "A string",
+        field3 := true
+    }
 
     testcase TC_NegSem_1505_ModifiedTemplates_008() runs on GeneralComp {
-    	// ERROR the modified template has different restriction from the base template
-		template (value) MyRecordType m_myValueRecTemplate modifies m_myUnrestrictedRecTemplate :=	{
-			field2 := "A modified string" // field1, field3 is unchanged
-		}
-
+        // ERROR the modified template has different restriction from the base template
+        template (value) MyRecordType m_myValueRecTemplate modifies m_myUnrestrictedRecTemplate := {
+            field2 := "A modified string" // field1, field3 is unchanged
+        }
 
         setverdict(fail);
     }
@@ -39,6 +38,5 @@ module NegSem_1505_ModifiedTemplates_008 {
     control{
         execute(TC_NegSem_1505_ModifiedTemplates_008());
     }
-
 
 }

@@ -9,29 +9,29 @@
 module NegSem_210101_map_operation_002{
 
     type port loopbackPort message {
-	  inout integer
-		}
-type port IntegerOutputPortType message {
-	  out integer
-	}
+        inout integer
+    }
+    type port IntegerOutputPortType message {
+        out integer
+    }
 
-type component GeneralComp
-	{
+    type component GeneralComp
+    {
 
-		port IntegerOutputPortType MycomportA
-	}
+        port IntegerOutputPortType MycomportA
+    }
 
-type component MyTestSystemInterface
-	{
- 	port loopbackPort messagePort
-	}
-// MyTestSystemInterface is the test system interface
-testcase TC_NegSem_210101_map_operation_002() runs on GeneralComp system MyTestSystemInterface {
-// establishing the port connections
-map(mtc:MycomportA, system:messagePort); //not allowed: MycomportA is out port, meanwhile MySysteminterface port is input
+    type component MyTestSystemInterface
+    {
+        port loopbackPort messagePort
+    }
+    // MyTestSystemInterface is the test system interface
+    testcase TC_NegSem_210101_map_operation_002() runs on GeneralComp system MyTestSystemInterface {
+        // establishing the port connections
+        map(mtc:MycomportA, system:messagePort); //not allowed: MycomportA is out port, meanwhile MySysteminterface port is input
 
-}
-control{
-    execute(TC_NegSem_210101_map_operation_002());
-}
+    }
+    control{
+        execute(TC_NegSem_210101_map_operation_002());
+    }
 }

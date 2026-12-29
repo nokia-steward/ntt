@@ -10,25 +10,24 @@ module Sem_210303_Stop_test_component_001 {
     type component GeneralComp { }
 
     function f() runs on GeneralComp {
-    	// wait until component is stopped from outside
+        // wait until component is stopped from outside
         while (true) {}
     }
-
 
     testcase TC_Sem_210303_Stop_test_component_001() runs on GeneralComp system GeneralComp {
         timer t := 1.0;
         var GeneralComp ptc;
-        ptc:=GeneralComp.create;
+        ptc := GeneralComp.create;
 
         ptc.start(f());
 
-		// wait until component started
-		t.start;
-		t.timeout;
+        // wait until component started
+        t.start;
+        t.timeout;
 
         ptc.stop;
 
-		// Test ptc behavior after stop
+        // Test ptc behavior after stop
         if (ptc.running==false)
         {
             setverdict(pass);

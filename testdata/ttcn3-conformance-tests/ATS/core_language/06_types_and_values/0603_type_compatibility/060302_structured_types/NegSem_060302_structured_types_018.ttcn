@@ -8,9 +8,9 @@
 module NegSem_060302_structured_types_018 {
 
     type set SetType {
-        integer  a,
-        integer  b,
-        integer  c
+        integer a,
+        integer b,
+        integer c
     }
 
     type component GeneralComp {
@@ -18,10 +18,10 @@ module NegSem_060302_structured_types_018 {
 
     testcase TC_NegSem_060302_structured_types_018() runs on GeneralComp {
 
-		var SetType v_set := { 1, 2, 3};
-		var integer v_array[3];
+        var SetType v_set := { 1, 2, 3};
+        var integer v_array[3];
 
-        v_array:=v_set;  //assignment between incompatible types, see clause G.9 compatibility rules
+        v_array := v_set; //assignment between incompatible types, see clause G.9 compatibility rules
 
     }
 

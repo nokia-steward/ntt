@@ -28,9 +28,9 @@ module Sem_2004_InterleaveStatement_008 {
 
         interleave {
             [] p.receive(charstring:"bar") {
-				log ("inside interleave");
+                log ("inside interleave");
                 goto L1;
-				label L1;
+                label L1;
             }
             [] p.receive(charstring:"foo") {
             }

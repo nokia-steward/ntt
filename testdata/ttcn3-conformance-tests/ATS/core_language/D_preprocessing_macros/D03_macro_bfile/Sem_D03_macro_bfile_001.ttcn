@@ -11,13 +11,13 @@ module Sem_D03_macro_bfile_001 {
 
     testcase TC_Sem_D03_macro_bfile_001() runs on GeneralComp system GeneralComp {
 
-	const charstring MyConst:=__BFILE__;
+        const charstring MyConst := __BFILE__;
 
-    	if(match(MyConst, "Sem_D03_macro_bfile_001.ttcn")){
-		    setverdict(pass);
-	    } else {
-		    setverdict(fail);
-	    }
+        if(match(MyConst, "Sem_D03_macro_bfile_001.ttcn")){
+            setverdict(pass);
+        } else {
+            setverdict(fail);
+        }
     }
 
     control {

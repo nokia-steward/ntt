@@ -14,7 +14,7 @@
 module NegSem_050402_actual_parameters_117 {
 
     type component GeneralComp {
-	}
+    }
 
     altstep a_test () {
         [] any timer.timeout { setverdict(pass); }
@@ -28,9 +28,9 @@ module NegSem_050402_actual_parameters_117 {
                 setverdict(pass);
             }
         }
-	}
+    }
 
-	control {
-		execute(TC_NegSem_050402_actual_parameters_117());
-	}
+    control {
+        execute(TC_NegSem_050402_actual_parameters_117());
+    }
 }

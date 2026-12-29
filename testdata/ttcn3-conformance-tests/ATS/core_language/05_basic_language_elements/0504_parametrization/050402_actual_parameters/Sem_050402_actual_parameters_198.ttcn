@@ -8,7 +8,7 @@
 module Sem_050402_actual_parameters_198 {
 
     type component GeneralComp {
-	}
+    }
 
     // A function definition with an empty parameter list shall be written as
     function MyFunction() { setverdict(pass); }
@@ -21,9 +21,9 @@ module Sem_050402_actual_parameters_198 {
     testcase TC_Sem_050402_actual_parameters_198() runs on GeneralComp {
         // and shall be called as
         MyFunction();
-	}
+    }
 
-	control {
-		execute(TC_Sem_050402_actual_parameters_198());
-	}
+    control {
+        execute(TC_Sem_050402_actual_parameters_198());
+    }
 }

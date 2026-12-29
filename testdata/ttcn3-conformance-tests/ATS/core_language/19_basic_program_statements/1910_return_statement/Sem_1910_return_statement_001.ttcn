@@ -14,7 +14,6 @@ module Sem_1910_return_statement_001 {
         return getverdict;
     }
 
-
     testcase TC_Sem_1910_return_statement_001 () runs on GeneralComp {
         if (f_verdict_return() != pass) {
             setverdict(fail, "function return value wrong");
@@ -24,7 +23,6 @@ module Sem_1910_return_statement_001 {
         }
 
     }
-
 
     control{
 

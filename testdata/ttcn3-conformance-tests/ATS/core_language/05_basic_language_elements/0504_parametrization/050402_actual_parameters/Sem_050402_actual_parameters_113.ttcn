@@ -13,7 +13,7 @@
 module Sem_050402_actual_parameters_113 {
 
     type component GeneralComp {
-	}
+    }
 
     function f_test(out template integer p_val) {
         p_val := 2;
@@ -24,9 +24,9 @@ module Sem_050402_actual_parameters_113 {
         f_test(vm_msg); // tested parameter passing
         if (match(2, vm_msg)) { setverdict(pass); }
         else { setverdict(fail); }
-	}
+    }
 
-	control {
-		execute(TC_Sem_050402_actual_parameters_113());
-	}
+    control {
+        execute(TC_Sem_050402_actual_parameters_113());
+    }
 }

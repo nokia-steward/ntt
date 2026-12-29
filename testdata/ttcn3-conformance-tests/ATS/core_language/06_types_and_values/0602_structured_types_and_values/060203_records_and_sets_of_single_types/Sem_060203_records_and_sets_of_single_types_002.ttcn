@@ -14,29 +14,29 @@
 // using the not used symbol "-".
 module Sem_060203_records_and_sets_of_single_types_002 {
 
-	type component GeneralComp {
-	}
+    type component GeneralComp {
+    }
 
-	type record of integer RoI;
+    type record of integer RoI;
 
-	testcase TC_Sem_060203_records_and_sets_of_single_types_002() runs on GeneralComp {
+    testcase TC_Sem_060203_records_and_sets_of_single_types_002() runs on GeneralComp {
 
-		var RoI v_rec := {
-			[0] := 0,
-			[1] := 1,
-			[2] := -
-		};
+        var RoI v_rec := {
+            [0] := 0,
+            [1] := 1,
+            [2] := -
+        };
 
-		if (match(v_rec[0], 0) and match(v_rec[1], 1) and not isbound(v_rec[2])) {
-			setverdict(pass);
-		}
-		else {
-			setverdict(fail);
-		}
-	}
+        if (match(v_rec[0], 0) and match(v_rec[1], 1) and not isbound(v_rec[2])) {
+            setverdict(pass);
+        }
+        else {
+            setverdict(fail);
+        }
+    }
 
-	control {
-		execute(TC_Sem_060203_records_and_sets_of_single_types_002());
-	}
+    control {
+        execute(TC_Sem_060203_records_and_sets_of_single_types_002());
+    }
 
 }

@@ -9,12 +9,10 @@ module Neg_07060102_restricting_simple_content_001 {
     import from schema_Neg_07060102_restricting_simple_content_001 language "XSD" all;
 
     template E1 m_msg := {
-      bar := 1,
-      foo := 2.0,
-      base := "someone" //error because of length 4
+        bar := 1,
+        foo := 2.0,
+        base := "someone" //error because of length 4
     }
-
-
 
     /**
      * @desc The timeout given in seconds after which the test case will be stopped.

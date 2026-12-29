@@ -11,8 +11,8 @@
 
 module Sem_05040102_parameters_of_kind_template_008 {
 
-	type component GeneralComp {
-	}
+    type component GeneralComp {
+    }
 
     function f(template integer p_int1, in template integer p_int2) {
         p_int1 := ?; // modification
@@ -23,11 +23,11 @@ module Sem_05040102_parameters_of_kind_template_008 {
         }
     }
 
-	testcase TC_Sem_05040102_parameters_of_kind_template_008() runs on GeneralComp {
+    testcase TC_Sem_05040102_parameters_of_kind_template_008() runs on GeneralComp {
         f(*, (0..5));
-	}
+    }
 
-	control{
-		execute(TC_Sem_05040102_parameters_of_kind_template_008());
-	}
+    control{
+        execute(TC_Sem_05040102_parameters_of_kind_template_008());
+    }
 }

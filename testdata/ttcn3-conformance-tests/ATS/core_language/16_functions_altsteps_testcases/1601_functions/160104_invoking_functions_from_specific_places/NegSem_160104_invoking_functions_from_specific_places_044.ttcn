@@ -21,26 +21,26 @@ module NegSem_160104_invoking_functions_from_specific_places_044 {
 
     type component GeneralComp {
         port P p;
-	}
+    }
 
-	altstep a_anyTimer() runs on GeneralComp {
-		[] any timer.timeout {}
-	}
+    altstep a_anyTimer() runs on GeneralComp {
+        [] any timer.timeout {}
+    }
 
-	function f_test() runs on GeneralComp return template integer {
-		activate(a_anyTimer());
-		return ?;
-	}
+    function f_test() runs on GeneralComp return template integer {
+        activate(a_anyTimer());
+        return ?;
+    }
 
     testcase TC_NegSem_160104_invoking_functions_from_specific_places_044() runs on GeneralComp system GeneralComp {
         template @fuzzy integer mw_test := f_test();
         connect(mtc:p, mtc:p);
         p.send(1);
-		p.receive(mw_test);
-		setverdict(pass);
-	}
+        p.receive(mw_test);
+        setverdict(pass);
+    }
 
-	control {
-		execute(TC_NegSem_160104_invoking_functions_from_specific_places_044());
-	}
+    control {
+        execute(TC_NegSem_160104_invoking_functions_from_specific_places_044());
+    }
 }

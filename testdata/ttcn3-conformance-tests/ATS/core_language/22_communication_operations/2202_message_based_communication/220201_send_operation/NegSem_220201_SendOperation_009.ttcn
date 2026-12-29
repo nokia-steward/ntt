@@ -11,16 +11,16 @@
 
 module NegSem_220201_SendOperation_009 {
 
-	type port P message {
-		inout integer;
-	}
+    type port P message {
+        inout integer;
+    }
 
     type integer address;
 
     type component GeneralComp
-	{
-		port P p;
-	}
+    {
+        port P p;
+    }
 
     testcase TC_NegSem_220201_SendOperation_009() runs on GeneralComp {
         var address v_addr := null;

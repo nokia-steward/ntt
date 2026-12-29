@@ -12,19 +12,19 @@
 
 module Sem_220202_ReceiveOperation_007 {
 
-	type port P message {
-		inout integer;
-	}
+    type port P message {
+        inout integer;
+    }
 
     type component GeneralComp
-	{
-		port P p;
-	}
+    {
+        port P p;
+    }
 
-	function f() runs on GeneralComp
-	{
+    function f() runs on GeneralComp
+    {
         p.send(1);
-	}
+    }
 
     const integer c_ptcCount := 3;
 

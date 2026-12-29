@@ -16,27 +16,27 @@
 module Sem_2705_variant_attributes_004 {
 
     type component GeneralComp {
-	}
+    }
 
-	type charstring Multi2 with {
-		encode "Codec1"; encode "Codec2";
-		variant {"Codec1","Codec2"}."Rule1";
-	}; // multiple encodings ("Codec1", "Codec2"), variant "Rule1" applies to both of them
+    type charstring Multi2 with {
+        encode "Codec1"; encode "Codec2";
+        variant {"Codec1", "Codec2"}."Rule1";
+    }; // multiple encodings ("Codec1", "Codec2"), variant "Rule1" applies to both of them
 
-	type record of universal charstring RoUC;
+    type record of universal charstring RoUC;
 
-	testcase TC_Sem_2705_variant_attributes_004 () runs on GeneralComp {
-		var RoUC v_variant1 := Multi2.variant("Codec1"),
+    testcase TC_Sem_2705_variant_attributes_004 () runs on GeneralComp {
+        var RoUC v_variant1 := Multi2.variant("Codec1"),
             v_variant2 := Multi2.variant("Codec2");
-		if(v_variant1 == { "Rule1" } and v_variant2 == { "Rule1" }) {
-			setverdict(pass);
-		} else {
-			setverdict(fail);
-		}
-	}
+        if(v_variant1 == { "Rule1" } and v_variant2 == { "Rule1" }) {
+            setverdict(pass);
+        } else {
+            setverdict(fail);
+        }
+    }
 
-	control{
-		execute(TC_Sem_2705_variant_attributes_004());
-	}
+    control{
+        execute(TC_Sem_2705_variant_attributes_004());
+    }
 
 }

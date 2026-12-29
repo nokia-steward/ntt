@@ -21,13 +21,13 @@ module NegSem_160104_invoking_functions_from_specific_places_286 {
 
     type component GeneralComp {
         port P p;
-		timer tc_tmr := 0.1;
-	}
+        timer tc_tmr := 0.1;
+    }
 
-	function f_test() runs on GeneralComp return boolean {
-		if (tc_tmr.read > 0.0) { return true; }
-		else { return false; }
-	}
+    function f_test() runs on GeneralComp return boolean {
+        if (tc_tmr.read > 0.0) { return true; }
+        else { return false; }
+    }
 
     altstep a_rcv() runs on GeneralComp {
         var boolean v_guard := f_test();
@@ -36,13 +36,13 @@ module NegSem_160104_invoking_functions_from_specific_places_286 {
 
     testcase TC_NegSem_160104_invoking_functions_from_specific_places_286() runs on GeneralComp system GeneralComp {
         connect(mtc:p, mtc:p);
-		tc_tmr.start;
+        tc_tmr.start;
         p.send(1);
-		a_rcv();
-		setverdict(pass);
-	}
+        a_rcv();
+        setverdict(pass);
+    }
 
-	control {
-		execute(TC_NegSem_160104_invoking_functions_from_specific_places_286());
-	}
+    control {
+        execute(TC_NegSem_160104_invoking_functions_from_specific_places_286());
+    }
 }

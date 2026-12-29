@@ -27,9 +27,9 @@ module Sem_050402_actual_parameters_043 {
     testcase TC_Sem_050402_actual_parameters_043() runs on GeneralComp {
         var R v_val := { field1 := 10 };
         f_test(v_val.field1); // tested parameter passing
-	}
+    }
 
-	control {
-		execute(TC_Sem_050402_actual_parameters_043());
-	}
+    control {
+        execute(TC_Sem_050402_actual_parameters_043());
+    }
 }

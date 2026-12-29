@@ -8,21 +8,21 @@
 
 module NegSem_080201_ModuleParameters_005 {
 
-modulepar address MY_ADDRESS_MODULE_PARAMETER := 2;    // error: address type not defined
+    modulepar address MY_ADDRESS_MODULE_PARAMETER := 2; // error: address type not defined
 
-type component GeneralComp {
-}
+    type component GeneralComp {
+    }
 
-testcase TC_NegSem_080201_ModuleParameters_005() runs on GeneralComp {
-	if (MY_ADDRESS_MODULE_PARAMETER == 2) {
-		setverdict(pass);
-	} else {
-		setverdict(fail);
-	}
-}
+    testcase TC_NegSem_080201_ModuleParameters_005() runs on GeneralComp {
+        if (MY_ADDRESS_MODULE_PARAMETER == 2) {
+            setverdict(pass);
+        } else {
+            setverdict(fail);
+        }
+    }
 
-control{
-    execute(TC_NegSem_080201_ModuleParameters_005());
-}
+    control{
+        execute(TC_NegSem_080201_ModuleParameters_005());
+    }
 
 }

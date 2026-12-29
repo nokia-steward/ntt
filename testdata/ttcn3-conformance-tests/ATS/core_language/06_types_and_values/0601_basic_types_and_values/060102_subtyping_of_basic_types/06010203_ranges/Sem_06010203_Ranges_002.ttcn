@@ -19,7 +19,7 @@ module Sem_06010203_Ranges_002 {
         v_i2 := 0;
         v_i2 := 100;
         v_i2 := 200000;
-		setverdict(pass);
+        setverdict(pass);
     }
 
     control{

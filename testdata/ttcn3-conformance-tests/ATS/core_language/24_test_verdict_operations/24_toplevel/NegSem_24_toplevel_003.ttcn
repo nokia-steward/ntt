@@ -9,14 +9,14 @@
  **/
 
 module NegSem_24_toplevel_003 {
-	type component GeneralComp {}
+    type component GeneralComp {}
 
-	testcase TC_NegSem_24_toplevel_003(verdicttype v_param) runs on GeneralComp {
-		setverdict(fail);
-	}
+    testcase TC_NegSem_24_toplevel_003(verdicttype v_param) runs on GeneralComp {
+        setverdict(fail);
+    }
 
-	control {
-		var verdicttype v_verdict := getverdict;
-		execute(TC_NegSem_24_toplevel_003())
-	}
+    control {
+        var verdicttype v_verdict := getverdict;
+        execute(TC_NegSem_24_toplevel_003())
+    }
 }

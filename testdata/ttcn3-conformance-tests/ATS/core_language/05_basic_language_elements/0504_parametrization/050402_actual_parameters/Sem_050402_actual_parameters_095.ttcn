@@ -16,7 +16,7 @@ module Sem_050402_actual_parameters_095 {
 
     type component GeneralComp {
         timer t := 0.0;
-	}
+    }
 
     altstep a_test(in template integer p_val) runs on GeneralComp {
         []t.timeout {
@@ -29,9 +29,9 @@ module Sem_050402_actual_parameters_095 {
         var template integer vm_msg := 2;
         t.start;
         a_test(vm_msg); // tested parameter passing
-	}
+    }
 
-	control {
-		execute(TC_Sem_050402_actual_parameters_095());
-	}
+    control {
+        execute(TC_Sem_050402_actual_parameters_095());
+    }
 }

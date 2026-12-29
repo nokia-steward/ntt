@@ -6,11 +6,9 @@
  ***************************************************/
 module Neg_A_ttcn3_module_xsd_026 {
 
-	import from XSD all;
+    import from XSD all;
 
-	template UnsignedShort m_msg := -2;
-
-
+    template UnsignedShort m_msg := -2;
 
     /**
      * @desc The timeout given in seconds after which the test case will be stopped.

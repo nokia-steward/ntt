@@ -10,18 +10,16 @@
 
 module Pos_0608_anytype_and_anysimpletype_types_002 {
 
-   import from schema_Pos_0608_anytype_and_anysimpletype_types_002 language "XSD" all;
+    import from schema_Pos_0608_anytype_and_anysimpletype_types_002 language "XSD" all;
 
-   template MyType m_msg := {
-       embed_values := omit,
-       attr := {"schema:Pos_0608_anytype_and_anysimpletype_types_002 attr=""abc"""},
-       elem_list := {
-	       "<ns1:foo xmlns:ns1=""schema:Pos_0608_anytype_and_anysimpletype_types_002"">foo</ns1:foo>",
-		   "<ns1:bar xmlns:ns1=""schema:Pos_0608_anytype_and_anysimpletype_types_002"">bar</ns1:bar>"
-       }
-   };
-
-
+    template MyType m_msg := {
+        embed_values := omit,
+        attr := {"schema:Pos_0608_anytype_and_anysimpletype_types_002 attr=""abc"""},
+        elem_list := {
+            "<ns1:foo xmlns:ns1=""schema:Pos_0608_anytype_and_anysimpletype_types_002"">foo</ns1:foo>",
+            "<ns1:bar xmlns:ns1=""schema:Pos_0608_anytype_and_anysimpletype_types_002"">bar</ns1:bar>"
+        }
+    };
 
     /**
      * @desc The timeout given in seconds after which the test case will be stopped.
@@ -62,7 +60,7 @@ module Pos_0608_anytype_and_anysimpletype_types_002 {
 
         alt {
             // compare the encoded message with the reference XML file
-            []    p.check(receive(Raw:?) -> value v_rcv) {
+            [] p.check(receive(Raw:?) -> value v_rcv) {
                 log("XML message ", v_rcv);
                 if (matchFile(v_rcv, "Pos_0608_anytype_and_anysimpletype_types_002.xml", { "Pos_0608_anytype_and_anysimpletype_types_002.xsd" }, v_matchError)) {
                     alt {
@@ -87,6 +85,5 @@ module Pos_0608_anytype_and_anysimpletype_types_002 {
     control {
         execute(TC_Pos_0608_anytype_and_anysimpletype_types_002(), PX_TC_EXECUTION_TIMEOUT);
     }
-
 
 }

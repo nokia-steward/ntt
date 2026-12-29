@@ -7,23 +7,23 @@
 
 module NegSem_080204_DefinitionOfFriendModules_001 {
 
-import from NegSem_080204_DefinitionOfFriendModules_001_import all;
+    import from NegSem_080204_DefinitionOfFriendModules_001_import all;
 
-type component GeneralComp {}
+    type component GeneralComp {}
 
-testcase TC_NegSem_080204_DefinitionOfFriendModules_001() runs on GeneralComp {
-	if (c_myconst == 32532) { // c_myconst shall not be visible. A friend module statement is missing in NegSem_080204_DefinitionOfFriendModules_001_import.
-		setverdict(fail);
-	} else {
-		setverdict(pass);
-	}
-}
+    testcase TC_NegSem_080204_DefinitionOfFriendModules_001() runs on GeneralComp {
+        if (c_myconst == 32532) { // c_myconst shall not be visible. A friend module statement is missing in NegSem_080204_DefinitionOfFriendModules_001_import.
+            setverdict(fail);
+        } else {
+            setverdict(pass);
+        }
+    }
 
-control{
-    execute(TC_NegSem_080204_DefinitionOfFriendModules_001());
-}
+    control{
+        execute(TC_NegSem_080204_DefinitionOfFriendModules_001());
+    }
 }
 
 module NegSem_080204_DefinitionOfFriendModules_001_import {
-	friend const integer c_myconst := 32532;
+    friend const integer c_myconst := 32532;
 }

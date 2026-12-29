@@ -5,7 +5,6 @@
  ** @verdict  pass accept, ttcn3verdict:pass
  *****************************************************************/
 
-
 /* The following requirement is tested:
 Decoded field reference is a specific notation that can be applied to expressions of bitstring, hexstring,
 octetstring, charstring or universal charstring types. It is used for accessing content of implicitly decoded payload fields.
@@ -13,44 +12,44 @@ octetstring, charstring or universal charstring types. It is used for accessing 
 
 module Sem_0703_decoded_field_reference_003 {
 
-type component GeneralComp {
-}
+    type component GeneralComp {
+    }
 
-type octetstring PduHeader;
-type integer OuterPayloadHeader;
+    type octetstring PduHeader;
+    type integer OuterPayloadHeader;
 
-type record PDU {
-		PduHeader header,
-		octetstring outerPayload        // octetstring
-}
+    type record PDU {
+        PduHeader header,
+        octetstring outerPayload // octetstring
+    }
 
-type record OuterPayload {
-	 charstring innerPayload
-}
+    type record OuterPayload {
+        charstring innerPayload
+    }
 
-type charstring InnerPayload;
+    type charstring InnerPayload;
 
-testcase TC_Sem_0703_decoded_field_reference_003() runs on GeneralComp {
-    // outerPayload content is "test text"
-    var OuterPayload v_outerPayload := { innerPayload :=  "test text"};
+    testcase TC_Sem_0703_decoded_field_reference_003() runs on GeneralComp {
+        // outerPayload content is "test text"
+        var OuterPayload v_outerPayload := { innerPayload := "test text"};
 
-    // convert charstring to octetstring
-    var octetstring v_test := encvalue_o(v_outerPayload);
+        // convert charstring to octetstring
+        var octetstring v_test := encvalue_o(v_outerPayload);
 
-    // convert octetstring to hexstring
-	var PDU v_packet := {header:= '00'O, outerPayload := v_test};        // PDU contains octet values
+        // convert octetstring to hexstring
+        var PDU v_packet := {header := '00'O, outerPayload := v_test}; // PDU contains octet values
 
-	var InnerPayload v_payload := v_packet.outerPayload => OuterPayload.innerPayload;    // decode "innerPayload"
+        var InnerPayload v_payload := v_packet.outerPayload => OuterPayload.innerPayload; // decode "innerPayload"
 
-	if ( match(v_payload,"test text")) {
-		setverdict(pass);
-	} else {
-		setverdict(fail);
-	}
-}
+        if ( match(v_payload, "test text")) {
+            setverdict(pass);
+        } else {
+            setverdict(fail);
+        }
+    }
 
-control{
-    execute(TC_Sem_0703_decoded_field_reference_003());
-}
+    control{
+        execute(TC_Sem_0703_decoded_field_reference_003());
+    }
 
 }

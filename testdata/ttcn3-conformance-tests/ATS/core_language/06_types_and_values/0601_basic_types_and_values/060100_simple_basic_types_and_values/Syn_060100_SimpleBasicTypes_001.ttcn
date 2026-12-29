@@ -6,6 +6,6 @@
  ***************************************************/
 module Syn_060100_SimpleBasicTypes_001 {
     const integer c_i1 := 0;
-	const integer c_i2 := 1;
-	const integer c_i3 := -5;
+    const integer c_i2 := 1;
+    const integer c_i3 := -5;
 }

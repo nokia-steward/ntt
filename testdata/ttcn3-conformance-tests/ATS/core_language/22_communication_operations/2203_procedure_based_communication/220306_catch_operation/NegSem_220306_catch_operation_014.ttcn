@@ -13,19 +13,19 @@
 // variable the decoded field is stored into.
 
 module NegSem_220306_catch_operation_014 {
-	type record R {
+    type record R {
         integer id,
         bitstring payload
     }
     signature S() return R;
 
-	type port P procedure {
-		inout S;
-	}
+    type port P procedure {
+        inout S;
+    }
 
     type component GeneralComp {
-		port P p;
-	}
+        port P p;
+    }
 
     type record Wrapped {
         integer num

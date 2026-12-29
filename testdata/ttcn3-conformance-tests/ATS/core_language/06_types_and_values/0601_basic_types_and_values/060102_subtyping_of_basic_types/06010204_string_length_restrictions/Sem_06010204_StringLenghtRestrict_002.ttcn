@@ -19,7 +19,7 @@ module Sem_06010204_StringLenghtRestrict_002 {
         v_b1 := 'FE'H;
         v_b2 := 'FE80'H;
         v_b3 := 'FFFFFFFFFF'H;
-		setverdict(pass);
+        setverdict(pass);
     }
 
     control{

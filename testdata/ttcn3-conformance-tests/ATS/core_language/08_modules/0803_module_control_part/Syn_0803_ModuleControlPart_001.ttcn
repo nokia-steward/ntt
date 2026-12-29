@@ -7,14 +7,14 @@
 
 module Syn_0803_ModuleControlPart_001 {
 
-type component GeneralComp {}
+    type component GeneralComp {}
 
-testcase TC_Syn_0803_ModuleControlPart_001() runs on GeneralComp {
-	setverdict(pass);
-}
+    testcase TC_Syn_0803_ModuleControlPart_001() runs on GeneralComp {
+        setverdict(pass);
+    }
 
-control {
-	execute(TC_Syn_0803_ModuleControlPart_001());
-}
+    control {
+        execute(TC_Syn_0803_ModuleControlPart_001());
+    }
 
 }

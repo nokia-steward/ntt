@@ -36,11 +36,11 @@ module Sem_210101_connect_and_map_operations_009 {
         pt_myPort.send(13);
         log("Map inout parameter: ", v_varString);
 
-		if(pt_myPort.checkstate("Mapped")) {
-			setverdict(pass);
-		} else {
-			setverdict(fail);
-		}
+        if(pt_myPort.checkstate("Mapped")) {
+            setverdict(pass);
+        } else {
+            setverdict(fail);
+        }
 
         unmap(mtc:pt_myPort, system:pt_myPort);
 

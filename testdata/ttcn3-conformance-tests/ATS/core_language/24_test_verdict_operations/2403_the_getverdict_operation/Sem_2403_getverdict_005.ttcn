@@ -16,7 +16,7 @@ module Sem_2403_getverdict_005 {
         v_verdict := getverdict;
         if (v_verdict != none)
         {
-        	// Set error verdict
+            // Set error verdict
             testcase.stop;
         }
         else

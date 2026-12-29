@@ -13,26 +13,26 @@
 
 module Sem_B010204_any_value_or_none_004 {
 
-	type set Set1 {
-		integer field1,
-		integer field2 optional
-	}
-	template Set1 t_anyOrNone := *; // top-level static template
+    type set Set1 {
+        integer field1,
+        integer field2 optional
+    }
+    template Set1 t_anyOrNone := *; // top-level static template
 
-	type component GeneralComp {
-	}
+    type component GeneralComp {
+    }
 
-	testcase TC_Sem_B010204_any_value_or_none_004() runs on GeneralComp {
-		var Set1 v_val := { field1 := 5, field2 := 23 };
-	    if (match(v_val, t_anyOrNone)) {
-			setverdict(pass);
-		} else {
-			setverdict(fail);
-		}
-	}
+    testcase TC_Sem_B010204_any_value_or_none_004() runs on GeneralComp {
+        var Set1 v_val := { field1 := 5, field2 := 23 };
+        if (match(v_val, t_anyOrNone)) {
+            setverdict(pass);
+        } else {
+            setverdict(fail);
+        }
+    }
 
-	control{
-	    execute(TC_Sem_B010204_any_value_or_none_004());
-	}
+    control{
+        execute(TC_Sem_B010204_any_value_or_none_004());
+    }
 
 }

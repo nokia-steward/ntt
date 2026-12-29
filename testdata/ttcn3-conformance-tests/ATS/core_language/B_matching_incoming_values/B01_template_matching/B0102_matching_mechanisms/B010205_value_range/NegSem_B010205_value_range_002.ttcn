@@ -7,61 +7,60 @@
 
 module NegSem_B010205_value_range_002 {
 
-	type enumerated EnumeratedType {e_black, e_white, e_green};
+    type enumerated EnumeratedType {e_black, e_white, e_green};
 
-	type record RecordType {
- 	 integer  a optional,
- 	 integer  b optional,
- 	 boolean  c
-	}
+    type record RecordType {
+        integer a optional,
+        integer b optional,
+        boolean c
+    }
 
-	type union UnionType {
- 	 integer  a,
- 	 EnumeratedType  b,
- 	 boolean  c
-	}
+    type union UnionType {
+        integer a,
+        EnumeratedType b,
+        boolean c
+    }
 
-	type record MessageType {
-  	 integer  		field1,
-  	 charstring  	field2,
-  	 RecordType		field3,
-  	 UnionType		field4
-	}
+    type record MessageType {
+        integer field1,
+        charstring field2,
+        RecordType field3,
+        UnionType field4
+    }
 
     type port loopbackPort message {
-	  inout MessageType
-	}
+        inout MessageType
+    }
 
+    type component GeneralComp {
+        port loopbackPort messagePort
+    }
 
-type component GeneralComp {
-	  port loopbackPort messagePort
-}
+    testcase TC_NegSem_B010205_value_range_002() runs on GeneralComp {
 
-testcase TC_NegSem_B010205_value_range_002() runs on GeneralComp {
+        var MessageType v_testMessage;
 
-    var MessageType v_testMessage;
+        template MessageType mw_matchingTemplate :=
+        {
+            field1 := (2..0), //boundaries in wrong order
+            field2 := ("aaa".."fff"),
+            field3 := {a := 1, b := (0..2), c := true},
+            field4 := {a := (0..2)}
+        }
 
- template MessageType mw_matchingTemplate:=
- {
-  field1 := (2..0),		//boundaries in wrong order
-  field2 := ("aaa".."fff"),
-  field3 := {a:=1,b:=(0..2),c:=true},
-  field4 := {a:=(0..2)}
- }
+        v_testMessage := {
+            field1 := 2,
+            field2 := "abc",
+            field3 := {a := 1, b := 2, c := true},
+            field4 := {a := 1}
+        }
 
- v_testMessage:=  {
-  field1 := 2,
-  field2 := "abc",
-  field3 := {a:=1,b:=2,c:=true},
-  field4 := {a:=1}
- }
+        messagePort.send(v_testMessage);
 
- messagePort.send(v_testMessage);
+    }
 
-}
-
-control{
-    execute(TC_NegSem_B010205_value_range_002());
-}
+    control{
+        execute(TC_NegSem_B010205_value_range_002());
+    }
 
 }

@@ -9,20 +9,20 @@
 // In the case of connections between two test components, the connect operation shall be used.
 
 module NegSem_2101_TopLevel_001 {
-	type port P message {
-		inout integer;
-	}
+    type port P message {
+        inout integer;
+    }
 
-	type component GeneralComp {
-		port P p;
-	}
+    type component GeneralComp {
+        port P p;
+    }
 
-	testcase TC_NegSem_210101_TopLevel_001() runs on GeneralComp system GeneralComp {
-		connect(self:p, system:p); // error expected
-		setverdict(pass);
-	}
+    testcase TC_NegSem_210101_TopLevel_001() runs on GeneralComp system GeneralComp {
+        connect(self:p, system:p); // error expected
+        setverdict(pass);
+    }
 
-	control{
-	    execute(TC_NegSem_210101_TopLevel_001());
-	}
+    control{
+        execute(TC_NegSem_210101_TopLevel_001());
+    }
 }

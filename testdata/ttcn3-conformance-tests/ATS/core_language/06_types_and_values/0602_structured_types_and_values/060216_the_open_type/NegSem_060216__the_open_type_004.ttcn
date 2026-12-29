@@ -6,17 +6,17 @@
  ***************************************************/
 
 module NegSem_060216_the_open_type_004 {
-	type component GeneralComp {
-	}
+    type component GeneralComp {
+    }
 
-	const any myOpenConst := 2;	//not allowed
+    const any myOpenConst := 2; //not allowed
 
-	testcase TC_Sem_060216_the_open_type_004() runs on GeneralComp {
-		//empty TC
-		setverdict(pass);
-	}
+    testcase TC_Sem_060216_the_open_type_004() runs on GeneralComp {
+        //empty TC
+        setverdict(pass);
+    }
 
-	control {
-		execute(TC_Sem_060216_the_open_type_004());
-	};
+    control {
+        execute(TC_Sem_060216_the_open_type_004());
+    };
 }

@@ -17,10 +17,10 @@ module Pos_B310_as_value_001 {
         charstring MyCharString
     } with { encode "JSON"; variant "as value"};
 
-   template MyUnion m_msg := { MyCharString := "Hello World!" }
+    template MyUnion m_msg := { MyCharString := "Hello World!" }
     /*{
-		"MyCharString" : "Hello World!"
-	}
+        "MyCharString" : "Hello World!"
+    }
     */
 
     /**
@@ -61,7 +61,7 @@ module Pos_B310_as_value_001 {
 
         alt {
             // compare the encoded message with the reference JSON file
-            []  p.check(receive(Raw:?) -> value v_rcv) {
+            [] p.check(receive(Raw:?) -> value v_rcv) {
                 log("JSON message: ", v_rcv);
                 if (matchFile(v_rcv, "Pos_B310_as_value_001.json", v_matchError)) {
                     alt {

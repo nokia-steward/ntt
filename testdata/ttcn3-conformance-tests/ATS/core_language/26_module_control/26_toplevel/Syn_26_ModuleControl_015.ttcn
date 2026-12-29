@@ -7,23 +7,23 @@
 
 module Syn_26_ModuleControl_015 {
 
-type component GeneralComp { }
+    type component GeneralComp { }
 
-altstep a_test(timer p_timer) runs on GeneralComp {
-	[] p_timer.timeout {
-	}
-}
+    altstep a_test(timer p_timer) runs on GeneralComp {
+        [] p_timer.timeout {
+        }
+    }
 
-control{
-	timer t_timer;
-	var float v_value;
-	t_timer.start(20E-3);
-	v_value := t_timer.read;
-	if (t_timer.running) {
-		// do something
-	}
+    control{
+        timer t_timer;
+        var float v_value;
+        t_timer.start(20E-3);
+        v_value := t_timer.read;
+        if (t_timer.running) {
+            // do something
+        }
 
-	t_timer.stop;
-}
+        t_timer.stop;
+    }
 
 }

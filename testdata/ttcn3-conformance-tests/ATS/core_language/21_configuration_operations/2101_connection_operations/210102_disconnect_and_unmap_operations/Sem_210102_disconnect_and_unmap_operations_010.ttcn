@@ -21,14 +21,13 @@ module Sem_210102_disconnect_and_unmap_operations_010 {
     }
 
     testcase TC_Sem_210102_disconnect_and_unmap_operations_010() runs on GeneralComp system GeneralComp {
-		var GeneralComp v_ptc1 := GeneralComp.create;
+        var GeneralComp v_ptc1 := GeneralComp.create;
 
-		connect(self:p, v_ptc1:p);
-		unmap( v_ptc1:p, system:p); //no effect, ports not mapped
-		setverdict(pass);
+        connect(self:p, v_ptc1:p);
+        unmap( v_ptc1:p, system:p); //no effect, ports not mapped
+        setverdict(pass);
     }
     control{
         execute(TC_Sem_210102_disconnect_and_unmap_operations_010());
     }
 }
-

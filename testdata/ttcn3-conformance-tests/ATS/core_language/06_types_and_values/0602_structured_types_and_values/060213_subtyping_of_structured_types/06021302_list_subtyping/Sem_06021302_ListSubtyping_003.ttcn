@@ -6,36 +6,35 @@
  ***************************************************/
 module Sem_06021302_ListSubtyping_003 {
 
- type component GeneralComp {
- }
+    type component GeneralComp {
+    }
 
- type record MyRecord {
-  integer f1 optional,
-  charstring f2,
-  charstring f3
- }
+    type record MyRecord {
+        integer f1 optional,
+        charstring f2,
+        charstring f3
+    }
 
- type MyRecord MyRecordSub1 (
-  { f1 := *, f2 := "user", f3 := pattern "password|Password" },
-  { f1 := (1 .. 10), f2 := "User", f3 := ? }
-  ); // a valid subtype
+    type MyRecord MyRecordSub1 (
+        { f1 := *, f2 := "user", f3 := pattern "password|Password" },
+        { f1 := (1 .. 10), f2 := "User", f3 := ? }
+    ); // a valid subtype
 
+    testcase TC_Sem_06021302_ListSubtyping_003() runs on GeneralComp {
+        var MyRecordSub1 v_record := { f1 := omit, f2 := "user", f3 := "Password" };
+        var template MyRecordSub1 m_match := { *, "user", "Password" };
 
-testcase TC_Sem_06021302_ListSubtyping_003() runs on GeneralComp {
- var MyRecordSub1 v_record := { f1 := omit, f2 := "user", f3 := "Password" };
- var template MyRecordSub1 m_match := { *, "user", "Password" };
+        if ( match(v_record, m_match) ) {
+            setverdict(pass);
+        }
+        else {
+            setverdict(fail);
+        }
 
-      if ( match(v_record,m_match) ) {
-	    setverdict(pass);
-      }
-      else {
-	    setverdict(fail);
-	  }
+    }
 
-}
-
-control {
-    execute(TC_Sem_06021302_ListSubtyping_003());
-}
+    control {
+        execute(TC_Sem_06021302_ListSubtyping_003());
+    }
 
 }

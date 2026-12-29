@@ -8,7 +8,6 @@
 // b) Restrictions on referencing elements of templates or template fields are described in clause
 //EXAMPLE 8
 
-
 module Sem_1505_ModifiedTemplates_016 {
 
     type component GeneralComp {
@@ -20,26 +19,26 @@ module Sem_1505_ModifiedTemplates_016 {
         boolean field3
     }
 
-	template (value) MyRecordType m_myValueRecTemplate1 :=
-	{
-		field1 := 123,
-		field2 := "A string",
-		field3 := true
-	}
+    template (value) MyRecordType m_myValueRecTemplate1 :=
+    {
+        field1 := 123,
+        field2 := "A string",
+        field3 := true
+    }
 
     testcase TC_Sem_1505_ModifiedTemplates_016() runs on GeneralComp {
-		template (value) MyRecordType m_myValueRecTemplate2 modifies m_myValueRecTemplate1 :=	{
-			field2 := "A modified string" // field1, field3 is unchanged
-		}
+        template (value) MyRecordType m_myValueRecTemplate2 modifies m_myValueRecTemplate1 := {
+            field2 := "A modified string" // field1, field3 is unchanged
+        }
 
         if(
-	        valueof(m_myValueRecTemplate2.field1) == valueof(m_myValueRecTemplate1.field1) and
-			valueof(m_myValueRecTemplate2.field2) == "A modified string" and
-			valueof(m_myValueRecTemplate2.field3) == valueof(m_myValueRecTemplate1.field3)
-		){
-         setverdict(pass);
+            valueof(m_myValueRecTemplate2.field1) == valueof(m_myValueRecTemplate1.field1) and
+                valueof(m_myValueRecTemplate2.field2) == "A modified string" and
+                valueof(m_myValueRecTemplate2.field3) == valueof(m_myValueRecTemplate1.field3)
+        ){
+            setverdict(pass);
         }else{
-         setverdict(fail);
+            setverdict(fail);
         }
 
     }
@@ -47,6 +46,5 @@ module Sem_1505_ModifiedTemplates_016 {
     control{
         execute(TC_Sem_1505_ModifiedTemplates_016());
     }
-
 
 }

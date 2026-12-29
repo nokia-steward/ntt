@@ -19,7 +19,7 @@ module NegSem_2002_TheAltStatement_079 {
     }
 
     type component GeneralComp {
-	    port MyPort p;
+        port MyPort p;
     }
 
     altstep a_timeout() {
@@ -27,19 +27,19 @@ module NegSem_2002_TheAltStatement_079 {
         }
     }
 
-	template boolean mw_msg (boolean p_par) := (false, p_par);
+    template boolean mw_msg (boolean p_par) := (false, p_par);
 
     testcase TC_NegSem_2002_TheAltStatement_079() runs on GeneralComp system GeneralComp {
         map(self:p, system: p);
-	    p.send(true);
-	    alt {
-		    [] p.receive(mw_msg(activate(a_timeout()) != null)) {
-			    setverdict(pass);
-		    }
-	    }
+        p.send(true);
+        alt {
+            [] p.receive(mw_msg(activate(a_timeout()) != null)) {
+                setverdict(pass);
+            }
+        }
     }
 
     control {
-	    execute(TC_NegSem_2002_TheAltStatement_079());
+        execute(TC_NegSem_2002_TheAltStatement_079());
     }
 }

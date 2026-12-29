@@ -10,26 +10,26 @@
 
 module NegSem_1510_ValueOfOperation_006 {
 
-type component GeneralComp { }
+    type component GeneralComp { }
 
-type record R {
-	integer field1,
-	integer field2
-}
+    type record R {
+        integer field1,
+        integer field2
+    }
 
-testcase TC_NegSem_1510_ValueOfOperation_006() runs on GeneralComp {
-	var template R v_test;
-	var R v_result;
-	v_test.field1 := 1; // field2 is left uninitialized
-	v_result := valueof(v_test);
+    testcase TC_NegSem_1510_ValueOfOperation_006() runs on GeneralComp {
+        var template R v_test;
+        var R v_result;
+        v_test.field1 := 1; // field2 is left uninitialized
+        v_result := valueof(v_test);
 
-	// if we get here, something must be wrong as valueof on v_test shall cause an error
-	// as it is not a template.
-	setverdict(fail);
-}
+        // if we get here, something must be wrong as valueof on v_test shall cause an error
+        // as it is not a template.
+        setverdict(fail);
+    }
 
-control{
-    execute(TC_NegSem_1510_ValueOfOperation_006());
-}
+    control{
+        execute(TC_NegSem_1510_ValueOfOperation_006());
+    }
 
 }

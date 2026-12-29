@@ -11,14 +11,14 @@
 module Sem_210308_killed_operation_015 {
 
     type component GeneralComp {}
-	function f1 ( ) runs on GeneralComp {}
+    function f1 ( ) runs on GeneralComp {}
 
     testcase TC_Sem_210308_killed_operation_015() runs on GeneralComp system GeneralComp {
         var GeneralComp ptc;
-		ptc:=GeneralComp.create alive;
+        ptc := GeneralComp.create alive;
 
-		ptc.start(f1());
-	    ptc.kill;
+        ptc.start(f1());
+        ptc.kill;
 
         // killed as stand-alone statement:
         @nodefault ptc.killed;

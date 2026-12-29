@@ -6,31 +6,30 @@
  ***************************************************/
 
 module Sem_0505_cyclic_definitions_002 {
-   type integer MyInteger;
-   import from Sem_0505_cyclic_definitions_002_import { type MyIntegerList }
+    type integer MyInteger;
+    import from Sem_0505_cyclic_definitions_002_import { type MyIntegerList }
 
-
-type component GeneralComp {
-}
-
-testcase TC_Sem_0505_cyclic_definitions_002() runs on GeneralComp {
-    var MyIntegerList v_list := {1,2};
-
-    if ( match(v_list, { 1, 2})) {
-        setverdict(pass);
+    type component GeneralComp {
     }
-    else {
-        setverdict(fail);
-    }
-}
 
-control{
-    execute(TC_Sem_0505_cyclic_definitions_002());
-}
+    testcase TC_Sem_0505_cyclic_definitions_002() runs on GeneralComp {
+        var MyIntegerList v_list := {1, 2};
+
+        if ( match(v_list, { 1, 2})) {
+            setverdict(pass);
+        }
+        else {
+            setverdict(fail);
+        }
+    }
+
+    control{
+        execute(TC_Sem_0505_cyclic_definitions_002());
+    }
 
 }
 
 module Sem_0505_cyclic_definitions_002_import {
-   import from Sem_0505_cyclic_definitions_002 { type MyInteger }
-   type record of MyInteger MyIntegerList;
+    import from Sem_0505_cyclic_definitions_002 { type MyInteger }
+    type record of MyInteger MyIntegerList;
 }

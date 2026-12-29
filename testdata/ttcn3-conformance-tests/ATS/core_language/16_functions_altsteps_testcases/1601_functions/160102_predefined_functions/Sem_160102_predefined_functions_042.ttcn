@@ -12,20 +12,16 @@
 
 module Sem_160102_predefined_functions_042 {
 
-
     type component GeneralComp {
     }
 
-
     testcase TC_Sem_160102_predefined_functions_042 () runs on GeneralComp {
-
 
         var integer v_0 := 100; //integer with value
 
-
         //integer with value
-        if( match(any2unistr(v_0),"100")) { setverdict(pass,"Result: ",any2unistr(v_0));}
-        else{setverdict(fail,"Result is: ",any2unistr(v_0), " Expected: 100");}
+        if( match(any2unistr(v_0), "100")) { setverdict(pass, "Result: ", any2unistr(v_0));}
+        else{setverdict(fail, "Result is: ", any2unistr(v_0), " Expected: 100");}
 
     }
 

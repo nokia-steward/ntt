@@ -14,21 +14,21 @@
 
 module Sem_08020301_GeneralFormatOfImport_007 {
 
-import from Sem_08020301_GeneralFormatOfImport_007_import all;
+    import from Sem_08020301_GeneralFormatOfImport_007_import all;
 
-type component GeneralComp {}
+    type component GeneralComp {}
 
-testcase TC_Sem_08020301_GeneralFormatOfImport_007() runs on GeneralComp {
-	log(Sem_08020301_GeneralFormatOfImport_007_import.c_test);
-	setverdict(pass);
-}
+    testcase TC_Sem_08020301_GeneralFormatOfImport_007() runs on GeneralComp {
+        log(Sem_08020301_GeneralFormatOfImport_007_import.c_test);
+        setverdict(pass);
+    }
 
-control{
-    execute(TC_Sem_08020301_GeneralFormatOfImport_007());
-}
+    control{
+        execute(TC_Sem_08020301_GeneralFormatOfImport_007());
+    }
 }
 
 module Sem_08020301_GeneralFormatOfImport_007_import
 {
-	const integer c_test := 5;
+    const integer c_test := 5;
 }

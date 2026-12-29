@@ -11,22 +11,22 @@
 
 module Sem_050401_top_level_007 {
 
-	type component GeneralComp {
-	}
+    type component GeneralComp {
+    }
 
     template integer mw_range(in integer p_upperBound) := (0..p_upperBound);
 
-	function f(in integer p_int) {
+    function f(in integer p_int) {
         var template integer vm_t := mw_range(p_int);
         log(vm_t);
         setverdict(pass);
-	}
+    }
 
-	testcase TC_Sem_050401_top_level_007() runs on GeneralComp {
-		f(5);
-	}
+    testcase TC_Sem_050401_top_level_007() runs on GeneralComp {
+        f(5);
+    }
 
-	control{
-		execute(TC_Sem_050401_top_level_007());
-	}
+    control{
+        execute(TC_Sem_050401_top_level_007());
+    }
 }

@@ -9,12 +9,10 @@ module Pos_070106_form_009 {
     import from schema_Pos_070106_form_009 language "XSD" all;
 
     template MyElement m_msg := {
-      myField := 1,
-      myField2 := {myField := 2},
-      myElement := {myField := 3}
+        myField := 1,
+        myField2 := {myField := 2},
+        myElement := {myField := 3}
     }
-
-
 
     /**
      * @desc The timeout given in seconds after which the test case will be stopped.
@@ -55,7 +53,7 @@ module Pos_070106_form_009 {
 
         alt {
             // compare the encoded message with the reference XML file
-            []    p.check(receive(Raw:?) -> value v_rcv) {
+            [] p.check(receive(Raw:?) -> value v_rcv) {
                 log("XML message ", v_rcv);
                 if (matchFile(v_rcv, "Pos_070106_form_009.xml", { "Pos_070106_form_009.xsd", "Pos_070106_form_009_2.xsd" }, v_matchError)) {
                     alt {

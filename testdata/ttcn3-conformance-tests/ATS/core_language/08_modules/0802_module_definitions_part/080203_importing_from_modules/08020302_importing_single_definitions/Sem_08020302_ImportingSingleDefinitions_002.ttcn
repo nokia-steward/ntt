@@ -5,7 +5,6 @@
  ** @verdict  pass accept, ttcn3verdict:pass
  *****************************************************************/
 
-
 module Sem_08020302_ImportingSingleDefinitions_002 {
 
     import from Sem_08020302_ImportingSingleDefinitions_002_import {
@@ -14,13 +13,13 @@ module Sem_08020302_ImportingSingleDefinitions_002 {
 
     type component GeneralComp {}
     type record MyMessageType2 {
-        integer	field1,
+        integer field1,
         charstring field2,
         boolean field3
     }
 
     testcase TC_Sem_08020302_ImportingSingleDefinitions_002() runs on GeneralComp {
-        var MyMessageType2 v_value:={23521, "My String", true};
+        var MyMessageType2 v_value := {23521, "My String", true};
 
         if (match(v_value, m_myTemplate)) {
             setverdict(pass);
@@ -36,7 +35,7 @@ module Sem_08020302_ImportingSingleDefinitions_002 {
 
 module Sem_08020302_ImportingSingleDefinitions_002_import {
     type record MyMessageType {
-        integer	field1,
+        integer field1,
         charstring field2,
         boolean field3
     }

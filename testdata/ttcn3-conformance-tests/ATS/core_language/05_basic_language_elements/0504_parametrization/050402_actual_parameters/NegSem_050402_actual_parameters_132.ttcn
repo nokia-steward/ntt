@@ -16,7 +16,7 @@
 module NegSem_050402_actual_parameters_132 {
 
     type component GeneralComp {
-	}
+    }
 
     type record of integer RI;
 
@@ -29,9 +29,9 @@ module NegSem_050402_actual_parameters_132 {
     testcase TC_NegSem_050402_actual_parameters_132() runs on GeneralComp {
         var RI v_val := { 1 };
         f_test(v_val[0], v_val);
-	}
+    }
 
-	control {
-		execute(TC_NegSem_050402_actual_parameters_132());
-	}
+    control {
+        execute(TC_NegSem_050402_actual_parameters_132());
+    }
 }

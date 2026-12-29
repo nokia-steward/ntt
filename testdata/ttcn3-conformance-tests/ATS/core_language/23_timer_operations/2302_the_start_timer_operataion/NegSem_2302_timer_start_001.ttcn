@@ -6,7 +6,6 @@
  ***************************************************/
 // #reqname  /Requirements/23 Timer operations/23.2 The start timer operation/Timer value is non-neg float
 
-
 module NegSem_2302_timer_start_001 {
     type component TComp{
         timer t_timer;
@@ -19,7 +18,6 @@ module NegSem_2302_timer_start_001 {
     control{
 
         execute(TC_NegSem_2302_timer_start_001())
-
 
     }
 }

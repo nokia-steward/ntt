@@ -56,7 +56,7 @@ module Pos_070207_verdicttype_003 {
 
         alt {
             // compare the encoded message with the reference JSON file
-            []  p.check(receive(Raw:?) -> value v_rcv) {
+            [] p.check(receive(Raw:?) -> value v_rcv) {
                 log("JSON message: ", v_rcv);
                 if (matchFile(v_rcv, "Pos_070207_verdicttype_003.json", v_matchError)) {
                     alt {
